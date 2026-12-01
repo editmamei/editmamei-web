@@ -1,20 +1,20 @@
 ---
 title: 'Mindsets in Photoshop and GIMP: Editmamei 1.12'
-description: Ask your assistant to make a photo better and it now edits the way a particular kind of photographer would, in Photoshop or GIMP, or the way you would once you describe your own. Plus Camera Raw and raw files, now free.
+description: Ask your assistant to make a photo better and it now edits the way a particular kind of photographer would, in Photoshop or GIMP, or the way you would once you describe your own. Plus Camera Raw and raw files, now available for everyone.
 seoTitle: 'Editmamei 1.12: mindsets for Photoshop and GIMP'
-seoDescription: 'Ask your AI to "make it better" and it edits the way a kind of photographer would, in Photoshop or GIMP, or the way you would. Camera Raw is now free.'
+seoDescription: 'Ask your AI to "make it better" and it edits the way a kind of photographer would, in Photoshop or GIMP, or the way you would. Camera Raw for everyone.'
 date: 2026-12-01
 ---
 
 Every photo has a person behind it, and a reason they took it. The light on a ridge they want
-on a wall, the red a reef had before the water took it, a friend in front of a mural that has to
+printed and framed, the red a reef had before the water took it, a friend in front of a mural that has to
 stop someone scrolling. A good edit starts from that reason. A generic correction, a little
 brighter, a little more contrast, a little more color, never knew it, which is why so many AI
 edits land in the same safe place.
 
 Editmamei 1.12 brings mindsets to Photoshop and GIMP. They've been on Editmamei Connect since
 November, and now they're in Editmamei Desktop with Pro. Ask for something open, like "make it better" or
-"make this one for my wall", and your assistant takes on the mindset that fits the photo and the
+"get this one ready to print and frame", and your assistant takes on the mindset that fits the photo and the
 reason in your words, then edits the way that kind of photographer would: where the crop goes,
 where the light should fall, how far the color can go, and what to leave alone. Before it
 touches anything, it tells you which mindset it chose and what it plans to change.
@@ -32,8 +32,8 @@ Each one checks its own work as it goes. A step that leaves the subject darker t
 surroundings or clips the highlights gets corrected, and a crop that would cut the subject off is
 refused before it runs. When the edit is done, the mindset reviews the result against its own
 standard and revises what falls short. You don't need to know how to prompt for any of it:
-"fix my dive photo" is enough, and the words that say what a photo is for, like "for my wall" or
-"for Instagram", point it to the right mindset.
+"fix my dive photo" is enough, and the words that say what a photo is for, like "to print and frame"
+or "for Instagram", point it to the right mindset.
 
 Twelve are built in: the Family Photographer, the default for everyday photos, plus the Darkroom
 Printer, the Cinematographer, the Documentarian, the Art Director, the Feed Creator, the
@@ -54,16 +54,16 @@ edits every photo you hand it from your point of view.
 Each one is saved as a small `.mindset` file in `~/.editmamei/mindsets`. Copy one out to keep a
 backup or to give it to a friend, and copy one in to use a mindset someone else made.
 
-## A shoot that looks like one shoot
+## Edit a whole set together
 
 Hand your assistant 2 to 20 photos from a trip or an event and ask for them edited as a set. It
 edits one hero photo with a mindset, then fits the rest of the set to it, so the album reads as
 one shoot instead of twenty separate edits. Mindsets and photo sets replace the template tools,
 which are gone in 1.12. Any template files you saved stay where they were.
 
-## Camera Raw is free
+## Camera Raw, now available for everyone
 
-Camera Raw is now in the free Community Edition. Your assistant can develop a raw file straight
+Camera Raw is now in the free Community Edition, so everyone with Editmamei Desktop has it. Your assistant can develop a raw file straight
 from your camera and run Camera Raw on any photo, presets included. If two of your presets share
 a name, ask for one as `Group/Name`. Developing a whole folder of raw files in one pass stays in
 Pro.
