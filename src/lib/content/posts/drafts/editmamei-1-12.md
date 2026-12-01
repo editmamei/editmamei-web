@@ -13,7 +13,7 @@ brighter, a little more contrast, a little more color, never knew it, which is w
 edits land in the same safe place.
 
 Editmamei 1.12 brings mindsets to Photoshop and GIMP. They've been on Editmamei Connect since
-November, and now they're in Editmamei Pro. Ask for something open, like "make it better" or
+November, and now they're in Editmamei Desktop with Pro. Ask for something open, like "make it better" or
 "make this one for my wall", and your assistant takes on the mindset that fits the photo and the
 reason in your words, then edits the way that kind of photographer would: where the crop goes,
 where the light should fall, how far the color can go, and what to leave alone. Before it
