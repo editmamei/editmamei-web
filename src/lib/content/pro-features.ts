@@ -7,24 +7,19 @@ export interface ProFeature {
 
 export const PRO_FEATURES: ProFeature[] = [
 	{
-		title: 'Camera Raw, re-editable',
+		title: 'Mindsets',
 		detail:
-			'Camera Raw applied as a Smart Filter. The AI reads back what is already set, so "a touch less dehaze" changes that one value.'
+			'Ask for something open, like "make it better," and the AI edits the way a kind of photographer would: how they would crop the photo, light it and color it. Twelve are built in, and you can make your own. It tells you which mindset it chose and what it plans to change before it starts.'
 	},
 	{
-		title: 'Raw files, developed before they open',
+		title: 'A set of photos that reads as one',
 		detail:
-			'Upright leveling, perspective and lens correction, crop with straighten, and your saved Camera Raw presets, applied to the raw file, with the option to open at 16 bit.'
+			'Edit 2 to 20 photos from a trip or an event together: the AI edits a hero photo with a mindset, then fits the rest of the set to it.'
 	},
 	{
 		title: 'A whole folder in one pass',
 		detail:
 			'One recipe runs across a folder as a single Photoshop batch, and you can ask what it would touch before anything opens.'
-	},
-	{
-		title: 'Templates',
-		detail:
-			'Save a finished edit as a template, apply it to new photos with the values fitted to each one, and check the result against it.'
 	},
 	{
 		title: 'Precise placement and warp',
@@ -48,4 +43,4 @@ export const PRO_FEATURES: ProFeature[] = [
 ];
 
 export const PRO_FEATURES_SENTENCE =
-	'Pro adds Camera Raw as a re-editable filter, raw files developed before they open, folder batch, templates, precise placement and warp, edits and text aimed at a named object, selections of a named object, a face feature or one subject among several, and Photoshop Actions and scripting.';
+	'Pro adds mindsets, photo sets edited as one, folder batch, precise placement and warp, edits and text aimed at a named object, selections of a named object, a face feature or one subject among several, and Photoshop Actions and scripting.';

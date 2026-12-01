@@ -1,6 +1,6 @@
 # Editmamei Desktop: full user documentation
 
-This file bundles the user docs for Editmamei Desktop, the MCP server that lets AI apps edit photos in Adobe Photoshop or GIMP on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 1.11.0 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of both Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
+This file bundles the user docs for Editmamei Desktop, the MCP server that lets AI apps edit photos in Adobe Photoshop or GIMP on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 1.12.0 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of both Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
 
 Contents: Getting started, Installation, AI apps, FAQ, Pro features, GIMP, Troubleshooting, Privacy and data handling.
 
@@ -82,10 +82,6 @@ Once the basics work, try one of these:
 
 *(Sensei-backed `ps_select_subject` does the same thing in one call and is included free in Community.)*
 
-**Reproduce an aesthetic later (Pro):**
-
-> "Save this current edit as a template called 'warm coastal'. Then later, apply 'warm coastal' to every image in `C:\Photos\new-shoot\`."
-
 More workflow examples are on the [Desktop page](https://editmamei.com/desktop).
 
 ---
@@ -101,7 +97,7 @@ Two things help, in order:
 1. **Start a fresh conversation when you switch projects.** Closing a session and starting a new one resets the working memory. If you've been on one image for an hour and want to move to the next, a new chat is faster than continuing the old one.
 2. **Use Claude Code for sustained work.** Claude Code has a much larger working memory, which means it stays fast across hundreds of edits in one session. Setup is a one-time terminal install; once it's running, it works the same way Desktop does: you type, the AI edits, Photoshop carries it out.
 
-If you frequently work in long batches (real-estate sets, wedding selects, template authoring), Code is the recommended client. The [installation guide](https://github.com/editmamei/editmamei/blob/main/docs/installation.md#register-with-your-mcp-clients) covers the setup, and the [FAQ](https://github.com/editmamei/editmamei/blob/main/docs/faq.md#which-ai-client-should-i-use) compares the three supported clients side by side.
+If you frequently work in long batches (real-estate sets, wedding selects), Code is the recommended client. The [installation guide](https://github.com/editmamei/editmamei/blob/main/docs/installation.md#register-with-your-mcp-clients) covers the setup, and the [FAQ](https://github.com/editmamei/editmamei/blob/main/docs/faq.md#which-ai-client-should-i-use) compares the three supported clients side by side.
 
 ---
 
@@ -109,8 +105,7 @@ If you frequently work in long batches (real-estate sets, wedding selects, templ
 
 Editmamei writes per-user data to `~/.editmamei/`:
 
-- `~/.editmamei/sessions/<session-id>.ndjson`: one line per tool call, used for debugging and by the Templates system
-- `~/.editmamei/templates/<slug>/`: saved editing recipes (Pro only)
+- `~/.editmamei/sessions/<session-id>.ndjson`: one line per tool call, used for debugging
 
 These survive uninstall and upgrade. Delete them manually with `rm -rf ~/.editmamei/` if you want a clean slate.
 
@@ -393,7 +388,7 @@ when that field is blank, so a missing key doesn't show up until days later.
 **Check what you're running.** Ask your assistant to run `ps_ping`. It reports the Editmamei
 version alongside the Photoshop connection.
 
-Your templates, session logs and license at `~/.editmamei/` are preserved across every upgrade path.
+Your session logs, license and any older saved template files at `~/.editmamei/` are preserved across every upgrade path.
 Problems after an upgrade are covered in [troubleshooting.md](https://github.com/editmamei/editmamei/blob/main/docs/troubleshooting.md).
 
 ---
@@ -404,7 +399,7 @@ Problems after an upgrade are covered in [troubleshooting.md](https://github.com
 npx -y editmamei uninstall
 ```
 
-The `uninstall` subcommand removes Editmamei from your MCP client configs. If you also installed the package globally, `npm uninstall -g editmamei` removes it. Your per-user data at `~/.editmamei/` (templates, session logs) is left in place; delete it manually if you don't want it.
+The `uninstall` subcommand removes Editmamei from your MCP client configs. If you also installed the package globally, `npm uninstall -g editmamei` removes it. Your per-user data at `~/.editmamei/` (session logs, license, any older saved template files) is left in place; delete it manually if you don't want it.
 
 ---
 
@@ -487,7 +482,7 @@ Not supported: LM Studio (the model does not receive images that tools return, s
 
 ## Known limits across clients
 
-**Tool count.** Editmamei registers up to 62 tools for Photoshop in Community, 83 with Pro. When GIMP 3.2 is detected, its tools register too, which brings the totals to 91 and 112. Some clients cap the number of tools:
+**Tool count.** Editmamei registers up to 64 tools for Photoshop in Community, 76 with Pro. When GIMP 3.2 is detected, its tools register too, which brings the totals to 91 and 105. Some clients cap the number of tools:
 
 - Cursor: commonly reported as 40. This figure is not in Cursor's documentation.
 - Windsurf / Devin Desktop: 100 ([docs](https://docs.devin.ai/desktop/cascade/mcp)).
@@ -834,9 +829,9 @@ Any MCP-compatible client should work (per-client setup is in [clients.md](https
 
 All three supported clients work with Editmamei. The right one for you depends on the kind of work you do.
 
-**Claude Desktop** is the easiest to set up and the most familiar if you've used Claude on the web. It's a great fit for everyday edits: a single hero shot to grade, a portrait to retouch, a quick template to apply. Most one-off and short-session work runs comfortably here.
+**Claude Desktop** is the easiest to set up and the most familiar if you've used Claude on the web. It's a great fit for everyday edits: a single hero shot to grade, a portrait to retouch. Most one-off and short-session work runs comfortably here.
 
-**Claude Code** is a terminal-based client. It takes more setup, but it is built for long sessions and manages the conversation's working memory differently from Desktop. Real-estate batches, wedding sets, multi-image template authoring, and any workflow that runs through dozens of edits in a row are the cases where it is worth trying. If you regularly notice the AI slowing down as you keep editing, switching to Code may help.
+**Claude Code** is a terminal-based client. It takes more setup, but it is built for long sessions and manages the conversation's working memory differently from Desktop. Real-estate batches, wedding sets, and any workflow that runs through dozens of edits in a row are the cases where it is worth trying. If you regularly notice the AI slowing down as you keep editing, switching to Code may help.
 
 **Cursor** runs Editmamei the same way Claude Desktop does. Use it if it's already part of your workflow.
 
@@ -888,7 +883,7 @@ The current Community tool surface does not include a file-deletion tool. The AI
 
 ### Can it batch edit a whole shoot?
 
-Yes. A Pro template carries the look, photo by photo: save a look once, then have the AI reapply it to each photo, re-deriving the settings for that image rather than stamping identical values, and checking each result against the template's criteria. Pro batch (`ps_batch`) runs the crop, resize and export across the folder as one Photoshop pass. Long many-image sessions are where a client with room for a long conversation helps; see [Which AI client should I use?](#which-ai-client-should-i-use)
+Yes. Pro batch (`ps_batch`) runs the crop, resize and export across the folder as one Photoshop pass. Long many-image sessions are where a client with room for a long conversation helps; see [Which AI client should I use?](#which-ai-client-should-i-use)
 
 ### How does the AI know what the image looks like?
 
@@ -900,7 +895,7 @@ Editmamei bundles small computer-vision models that run entirely on your machine
 
 ### Does Editmamei collect any data about my edits?
 
-Nothing about the content of your edits goes to us: no images, document data, or file paths. Editmamei does send content-free usage data, tied to a random install ID (which tools ran, whether they succeeded, how long they took), which you can switch off; see [privacy.md](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md) for every field, including [your rights over it](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md#your-rights-and-the-legal-basis). Separately, a richer local session log is written to `~/.editmamei/sessions/<session-id>.ndjson` (used for debugging and by the Templates system) that stays on your disk and is **not** transmitted. (When your AI assistant needs to see an edit, a downscaled preview goes to that assistant, per "Does it need an internet connection?" above; and what your AI client does with content you share in chat is governed by that provider's own privacy policy.)
+Nothing about the content of your edits goes to us: no images, document data, or file paths. Editmamei does send content-free usage data, tied to a random install ID (which tools ran, whether they succeeded, how long they took), which you can switch off; see [privacy.md](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md) for every field, including [your rights over it](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md#your-rights-and-the-legal-basis). Separately, a richer local session log is written to `~/.editmamei/sessions/<session-id>.ndjson` (used for debugging) that stays on your disk and is **not** transmitted. (When your AI assistant needs to see an edit, a downscaled preview goes to that assistant, per "Does it need an internet connection?" above; and what your AI client does with content you share in chat is governed by that provider's own privacy policy.)
 
 ### Can I run Editmamei against multiple Photoshop versions installed side by side?
 
@@ -921,11 +916,11 @@ This is a property of the AI client, not of Editmamei or Photoshop. Two things h
 
 ### What's the difference between Community and Pro?
 
-See the full breakdown in [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md). Short version: Community covers the full working-photographer editing surface: documents, layers, layer transforms and straightening, non-destructive adjustment layers, filters, content-aware retouch, layer styles, masks, selections (including Photoshop's Select Subject and Select Sky), shape layers and pen paths, channel compositing, on-device scene awareness, per-channel histograms and visual verification, history, text, and image placement. Pro adds the develop-grade and precision toolkit: **Camera Raw** as a re-editable Smart Filter, **raw files developed before they open**, **folder batch**, **precision placement** (name a location, get verified geometry), **named-object masks**, **face-mesh perception**, **subject-instance targeting**, **warp**, the **whole reproducible-template system**, and **Photoshop Actions + ExtendScript scripting**. The [main README](https://github.com/editmamei/editmamei/blob/main/README.md#free-and-pro) carries the same split at a glance; [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) is the canonical version.
+See the full breakdown in [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md). Short version: Community covers the full working-photographer editing surface: documents, layers, layer transforms and straightening, non-destructive adjustment layers, filters, content-aware retouch, layer styles, masks, selections (including Photoshop's Select Subject and Select Sky), shape layers and pen paths, channel compositing, on-device scene awareness, per-channel histograms and visual verification, history, text, and image placement. Camera Raw as a re-editable Smart Filter and raw files developed before they open are free too. Pro adds the precision toolkit: **folder batch**, **precision placement** (name a location, get verified geometry), **named-object masks**, **face-mesh perception**, **subject-instance targeting**, **warp**, and **Photoshop Actions + ExtendScript scripting**. The [main README](https://github.com/editmamei/editmamei/blob/main/README.md#free-and-pro) carries the same split at a glance; [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) is the canonical version.
 
 ### Can it drive Camera Raw?
 
-Pro can, two ways. The Camera Raw Filter applies to a Smart Object layer as a re-editable Smart Filter, so the develop settings stay live and individually adjustable later. Raw-file develop (`ps_develop_raw`) writes Camera Raw's settings file, so Upright, lens and crop corrections apply before the file opens. Camera Raw's local masks are outside what Photoshop exposes to scripting here.
+Yes, in Community, two ways. The Camera Raw Filter applies to a Smart Object layer as a re-editable Smart Filter, so the develop settings stay live and individually adjustable later. Raw-file develop (`ps_develop_raw`) writes Camera Raw's settings file, so Upright, lens and crop corrections apply before the file opens. Camera Raw's local masks are outside what Photoshop exposes to scripting here.
 
 ### What does "precision placement" actually do?
 
@@ -981,7 +976,7 @@ Both editions follow the same rule: your photo is edited, not regenerated. Photo
 
 This page describes the line between Community and Pro as it stands today. The split may evolve; see [editmamei.com/desktop/pricing](https://editmamei.com/desktop/pricing) for the current state.
 
-Everything on this page is Photoshop-only. Editmamei's GIMP support (see [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md)) is Community and has no Pro tier.
+Everything on this page is Photoshop-only except mindsets, which work in GIMP too. The rest of Editmamei's GIMP support (see [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md)) is Community.
 
 ---
 
@@ -992,7 +987,7 @@ Pro is available now. Community is free; Pro is a paid license you buy at [editm
 - **Claude Code / npm clients:** run `editmamei activate YOUR-KEY` in your terminal, then restart your AI client. Check status anytime with `editmamei license`.
 - **Claude Desktop extension:** open **Settings → Desktop app → Manage (next to Extensions) → Editmamei**, paste your key into the **Pro license key** field, save, and restart Claude Desktop.
 
-One license covers two devices; switch a device with `editmamei deactivate` or from your account portal. Pro works offline between periodic check-ins (roughly daily, with a seven-day grace window), and if a subscription lapses Editmamei keeps running as Community rather than locking you out. If Pro stops unlocking, run `editmamei license` to see whether the license is the problem before reaching for `editmamei repair`, which re-downloads the module and fixes a damaged download rather than a license that isn't checking in. Either way your templates, settings, and license stay untouched. Step-by-step: [troubleshooting.md](https://github.com/editmamei/editmamei/blob/main/docs/troubleshooting.md#pro-tools-are-missing-or-pro-shows-as-community). Full activation walkthrough: [editmamei.com/desktop/activate](https://editmamei.com/desktop/activate).
+One license covers two devices; switch a device with `editmamei deactivate` or from your account portal. Pro works offline between periodic check-ins (roughly daily, with a seven-day grace window), and if a subscription lapses Editmamei keeps running as Community rather than locking you out. If Pro stops unlocking, run `editmamei license` to see whether the license is the problem before reaching for `editmamei repair`, which re-downloads the module and fixes a damaged download rather than a license that isn't checking in. Either way your settings and license stay untouched. Step-by-step: [troubleshooting.md](https://github.com/editmamei/editmamei/blob/main/docs/troubleshooting.md#pro-tools-are-missing-or-pro-shows-as-community). Full activation walkthrough: [editmamei.com/desktop/activate](https://editmamei.com/desktop/activate).
 
 ---
 
@@ -1022,28 +1017,9 @@ The Community edition covers the core editing surface most photographers need da
 - **Channel compositing:** `ps_apply_image` and `ps_calculations` for luminosity blends and channel-math masks, plus save / load / duplicate / delete of selection channels
 - **Canvas and guides:** rotate and flip the canvas, add guides and guide layouts, and skew / free-transform layers
 - **One-step diagnostics:** `ps_report_problem` writes an anonymized, content-free bug-report bundle to your Downloads
+- **Camera Raw and raw files:** `ps_apply_camera_raw` (Camera Raw as a re-editable Smart Filter) and `ps_develop_raw` (a raw file developed through Camera Raw before it opens), described below
 
 This is enough to drive a full landscape or product editing workflow in conversation with your AI.
-
----
-
-## What Pro adds to Editmamei
-
-Pro adds Camera Raw as a re-editable filter, raw files developed before they open, folder batch, templates, precise placement and warp, named-object and face selections, subject-instance targeting, detection-driven object edits and text placement, and Photoshop Actions and scripting.
-
-### Templates: the whole reproducible-recipe system
-
-A template is a reproducible aesthetic recipe: capture a finished edit as a named bundle, then apply it later to new images. The **entire template surface is Pro**, authoring and use alike.
-
-- `ps_template_create_evidence`: gathers session evidence (tool calls, history states, metadata snapshot) and renders before/after previews
-- `ps_template_save`: saves the template bundle to `~/.editmamei/templates/<slug>/`, optionally with a machine-checkable style signature
-- `ps_template_delete`: removes a saved template
-- `ps_template_list`: lists saved templates
-- `ps_template_apply`: applies a saved template to the current image; the AI re-derives each value for the new photo and self-judges against the template's exit criteria
-- `ps_template_verify`: measures the current document against a template's machine-checkable style signature, with a corrective steer per miss
-- `ps_template_recall`: re-surfaces one section of a template (exit criteria, tune dials, signature) as text, cheaply, late in a long session
-
-Templates turn one-shot edits into repeatable looks. Bundling the whole surface as one paid feature matches how it's used: authoring and applying are two halves of the same workflow.
 
 ### Camera Raw develop, re-editable
 
@@ -1064,6 +1040,24 @@ It applies your own saved Camera Raw presets. Ask for one by name and its look c
 How it works is deliberately unglamorous: it writes Camera Raw's settings file next to the raw, the same file Bridge and Lightroom have always used to carry settings between applications. Your existing develop is merged rather than replaced, the previous settings are backed up first, and masks you made by hand in Camera Raw are carried through untouched.
 
 Scope note, honestly: HEIC is not included. Photoshop opens HEIC by a route that never reads that settings file, so asking for it is refused rather than writing something that would quietly do nothing.
+
+Developing many raw files at once, as a folder batch, stays in Pro.
+
+---
+
+## What Pro adds to Editmamei
+
+Pro adds mindsets, folder batch (including many raw files at once), precise placement and warp, named-object and face selections, subject-instance targeting, detection-driven object edits and text placement, and Photoshop Actions and scripting.
+
+### Mindsets
+
+Ask for something open, like "make it better," and your AI edits the way a particular kind of photographer would: how they would crop the photo, light it and color it. Twelve mindsets are built in, from the Family Photographer and the Darkroom Printer to the Street Photographer and the Retoucher. Your AI picks the one that fits the photo, or you name one, and it tells you which it chose and what it plans to change before it starts.
+
+- `ps_plan_edit`: find the mindset that fits the photo or your words, plan the edit, and review the result against the plan.
+- `ps_edit_photo_set`: edit 2 to 20 photos as one set, such as a trip or an event. Your AI edits a hero photo with the mindset, then fits the rest to match it.
+- `ps_my_mindset`: make a mindset of your own by answering a few questions, in a panel when your AI app shows one. Each is kept as a `.mindset` file in `~/.editmamei/mindsets`; copy the file to share it, or copy one in to use it.
+
+`gimp_plan_edit`, `gimp_edit_photo_set` and `gimp_my_mindset` do the same in GIMP.
 
 ### Precision placement
 
@@ -1201,6 +1195,9 @@ variable to the absolute path of your `gimp-console` binary, in your MCP client 
 }
 ```
 
+A relative path or a network share (`\\server\share\...`) is ignored, and the usual install
+locations are searched instead.
+
 On Linux, to launch GIMP through Flatpak, set the environment variable to the literal value
 `flatpak` instead of a path. This works only in the environment variable, not in the settings file.
 
@@ -1255,7 +1252,9 @@ metadata (including any GPS location); only `gimp_export` removes it.
   orientation (phone portraits, for example) are rotated upright on open and on `gimp_place_image`;
   other formats keep whatever orientation their own loader applies.
 - **Layers:** create, delete, duplicate, group, reorder, rename, set opacity, blend mode and
-  visibility, merge down, flatten (`gimp_layer`). Place another photo into the document as a new
+  visibility, merge down, flatten (`gimp_layer`). A layer or group can also blend in perceptual
+  space, the way browsers and Photoshop mix partly transparent pixels, so flat exports match a
+  design laid out elsewhere (GIMP's default is linear). Place another photo into the document as a new
   layer (`gimp_place_image`) to build a composite, and extend the canvas for borders and frames
   (`gimp_canvas`).
 - **Non-destructive adjustments** (`gimp_add_adjustment`), 14 types: curves, levels, exposure,
@@ -1270,8 +1269,9 @@ metadata (including any GPS location); only `gimp_export` removes it.
   blend modes.
 - **Selections and masks:** build a selection from a rectangle, ellipse, polygon, color range, magic
   wand, a layer's opaque pixels or a gradient, and save it under a name (`gimp_select`). Expand,
-  contract, feather, border, invert, harden or smooth a saved selection (`gimp_modify_selection`). Attach
-  one as a layer mask, or remove, apply or invert a mask (`gimp_layer_mask`), and check the result
+  contract, feather, border, invert, harden, smooth or delete a saved selection
+  (`gimp_modify_selection`). Attach one as a layer mask, or remove, apply or invert a mask
+  (`gimp_layer_mask`), and check the result
   in a rendered preview (`gimp_get_selection_preview`). A saved selection also confines a filter
   when you pass its name as `mask`.
 - **Text:** live text layers you can create and restyle later, with content, font, color and
@@ -1357,8 +1357,8 @@ Reinstall GIMP with Python support enabled (`python-fu-eval` must be available).
 
 ### Pro doesn't add anything here
 
-Pro's extra tools (Camera Raw develop, precision placement, named-object masks, face-mesh, warp,
-templates, Actions and scripting) are Photoshop-only. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
+Pro's extra tools (precision placement, named-object masks, face-mesh, warp,
+Actions and scripting) are Photoshop-only. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
 
 
 ================================================================================
@@ -1384,7 +1384,7 @@ Two install types, and they update and store settings differently.
 If you're not sure, run `editmamei status`. It reports which MCP clients Editmamei is registered
 with and how.
 
-Either way, your templates, session logs and license live in `~/.editmamei/` and survive updates,
+Either way, your session logs and license live in `~/.editmamei/` and survive updates,
 reinstalls and uninstalls.
 
 ---
@@ -1483,7 +1483,7 @@ Claude Desktop.
 editmamei repair
 ```
 
-This re-downloads the Pro module and touches nothing else. Your templates, settings, session logs
+This re-downloads the Pro module and touches nothing else. Your settings, session logs
 and license stay where they are. Restart your AI client afterwards.
 
 Reach for `repair` **after** you've checked `editmamei license`, not before. `repair` fixes a
@@ -1682,6 +1682,11 @@ run. These are the keys:
 
 `install_id` is a random value; it is **not** derived from your username, machine name, email,
 or any other identifier.
+
+If `settings.json` can't be read (for example, it was damaged or is no longer valid JSON),
+Editmamei runs with usage data, previews sent to your AI assistant, scripts and Actions, Adobe
+generative credits, and the update check all off until the file is fixed, and leaves the file as it is. A value for one
+of those settings that isn't `true` or `false` (such as `"false"` in quotes) is read as off.
 
 ---
 
@@ -1934,7 +1939,6 @@ No image content, no paths, no tool arguments, just an enum outcome plus the mod
   "result_bytes": 1048576,
   "recipe_calls": 1,
   "module_update": "none",
-  "templates_saved": 6,
   "action_sets": 2
 }
 ```
@@ -1955,9 +1959,9 @@ many tool calls happened, how many distinct tools, whether anything failed. No p
 | `dropped_unsafe` | Events this client refused to send because one of their own fields failed its content check. Should always be `0`; anything else is a bug worth reporting. |
 | `usage_calls_sent` | How many tool calls the client believes it successfully sent. A count, nothing about which calls they were — it exists so we can tell "you did less" apart from "we lost some of it", which we previously could not. |
 | `result_bytes` | The total **size** of the responses returned to your AI client this session, in bytes — never their content. |
-| `recipe_calls` | How many successful calls used a template, batch, sequence, or Photoshop Action. A count only, never which one. |
+| `recipe_calls` | How many successful calls used a batch, sequence, or Photoshop Action. A count only, never which one. |
 | `module_update` | Whether the background Pro-module refresh installed something (`updated`), failed (`failed`), or did neither (`none`). Sent only for installs with a Pro license on file — a Community install never sends this field. |
-| `templates_saved` / `action_sets` | How many templates you've saved and how many Photoshop Action Sets you have loaded, as counts only — never their names or content. `templates_saved` is read from your own disk and is omitted if that read fails; `action_sets` is omitted until a connection to Photoshop has reported it. |
+| `action_sets` | How many Photoshop Action Sets you have loaded, as a count only — never their names or content. It is omitted until a connection to Photoshop has reported it. |
 
 `dropped_events`, `dropped_outbox`, `dropped_unsafe`, and `usage_calls_sent` cover **this run
 of the program**, not strictly this session: undelivered events are retried at the next
@@ -1966,7 +1970,7 @@ That also means a run which made no tool calls at all can still send a summary, 
 `tool_call_count: 0`, if it had events to report as dropped. It carries no more about you
 than any other summary.
 
-`duration_s`, `ended_after_failure`, `behind_latest`, `module_update`, `templates_saved`, and
+`duration_s`, `ended_after_failure`, `behind_latest`, `module_update`, and
 `action_sets` are each omitted (never sent as a false zero) when this session never learned
 them. `retry_count`, `edits_ok`, `kept_work`, `dropped_events`, `dropped_outbox`, `dropped_unsafe`,
 `usage_calls_sent`, `result_bytes`, and `recipe_calls` are present on any summary this version writes normally: `0` is a real
@@ -2157,8 +2161,7 @@ public data `npm` itself reads.
 ## Local session logs
 
 Separately from telemetry, Editmamei keeps a richer local log of each session at
-`~/.editmamei/sessions/<session-id>.ndjson`. This is used for debugging and by the Templates
-system to reconstruct an edit. It **stays on your disk**; it is not transmitted, and telemetry
+`~/.editmamei/sessions/<session-id>.ndjson`. This is used for debugging. It **stays on your disk**; it is not transmitted, and telemetry
 is only the small subset described above (content-free, plus opt-in diagnostics), never this
 file. There's no automatic
 cleanup; delete the files whenever you like.

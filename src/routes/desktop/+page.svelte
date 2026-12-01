@@ -31,14 +31,17 @@
 	];
 
 	const pro = [
-		{ title: 'Templates', body: 'Save a look once, then put it on the next photo.' },
+		{
+			title: 'Mindsets',
+			body: 'Edits planned the way a kind of photographer would work, or the way you do.'
+		},
+		{
+			title: 'Photo sets',
+			body: 'Edit one hero photo, and the rest of the trip or event follows it.'
+		},
 		{
 			title: 'Batch',
 			body: 'The same crop, resize and export across a whole folder, run by Photoshop itself.'
-		},
-		{
-			title: 'Camera Raw',
-			body: 'A re-editable develop, and raw files developed before they open.'
 		},
 		{
 			title: 'Precision',
@@ -287,7 +290,8 @@
 		<p class="mt-6 max-w-[42rem] text-lg leading-relaxed text-neutral-700">
 			Editmamei runs GIMP 3.2 in the background, with no window and nothing installed into GIMP. You
 			follow the edit through previews in the chat, then open the saved .xcf in GIMP with every
-			adjustment still live. {toolCounts.gimp} tools, free, on Windows, macOS and Linux.
+			adjustment still live. {toolCounts.gimpCommunity} free tools on Windows, macOS and Linux, and Pro's
+			mindsets work there too.
 		</p>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-3">

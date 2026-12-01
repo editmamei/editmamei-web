@@ -21,7 +21,7 @@ An MCP (Model Context Protocol) server that runs on your computer, next to the p
 Editions and prices:
 
 - Community: free, source-available under the Functional Source License (FSL-1.1-MIT). Source: https://github.com/editmamei/editmamei
-- Pro: $9 a month (7-day free trial), $79 a year, or $199 once with every future update. One license covers two computers. Pro adds Camera Raw as a re-editable filter, raw files developed before they open, whole-folder batches, templates that carry a look across a shoot, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Pro is for Photoshop; GIMP support is the same in both editions.
+- Pro: $9 a month (7-day free trial), $79 a year, or $199 once with every future update. One license covers two computers. Pro adds mindsets (the AI edits the way a kind of photographer would, with twelve built in and your own), photo sets that carry one look across a shoot, whole-folder batches, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Camera Raw as a re-editable filter and raw files developed before they open are free. Mindsets work in GIMP too; everything else Pro adds is for Photoshop.
 
 ## Editmamei Connect
 

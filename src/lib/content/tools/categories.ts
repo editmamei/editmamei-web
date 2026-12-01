@@ -13,6 +13,7 @@ export type CategoryId =
 	| 'text'
 	| 'scene'
 	| 'check'
+	| 'mindsets'
 	| 'automation'
 	| 'session';
 
@@ -72,10 +73,15 @@ export const CATEGORIES: Category[] = [
 		blurb: 'Previews, histograms and measurements the AI uses to check each step.'
 	},
 	{
-		id: 'automation',
-		label: 'Templates and automation',
+		id: 'mindsets',
+		label: 'Mindsets',
 		blurb:
-			'Run several steps at once, reuse saved looks and recorded Actions, or process a whole folder.'
+			'Edits planned the way a kind of photographer would work, a set of photos edited as one, and mindsets of your own.'
+	},
+	{
+		id: 'automation',
+		label: 'Automation',
+		blurb: 'Run several steps at once, play recorded Actions, or process a whole folder.'
 	},
 	{
 		id: 'session',
@@ -100,6 +106,6 @@ export const GROUP_TO_CATEGORY: Record<string, CategoryId> = {
 	type: 'text',
 	perception: 'scene',
 	face: 'scene',
-	templates: 'automation',
+	mindsets: 'mindsets',
 	automation: 'automation'
 };

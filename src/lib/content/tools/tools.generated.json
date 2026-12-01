@@ -2,9 +2,9 @@
 	"_generated": "Do not edit. Regenerate with `node scripts/sync-tools.mjs --source <editmamei>`.",
 	"source": {
 		"package": "editmamei",
-		"version": "1.9.1"
+		"version": "1.12.0"
 	},
-	"snapshotDate": "2026-10-23",
+	"snapshotDate": "2026-12-01",
 	"tools": [
 		{
 			"id": "gimp_add_adjustment",
@@ -67,6 +67,12 @@
 			"group": "document"
 		},
 		{
+			"id": "gimp_edit_photo_set",
+			"editor": "gimp",
+			"edition": "pro",
+			"group": "mindsets"
+		},
+		{
 			"id": "gimp_export",
 			"editor": "gimp",
 			"edition": "community",
@@ -121,6 +127,12 @@
 			"group": "select"
 		},
 		{
+			"id": "gimp_my_mindset",
+			"editor": "gimp",
+			"edition": "pro",
+			"group": "mindsets"
+		},
+		{
 			"id": "gimp_open_document",
 			"editor": "gimp",
 			"edition": "community",
@@ -143,6 +155,12 @@
 			"editor": "gimp",
 			"edition": "community",
 			"group": "layers"
+		},
+		{
+			"id": "gimp_plan_edit",
+			"editor": "gimp",
+			"edition": "pro",
+			"group": "mindsets"
 		},
 		{
 			"id": "gimp_resize_image",
@@ -213,7 +231,7 @@
 		{
 			"id": "ps_apply_camera_raw",
 			"editor": "photoshop",
-			"edition": "pro",
+			"edition": "community",
 			"group": "filter"
 		},
 		{
@@ -315,7 +333,7 @@
 		{
 			"id": "ps_develop_raw",
 			"editor": "photoshop",
-			"edition": "pro",
+			"edition": "community",
 			"group": "filter"
 		},
 		{
@@ -335,6 +353,12 @@
 			"editor": "photoshop",
 			"edition": "pro",
 			"group": "perception"
+		},
+		{
+			"id": "ps_edit_photo_set",
+			"editor": "photoshop",
+			"edition": "pro",
+			"group": "mindsets"
 		},
 		{
 			"id": "ps_execute_script",
@@ -439,6 +463,12 @@
 			"group": "layers"
 		},
 		{
+			"id": "ps_my_mindset",
+			"editor": "photoshop",
+			"edition": "pro",
+			"group": "mindsets"
+		},
+		{
 			"id": "ps_open_document",
 			"editor": "photoshop",
 			"edition": "community",
@@ -469,6 +499,12 @@
 			"group": "document"
 		},
 		{
+			"id": "ps_plan_edit",
+			"editor": "photoshop",
+			"edition": "pro",
+			"group": "mindsets"
+		},
+		{
 			"id": "ps_play_action",
 			"editor": "photoshop",
 			"edition": "pro",
@@ -491,6 +527,12 @@
 			"editor": "photoshop",
 			"edition": "community",
 			"group": "core"
+		},
+		{
+			"id": "ps_relight",
+			"editor": "photoshop",
+			"edition": "community",
+			"group": "adjust"
 		},
 		{
 			"id": "ps_replace_sky",
@@ -599,48 +641,6 @@
 			"editor": "photoshop",
 			"edition": "community",
 			"group": "layers"
-		},
-		{
-			"id": "ps_template_apply",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_create_evidence",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_delete",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_list",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_recall",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_save",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
-		},
-		{
-			"id": "ps_template_verify",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "templates"
 		},
 		{
 			"id": "ps_text",

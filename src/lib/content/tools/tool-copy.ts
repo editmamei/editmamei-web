@@ -399,6 +399,12 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 			'Shadows/Highlights, Equalize and other fixes Photoshop only offers as direct edits, run on a copy of the layer.',
 		keywords: ['recover highlights', 'lut']
 	},
+	ps_relight: {
+		task: 'Add light to a photo',
+		summary:
+			"Adds up to three lights with Photoshop 2027's Relight, as a new layer. Each render spends Adobe credits, so it asks first.",
+		keywords: ['lighting', 'golden hour', 'light source']
+	},
 	ps_apply_camera_raw: {
 		task: 'Develop with Camera Raw, re-editable',
 		summary:
@@ -578,7 +584,43 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		keywords: ['difference', 'regions']
 	},
 
-	// Templates and automation
+	// Mindsets
+	ps_plan_edit: {
+		task: 'Plan an edit the way a photographer would',
+		summary:
+			'Finds the mindset that fits the photo or your words, plans the edit with it, and reviews the result against the plan.',
+		keywords: ['make it better', 'mindset', 'style', 'improve']
+	},
+	ps_edit_photo_set: {
+		task: 'Edit a set of photos as one',
+		summary:
+			'Edits a hero photo with a mindset, then fits 2 to 20 photos from the same trip or event to it.',
+		keywords: ['series', 'consistent', 'trip', 'event', 'gallery']
+	},
+	ps_my_mindset: {
+		task: 'Make a mindset of your own',
+		summary:
+			'Turns your answers to a few questions into a mindset, saved as a file you can keep or share.',
+		keywords: ['my style', 'custom', 'preset', 'look']
+	},
+	gimp_plan_edit: {
+		task: 'Plan an edit the way a photographer would',
+		summary:
+			'Finds the mindset that fits the photo or your words, plans the edit with it in GIMP, and reviews the result.',
+		keywords: ['make it better', 'mindset', 'style', 'improve']
+	},
+	gimp_edit_photo_set: {
+		task: 'Edit a set of photos as one',
+		summary: 'Edits a hero photo with a mindset in GIMP, then fits the rest of the set to it.',
+		keywords: ['series', 'consistent', 'trip', 'event', 'gallery']
+	},
+	gimp_my_mindset: {
+		task: 'Make a mindset of your own',
+		summary:
+			'Turns your answers to a few questions into a mindset, saved as a file you can keep or share.',
+		keywords: ['my style', 'custom', 'preset', 'look']
+	},
+	// Automation
 	ps_sequence: {
 		task: 'Run several steps in one go',
 		summary: 'Runs up to 25 tool calls in order, and stops, carries on or rolls back if one fails.',
@@ -589,43 +631,6 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		summary:
 			'Runs one recipe over a folder as a single Photoshop batch, and can show what it would touch first.',
 		keywords: ['bulk', 'many photos', 'export']
-	},
-	ps_template_create_evidence: {
-		task: "Gather an edit's evidence for a template",
-		summary:
-			'Collects the steps, history and settings behind a finished edit, with before and after previews.'
-	},
-	ps_template_save: {
-		task: 'Save an edit as a template',
-		summary:
-			'Saves a finished look as a named template, optionally with a measurable style signature.',
-		keywords: ['preset', 'recipe', 'look']
-	},
-	ps_template_list: {
-		task: 'List saved templates',
-		summary: 'Lists the templates saved on this computer.',
-		keywords: ['preset', 'recipe']
-	},
-	ps_template_apply: {
-		task: 'Apply a template to a new photo',
-		summary:
-			'Applies a saved look to the current photo, fitting each value to that image, then checks the result.',
-		keywords: ['preset', 'recipe', 'look']
-	},
-	ps_template_verify: {
-		task: 'Check a photo against a template',
-		summary:
-			"Measures the current photo against a template's style signature and suggests a fix for each miss.",
-		keywords: ['consistency', 'match']
-	},
-	ps_template_recall: {
-		task: 'Recall part of a template',
-		summary:
-			'Brings back one part of a template, such as its goals or tuning notes, late in a long session.'
-	},
-	ps_template_delete: {
-		task: 'Delete a template',
-		summary: 'Removes a saved template.'
 	},
 	ps_list_actions: {
 		task: 'List your recorded Actions',

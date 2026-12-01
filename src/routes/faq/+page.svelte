@@ -56,7 +56,7 @@
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop's Community edition is free: install it in one click as a Claude Desktop extension, or from npm. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, with a 7-day free trial on the monthly plan. Pro is Photoshop-only, and GIMP support is the same in both editions. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
+			a: `Editmamei Desktop's Community edition is free: install it in one click as a Claude Desktop extension, or from npm. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets only; everything else is the same in both editions. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
 		},
 		{
 			q: 'Is there a free trial?',
@@ -127,11 +127,11 @@
 		},
 		{
 			q: 'Can AI automate Photoshop, like applying one look to a whole shoot?',
-			a: 'Yes, in two parts. A template carries the look: the AI applies it photo by photo, fitting the settings to each frame and checking the result against the template. A batch carries the mechanical part, running the crop, resize and export across the whole folder as one Photoshop pass. You review the output rather than redo the work.'
+			a: 'Yes, in two parts, both in Pro. A photo set carries the look: the AI edits a hero photo with a mindset, then fits the rest of the set to it photo by photo, each with its own settings. A batch carries the mechanical part, running the crop, resize and export across the whole folder as one Photoshop pass. You review the output rather than redo the work.'
 		},
 		{
 			q: 'Can Editmamei Desktop develop raw files?',
-			a: 'In Photoshop, yes, two ways. It develops the raw file before it opens, with Upright leveling, perspective and lens correction, crop with straighten and your saved Camera Raw presets, and can open the result at 16-bit. It also applies Camera Raw to an open photo as a re-editable filter. In GIMP, opening a raw file needs a raw-develop plug-in installed in GIMP (darktable, RawTherapee or ART).'
+			a: 'In Photoshop, yes, two ways, both free. It develops the raw file before it opens, with Upright leveling, perspective and lens correction, crop with straighten and your saved Camera Raw presets, and can open the result at 16-bit. It also applies Camera Raw to an open photo as a re-editable filter. In GIMP, opening a raw file needs a raw-develop plug-in installed in GIMP (darktable, RawTherapee or ART).'
 		},
 		{
 			q: 'Does Editmamei Desktop use generative AI to create or alter pixels?',

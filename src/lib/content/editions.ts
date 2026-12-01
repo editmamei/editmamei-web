@@ -51,6 +51,14 @@ export const editionGroups: EditionGroup[] = [
 			),
 			both('Shapes and pen paths', 'Shape layers, editable paths, path to selection'),
 			both('Scene awareness', 'Finds faces and objects on your computer and selects named things'),
+			both(
+				'Camera Raw, re-editable',
+				'The Camera Raw Filter as a Smart Filter you can change later'
+			),
+			both(
+				'Raw develop before opening',
+				'Upright, perspective and lens correction, your saved presets, 16-bit'
+			),
 			both('Visual checks', 'Previews, region comparison, per-channel histograms'),
 			both('History', 'Undo, redo, inspect history states'),
 			both(
@@ -62,16 +70,9 @@ export const editionGroups: EditionGroup[] = [
 	{
 		title: 'Pro adds',
 		rows: [
-			proOnly(
-				'Camera Raw, re-editable',
-				'The Camera Raw Filter as a Smart Filter you can change later'
-			),
-			proOnly(
-				'Raw develop before opening',
-				'Upright, perspective and lens correction, your saved presets, 16-bit'
-			),
+			proOnly('Mindsets', 'Edits planned the way a kind of photographer works, or your own way'),
+			proOnly('A set of photos as one', 'Edit a hero photo, then fit the rest of the set to it'),
 			proOnly('Folder batch', 'Crop, resize, rotate and export a whole folder in one pass'),
-			proOnly('Templates', 'Save a finished look and apply it to new photos'),
 			proOnly('Precise placement', 'Name a spot and Editmamei measures it before placing'),
 			proOnly('Warp', 'Warp styles, pinned-edge mesh, bend along a curve, bulge or pinch'),
 			proOnly(
@@ -94,7 +95,8 @@ export const editionGroups: EditionGroup[] = [
 			both('Crop, resize and rotate'),
 			both('Checkpoints', 'Save and restore points in place of undo'),
 			both('Previews and histograms'),
-			both('.xcf save and export')
+			both('.xcf save and export'),
+			proOnly('Mindsets', 'The same mindsets and photo sets as in Photoshop')
 		]
 	}
 ];

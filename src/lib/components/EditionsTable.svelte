@@ -32,14 +32,14 @@
 		<div class="mb-10 max-w-[42rem]">
 			<p class="lp-eyebrow text-terracotta-ink">Editions</p>
 			<h2 id="editions-title" class="lp-h2 mt-4 text-brand">
-				Community edits any photo. Pro is for raw files and whole shoots.
+				Community edits any photo. Pro edits like a photographer, across whole shoots.
 			</h2>
 			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
 				Pro is a license, not a second install: activate it and Editmamei loads the Pro tools next
-				to Community after a restart. Pro's features are for Photoshop, so <a
+				to Community after a restart. In <a
 					href="/desktop#gimp"
-					class="font-semibold text-brand underline underline-offset-2">GIMP support</a
-				> is the same in both editions.
+					class="font-semibold text-brand underline underline-offset-2">GIMP</a
+				>, Pro adds mindsets only; everything else is the same in both editions.
 			</p>
 		</div>
 

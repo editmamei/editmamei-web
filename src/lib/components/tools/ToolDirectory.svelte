@@ -74,7 +74,6 @@
 			.map((c) => ({ ...c, rows: visible.filter((t) => t.category === c.id) }))
 			.filter((s) => s.rows.length > 0)
 	);
-	const gimpPro = $derived(editor === 'gimp' && edition === 'pro');
 	const anyFilter = $derived(
 		editor !== 'all' || edition !== 'all' || category !== 'all' || q.trim() !== ''
 	);
@@ -241,9 +240,7 @@
 
 		<div class="min-w-0">
 			<p class="text-sm text-neutral-600">
-				<span aria-live="polite"
-					>Showing {gimpPro ? 0 : visible.length} of {tools.length} tools</span
-				>
+				<span aria-live="polite">Showing {visible.length} of {tools.length} tools</span>
 				{#if anyFilter}
 					<button
 						type="button"
@@ -255,53 +252,42 @@
 				{/if}
 			</p>
 
-			{#if gimpPro}
-				<div class="mt-6 rounded-xl border border-neutral-200 bg-paper px-5 py-4 text-neutral-800">
-					<p class="font-medium">Pro is for Photoshop only, so it adds no GIMP tools.</p>
-					<p class="mt-1 text-sm text-neutral-700">Every GIMP tool is in the Community edition.</p>
-				</div>
-			{:else}
-				{#if edition === 'pro'}
-					<p
-						class="mt-4 rounded-xl border border-neutral-200 bg-paper px-5 py-3 text-sm text-neutral-700"
+			{#if edition === 'pro'}
+				<p
+					class="mt-4 rounded-xl border border-neutral-200 bg-paper px-5 py-3 text-sm text-neutral-700"
+				>
+					Pro tools unlock with a license. In GIMP, Pro adds mindsets only.
+					<a
+						href="/desktop/pricing"
+						class="text-brand underline underline-offset-2 hover:no-underline">See pricing</a
 					>
-						Pro tools unlock with a license, and Pro is for Photoshop only.
-						<a
-							href="/desktop/pricing"
-							class="text-brand underline underline-offset-2 hover:no-underline">See pricing</a
-						>
-					</p>
-				{/if}
-
-				{#if sections.length === 0}
-					<div
-						class="mt-6 rounded-xl border border-neutral-200 bg-paper px-5 py-4 text-neutral-800"
-					>
-						<p class="font-medium">No tool matches that.</p>
-						<p class="mt-1 text-sm text-neutral-700">
-							Try a plainer word, like sky, crop or curves.
-						</p>
-					</div>
-				{/if}
-
-				{#each sections as s (s.id)}
-					<section aria-labelledby="cat-{s.id}" class="mt-8 first-of-type:mt-6">
-						<h2
-							id="cat-{s.id}"
-							class="scroll-mt-20 text-lg font-bold tracking-tight text-neutral-950"
-						>
-							{s.label}
-							<span class="font-normal text-neutral-500 tabular-nums">({s.rows.length})</span>
-						</h2>
-						<p class="mt-1 text-sm text-neutral-600">{s.blurb}</p>
-						<ul class="mt-3">
-							{#each s.rows as tool (tool.id)}
-								<ToolRow {tool} showEditor={editor === 'all'} />
-							{/each}
-						</ul>
-					</section>
-				{/each}
+				</p>
 			{/if}
+
+			{#if sections.length === 0}
+				<div class="mt-6 rounded-xl border border-neutral-200 bg-paper px-5 py-4 text-neutral-800">
+					<p class="font-medium">No tool matches that.</p>
+					<p class="mt-1 text-sm text-neutral-700">Try a plainer word, like sky, crop or curves.</p>
+				</div>
+			{/if}
+
+			{#each sections as s (s.id)}
+				<section aria-labelledby="cat-{s.id}" class="mt-8 first-of-type:mt-6">
+					<h2
+						id="cat-{s.id}"
+						class="scroll-mt-20 text-lg font-bold tracking-tight text-neutral-950"
+					>
+						{s.label}
+						<span class="font-normal text-neutral-500 tabular-nums">({s.rows.length})</span>
+					</h2>
+					<p class="mt-1 text-sm text-neutral-600">{s.blurb}</p>
+					<ul class="mt-3">
+						{#each s.rows as tool (tool.id)}
+							<ToolRow {tool} showEditor={editor === 'all'} />
+						{/each}
+					</ul>
+				</section>
+			{/each}
 		</div>
 	</div>
 </div>

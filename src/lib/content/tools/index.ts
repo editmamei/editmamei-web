@@ -109,6 +109,7 @@ export const toolCounts = {
 	total: tools.length,
 	photoshop: count((t) => t.editor === 'photoshop'),
 	gimp: count((t) => t.editor === 'gimp'),
+	gimpCommunity: count((t) => t.editor === 'gimp' && t.edition === 'community'),
 	photoshopPro: count((t) => t.editor === 'photoshop' && t.edition === 'pro')
 };
 

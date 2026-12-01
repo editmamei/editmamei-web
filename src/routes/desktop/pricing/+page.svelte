@@ -79,14 +79,14 @@
 		},
 		{
 			q: 'What happens if Pro stops validating?',
-			a: 'Pro checks its license about once a day. If a subscription lapses, or the check keeps failing for more than seven days, the Pro tools stop and the free Community edition keeps working. Templates you saved stay on your computer and come back when the license is valid again.'
+			a: 'Pro checks its license about once a day. If a subscription lapses, or the check keeps failing for more than seven days, the Pro tools stop and the free Community edition keeps working. Mindsets you made stay on your computer and come back when the license is valid again.'
 		}
 	];
 </script>
 
 <Seo
 	title="Editmamei Desktop pricing: free, or Pro from $9 a month"
-	description="Free in Photoshop and GIMP. Pro adds Camera Raw developing, templates and whole-folder batches: $9 a month (7-day trial), $79 a year or $199 once."
+	description="Free in Photoshop and GIMP, Camera Raw included. Pro adds mindsets, photo sets and whole-folder batches: $9 a month (7-day trial), $79 a year or $199 once."
 	path="/desktop/pricing"
 	image="/og/desktop-pricing.jpg"
 	imageAlt="Editmamei Desktop pricing: free, with Pro from $9 a month"
@@ -97,7 +97,7 @@
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
 	eyebrow="Desktop pricing"
 	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Community is free, with no time limit. Pro adds Camera Raw developing, templates and whole-folder batches. One license covers two of your computers, works offline between checks, and if a subscription lapses you're back on Community, never locked out of your work."
+	lede="Community is free, with no time limit, and develops raw files with Camera Raw. Pro adds mindsets, photo sets edited as one and whole-folder batches. One license covers two of your computers, works offline between checks, and if a subscription lapses you're back on Community, never locked out of your work."
 >
 	<a
 		href="/desktop#install"
@@ -172,11 +172,12 @@
 			<p class="lp-eyebrow text-terracotta-ink">Community or Pro</p>
 			<h2 id="when-title" class="lp-h2 mt-4 text-brand">When do you need Pro?</h2>
 			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-				Community covers a complete edit of one photo: layers, adjustment layers, masks, selections
-				including Select Subject and Select Sky, sky replacement, content-aware retouching, filters,
-				text and shapes, with previews and histograms to check the result. Pro earns its place when
-				you start from raw files or want one look across a whole shoot. Everything it adds is for
-				Photoshop; GIMP support is the same in both editions.
+				Community covers a complete edit of one photo: Camera Raw and raw files, layers, adjustment
+				layers, masks, selections including Select Subject and Select Sky, sky replacement,
+				content-aware retouching, filters, text and shapes, with previews and histograms to check
+				the result. Pro earns its place when you want the AI to edit the way a photographer would,
+				or one look across a whole shoot. Mindsets work in GIMP too; everything else Pro adds is for
+				Photoshop.
 			</p>
 		</div>
 		<ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -197,33 +198,33 @@
 	</div>
 </section>
 
-<section id="templates" class="scroll-mt-20 bg-white px-4 py-20 md:py-24">
+<section id="mindsets" class="scroll-mt-20 bg-white px-4 py-20 md:py-24">
 	<div class="mx-auto max-w-3xl">
-		<p class="lp-eyebrow text-terracotta-ink">Templates</p>
-		<h2 class="lp-h2 mt-4 text-brand">How templates work.</h2>
+		<p class="lp-eyebrow text-terracotta-ink">Mindsets</p>
+		<h2 class="lp-h2 mt-4 text-brand">How mindsets work.</h2>
 		<div class="mt-8 grid gap-5 text-[17px] leading-relaxed text-neutral-700">
 			<p>
-				A template is a saved look. When an edit comes out the way you want it, ask the AI to save
-				it as a template. It writes down what the look is meant to achieve, which choices stay the
-				same on every photo, which settings get tuned for each one, and how to tell when the edit is
-				done. The template keeps before and after previews of the original edit too.
+				A mindset is a way of editing, not a filter. Ask for something open, like "make it better,"
+				and the AI looks at the photo and takes on the mindset that fits it: how the Family
+				Photographer, the Darkroom Printer or the Street Photographer would crop it, light it and
+				color it. Twelve are built in. Name one yourself, or say what the photo is for.
 			</p>
 			<p>
-				When you apply it to a new photo, the AI looks at that photo first and works out each value
-				for it, because the numbers in the template came from a different picture. It skips steps
-				the new photo doesn't need, then checks the result against the template's description of
-				done.
+				Before it edits, the AI tells you which mindset it chose and what it plans to change. As it
+				works, Editmamei measures each step and tells the AI where the photo is drifting from the
+				plan, and at the end the AI reviews the result against it.
 			</p>
 			<p>
-				A template can also carry checks Editmamei can measure, such as the subject staying brighter
-				than the background or the highlights not clipping. After an edit, Editmamei measures it
-				against them and says what to fix wherever it falls short.
+				You can make a mindset of your own by answering a few questions: what you look at first, how
+				you crop, the looks you like and how far you push them. In AI apps that show panels, the
+				questions open as a form. Your mindset is saved as a file on your computer, so you can keep
+				it, share it, or use one a friend sent you.
 			</p>
 			<p>
-				For a whole shoot, templates and folder batch do different jobs. The template carries the
-				look, applied photo by photo so each image gets its own values. Folder batch handles the
-				mechanical steps (crop, resize, rotate and export) across the folder in one Photoshop pass.
-				Templates are saved as files on your computer.
+				For a whole shoot, photo sets and folder batch do different jobs. A photo set carries the
+				look: the AI edits a hero photo with a mindset, then fits the rest of the set to it, each
+				with its own values. Folder batch handles the mechanical steps (crop, resize, rotate and
+				export) across a folder in one Photoshop pass.
 			</p>
 		</div>
 	</div>

@@ -27,7 +27,7 @@
 		},
 		{
 			q: 'What does it cost?',
-			a: `Desktop is free. Pro adds Camera Raw developing, templates and whole-folder batches for ${price('pro-monthly')} a month (early-adopter rate), ${price('pro-annual')} a year, or ${price('pro-lifetime')} once. Connect starts you with 150 free credits, plus up to 50 more each month on your sign-up date; after that, credit packs start at ${price('connect-pack-750')}.`
+			a: `Desktop is free, Camera Raw included. Pro adds mindsets, photo sets edited as one and whole-folder batches for ${price('pro-monthly')} a month (early-adopter rate), ${price('pro-annual')} a year, or ${price('pro-lifetime')} once. Connect starts you with 150 free credits, plus up to 50 more each month on your sign-up date; after that, credit packs start at ${price('connect-pack-750')}.`
 		},
 		{
 			q: 'Which AI apps work?',
@@ -96,7 +96,7 @@
 					<dt class="text-[#9fb5ac]">Works with</dt>
 					<dd>Claude Desktop, Claude Code, Cursor and more</dd>
 					<dt class="text-[#9fb5ac]">Price</dt>
-					<dd>Free. Pro adds Camera Raw and whole-shoot tools.</dd>
+					<dd>Free. Pro adds mindsets and whole-shoot tools.</dd>
 				</dl>
 				<a
 					href={DESKTOP_HREF}
