@@ -118,6 +118,7 @@ test('counts per editor and per edition add up to the total', () => {
 	assert.equal(sum(by('edition')), snapshot.tools.length);
 	// In GIMP, Pro adds the mindset tools only; the directory's Pro note says so.
 	const gimpPro = snapshot.tools.filter((t) => t.editor === 'gimp' && t.edition === 'pro');
+	assert.equal(gimpPro.length, 3, 'the three GIMP mindset tools');
 	assert.ok(
 		gimpPro.every((t) => t.group === 'mindsets'),
 		`GIMP Pro tools outside mindsets: ${gimpPro.map((t) => t.id).join(', ')}`

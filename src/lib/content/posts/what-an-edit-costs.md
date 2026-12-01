@@ -4,6 +4,7 @@ description: Editmamei ships no model of its own, so every edit spends tokens fr
 seoTitle: 'What an AI photo edit costs in tokens'
 seoDescription: "Editmamei brings no chat model, so each edit spends your AI app's tokens. What one photo cost, what a shoot cost with a template, and how to spend less."
 date: 2026-09-18
+updated: 2026-12-01
 ---
 
 Editmamei ships no model of its own. It runs on whatever AI client you point at
@@ -87,7 +88,7 @@ right, save it as a template, and then carry it across the rest. That is the
 order that makes the numbers above work in your favor, and it is the order that
 produces a consistent set across a shoot, which is the better reason to do it.
 
-Templates and batch are [Pro features](/pricing). The cold edit, where you
+_Update, December 2026: in Editmamei 1.12.0, photo sets replaced templates for carrying a look across a shoot._ Photo sets and batch are [Pro features](/pricing). The cold edit, where you
 describe what you want and get layers back, is the free edition.
 
 ## The caveat

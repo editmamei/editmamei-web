@@ -110,7 +110,7 @@ export const toolCounts = {
 	photoshop: count((t) => t.editor === 'photoshop'),
 	gimp: count((t) => t.editor === 'gimp'),
 	gimpCommunity: count((t) => t.editor === 'gimp' && t.edition === 'community'),
-	photoshopPro: count((t) => t.editor === 'photoshop' && t.edition === 'pro')
+	pro: count((t) => t.edition === 'pro')
 };
 
 /** Categories that have at least one tool, in page order. */

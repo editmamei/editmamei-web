@@ -192,7 +192,7 @@
 			<a
 				href="/desktop/tools?edition=pro"
 				class="font-semibold text-brand underline underline-offset-2"
-				>See all {toolCounts.photoshopPro} Pro tools <span aria-hidden="true">→</span></a
+				>See all {toolCounts.pro} Pro tools <span aria-hidden="true">→</span></a
 			>
 		</p>
 	</div>

@@ -314,7 +314,7 @@
 				</div>
 			</div>
 			<p class="mt-3 px-4 text-[12px] text-[#8fa59c] sm:px-0">
-				A real session in Photoshop, with Pro for Camera Raw. Photo: Signature Edits.
+				A real session in Photoshop, with Camera Raw. Photo: Signature Edits.
 			</p>
 		</div>
 	</div>

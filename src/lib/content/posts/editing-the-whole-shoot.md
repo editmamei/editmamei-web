@@ -4,7 +4,7 @@ description: Templates and batch processing bring one considered edit to an enti
 seoTitle: 'Edit a whole shoot with AI: templates and batch'
 seoDescription: 'Templates carry one look across a whole shoot, fitted to each frame; batch handles the crop, resize and export. What that saved in time and tokens.'
 date: 2026-08-28
-updated: 2026-09-18
+updated: 2026-12-01
 ---
 
 A shoot is not one photo. It is a few dozen frames of the same dog on the same
@@ -102,7 +102,9 @@ A template that knows what it is for can tell you when you are about to use it
 somewhere it does not belong. Before fifty photos come out wrong, rather than
 after.
 
-Templates and batch are both Pro features. If you have a shoot sitting on a drive
+_Update, December 2026: in Editmamei 1.12.0, mindsets and photo sets replaced templates. A photo set now carries one look across a shoot, fitted to each frame._
+
+Photo sets and batch are both Pro features. If you have a shoot sitting on a drive
 waiting for an evening you never quite get, there is a seven-day free trial:
 [have a look at the plans](/pricing).
 
