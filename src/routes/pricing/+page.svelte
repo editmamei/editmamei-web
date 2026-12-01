@@ -85,7 +85,7 @@
 			<p class="mt-1 text-sm text-white/70">From any device, with nothing to install</p>
 			<p class="mt-6 text-5xl font-bold tracking-[-0.03em]">150 free credits</p>
 			<p class="mt-4 text-[16px] leading-relaxed text-white/85">
-				Plus up to 50 more each month. After that, credit packs start at {price(
+				Plus up to 50 more each month on your sign-up date. After that, credit packs start at {price(
 					'connect-pack-750'
 				)}, and monthly plans at {price('connect-monthly-1500')}.
 			</p>

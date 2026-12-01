@@ -172,7 +172,7 @@
 		},
 		{
 			q: 'How much does Editmamei Connect cost?',
-			a: "Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month, and credit packs and monthly plans are available from your Connect account. Your AI assistant's own usage counts against your plan with it as usual, separately from Connect's credits.",
+			a: "Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month on their sign-up date, and credit packs and monthly plans are available from your Connect account. Your AI assistant's own usage counts against your plan with it as usual, separately from Connect's credits.",
 			link: { href: '/connect/pricing', label: 'See Connect pricing' }
 		},
 		{

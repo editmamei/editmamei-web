@@ -345,7 +345,8 @@
 			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
 				<h3 class="text-xl font-bold text-brand">Free</h3>
 				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					150 credits when you sign up, plus a top-up of up to 50 more each month.
+					150 credits when you sign up, plus a top-up of up to 50 more each month on your sign-up
+					date.
 				</p>
 			</div>
 			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">

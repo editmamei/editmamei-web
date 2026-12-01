@@ -137,8 +137,8 @@
 				>
 			</div>
 			<p class="mt-5 max-w-[34em] text-[14px] leading-relaxed text-[#a9bcb4]">
-				150 free credits to start, plus up to 50 more each month. Works in Claude, ChatGPT and other
-				AI apps that add connectors.
+				150 free credits to start, plus up to 50 more each month on your sign-up date. Works in
+				Claude, ChatGPT and other AI apps that add connectors.
 			</p>
 		</div>
 

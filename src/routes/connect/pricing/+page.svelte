@@ -14,7 +14,7 @@
 			name: 'Free credits',
 			price: '150 credits',
 			cadence: 'when you sign up',
-			body: 'Plus a top-up of up to 50 more credits each month.',
+			body: 'Plus a top-up of up to 50 more credits each month on your sign-up date.',
 			dark: false
 		},
 		{
@@ -51,7 +51,7 @@
 
 <Seo
 	title="Editmamei Connect pricing: 150 free credits, packs from $7"
-	description="Editmamei Connect starts with 150 free credits and up to 50 more each month. Credit packs from $7 never expire; monthly plans start at $10."
+	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. Credit packs from $7 never expire; plans start at $10."
 	path="/connect/pricing"
 	image="/og/connect-pricing.jpg"
 	imageAlt="Editmamei Connect pricing: 150 free credits, then packs from $7"
@@ -62,7 +62,7 @@
 	crumbs={[{ label: 'Editmamei Connect', href: '/connect' }, { label: 'Pricing' }]}
 	eyebrow="Connect pricing"
 	title="Connect is free to start. Pay as you go after that."
-	lede="Every account starts with free credits and a monthly top-up. When you want more, buy a pack or a monthly plan in your Connect account."
+	lede="Every account starts with free credits and a monthly top-up on its sign-up date. When you want more, buy a pack or a monthly plan in your Connect account."
 >
 	<a
 		href={CONNECT_URL}
