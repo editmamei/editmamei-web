@@ -54,9 +54,9 @@
 	// middle-click, and from "copy link address". Both panels are always in the
 	// HTML (hidden until opened), so search engines and AI crawlers can read the
 	// install steps.
-	let openRoute = $state<'mcpb' | 'npm' | null>(null);
+	let openRoute = $state<'mcpb' | 'codex' | 'npm' | null>(null);
 
-	function toggle(route: 'mcpb' | 'npm') {
+	function toggle(route: 'mcpb' | 'codex' | 'npm') {
 		openRoute = openRoute === route ? null : route;
 	}
 
@@ -138,6 +138,20 @@
 			>
 				Install in VS Code
 			</a>
+			<!-- Codex has no install link, so the plugin's two commands open in place. -->
+			<button
+				type="button"
+				data-tracked
+				onclick={() => {
+					track('install-codex-clicked');
+					toggle('codex');
+				}}
+				aria-expanded={openRoute === 'codex'}
+				aria-controls="install-codex"
+				class="inline-flex min-h-13 cursor-pointer items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-7 text-[17px] font-bold text-white transition-colors hover:bg-white/10"
+			>
+				Install in Codex
+			</button>
 			<button
 				type="button"
 				data-tracked
@@ -180,6 +194,26 @@
 			     2026-10-23 (v1.9.1 = 36,811,546 bytes). Windows reports about 35 for
 			     that, macOS about 37, so ~35 covers both. Re-check at a release. -->
 			<p class="mt-3 text-[13px] text-[#9fb5ac]">Free · Windows &amp; macOS · ~35&nbsp;MB</p>
+		</div>
+
+		<div
+			id="install-codex"
+			hidden={openRoute !== 'codex'}
+			class="mt-5 max-w-3xl rounded-[22px] bg-brand-deep/70 p-6 ring-1 ring-accent/20"
+		>
+			<p class="text-[16px] font-semibold text-white">Add the Editmamei plugin to Codex:</p>
+			<pre
+				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-[14px] leading-relaxed text-[#f4f1e8]"><code
+					><span class="text-neutral-500">$</span> <span class="text-accent">codex</span
+					> plugin marketplace add editmamei/editmamei
+<span class="text-neutral-500">$</span> <span class="text-accent">codex</span
+					> plugin add editmamei@editmamei</code
+				></pre>
+			<p class="mt-3 text-[15px] leading-relaxed text-[#c9d8d1]">
+				The plugin brings the Editmamei tools and editing skill, with the longer time limits
+				Photoshop jobs need. Start a new Codex session and ask “Is Photoshop connected?” It needs
+				Node.js.
+			</p>
 		</div>
 
 		<div
@@ -245,6 +279,7 @@
 				<ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-[#c9d8d1]">
 					<li>Claude Desktop: one click <span class="text-[#9fb5ac]">(.mcpb)</span></li>
 					<li>Cursor and VS Code: one click</li>
+					<li>Codex: a plugin</li>
 					<li>ChatGPT desktop app, Claude Code and Codex: one command</li>
 				</ul>
 				<p class="mt-3 text-[15px] leading-relaxed text-[#c9d8d1]">
