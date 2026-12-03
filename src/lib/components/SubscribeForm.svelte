@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { SUBSCRIBE_API_URL } from '#lib/links.ts';
+	import { SUBSCRIBE_API_URL, TURNSTILE_SITE_KEY } from '#lib/links.ts';
+	import { loadTurnstile } from '#lib/turnstile.ts';
 
 	// `compact` is the footer treatment: one line, no heading. The blog index
 	// uses the fuller one, where someone has just finished reading a post.
@@ -41,7 +42,63 @@
 
 	onMount(() => {
 		urlSrc = new URLSearchParams(window.location.search).get('src');
+		return () => {
+			if (widgetId !== undefined) window.turnstile?.remove(widgetId);
+		};
 	});
+
+	// The human check (Turnstile). Rendered on first focus or submit; it stays
+	// invisible unless Cloudflare needs the person to click it. A token is good
+	// for one signup, so the widget resets after every attempt.
+	let widgetEl: HTMLDivElement | undefined = $state();
+	let widgetId: string | undefined;
+	let preparing = false;
+	let token = '';
+	let waiters: ((token: string) => void)[] = [];
+
+	function settle(value: string) {
+		for (const resolve of waiters.splice(0)) resolve(value);
+	}
+
+	function prepare() {
+		if (preparing || !widgetEl) return;
+		preparing = true;
+		loadTurnstile()
+			.then((turnstile) => {
+				widgetId = turnstile.render(widgetEl!, {
+					sitekey: TURNSTILE_SITE_KEY,
+					action: 'subscribe',
+					theme: dark ? 'dark' : 'light',
+					appearance: 'interaction-only',
+					callback: (value) => {
+						token = value;
+						settle(value);
+					},
+					'expired-callback': () => {
+						token = '';
+					},
+					'error-callback': () => settle('')
+				});
+			})
+			.catch(() => {
+				preparing = false;
+				settle('');
+			});
+	}
+
+	function humanToken(): Promise<string> {
+		if (token) return Promise.resolve(token);
+		prepare();
+		return new Promise((resolve) => {
+			waiters.push(resolve);
+			setTimeout(() => resolve(''), 30_000);
+		});
+	}
+
+	function spendToken() {
+		token = '';
+		if (widgetId !== undefined) window.turnstile?.reset(widgetId);
+	}
 
 	let email = $state('');
 	let website = $state(''); // honeypot — see the hidden field below
@@ -58,12 +115,19 @@
 
 		status = 'sending';
 		message = '';
+		const human = await humanToken();
+		if (!human) {
+			status = 'error';
+			message = 'The check that you are not a bot did not finish. Reload the page and try again.';
+			return;
+		}
 		try {
 			const response = await fetch(`${SUBSCRIBE_API_URL}/v1/subscribe`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ email, website, src })
+				body: JSON.stringify({ email, website, src, 'cf-turnstile-response': human })
 			});
+			spendToken();
 			if (response.ok) {
 				status = 'sent';
 				email = '';
@@ -74,6 +138,7 @@
 				message = body.error ?? 'That did not go through. Try again in a moment.';
 			}
 		} catch {
+			spendToken();
 			status = 'error';
 			message = 'That did not go through. Try again in a moment.';
 		}
@@ -110,6 +175,7 @@
 			type="email"
 			name="email"
 			bind:value={email}
+			onfocus={prepare}
 			required
 			autocomplete="email"
 			placeholder="you@example.com"
@@ -127,6 +193,9 @@
 			{status === 'sending' ? 'Sending' : 'Subscribe'}
 		</button>
 	</div>
+
+	<!-- The Turnstile widget. Invisible unless Cloudflare asks for a click. -->
+	<div bind:this={widgetEl}></div>
 
 	<!-- Carries the source on a native (no-JavaScript) post, where the fetch
 	     body above never runs. -->

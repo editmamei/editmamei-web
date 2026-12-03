@@ -48,6 +48,10 @@ export const VSCODE_INSTALL_URL =
 // subdomain, links already sitting in inboxes keep working.
 export const SUBSCRIBE_API_URL = 'https://editmamei-subscribe.editmamei.workers.dev';
 
+// Public site key of the sign-up form's Turnstile widget (hostname editmamei.com).
+// Its secret is the subscribe Worker's TURNSTILE_SECRET.
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGexcJ1fvBW-6tnA';
+
 // Editmamei Connect, the hosted product, is a separate site with its own sign-in,
 // Terms and Privacy Policy. This site describes it and links out; it never
 // restates Connect's policies (they are separate products with separate data).
