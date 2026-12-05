@@ -446,7 +446,7 @@
 				<strong class="font-semibold text-brand">What is sent.</strong>
 				What you wrote, the kind of problem you picked, the app's version, and your operating system and
 				processor type. If usage statistics are on, your install ID goes too. If they are off, the report
-				gets a random ID used only for that report, so it can't be linked to usage data.
+				carries a random ID that lasts only until the app closes, so it can't be linked to usage data.
 			</li>
 			<li>
 				<strong class="font-semibold text-brand"
@@ -477,16 +477,18 @@
 			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
 				>reports.editmamei.com</code
 			>, run on Cloudflare, separate from usage statistics. Your IP address is used only to limit
-			how often reports can be sent, and it is not stored. The Editmamei team reads reports. To help
-			look into a report, we may also use Anthropic's Claude, an AI service acting as our processor.
-			It reads what you wrote and the diagnostics, with your email address, your install ID and the
-			names of folders in your home folder taken out first. It never gets your picture. Under
-			Anthropic's commercial terms it does not use the report to train its models, and it keeps the
-			data for up to 30 days, or longer only if its safety systems flag it. What we keep from that
-			work is a short technical note about our own code, with none of your words, your email, your
-			install ID or your picture, so it is kept after the report itself is deleted. Each one is
-			deleted 90 days after it arrives, with its picture and email address. After you send a report,
-			the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
+			how often and how much can be sent, and it is not stored: to count each day's total, we keep a
+			one-way fingerprint of it, made with a key that changes every day, and delete those counts the
+			next day. The Editmamei team reads reports. To help look into a report, we may also use
+			Anthropic's Claude, an AI service acting as our processor. It reads what you wrote and the
+			diagnostics, with your email address, your install ID and the names of folders in your home
+			folder taken out first. It never gets your picture. Under Anthropic's commercial terms it does
+			not use the report to train its models, and it keeps the data for up to 30 days, or longer
+			only if its safety systems flag it. What we keep from that work is a short technical note
+			about our own code, with none of your words, your email, your install ID or your picture, so
+			it is kept after the report itself is deleted. Each one is deleted 90 days after it arrives,
+			with its picture and email address. After you send a report, the app shows its ID (like
+			R-7F3K2Q). To have it deleted sooner, email
 			<a
 				href="mailto:support@editmamei.com"
 				class="font-semibold text-brand underline underline-offset-2">support@editmamei.com</a
@@ -762,8 +764,8 @@
 	<div class="mx-auto max-w-3xl px-4">
 		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">This website</h2>
 		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
-			Everything above is about the Editmamei Desktop software. This marketing site is a separate
-			system with its own, ordinary analytics.
+			Everything above is about Editmamei Desktop and the Editmamei engine. This marketing site is a
+			separate system with its own, ordinary analytics.
 		</p>
 		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
 			It uses <a
