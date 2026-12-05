@@ -158,6 +158,49 @@
 			</li>
 		</ul>
 
+		<h2 id="problem-reports" class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">
+			Problem reports (Editmamei Desktop)
+		</h2>
+		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+			The Editmamei Desktop app has a Report a problem button. A report is sent only when you press
+			Send, and it is separate from the usage data above. In offline mode the app sends nothing: it
+			only offers to save the report as a file on your computer.
+		</p>
+		<ul class="mt-4 space-y-3 text-[16px] leading-relaxed text-neutral-700">
+			<li>
+				<strong class="font-semibold text-brand">What is sent.</strong>
+				What you wrote, the kind of problem you picked, the app's version, your operating system and
+				processor type, and the random install ID.
+			</li>
+			<li>
+				<strong class="font-semibold text-brand">Diagnostics (on, and you can turn them off).</strong>
+				The app's recent log and errors, whether Photoshop and GIMP were found, which AI apps were found,
+				and the engine's own diagnostic summary. See exactly what's sent shows the full text before you
+				send it. API keys, license keys and sign-in tokens are removed first, and file paths are cut down
+				to the file name.
+			</li>
+			<li>
+				<strong class="font-semibold text-brand">A picture of the app window (off by default).</strong>
+				Only if you turn it on, every time. It shows the app window only, and it can show your photo or
+				your chat, so the app shows you the picture before you send it.
+			</li>
+			<li>
+				<strong class="font-semibold text-brand">Your email address (optional).</strong>
+				Only if you type one, so we can reply. It is deleted with the report.
+			</li>
+		</ul>
+		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+			Reports go to our own server, separate from usage data. Your IP address is used only to limit how
+			often reports can be sent, and it is not stored. Only the Editmamei team can read reports, and
+			each one is deleted 90 days after it arrives, with its picture and email address. After you send
+			a report, the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
+			<a
+				href="mailto:support@editmamei.com"
+				class="font-semibold text-brand underline underline-offset-2">support@editmamei.com</a
+			>
+			with that ID.
+		</p>
+
 		<h2 class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">
 			Your AI assistant is a cloud service
 		</h2>
