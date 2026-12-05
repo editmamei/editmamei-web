@@ -170,7 +170,9 @@
 			<li>
 				<strong class="font-semibold text-brand">What is sent.</strong>
 				What you wrote, the kind of problem you picked, the app's version, your operating system and
-				processor type, and the random install ID.
+				processor type, and an ID. While usage data is on, that is the random install ID. While usage data
+				is off, or offline mode is on, it is a random ID made just for that run of the app, so the report,
+				and any email address in it, can't be matched to usage data.
 			</li>
 			<li>
 				<strong class="font-semibold text-brand">Diagnostics (on, and you can turn them off).</strong>
