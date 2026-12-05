@@ -58,6 +58,7 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGexcJ1fvBW-6tnA';
 export const CONNECT_URL = 'https://connect.editmamei.com';
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
 export const CONNECT_PRIVACY_URL = `${CONNECT_URL}/privacy`;
+export const EDITMAMEI_AI_PRIVACY_URL = 'https://ai.editmamei.com/privacy';
 export const CONNECT_TERMS_URL = `${CONNECT_URL}/terms`;
 
 // Public source repository (Editmamei CE, source-available under FSL-1.1-MIT).
