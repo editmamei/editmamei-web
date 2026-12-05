@@ -651,8 +651,16 @@
 			When you choose AI apps during setup, the engine adds Editmamei to their settings files:
 			Claude Desktop, Claude Code, Cursor or Codex. It records what was there before. Stop using
 			Desktop in every AI app puts the earlier setup back, and on Windows the uninstaller does the
-			same. The app can also switch the Editmamei extension in Claude Desktop off and back on. These
-			are files on your computer, and nothing about them is sent.
+			same. On macOS and Linux, the AI apps start Editmamei through a small launcher in
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				>~/.editmamei/bin</code
+			>. If you remove the app, that launcher runs what each AI app used before, so it keeps
+			working. When the app moves an AI app's entry to that launcher, it notes when and which app in
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				>~/.editmamei/desktop-repoints.json</code
+			>, and a problem report's diagnostics include that note. The app can also switch the Editmamei
+			extension in Claude Desktop off and back on. These are files on your computer, and nothing
+			about them is sent unless you send a problem report.
 		</p>
 
 		<div class="mt-12 border-t border-[#ddd6c4] pt-6">
