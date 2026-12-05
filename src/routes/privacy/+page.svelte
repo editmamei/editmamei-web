@@ -176,8 +176,9 @@
 				<strong class="font-semibold text-brand">Diagnostics (on, and you can turn them off).</strong>
 				The app's recent log and errors, whether Photoshop and GIMP were found, which AI apps were found,
 				and the engine's own diagnostic summary. See exactly what's sent shows the full text before you
-				send it. API keys, license keys and sign-in tokens are removed first, and file paths are cut down
-				to the file name.
+				send it. API keys, license keys and sign-in tokens the app recognizes are removed first, and file
+				paths are cut down to the file name. A key in a form the app does not recognize can still get
+				through, so read the full text if you pasted something unusual.
 			</li>
 			<li>
 				<strong class="font-semibold text-brand">A picture of the app window (off by default).</strong>
