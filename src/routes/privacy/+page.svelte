@@ -169,13 +169,15 @@
 		<ul class="mt-4 space-y-3 text-[16px] leading-relaxed text-neutral-700">
 			<li>
 				<strong class="font-semibold text-brand">What is sent.</strong>
-				What you wrote, the kind of problem you picked, the app's version, your operating system and
-				processor type, and an ID. While usage data is on, that is the random install ID. While usage data
-				is off, or offline mode is on, it is a random ID made just for that run of the app, so the report,
-				and any email address in it, can't be matched to usage data.
+				What you wrote, the kind of problem you picked, the app's version, your operating system and processor
+				type, and an ID. While usage data is on, that is the random install ID. While usage data is off,
+				or offline mode is on, it is a random ID made just for that run of the app, so the report, and
+				any email address in it, can't be matched to usage data.
 			</li>
 			<li>
-				<strong class="font-semibold text-brand">Diagnostics (on, and you can turn them off).</strong>
+				<strong class="font-semibold text-brand"
+					>Diagnostics (on, and you can turn them off).</strong
+				>
 				The app's recent log and errors, whether Photoshop and GIMP were found, which AI apps were found,
 				and the engine's own diagnostic summary. See exactly what's sent shows the full text before you
 				send it. API keys, license keys and sign-in tokens the app recognizes are removed first, and file
@@ -183,7 +185,9 @@
 				through, so read the full text if you pasted something unusual.
 			</li>
 			<li>
-				<strong class="font-semibold text-brand">A picture of the app window (off by default).</strong>
+				<strong class="font-semibold text-brand"
+					>A picture of the app window (off by default).</strong
+				>
 				Only if you turn it on, every time. It shows the app window only, and it can show your photo or
 				your chat, so the app shows you the picture before you send it.
 			</li>
@@ -193,10 +197,12 @@
 			</li>
 		</ul>
 		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
-			Reports go to our own server, separate from usage data. Your IP address is used only to limit how
-			often reports can be sent, and it is not stored. Only the Editmamei team can read reports, and
-			each one is deleted 90 days after it arrives, with its picture and email address. After you send
-			a report, the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
+			Reports go to our own server, separate from usage data. Your IP address is used only to limit
+			how often, and how much, can be sent, and it is not stored. To count a day's reports from one
+			address, the server keeps a one-way fingerprint made with a key that changes daily, never the
+			address, and deletes those counts the next day. Only the Editmamei team can read reports, and
+			each one is deleted 90 days after it arrives, with its picture and email address. After you
+			send a report, the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
 			<a
 				href="mailto:support@editmamei.com"
 				class="font-semibold text-brand underline underline-offset-2">support@editmamei.com</a
