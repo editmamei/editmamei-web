@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds static/llms-full.txt: Editmamei Desktop's user docs bundled as one
+// Rebuilds static/llms-full.txt: Editmamei Engine's user docs bundled as one
 // plain-text file for AI assistants and crawlers. Each section is copied from
 // the public repository's docs, with relative links rewritten to GitHub URLs.
 //
@@ -46,9 +46,9 @@ function absolutize(text, path) {
 
 const rule = '='.repeat(80);
 const parts = [
-	'# Editmamei Desktop: full user documentation',
+	'# Editmamei Engine: full user documentation',
 	'',
-	`This file bundles the user docs for Editmamei Desktop, the MCP server that lets AI apps edit photos in Adobe Photoshop or GIMP on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the ${pkg.version} release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of both Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.`,
+	`This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop or GIMP on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the ${pkg.version} release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.`,
 	'',
 	`Contents: ${SECTIONS.map(([title]) => title).join(', ')}.`,
 	''

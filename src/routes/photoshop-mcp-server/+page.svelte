@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { desktopApp, faqPage } from '#lib/seo/schema.ts';
+	import { engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import {
 		photoshopFeatureFloor,
@@ -115,8 +115,8 @@ tool_timeout_sec = 600`;
 	description="A free Photoshop MCP server. Your AI app edits in Photoshop on your computer, in adjustment layers and masks you can keep editing. Install with one command."
 	path="/photoshop-mcp-server"
 	image="/og/desktop.jpg"
-	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
-	schema={[desktopApp, faqPage(faqs)]}
+	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use"
+	schema={[engineApp, faqPage(faqs)]}
 />
 
 {#snippet code(id: string, text: string, label: string)}
@@ -137,7 +137,7 @@ tool_timeout_sec = 600`;
 {/snippet}
 
 <PageHero
-	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Photoshop MCP server' }]}
+	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Photoshop MCP server' }]}
 	eyebrow="Photoshop MCP server"
 	title="The Photoshop MCP server for your AI app"
 	lede="Editmamei connects Claude, ChatGPT, Cursor and other AI apps to Adobe Photoshop on your computer. Ask for an edit in the chat, and it happens in Photoshop with Photoshop's own tools, as layers and masks you can keep editing. Free to use."
@@ -175,11 +175,11 @@ tool_timeout_sec = 600`;
 			</p>
 			<p>
 				<a
-					href="/desktop"
+					href="/engine"
 					data-tracked
 					onclick={() => track('psmcp-desktop-link')}
 					class="font-semibold text-brand underline underline-offset-2"
-					>See real requests and results on the Editmamei Desktop page <span aria-hidden="true"
+					>See real requests and results on the Editmamei Engine page <span aria-hidden="true"
 						>→</span
 					></a
 				>
@@ -375,7 +375,7 @@ tool_timeout_sec = 600`;
 		</dl>
 		<p class="mt-8 text-[15px] text-neutral-700">
 			More in the <a
-				href="/faq#desktop"
+				href="/faq#engine"
 				class="font-semibold text-brand underline underline-offset-2">FAQ</a
 			>.
 		</p>

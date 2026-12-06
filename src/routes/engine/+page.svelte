@@ -6,7 +6,7 @@
 	import RequestCards from '#lib/components/desktop/RequestCards.svelte';
 	import InstallSection from '#lib/components/InstallSection.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { desktopApp, desktopHeroVideo } from '#lib/seo/schema.ts';
+	import { engineApp, desktopHeroVideo } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
@@ -101,11 +101,33 @@
 	description="Add Photoshop and GIMP to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
 	image="/og/desktop.jpg"
-	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
-	schema={[desktopApp, desktopHeroVideo]}
+	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use"
+	schema={[engineApp, desktopHeroVideo]}
 />
 
 <DesktopHero />
+
+<!-- Pointer to the app, which sets the Engine up for you. -->
+<section class="bg-paper px-4 pt-10 md:pt-14" aria-label="Editmamei Desktop">
+	<div class="mx-auto max-w-6xl">
+		<a
+			href="/desktop"
+			data-track="engine-desktop-card-clicked"
+			class="group flex items-center justify-between gap-4 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-lg"
+		>
+			<span>
+				<span class="block text-lg font-bold text-brand">Want an app with its own chat?</span>
+				<span class="mt-1 block text-[15px] text-neutral-700"
+					>Editmamei Desktop sets this up for you.</span
+				>
+			</span>
+			<span
+				aria-hidden="true"
+				class="text-xl text-brand transition-transform group-hover:translate-x-1">→</span
+			>
+		</a>
+	</div>
+</section>
 
 <!-- How it works. `edit-flow` and `process` stay as aliases for older links. -->
 <section
@@ -388,7 +410,7 @@
 		</ul>
 		<p class="mt-8 text-[15px] text-neutral-700">
 			More answers are in the
-			<a href="/faq#desktop" class="font-semibold text-brand underline underline-offset-2">FAQ</a>.
+			<a href="/faq#engine" class="font-semibold text-brand underline underline-offset-2">FAQ</a>.
 		</p>
 
 		<div class="mt-14">

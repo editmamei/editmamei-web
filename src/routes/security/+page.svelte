@@ -21,7 +21,7 @@
 
 <section class="bg-paper px-4 py-14 md:py-20">
 	<div class="mx-auto max-w-3xl text-[16px] leading-relaxed text-neutral-700">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">Editmamei Desktop</h2>
+		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">Editmamei Engine</h2>
 		<p class="mt-3">
 			For a vulnerability in the <code class={code}>editmamei</code> npm package (the CLI and the MCP
 			server you install), the full policy lives on GitHub: scope, what to include, and our response timelines.

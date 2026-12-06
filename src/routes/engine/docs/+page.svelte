@@ -2,6 +2,7 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
+	import { engineApp } from '#lib/seo/schema.ts';
 
 	const BLOB = `${GITHUB_REPO_URL}/blob/main`;
 
@@ -43,16 +44,17 @@
 </script>
 
 <Seo
-	title="Editmamei Desktop documentation"
-	description="Editmamei Desktop guides: install, getting started, FAQ, troubleshooting, the GIMP guide, Pro features, privacy and the changelog."
+	title="Editmamei Engine documentation"
+	description="Editmamei Engine guides: install, getting started, FAQ, troubleshooting, the GIMP guide, Pro features, privacy and the changelog."
 	path="/engine/docs"
+	schema={[engineApp]}
 />
 
 <PageHero
-	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Docs' }]}
+	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Docs' }]}
 	eyebrow="Docs"
-	title="Editmamei Desktop documentation"
-	lede="Editmamei Desktop is the MCP server that lets your AI app edit photos in Photoshop or GIMP on your computer. Most of its guides live in the public repository on GitHub; pick one below."
+	title="Editmamei Engine documentation"
+	lede="Editmamei Engine is the MCP server that lets your AI app edit photos in Photoshop or GIMP on your computer. Most of its guides live in the public repository on GitHub; pick one below."
 />
 
 <section class="bg-paper px-4 py-14 md:py-20">
