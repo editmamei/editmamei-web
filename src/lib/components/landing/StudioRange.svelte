@@ -12,6 +12,9 @@
 
 	let orbit = $state<HTMLVideoElement>();
 	let reduced = $state(false);
+	let orbitPaused = $state(true);
+	// Set when the visitor pauses, so scrolling back doesn't restart it.
+	let orbitHeld = false;
 
 	let audio = $state<HTMLAudioElement>();
 	let audioPaused = $state(true);
@@ -33,9 +36,16 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
+	function toggleOrbit() {
+		if (!orbit) return;
+		orbitHeld = !orbit.paused;
+		if (orbit.paused) orbit.play().catch(() => {});
+		else orbit.pause();
+	}
+
 	function onOrbitView(visible: boolean) {
 		if (!orbit) return;
-		if (visible && !reduced) orbit.play().catch(() => {});
+		if (visible && !reduced && !orbitHeld) orbit.play().catch(() => {});
 		else if (!visible) orbit.pause();
 	}
 
@@ -100,20 +110,37 @@
 				>
 					This video.
 				</h3>
-				<video
-					bind:this={orbit}
-					muted
-					loop
-					playsinline
-					preload="metadata"
-					poster="/landing/studio/orbit-poster.webp"
-					width="540"
-					height="960"
-					class="block aspect-[9/16] w-full max-w-[17rem] rounded-[22px] bg-[#0d1117] shadow-[0_30px_70px_-30px_rgba(15,41,34,0.6)] ring-1 ring-black/10"
-					aria-label="Orbit, an app ad: notifications swarm in 3D, a ring swallows them, the line Get your hours back"
-				>
-					<source src={mediaUrl('desktop/studio-orbit-540.mp4')} type="video/mp4" />
-				</video>
+				<div class="relative max-w-[17rem]">
+					<video
+						bind:this={orbit}
+						bind:paused={orbitPaused}
+						muted
+						loop
+						playsinline
+						preload="metadata"
+						poster="/landing/studio/orbit-poster.webp"
+						width="540"
+						height="960"
+						class="block aspect-[9/16] w-full max-w-[17rem] rounded-[22px] bg-[#0d1117] shadow-[0_30px_70px_-30px_rgba(15,41,34,0.6)] ring-1 ring-black/10"
+						aria-label="Orbit, an app ad: notifications swarm in 3D, a ring swallows them, the line Get your hours back"
+					>
+						<source src={mediaUrl('desktop/studio-orbit-540.mp4')} type="video/mp4" />
+					</video>
+					<button
+						type="button"
+						onclick={toggleOrbit}
+						aria-label={orbitPaused ? 'Play the Orbit ad' : 'Pause the Orbit ad'}
+						class="lp-glass absolute right-3 bottom-3 grid size-10 place-items-center rounded-full text-white"
+						>{#if orbitPaused}<svg
+								viewBox="0 0 24 24"
+								class="size-4"
+								fill="currentColor"
+								aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg
+							>{:else}<svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"
+								><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
+							>{/if}</button
+					>
+				</div>
 				<figcaption class="mt-3 max-w-[17rem] text-[13.5px] leading-snug text-neutral-600">
 					<b class="font-semibold text-brand">An ad with no photo in it.</b> Sixteen seconds of motion
 					design for a made-up app, written as a scene and rendered on your computer.

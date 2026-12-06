@@ -192,7 +192,7 @@
 				bind:this={snippetEl}
 				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-[14px] leading-relaxed text-[#f4f1e8]"><code
 					><span class="text-neutral-500">$</span> <span class="text-accent">npx</span
-					> -y editmamei install</code
+					> -y editmamei install --engine-only</code
 				></pre>
 			<p class="mt-3 text-[15px] leading-relaxed text-[#c9d8d1]">
 				It adds Editmamei to each of these apps it finds on your computer: the ChatGPT desktop app,

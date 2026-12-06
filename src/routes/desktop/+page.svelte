@@ -29,7 +29,7 @@
 		},
 		{
 			title: 'Your other AI apps',
-			body: 'Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app in one click. Remove the app and they get back the setup they had.'
+			body: 'Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app in one click. Stop using Editmamei Desktop there, or uninstall it on Windows, and they get back the setup they had.'
 		},
 		{
 			title: 'A working folder',
@@ -40,8 +40,8 @@
 			body: 'Link your Connect account, and the photos you edited from your phone open in your editor, layers and all.'
 		},
 		{
-			title: 'Keeps itself current',
-			body: 'The app updates itself and the Editmamei engine inside it, and Report a problem sends us what went wrong from inside the app.'
+			title: 'Updates and help, inside',
+			body: 'Check for updates installs new versions of the app and the Editmamei engine inside it. Report a problem sends us what went wrong, from inside the app.'
 		}
 	];
 
@@ -56,7 +56,7 @@
 		},
 		{
 			title: 'Layouts and graphics',
-			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as named layers, with text as live type wherever it can be.'
+			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as named layers. In Photoshop, text comes in as live type wherever it can.'
 		},
 		{
 			title: 'Video',
@@ -76,11 +76,11 @@
 		},
 		{
 			title: 'Your AI model sees what you send it.',
-			body: 'With a cloud provider, your messages and small previews go to that provider, under your own key. With Ollama, the chat stays on your computer. You can switch previews off.'
+			body: 'With a cloud provider, your messages and small previews go to that provider. With Ollama, the chat stays on your computer. You can switch previews off.'
 		},
 		{
-			title: 'Your photos never come to us.',
-			body: 'Editmamei never receives your photos or previews. The app sends content-free usage data you can turn off, checks for updates, and with Pro checks its license.'
+			title: 'Your photos stay with you.',
+			body: 'Editmamei receives your photos or previews only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report. The app sends content-free usage data you can turn off, checks for updates when you ask, and with Pro checks its license.'
 		}
 	];
 

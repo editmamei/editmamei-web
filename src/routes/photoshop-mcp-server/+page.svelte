@@ -22,7 +22,7 @@
 
 	const CLIENTS_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/clients.md`;
 
-	const INSTALL_CMD = 'npx -y editmamei install';
+	const INSTALL_CMD = 'npx -y editmamei install --engine-only';
 	const JSON_CONFIG = `{
   "mcpServers": {
     "editmamei": { "command": "npx", "args": ["-y", "editmamei"] }
@@ -89,7 +89,7 @@ tool_timeout_sec = 600`;
 		},
 		{
 			q: 'Does it work with ChatGPT?',
-			a: 'Yes, in the ChatGPT desktop app, in Work mode. Run npx -y editmamei install, then quit and reopen the app. ChatGPT in a browser cannot start a server on your computer; for that, use Editmamei Connect, the hosted version.'
+			a: 'Yes, in the ChatGPT desktop app, in Work mode. Run npx -y editmamei install --engine-only, then quit and reopen the app. ChatGPT in a browser cannot start a server on your computer; for that, use Editmamei Connect, the hosted version.'
 		},
 		{
 			q: 'Which versions of Photoshop does it support?',

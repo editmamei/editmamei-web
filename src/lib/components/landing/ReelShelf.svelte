@@ -121,7 +121,7 @@
 							width="720"
 							height="1280"
 							class="block aspect-[9/16] w-full"
-							aria-label="{r.title} A launch reel, {r.seconds} seconds, with music."
+							aria-label="{r.title}. A launch reel, {r.seconds} seconds, with music."
 						>
 							<source src={mediaUrl(r.video)} type="video/mp4" />
 						</video>

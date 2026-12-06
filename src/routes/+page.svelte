@@ -102,7 +102,7 @@
 		},
 		{
 			title: 'Your editor, your files.',
-			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and your photos never come to us. You keep the layered file.',
+			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and you keep the layered file. Your photos come to us only if you choose Editmamei AI for the chat.',
 			href: '/privacy',
 			link: 'What the app sends'
 		}
@@ -155,7 +155,7 @@
 					src="/landing/studio/ride-after.webp"
 					width="1400"
 					height="912"
-					alt="A cyclist on a seafront promenade, the edited version"
+					alt="A cyclist on the coast road below Vesuvius, the edited version"
 					loading="lazy"
 					class="block h-full w-full object-cover"
 				/>

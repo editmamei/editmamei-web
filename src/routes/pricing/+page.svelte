@@ -30,7 +30,7 @@
 		},
 		{
 			label: 'Your photo',
-			desktop: 'Never sent to Editmamei; your AI sees small previews',
+			desktop: 'Edited on your computer; your AI provider sees small previews',
 			connect: 'Uploaded, edited, and deleted after 24 hours'
 		},
 		{
@@ -61,9 +61,10 @@
 			<p class="mt-1 text-sm text-neutral-600">In Photoshop or GIMP, on your computer</p>
 			<p class="mt-6 text-5xl font-bold tracking-[-0.03em] text-brand">Free</p>
 			<p class="mt-4 text-[16px] leading-relaxed text-neutral-800">
-				One Pro subscription unlocks both, adding mindsets, photo sets, layouts, video and music,
-				for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price('pro-lifetime')} once.
-				The monthly plan has a 7-day free trial.
+				One Pro subscription unlocks both, adding mindsets and photo sets, plus layouts, video and
+				music in Desktop, for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price(
+					'pro-lifetime'
+				)} once. The monthly plan has a 7-day free trial.
 			</p>
 			<div class="mt-auto flex flex-wrap items-center gap-4 pt-8">
 				<a

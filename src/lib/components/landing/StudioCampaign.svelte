@@ -16,6 +16,8 @@
 	let paused = $state(true);
 	let time = $state(0);
 	let reduced = $state(false);
+	// Set when the visitor pauses, so scrolling back doesn't restart it.
+	let held = false;
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,8 +39,15 @@
 
 	function onSpotView(visible: boolean) {
 		if (!spot) return;
-		if (visible && !reduced) spot.play().catch(() => {});
+		if (visible && !reduced && !held) spot.play().catch(() => {});
 		else if (!visible) spot.pause();
+	}
+
+	function togglePlay() {
+		if (!spot) return;
+		held = !spot.paused;
+		if (spot.paused) spot.play().catch(() => {});
+		else spot.pause();
 	}
 
 	function toggleSound() {
@@ -184,8 +193,8 @@
 				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
 				<p class="mt-2 max-w-[36em] leading-relaxed text-[#b9c9c2]">
 					Four sizes from the one edited photo, each a new Photoshop document with every piece on
-					its own named layer and the photo as a smart object, so you can still move, swap or
-					restyle any of it.
+					its own named layer and the photo as a smart object, so you can still move or swap any of
+					it.
 				</p>
 				<div class="mt-6 grid gap-4">
 					{#each ads.slice(0, 1) as ad (ad.id)}
@@ -263,13 +272,22 @@
 						).padStart(4, '0')}</span
 					>
 					<div class="absolute right-3 bottom-3 flex gap-2">
-						{#if paused}
-							<button
-								type="button"
-								class="lp-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white"
-								onclick={() => spot?.play().catch(() => {})}>▶ Play</button
-							>
-						{/if}
+						<button
+							type="button"
+							class="lp-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white"
+							onclick={togglePlay}
+							>{#if paused}<svg
+									viewBox="0 0 24 24"
+									class="size-4"
+									fill="currentColor"
+									aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg
+								> Play{:else}<svg
+									viewBox="0 0 24 24"
+									class="size-4"
+									fill="currentColor"
+									aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
+								> Pause{/if}</button
+						>
 						<button
 							type="button"
 							data-tracked
@@ -363,7 +381,7 @@
 		<p class="mt-14 text-[12.5px] leading-relaxed text-[#8fa59c]">
 			Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash. Every piece was
 			made with Editmamei’s Pro tools: the edit and the ads in Photoshop, the spot and its score
-			with the video and sound tools in Editmamei Desktop.
+			with Editmamei’s video and sound tools.
 		</p>
 	</div>
 </section>

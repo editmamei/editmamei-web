@@ -88,7 +88,7 @@
 		},
 		{
 			title: 'Layouts and graphics, in the app',
-			body: 'Posters, title cards, social posts and ads, built as named layers, with text as live type wherever it can be. Part of Editmamei Desktop.'
+			body: 'Posters, title cards, social posts and ads, built as named layers; in Photoshop, text comes in as live type wherever it can. Part of Editmamei Desktop.'
 		},
 		{
 			title: 'Video, in the app',
@@ -244,8 +244,8 @@
 				layers, masks, selections including Select Subject and Select Sky, sky replacement,
 				content-aware retouching, filters, text and shapes, with previews and histograms to check
 				the result. Pro earns its place when you want the AI to edit the way a photographer would,
-				or one look across a whole shoot. Mindsets work in GIMP too; everything else Pro adds is for
-				Photoshop.
+				or one look across a whole shoot. Mindsets work in GIMP too, and so do the app's layouts,
+				video and sound; everything else Pro adds is for Photoshop.
 			</p>
 		</div>
 		<ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

@@ -39,7 +39,8 @@
 				to Community after a restart. In <a
 					href="/engine#gimp"
 					class="font-semibold text-brand underline underline-offset-2">GIMP</a
-				>, Pro adds mindsets only; everything else is the same in both editions.
+				>, Pro adds mindsets, and in Desktop also layouts, video and sound; every GIMP editing tool
+				is free.
 			</p>
 		</div>
 

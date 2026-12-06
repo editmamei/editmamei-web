@@ -35,7 +35,7 @@
 		},
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
-			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The home page shows the same street photo both ways.",
+			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The Desktop page shows the same street photo both ways.",
 			link: { href: '/desktop#compare', label: 'See the comparison' }
 		},
 		{
@@ -54,11 +54,11 @@
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI assistant you choose, not something Editmamei adds. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
+			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets only; everything else is the same in both editions. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
+			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, and in Desktop also layouts, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
 		},
 		{
 			q: 'Is there a free trial?',
@@ -172,7 +172,7 @@
 		},
 		{
 			q: 'Does Editmamei Engine use generative AI to create or alter pixels?',
-			a: "No. Editmamei Engine uses only the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit, and no generative model touches your pixels."
+			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The one exception is Photoshop's own Relight, in Photoshop 2027 and later: a generative feature that runs only when you ask for it, and asks you first every time."
 		}
 	];
 

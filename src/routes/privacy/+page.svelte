@@ -668,7 +668,7 @@
 				href="/engine#how"
 				class="text-[15px] font-semibold text-brand underline underline-offset-2"
 			>
-				See how it fits together on the Desktop page →
+				See how it fits together on the Engine page →
 			</a>
 		</div>
 	</div>

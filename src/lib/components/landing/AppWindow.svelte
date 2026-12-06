@@ -62,18 +62,21 @@
 
 	let t = $state(REPLY + 1);
 	let visible = $state(false);
+	let stopped = $state(false);
+	let animated = $state(false);
 
 	const shown = $derived(Math.max(0, Math.min(steps.length, Math.floor((t - FIRST) / STEP) + 1)));
 
 	onMount(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		animated = true;
 		t = 0;
 		let raf = 0;
 		let last = performance.now();
 		const tick = (now: number) => {
 			const dt = Math.min(0.1, (now - last) / 1000);
 			last = now;
-			if (visible) {
+			if (visible && !stopped) {
 				t += dt;
 				if (t >= LOOP) {
 					t = 0;
@@ -87,7 +90,20 @@
 	});
 </script>
 
-<figure class="m-0" use:inView={(v) => (visible = v)}>
+<figure class="relative m-0" use:inView={(v) => (visible = v)}>
+	{#if animated}
+		<button
+			type="button"
+			onclick={() => (stopped = !stopped)}
+			aria-label={stopped ? 'Play the app animation' : 'Pause the app animation'}
+			class="absolute top-1 right-2 z-10 grid size-6 place-items-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+			>{#if stopped}<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true"
+					><path d="M7 4.5v15l13-7.5z" /></svg
+				>{:else}<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true"
+					><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
+				>{/if}</button
+		>
+	{/if}
 	<div
 		class="overflow-hidden rounded-[18px] bg-[#faf8f3] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-black/20"
 		aria-hidden="true"
