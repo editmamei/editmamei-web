@@ -9,8 +9,8 @@
 	let {
 		desktopHref,
 		connectHref,
-		headline = 'Give your AI a real photo editor',
-		lede = 'Ask a typical AI app to edit your photo and it redraws it. Editmamei Desktop has your AI edit the real one, in Photoshop or GIMP, in layers you can keep. Then it keeps going: the ads, the video, the music.',
+		headline = 'A studio assistant for the tools you already use',
+		lede = 'Say what you want, and your AI does it in Photoshop or GIMP, layer by layer. Then it lays out the ads, makes the video and writes the music. You stay the editor.',
 		sections = { layouts: '#studio', video: '#studio', sound: '#studio-range' }
 	}: {
 		desktopHref: string;

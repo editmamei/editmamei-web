@@ -3,7 +3,6 @@
 	// product pages, to compare with the long home at `/`. Not in the sitemap and
 	// marked noindex; remove it or promote it before the launch merge.
 	import '#lib/components/landing/landing.css';
-	import { onMount } from 'svelte';
 	import HeroStage from '#lib/components/landing/HeroStage.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -14,33 +13,6 @@
 
 	const DOWNLOAD_HREF = '/desktop/download';
 	const CONNECT_HREF = '/connect';
-
-	const headlines = {
-		a: {
-			label: 'A · Real tools',
-			headline: 'Your AI, working in the real tools',
-			lede: 'Your AI edits the real photo in Photoshop or GIMP, in layers you keep. Then it lays out the ads, makes the video and writes the music. Edited, not generated.'
-		},
-		b: {
-			label: 'B · Studio assistant',
-			headline: 'A studio assistant for the tools you already use',
-			lede: 'Say what you want, and your AI does it in Photoshop or GIMP, layer by layer. Then it lays out the ads, makes the video and writes the music. You stay the editor.'
-		}
-	} as const;
-	type Pick = keyof typeof headlines;
-	let pick = $state<Pick>('a');
-	const hero = $derived(headlines[pick]);
-
-	onMount(() => {
-		const h = new URLSearchParams(location.search).get('h');
-		if (h === 'a' || h === 'b') pick = h;
-	});
-	function choose(p: Pick) {
-		pick = p;
-		const url = new URL(location.href);
-		url.searchParams.set('h', p);
-		history.replaceState(history.state, '', url);
-	}
 
 	const makes = [
 		{
@@ -149,8 +121,6 @@
 <HeroStage
 	desktopHref={DOWNLOAD_HREF}
 	connectHref={CONNECT_HREF}
-	headline={hero.headline}
-	lede={hero.lede}
 	sections={{ layouts: '/desktop#layouts', video: '/desktop#video', sound: '/desktop#sound' }}
 />
 
@@ -373,22 +343,3 @@
 		</p>
 	</div>
 </section>
-
-<!-- Preview only: switch the draft headline. -->
-<div
-	class="fixed top-[4.5rem] right-3 z-50 flex items-center gap-1 rounded-full bg-brand-deep/90 p-1 text-[13px] text-[#f4f1e8] shadow-lg ring-1 ring-white/15 backdrop-blur"
-	role="group"
-	aria-label="Draft headline (preview only)"
->
-	<span class="px-2.5 text-[#a9bcb4]">Headline</span>
-	{#each Object.entries(headlines) as [k, h] (k)}
-		<button
-			type="button"
-			onclick={() => choose(k as Pick)}
-			aria-pressed={pick === k}
-			class="min-h-9 rounded-full px-3.5 font-semibold {pick === k
-				? 'bg-accent text-brand-deep'
-				: 'hover:bg-white/10'}">{h.label}</button
-		>
-	{/each}
-</div>
