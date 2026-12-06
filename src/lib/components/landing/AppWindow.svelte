@@ -67,7 +67,7 @@
 			<span class="ml-3 text-[11px] text-white/50">Editmamei Desktop</span>
 		</div>
 		<div
-			class="grid h-[25rem] grid-cols-[9.5rem_minmax(0,1fr)] sm:h-[27rem] sm:grid-cols-[11rem_minmax(0,1fr)]"
+			class="grid min-h-[26rem] grid-cols-[8.5rem_minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)]"
 		>
 			<!-- Sidebar -->
 			<div class="flex flex-col bg-brand px-2.5 py-4 text-[13px] text-white/85">
