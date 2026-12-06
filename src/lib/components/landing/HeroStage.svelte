@@ -4,7 +4,22 @@
 	import { inView } from '#lib/actions/reveal.ts';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 
-	let { desktopHref, connectHref }: { desktopHref: string; connectHref: string } = $props();
+	// headline, lede and the eyebrow's section links can be swapped, so the
+	// draft short home can try other wording on the same stage.
+	let {
+		desktopHref,
+		connectHref,
+		headline = 'Give your AI a real photo editor',
+		lede = 'Ask a typical AI app to edit your photo and it redraws it. Editmamei Desktop has your AI edit the real one, in Photoshop or GIMP, in layers you can keep. Then it keeps going: the ads, the video, the music.',
+		sections = { layouts: '#studio', video: '#studio', sound: '#studio-range' }
+	}: {
+		desktopHref: string;
+		connectHref: string;
+		/** Without the closing period; the stage adds it in the accent color. */
+		headline?: string;
+		lede?: string;
+		sections?: { layouts: string; video: string; sound: string };
+	} = $props();
 
 	// A real session: desktop Photoshop through Editmamei. Each frame is
 	// the photo as of that layer; the names and settings are the session's own.
@@ -118,20 +133,21 @@
 				class="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-semibold tracking-[0.14em] text-[#a9bcb4] uppercase"
 			>
 				<span class="text-accent">Photos</span><span aria-hidden="true">·</span>
-				<a href="#studio" class="hover:text-accent">Layouts</a><span aria-hidden="true">·</span>
-				<a href="#studio" class="hover:text-accent">Video</a><span aria-hidden="true">·</span>
-				<a href="#studio-range" class="hover:text-accent">Sound</a>
+				<a href={sections.layouts} class="hover:text-accent">Layouts</a><span aria-hidden="true"
+					>·</span
+				>
+				<a href={sections.video} class="hover:text-accent">Video</a><span aria-hidden="true">·</span
+				>
+				<a href={sections.sound} class="hover:text-accent">Sound</a>
 			</p>
 			<h1
 				id="hero-title"
 				class="text-[clamp(2.7rem,5.4vw,4.6rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
 			>
-				Give your AI a real photo editor<span class="text-accent">.</span>
+				{headline}<span class="text-accent">.</span>
 			</h1>
 			<p class="mt-5 max-w-[30em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl">
-				Ask a typical AI app to edit your photo and it redraws it. Editmamei Desktop has your AI
-				edit the real one, in Photoshop or GIMP, in layers you can keep. Then it keeps going: the
-				ads, the video, the music.
+				{lede}
 			</p>
 
 			<div class="mt-8 flex max-w-[30rem] flex-col-reverse gap-3 md:mt-10 lg:flex-col">

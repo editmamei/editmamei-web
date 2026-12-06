@@ -75,7 +75,8 @@
 		>
 			<div>
 				<h3
-					class="text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+					id="layouts"
+					class="scroll-mt-24 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
 				>
 					Lay it out.
 				</h3>
@@ -94,7 +95,8 @@
 		>
 			<figure class="m-0" use:inView={onOrbitView}>
 				<h3
-					class="mb-5 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+					id="video"
+					class="mb-5 scroll-mt-24 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
 				>
 					This video.
 				</h3>
@@ -120,7 +122,8 @@
 
 			<div class="flex flex-col gap-8">
 				<h3
-					class="-mb-3 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+					id="sound"
+					class="-mb-3 scroll-mt-24 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
 				>
 					This track.
 				</h3>
