@@ -52,6 +52,7 @@
 	let t = $state(DONE + 0.4);
 	let reduced = $state(false);
 	let visible = $state(true);
+	let stopped = $state(false);
 	let tiltX = $state(0);
 	let tiltY = $state(0);
 	let narrow = $state(false);
@@ -91,7 +92,7 @@
 		const tick = (now: number) => {
 			const dt = Math.min(0.1, (now - last) / 1000);
 			last = now;
-			if (visible) t = (t + dt) % LOOP;
+			if (visible && !stopped) t = (t + dt) % LOOP;
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -326,8 +327,16 @@
 					</div>
 				</div>
 			</div>
-			<p class="mt-3 px-4 text-[12px] text-[#8fa59c] sm:px-0">
-				A real session in Photoshop, with Camera Raw. Photo: Signature Edits.
+			<p class="mt-3 flex items-center gap-3 px-4 text-[12px] text-[#8fa59c] sm:px-0">
+				<span>A real session in Photoshop, with Camera Raw. Photo: Signature Edits.</span>
+				{#if !reduced}
+					<button
+						type="button"
+						onclick={() => (stopped = !stopped)}
+						class="ml-auto inline-flex min-h-6 flex-none items-center gap-1 rounded-full px-2 text-[#b9c9c2] hover:bg-white/10 hover:text-white"
+						>{stopped ? 'Play' : 'Pause'}<span class="sr-only"> the edit animation</span></button
+					>
+				{/if}
 			</p>
 		</div>
 	</div>
