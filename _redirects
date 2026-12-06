@@ -1,20 +1,28 @@
-# Permanent moves from the 2026-10 site overhaul. Copied into the build by
-# @sveltejs/adapter-cloudflare and applied by Workers static assets. The Worker
-# runs first for every page, so it asks the router for these when SvelteKit has
-# no page there (worker/redirects.js). Exact paths only, so nothing under an old
-# path is caught.
+# Permanent moves. Copied into the build by @sveltejs/adapter-cloudflare and
+# applied by Workers static assets. The Worker runs first for every page, so it
+# asks the router for these when SvelteKit has no page there
+# (worker/redirects.js). Exact paths only, so nothing under an old path is
+# caught. Each source points at its final page, never at another redirect.
 # A #fragment on an old link carries over, except where the target sets its own (/gimp).
+#
+# 2026-10 site overhaul: the old product pages.
 /photoshop        /desktop        301
 /photoshop/       /desktop        301
-/gimp             /desktop#gimp   301
-/gimp/            /desktop#gimp   301
+/gimp             /engine#gimp    301
+/gimp/            /engine#gimp    301
 /product          /desktop        301
 /product/         /desktop        301
-/tools            /desktop/tools  301
-/tools/           /desktop/tools  301
+/tools            /engine/tools   301
+/tools/           /engine/tools   301
 /download         /desktop/download  301
 /download/        /desktop/download  301
 /activate         /desktop/activate  301
 /activate/        /desktop/activate  301
-/docs             /desktop/docs   301
-/docs/            /desktop/docs   301
+/docs             /engine/docs    301
+/docs/            /engine/docs    301
+#
+# Desktop 1.0: /desktop became the app's page; the MCP server moved to /engine.
+/desktop/tools    /engine/tools   301
+/desktop/tools/   /engine/tools   301
+/desktop/docs     /engine/docs    301
+/desktop/docs/    /engine/docs    301

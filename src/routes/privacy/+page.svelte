@@ -665,7 +665,7 @@
 
 		<div class="mt-12 border-t border-[#ddd6c4] pt-6">
 			<a
-				href="/desktop#how"
+				href="/engine#how"
 				class="text-[15px] font-semibold text-brand underline underline-offset-2"
 			>
 				See how it fits together on the Desktop page →

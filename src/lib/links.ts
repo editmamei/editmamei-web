@@ -36,6 +36,17 @@ export const CURSOR_INSTALL_URL =
 export const VSCODE_INSTALL_URL =
 	'https://vscode.dev/redirect/mcp/install?name=editmamei&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22editmamei%22%5D%7D';
 
+// Editmamei Desktop, the app. The one-line installers live on R2 behind
+// downloads.editmamei.com and pin the current version and its SHA-256s, so
+// these addresses never change between releases. They fetch with PowerShell
+// or curl, which add no download mark, so SmartScreen and Gatekeeper don't warn.
+export const DESKTOP_DOWNLOADS_ORIGIN = 'https://downloads.editmamei.com';
+export const DESKTOP_INSTALL_PS1_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/install.ps1`;
+export const DESKTOP_INSTALL_SH_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/install.sh`;
+export const DESKTOP_NOTICES_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/THIRD-PARTY-NOTICES.md`;
+export const DESKTOP_INSTALL_WINDOWS = `irm ${DESKTOP_INSTALL_PS1_URL} | iex`;
+export const DESKTOP_INSTALL_UNIX = `curl -fsSL ${DESKTOP_INSTALL_SH_URL} | sh`;
+
 // Signup capture (the `editmamei-subscribe` Worker).
 //
 // A workers.dev hostname rather than a custom domain because editmamei.com's
@@ -77,4 +88,5 @@ export const GITHUB_GIMP_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/gimp.md`;
 export const GITHUB_GETTING_STARTED_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/getting-started.md`;
 export const GITHUB_INSTALLATION_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/installation.md`;
 export const GITHUB_TROUBLESHOOTING_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/troubleshooting.md`;
+export const GITHUB_DESKTOP_NIX_URL = `${GITHUB_REPO_URL}/blob/main/desktop/nix/README.md`;
 export const GITHUB_PRO_TROUBLESHOOTING_URL = `${GITHUB_TROUBLESHOOTING_DOCS_URL}#pro-tools-are-missing-or-pro-shows-as-community`;

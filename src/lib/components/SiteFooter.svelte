@@ -15,13 +15,15 @@
 
 <footer class="border-t border-neutral-200 bg-paper">
 	<div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-		<div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6">
+		<div class="grid grid-cols-2 gap-8 md:grid-cols-5 lg:grid-cols-7">
 			<!-- Brand + where to find us -->
-			<div class="col-span-2 md:col-span-4 lg:col-span-2">
-				<p class="text-base font-semibold tracking-tight text-neutral-900">Editmamei</p>
+			<div class="col-span-2 md:col-span-5 lg:col-span-2">
+				<p class="text-base font-semibold tracking-tight text-neutral-900">
+					Editmamei <span class="font-medium text-neutral-500">Design Studio</span>
+				</p>
 				<p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-600">
-					Give your AI a real photo editor: Photoshop or GIMP on your computer, or Connect from any
-					device.
+					Your AI, working in the real tools: Photoshop and GIMP on your computer with Editmamei
+					Desktop, or from any device with Connect.
 				</p>
 				<ul class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600">
 					<li>
@@ -126,9 +128,7 @@
 								>
 							</li>
 						{/each}
-						{#if p.id === 'desktop'}
-							<li><a href="/desktop/activate" class="hover:text-neutral-950">Activate Pro</a></li>
-						{:else}
+						{#if p.id === 'connect'}
 							<li>
 								<a href={CONNECT_PRIVACY_URL} class="hover:text-neutral-950"
 									>Connect privacy&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"

@@ -1,413 +1,340 @@
 <script lang="ts">
 	import '#lib/components/landing/landing.css';
-	import ConnectionDiagram from '#lib/components/desktop/ConnectionDiagram.svelte';
-	import DesktopHero from '#lib/components/desktop/DesktopHero.svelte';
-	import LayeredFile from '#lib/components/desktop/LayeredFile.svelte';
-	import RequestCards from '#lib/components/desktop/RequestCards.svelte';
-	import InstallSection from '#lib/components/InstallSection.svelte';
+	import AppWindow from '#lib/components/landing/AppWindow.svelte';
+	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
+	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { desktopApp, desktopHeroVideo } from '#lib/seo/schema.ts';
+	import { desktopApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { toolCounts } from '#lib/content/tools/index.ts';
-	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
-	import { GITHUB_GIMP_DOCS_URL as GIMP_GUIDE_URL } from '#lib/links.ts';
 
-	// What travels where. Checked against /privacy and the public privacy doc.
-	const facts = [
+	const DOWNLOAD_HREF = '/desktop/download';
+
+	// What the app does, one card per part of it, in the order of its sidebar.
+	const parts = [
 		{
-			title: 'The edit happens on your computer.',
-			body: 'Photoshop or GIMP does every step, on the full-size photo, with its own tools. Nothing is redrawn.'
+			title: 'Chat',
+			body: 'Ask for an edit in plain words. Attach a photo, or name one in your working folder. Plan talks it through first; Edit just does it.'
 		},
 		{
-			title: 'Your AI sees small previews.',
-			body: "So it can check its own work, the same as dropping a photo into a chat. You can switch previews off in Editmamei's settings."
+			title: 'Your AI, your choice',
+			body: 'Add a key from Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or run a model on your own computer with Ollama. Switch models mid-chat.'
 		},
 		{
-			title: 'Your photos never come to us.',
-			body: 'Editmamei never sends us your photos or previews. It sends content-free usage data, including which editing features are used, which you can turn off, checks for updates, and with Pro checks its license and asks us for Pro module updates.'
+			title: 'Your other AI apps',
+			body: 'Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app in one click. Remove the app and they get back the setup they had.'
+		},
+		{
+			title: 'A working folder',
+			body: 'Pick the folder your photos live in. Inside it, the AI reads files without asking; anything outside it always asks you first.'
+		},
+		{
+			title: 'Editmamei Connect',
+			body: 'Link your Connect account, and the photos you edited from your phone open in your editor, layers and all.'
+		},
+		{
+			title: 'Keeps itself current',
+			body: 'The app updates itself and the Editmamei engine inside it, and Report a problem sends us what went wrong from inside the app.'
 		}
 	];
 
 	const pro = [
 		{
 			title: 'Mindsets',
-			body: 'Edits planned the way a kind of photographer would work, or the way you do.'
+			body: 'Twelve built in, and a builder for your own. Your AI plans each edit the way that kind of photographer would.'
 		},
 		{
-			title: 'Photo sets',
-			body: 'Edit one hero photo, and the rest of the trip or event follows it.'
+			title: 'Photo sets and batches',
+			body: 'Edit one hero photo and the rest of the trip follows it, or run the same crop, resize and export across a folder.'
 		},
 		{
-			title: 'Batch',
-			body: 'The same crop, resize and export across a whole folder, run by Photoshop itself.'
+			title: 'Layouts and graphics',
+			body: 'Posters, social posts and ads, laid out for you and delivered as real layers with live type you can edit.'
 		},
 		{
-			title: 'Precision',
-			body: 'Placement by name, warps, and selections of a named object or a face.'
+			title: 'Short videos',
+			body: 'Turn an edit or a set of photos into a short video, sound included, rendered from your own layers.'
 		}
 	];
 
-	const GIMP_GUIDE_CUSTOM_PATH_URL = `${GIMP_GUIDE_URL}#pointing-at-a-custom-install`;
-	const GIMP_GUIDE_PIN_EDITOR_URL = `${GIMP_GUIDE_URL}#pinning-the-editor`;
-	const GIMP_DOWNLOAD_URL = 'https://www.gimp.org/downloads/';
-
-	// GIMP, checked against docs/gimp.md (what it covers, and "What it can't do yet").
-	const gimpFacts = [
+	// Checked against /privacy (the Editmamei Desktop section).
+	const facts = [
 		{
-			title: 'Live filters, in a real .xcf',
-			body: 'Adjustments and effects go on as GIMP’s own non-destructive filters. The AI can re-edit or remove any of them, and they are still live when you open the file in GIMP.'
+			title: 'The edit happens on your computer.',
+			body: 'Photoshop or GIMP does every step on the full-size photo, with its own tools. Nothing is redrawn.'
 		},
 		{
-			title: 'Previews instead of a window',
-			body: 'With no GIMP window to watch, your AI shows rendered previews in the chat and checks its work with histograms and before/after comparisons.'
+			title: 'Your AI model sees what you send it.',
+			body: 'With a cloud provider, your messages and small previews go to that provider, under your own key. With Ollama, the chat stays on your computer. You can switch previews off.'
 		},
 		{
-			title: 'Checkpoints instead of undo',
-			body: 'With no GIMP window open there is no undo history, so a checkpoint saves the image with its live filters and restores it later. Save an .xcf for anything you want to keep.'
+			title: 'Your photos never come to us.',
+			body: 'Editmamei never receives your photos or previews. The app sends content-free usage data you can turn off, checks for updates, and with Pro checks its license.'
 		}
 	];
-	const gimpNotYet = [
-		'Healing, cloning and content-aware retouching.',
-		'AI selection of a subject, sky or object. Selections are geometric, color-based or gradients.',
-		'Step-by-step undo. Checkpoints take its place.',
-		'Raw camera files without a raw plug-in in GIMP (darktable, RawTherapee or ART).'
-	];
 
-	// Honest limits, checked against the public docs (faq.md, pro-features.md).
-	const notYet = [
-		{
-			title: 'Lightroom',
-			body: 'Editmamei works in Photoshop and in GIMP. It does not drive Lightroom.'
-		},
-		{
-			title: 'Photoshop Elements',
-			body: 'Elements does not expose the scripting interface that full Photoshop does, so Editmamei cannot drive it.'
-		},
-		{
-			title: 'Camera Raw’s local masks',
-			body: 'The AI sets Camera Raw’s develop sliders, but cannot draw its local masks. When it develops a raw file, masks you made by hand in Camera Raw are carried through untouched.'
-		},
-		{
-			title: 'Developing HEIC before it opens',
-			body: 'HEIC photos open and edit as usual. Photoshop opens them by a route that never reads Camera Raw’s settings file, so a develop-before-open request for a HEIC is refused.'
-		}
+	const systems = [
+		['Windows', '10 or 11, 64-bit'],
+		['Mac', 'Apple Silicon or Intel, macOS 13.5 or later'],
+		['Linux', 'Ubuntu 22.04+, Debian 12+, recent Fedora or NixOS; x86-64 or ARM64'],
+		['Editor', 'Photoshop 2026 or later, or GIMP 3.2 (free). On Linux, GIMP 3.']
 	];
 </script>
 
 <Seo
-	title="Editmamei Desktop: the Photoshop and GIMP MCP server"
-	description="Ask your AI app for an edit and it makes it in Photoshop or GIMP on your computer, in layers you can keep editing. Free, with Pro for whole shoots."
+	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
+	description="An app for Windows, Mac and Linux: your AI edits your photo in Photoshop or GIMP, in layers you can keep. Free; Pro adds mindsets, layouts and video."
 	path="/desktop"
 	image="/og/desktop.jpg"
 	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
-	schema={[desktopApp, desktopHeroVideo]}
+	schema={[desktopApp]}
 />
 
-<DesktopHero />
+<!-- Hero -->
+<section class="lp-stage lp-grain overflow-hidden" aria-labelledby="desktop-title">
+	<div
+		class="pointer-events-none absolute inset-0 -z-[1]"
+		style="background: radial-gradient(45% 55% at 72% 45%, rgba(206,255,140,0.12), transparent 70%);"
+		aria-hidden="true"
+	></div>
+	<div
+		class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 md:pt-16 md:pb-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,13fr)] lg:pt-20 lg:pb-24"
+	>
+		<div>
+			<p class="lp-eyebrow flex items-center gap-2 text-accent">
+				<ProductIcon id="desktop" class="size-4" /> Editmamei Desktop
+			</p>
+			<h1
+				id="desktop-title"
+				class="mt-4 text-[clamp(2.6rem,5vw,4.3rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
+			>
+				Your AI, working in your Photoshop<span class="text-accent">.</span>
+			</h1>
+			<p class="mt-6 max-w-[31em] text-lg leading-relaxed text-[#c3d2cb] md:text-xl">
+				An app for Windows, Mac and Linux. Tell it what you want and your AI does it in Photoshop or
+				GIMP, step by step, in layers you can keep editing by hand.
+			</p>
+			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
+				<a
+					href={DOWNLOAD_HREF}
+					data-tracked
+					onclick={() => track('desktop-hero-download')}
+					class="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+					>Download free <span aria-hidden="true">→</span></a
+				>
+				<a
+					href="#pro"
+					class="inline-flex min-h-13 items-center justify-center rounded-2xl border-[1.5px] border-accent/40 px-7 text-[17px] font-bold text-white transition-colors hover:bg-brand-light"
+					>What Pro adds</a
+				>
+			</div>
+			<p class="mt-5 text-[14px] text-[#a9bcb4]">
+				Free. Pro from {price('pro-monthly')} a month, with a 7-day trial.
+			</p>
+		</div>
+		<AppWindow />
+	</div>
+</section>
 
-<!-- How it works. `edit-flow` and `process` stay as aliases for older links. -->
-<section
-	id="how"
-	class="relative scroll-mt-16 overflow-hidden bg-brand-deep px-4 py-20 text-paper md:py-28"
-	aria-labelledby="how-title"
->
-	<span id="edit-flow" class="block"></span>
-	<span id="process" class="block"></span>
+<!-- The parts of the app -->
+<section id="app" class="bg-paper px-4 py-24 md:py-28" aria-labelledby="parts-title">
 	<div class="mx-auto max-w-6xl">
 		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-accent">How it works</p>
-			<h2 id="how-title" class="lp-h2 lp-rise mt-4" use:reveal>
-				<span><span>Your photo stays</span></span>
-				<span><span>on your computer.</span></span>
+			<p class="lp-eyebrow text-terracotta-ink">In the app</p>
+			<h2 id="parts-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
+				<span><span>Everything between</span></span>
+				<span><span>you and the edit.</span></span>
+			</h2>
+			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
+				The app brings the Editmamei engine with it, finds your editor and keeps both up to date.
+				You talk; it handles the wiring.
+			</p>
+		</div>
+		<div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each parts as p (p.title)}
+				<div class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10">
+					<p class="text-lg font-bold text-brand">{p.title}</p>
+					<p class="mt-2 leading-relaxed text-neutral-700">{p.body}</p>
+				</div>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- Mindsets -->
+<section
+	id="mindsets"
+	class="scroll-mt-16 bg-brand-deep px-4 py-24 text-paper md:py-32"
+	aria-labelledby="mindsets-title"
+>
+	<div class="mx-auto max-w-6xl">
+		<div class="max-w-[44rem]">
+			<p class="lp-eyebrow flex items-center gap-2.5 text-accent">
+				Mindsets
+				<span class="rounded-full bg-accent px-2 py-0.5 text-[11px] tracking-normal text-brand-deep"
+					>PRO</span
+				>
+			</p>
+			<h2 id="mindsets-title" class="lp-h2 lp-rise mt-4" use:reveal>
+				<span><span>Twelve ways of seeing.</span></span>
+				<span><span>Then yours.</span></span>
 			</h2>
 			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1]">
-				Editmamei connects your AI app to the editor on your own machine. Your AI decides each step,
-				Editmamei carries it out in Photoshop or GIMP, and a small preview comes back so your AI can
-				see what changed.
+				Each mindset knows what it looks at first, where the light should go and what to leave
+				alone. Your AI plans the edit with it, does it, then checks the result against it. Answer a
+				few questions in the builder and the app makes one that edits the way you do.
 			</p>
 		</div>
-
-		<div class="lp-fade mt-14" use:reveal>
-			<ConnectionDiagram />
-			<p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#a9bcb4]">
-				<span class="flex items-center gap-2"
-					><span class="inline-block w-8 border-t-[3px] border-accent"></span>Stays on your computer</span
-				>
-				<span class="flex items-center gap-2"
-					><span class="inline-block w-8 border-t-[3px] border-dashed border-[#ff9b70]"></span>Goes
-					to the AI model</span
-				>
-			</p>
-		</div>
-
-		<div class="mt-14 grid gap-8 md:grid-cols-3">
-			{#each facts as f (f.title)}
-				<div>
-					<h3 class="text-lg font-bold text-[#f4f1e8]">{f.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-[#b9c9c2]">{f.body}</p>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-8 text-[14px] text-[#a9bcb4]">
-			Every request is listed on the
-			<a href="/privacy" class="font-semibold text-accent underline underline-offset-2"
-				>privacy page</a
-			>.
+		<div class="mt-14"><MindsetGallery tone="dark" /></div>
+		<p class="mt-10 text-[15px] text-[#a9bcb4]">
+			On the free plan you can look through every mindset and try the builder; planning and editing
+			with them is Pro.
 		</p>
 	</div>
 </section>
 
-<RequestCards />
-
-<LayeredFile />
-
-<!-- What you need, with an honest word on time -->
-<section class="bg-paper px-4 py-20 md:py-28" aria-labelledby="need-title">
+<!-- Pro -->
+<section id="pro" class="scroll-mt-16 bg-cream px-4 py-24 md:py-28" aria-labelledby="pro-title">
 	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">What you need</p>
-		<h2 id="need-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-			<span><span>Three things, and a little patience.</span></span>
-		</h2>
-		<div class="mt-12 grid gap-5 md:grid-cols-3">
-			<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-				<p class="text-sm font-bold text-terracotta-ink">1 · An editor</p>
-				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					Photoshop 2026 or later on Windows or macOS. Or
-					<a href="#gimp" class="font-semibold text-brand underline underline-offset-2">GIMP 3.2</a
-					>, which is free and also runs on Linux.
-				</p>
-			</div>
-			<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-				<p class="text-sm font-bold text-terracotta-ink">2 · An AI app on your computer</p>
-				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					Claude Desktop, Cursor and VS Code install it in one click. The ChatGPT desktop app,
-					Claude Code and other apps that support MCP, the standard way AI apps plug into other
-					software, work too. Editmamei brings no chat model of its own, so edits use your AI app's
-					plan.
-				</p>
-			</div>
-			<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-				<p class="text-sm font-bold text-terracotta-ink">3 · A few minutes</p>
-				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					A first edit takes a while: the three requests above took 4 to 8 minutes, because your AI
-					looks, plans and checks at every step. With Pro, a look you've saved goes onto the next
-					photo in a few steps.
-				</p>
-			</div>
-		</div>
-		<p class="mt-6 text-[14px] text-neutral-600">
-			Setting up a different AI app? The
-			<a href="/photoshop-mcp-server" class="font-semibold text-brand underline underline-offset-2"
-				>Photoshop MCP server setup</a
-			>
-			has the config for each one. Curious what an edit costs in usage?
-			<a
-				href="/blog/what-an-edit-costs"
-				class="font-semibold text-brand underline underline-offset-2">We measured it</a
-			>.
-		</p>
-	</div>
-</section>
-
-<!-- Free and Pro -->
-<section class="bg-white px-4 py-20 md:py-28" aria-labelledby="pro-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Free and Pro</p>
-		<h2 id="pro-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-			<span><span>Free for the edit.</span></span>
-			<span><span>Pro for the whole shoot.</span></span>
-		</h2>
-		<div class="mt-12 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-			<div class="flex flex-col rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
-				<div class="flex items-baseline justify-between gap-4">
-					<h3 class="text-2xl font-bold text-brand">Free</h3>
-					<span class="text-lg font-semibold text-brand">{price('free')}</span>
-				</div>
-				<p class="mt-4 mb-6 text-[16px] leading-relaxed text-neutral-800">
-					More than {photoshopFeatureFloor} Photoshop features, plus GIMP: adjustment layers, masks, selections,
-					Select Subject and Select Sky, sky replacement, retouching, filters and text. Enough for a full
-					edit of any photo.
-				</p>
-				<a
-					href="#install"
-					data-tracked
-					onclick={() => track('desktop-install-free')}
-					class="mt-auto inline-flex min-h-12 items-center self-start rounded-2xl bg-accent px-6 text-[16px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					>Install free</a
-				>
-			</div>
-			<div class="rounded-[22px] bg-brand p-7 text-white">
-				<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-					<h3 class="text-2xl font-bold">Pro</h3>
-					<span class="text-[15px] text-white/80"
-						><span class="text-lg font-semibold text-white">{price('pro-monthly')}</span>/month, {price(
-							'pro-annual'
-						)}/year, or {price('pro-lifetime')} once</span
-					>
-				</div>
-				<p class="mt-4 text-[16px] leading-relaxed text-white/85">
-					Everything in Free, for when one photo turns into a whole shoot.
-				</p>
-				<ul class="mt-5 grid gap-4 sm:grid-cols-2">
-					{#each pro as p (p.title)}
-						<li>
-							<p class="font-bold text-accent">{p.title}</p>
-							<p class="mt-1 text-[14.5px] leading-relaxed text-white/80">{p.body}</p>
-						</li>
-					{/each}
-				</ul>
-				<a
-					href="/desktop/pricing"
-					data-tracked
-					onclick={() => track('desktop-pricing')}
-					class="mt-7 inline-flex min-h-12 items-center rounded-2xl border-[1.5px] border-accent/60 px-6 text-[16px] font-bold text-white transition-colors hover:bg-white/10"
-					>See Pro, with a 7-day trial <span aria-hidden="true" class="ml-1.5">→</span></a
-				>
-			</div>
-		</div>
-		<p class="mt-6 text-[14px] text-neutral-600">
-			<a
-				href="/desktop/tools"
-				data-tracked
-				onclick={() => track('desktop-tools-link')}
-				class="font-semibold text-brand underline underline-offset-2"
-				>See every tool, with what each one does <span aria-hidden="true">→</span></a
-			>
-		</p>
-	</div>
-</section>
-
-<!-- GIMP: everything the old /gimp page told a GIMP user, checked against docs/gimp.md. -->
-<section id="gimp" class="scroll-mt-20 bg-paper px-4 py-20 md:py-28" aria-labelledby="gimp-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Using GIMP</p>
-		<h2 id="gimp-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-			<span><span>No Photoshop?</span></span>
-			<span><span>GIMP works too.</span></span>
-		</h2>
-		<p class="mt-6 max-w-[42rem] text-lg leading-relaxed text-neutral-700">
-			Editmamei runs GIMP 3.2 in the background, with no window and nothing installed into GIMP. You
-			follow the edit through previews in the chat, then open the saved .xcf in GIMP with every
-			adjustment still live. {toolCounts.gimpCommunity} free tools on Windows, macOS and Linux, and Pro's
-			mindsets work there too.
-		</p>
-
-		<div class="mt-12 grid gap-5 md:grid-cols-3">
-			{#each gimpFacts as f (f.title)}
-				<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-					<h3 class="text-lg font-bold text-brand">{f.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">{f.body}</p>
-				</div>
-			{/each}
-		</div>
-
-		<div class="mt-10 grid gap-8 lg:grid-cols-2">
+		<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 			<div>
-				<h3 class="text-xl font-bold text-brand">Set it up</h3>
-				<ol class="mt-4 grid gap-3 text-[15.5px] leading-relaxed text-neutral-800">
-					<li class="flex gap-3">
-						<span
-							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
-							>1</span
-						>
-						<span
-							>Install GIMP 3.2 from <a
-								href={GIMP_DOWNLOAD_URL}
-								class="font-semibold text-brand underline underline-offset-2">gimp.org</a
-							>, or on Linux from your distribution or the Flathub Flatpak.</span
-						>
-					</li>
-					<li class="flex gap-3">
-						<span
-							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
-							>2</span
-						>
-						<span
-							>Install Editmamei with the <a
-								href="#install"
-								class="font-semibold text-brand underline underline-offset-2">steps below</a
-							>. It's the same install for both editors; on Linux, use npm.</span
-						>
-					</li>
-					<li class="flex gap-3">
-						<span
-							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
-							>3</span
-						>
-						<span
-							>Restart your AI app and ask “Is GIMP ready?” The first start can take a few minutes
-							while GIMP builds its font cache; after that it starts in seconds.</span
-						>
-					</li>
-				</ol>
-				<p class="mt-5 text-[14px] leading-relaxed text-neutral-600">
-					GIMP somewhere unusual? <a
-						href={GIMP_GUIDE_CUSTOM_PATH_URL}
-						class="font-semibold text-brand underline underline-offset-2">Point Editmamei at it</a
-					>. Have both editors and want GIMP only?
-					<a
-						href={GIMP_GUIDE_PIN_EDITOR_URL}
-						class="font-semibold text-brand underline underline-offset-2">Pin the editor</a
-					>. Everything else is in the
-					<a href={GIMP_GUIDE_URL} class="font-semibold text-brand underline underline-offset-2"
-						>GIMP guide</a
-					>.
+				<p class="lp-eyebrow text-terracotta-ink">Editmamei Pro</p>
+				<h2 id="pro-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
+					<span><span>More than</span></span>
+					<span><span>one photo.</span></span>
+				</h2>
+				<p class="mt-6 text-lg leading-relaxed text-neutral-700">
+					Free covers the editing itself, Camera Raw included. Pro is for whole shoots, your own way
+					of editing, and the things you make from your photos.
 				</p>
+				<p class="mt-6 text-[17px] text-brand">
+					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate),
+					{price('pro-annual')} a year, or {price('pro-lifetime')} once. One subscription covers Desktop
+					and the Engine.
+				</p>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a
+						href="/desktop/pricing"
+						class="inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
+						>See pricing</a
+					>
+					<a
+						href="/desktop/activate"
+						class="inline-flex min-h-12 items-center rounded-2xl px-4 text-[16px] font-semibold text-brand underline underline-offset-4"
+						>Have a key? Activate Pro</a
+					>
+				</div>
 			</div>
-			<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-				<h3 class="text-xl font-bold text-brand">Not in GIMP yet</h3>
-				<ul class="mt-4 grid gap-2.5 text-[15px] leading-relaxed text-neutral-700">
-					{#each gimpNotYet as item (item)}
-						<li class="flex gap-3">
-							<span aria-hidden="true" class="mt-2.5 size-1.5 flex-none rounded-full bg-neutral-400"
-							></span>
-							<span>{item}</span>
-						</li>
-					{/each}
-				</ul>
+			<div class="grid gap-4 sm:grid-cols-2">
+				{#each pro as p (p.title)}
+					<div class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10">
+						<p class="flex items-center gap-2 text-lg font-bold text-brand">
+							{p.title}
+							<span
+								class="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-brand-deep"
+								>PRO</span
+							>
+						</p>
+						<p class="mt-2 leading-relaxed text-neutral-700">{p.body}</p>
+					</div>
+				{/each}
 			</div>
 		</div>
 	</div>
 </section>
 
-<InstallSection />
-
-<section id="limits" class="scroll-mt-20 bg-paper px-4 py-16 md:py-20">
+<!-- Privacy, in three lines -->
+<section class="bg-paper px-4 py-24 md:py-28" aria-labelledby="facts-title">
 	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Not yet</p>
-		<h2 class="lp-h2 mt-4 text-brand">What it doesn't do.</h2>
-		<ul class="mt-10 grid gap-5 sm:grid-cols-2">
-			{#each notYet as item (item.title)}
-				<li class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-					<h3 class="text-lg font-bold text-brand">{item.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">{item.body}</p>
-				</li>
+		<p class="lp-eyebrow text-terracotta-ink">Where things go</p>
+		<h2 id="facts-title" class="lp-h2 lp-rise mt-4 max-w-[18ch] text-brand" use:reveal>
+			<span><span>Your photo stays</span></span>
+			<span><span>on your computer.</span></span>
+		</h2>
+		<div class="mt-12 grid gap-8 md:grid-cols-3">
+			{#each facts as f (f.title)}
+				<div class="border-t-2 border-brand/15 pt-5">
+					<p class="text-lg font-bold text-brand">{f.title}</p>
+					<p class="mt-2 leading-relaxed text-neutral-700">{f.body}</p>
+				</div>
 			{/each}
-		</ul>
-		<p class="mt-8 text-[15px] text-neutral-700">
-			More answers are in the
-			<a href="/faq#desktop" class="font-semibold text-brand underline underline-offset-2">FAQ</a>.
-		</p>
-
-		<div class="mt-14">
-			<a
-				href="/connect"
-				data-tracked
-				onclick={() => track('desktop-xlink-connect')}
-				class="group flex items-center justify-between gap-4 rounded-[22px] bg-brand p-6 text-white transition-shadow hover:shadow-lg"
-			>
-				<span>
-					<span class="block text-lg font-bold">Rather edit from your phone?</span>
-					<span class="mt-1 block text-[15px] text-white/80"
-						>Editmamei Connect: nothing to install.</span
-					>
-				</span>
-				<span aria-hidden="true" class="text-xl transition-transform group-hover:translate-x-1"
-					>→</span
-				>
-			</a>
 		</div>
+		<p class="mt-8 text-[15px] text-neutral-600">
+			The details are on the <a
+				href="/privacy"
+				class="font-semibold text-brand underline underline-offset-2">privacy page</a
+			>.
+		</p>
+	</div>
+</section>
+
+<!-- What you need, then the download -->
+<section
+	id="install"
+	class="scroll-mt-16 bg-brand-deep px-4 py-24 text-paper md:py-28"
+	aria-labelledby="need-title"
+>
+	<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
+		<div>
+			<p class="lp-eyebrow text-accent">What you need</p>
+			<h2 id="need-title" class="lp-h2 mt-4">A computer and an editor.</h2>
+			<dl class="mt-10 grid grid-cols-[84px_1fr] gap-x-5 gap-y-4 text-[16px] leading-snug">
+				{#each systems as [k, v] (k)}
+					<dt class="text-[#9fb5ac]">{k}</dt>
+					<dd>{v}</dd>
+				{/each}
+			</dl>
+		</div>
+		<div class="rounded-[24px] bg-[#163d35] p-8 ring-2 ring-accent/60 md:p-10">
+			<p class="text-2xl font-bold tracking-[-0.02em]">One line installs it.</p>
+			<p class="mt-3 leading-relaxed text-[#c9d8d1]">
+				Paste it into PowerShell or Terminal. It downloads the app, checks its fingerprint and opens
+				it, with no download warning to click through. npm works too.
+			</p>
+			<a
+				href={DOWNLOAD_HREF}
+				data-tracked
+				onclick={() => track('desktop-install-download')}
+				class="mt-7 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+				>Get the install line <span aria-hidden="true">→</span></a
+			>
+		</div>
+	</div>
+</section>
+
+<!-- The other two ways in -->
+<section class="bg-paper px-4 py-20" aria-label="Other ways to use Editmamei">
+	<div class="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
+		<a
+			href="/connect"
+			class="group flex items-start gap-4 rounded-[20px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:ring-brand/30"
+		>
+			<span class="grid size-11 flex-none place-items-center rounded-xl bg-brand text-accent"
+				><ProductIcon id="connect" class="size-6" /></span
+			>
+			<span>
+				<span class="block text-lg font-bold text-brand">No editor, or on your phone?</span>
+				<span class="mt-1 block leading-relaxed text-neutral-700"
+					>Editmamei Connect edits on our server, from Claude, ChatGPT and other apps.</span
+				>
+			</span>
+		</a>
+		<a
+			href="/engine"
+			class="group flex items-start gap-4 rounded-[20px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:ring-brand/30"
+		>
+			<span
+				class="grid size-11 flex-none place-items-center rounded-xl bg-cream text-brand ring-1 ring-brand/15"
+				><ProductIcon id="engine" class="size-6" /></span
+			>
+			<span>
+				<span class="block text-lg font-bold text-brand">Only want the MCP server?</span>
+				<span class="mt-1 block leading-relaxed text-neutral-700"
+					>Editmamei Engine adds the same editing tools to Claude Code, Cursor and other MCP apps,
+					with no app around them.</span
+				>
+			</span>
+		</a>
 	</div>
 </section>

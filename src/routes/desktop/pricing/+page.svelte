@@ -190,7 +190,7 @@
 		</ul>
 		<p class="mt-8 text-[15px]">
 			<a
-				href="/desktop/tools?edition=pro"
+				href="/engine/tools?edition=pro"
 				class="font-semibold text-brand underline underline-offset-2"
 				>See all {toolCounts.pro} Pro tools <span aria-hidden="true">→</span></a
 			>

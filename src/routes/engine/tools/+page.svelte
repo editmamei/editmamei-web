@@ -9,7 +9,7 @@
 <Seo
 	title="Every MCP tool for Photoshop and GIMP · Editmamei Desktop"
 	description="All {toolCounts.total} MCP tools Editmamei Desktop gives your AI app: {toolCounts.photoshop} for Photoshop, {toolCounts.gimp} for GIMP, each with what it does and whether it's free or Pro."
-	path="/desktop/tools"
+	path="/engine/tools"
 	image="/og/tools.jpg"
 	imageAlt="Every MCP tool for Photoshop and GIMP in Editmamei Desktop"
 />

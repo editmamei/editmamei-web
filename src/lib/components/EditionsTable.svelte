@@ -37,7 +37,7 @@
 			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
 				Pro is a license, not a second install: activate it and Editmamei loads the Pro tools next
 				to Community after a restart. In <a
-					href="/desktop#gimp"
+					href="/engine#gimp"
 					class="font-semibold text-brand underline underline-offset-2">GIMP</a
 				>, Pro adds mindsets only; everything else is the same in both editions.
 			</p>
@@ -113,7 +113,7 @@
 			</table>
 		</div>
 		<p class="mt-6 text-[15px]">
-			<a href="/desktop/tools" class="font-semibold text-brand underline underline-offset-2">
+			<a href="/engine/tools" class="font-semibold text-brand underline underline-offset-2">
 				See every tool and the edition it is in <span aria-hidden="true">→</span>
 			</a>
 		</p>

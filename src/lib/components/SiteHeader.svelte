@@ -4,6 +4,7 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 	import { primaryNav, productNavs, type ProductNav } from '#lib/content/surfaces.ts';
+	import ProductIcon from '#lib/components/ProductIcon.svelte';
 
 	// Desktop: one disclosure per product (button + panel), opened by click or
 	// Enter/Space, closed by Escape, an outside click, focus leaving it, or
@@ -67,14 +68,14 @@
 
 	const isCurrent = (href: string) => page.url.pathname === href;
 
-	// The bar's button follows the section you're in: inside a product it starts
-	// that product, elsewhere it goes to the home page's choice between the two.
+	// The bar's button follows the section you're in: inside Connect or Engine it
+	// starts that product; everywhere else it downloads Desktop, the front door.
 	const cta = $derived(
 		page.url.pathname.startsWith('/connect')
 			? { label: 'Start free', href: CONNECT_URL, id: 'connect' }
-			: page.url.pathname.startsWith('/desktop')
-				? { label: 'Install free', href: '/desktop#install', id: 'desktop' }
-				: { label: 'Get started', href: '/#fork', id: 'fork' }
+			: page.url.pathname.startsWith('/engine')
+				? { label: 'Install', href: '/engine#install', id: 'engine' }
+				: { label: 'Download', href: '/desktop/download', id: 'desktop' }
 	);
 	const inSection = (p: ProductNav) =>
 		page.url.pathname === p.overview.href || page.url.pathname.startsWith(`${p.overview.href}/`);
@@ -93,23 +94,12 @@
 	<span
 		class="grid size-8 flex-none place-items-center rounded-lg {p.id === 'desktop'
 			? 'bg-accent text-brand-deep'
-			: 'bg-brand text-accent'}"
+			: p.id === 'connect'
+				? 'bg-brand text-accent'
+				: 'bg-cream text-brand ring-1 ring-brand/15'}"
 		aria-hidden="true"
 	>
-		<svg
-			class="size-5"
-			viewBox="0 0 32 32"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2.4"
-			stroke-linejoin="round"
-		>
-			{#if p.id === 'desktop'}
-				<rect x="6" y="7" width="20" height="13" rx="2" /><path d="M3 24h26l-2 2.5H5L3 24z" />
-			{:else}
-				<rect x="10" y="3.5" width="12" height="25" rx="3" /><path d="M14 24.5h4" />
-			{/if}
-		</svg>
+		<ProductIcon id={p.id} class="size-5" />
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col">
 		<span class="text-[16px] leading-tight font-bold text-brand">{p.overview.label}</span>
@@ -129,14 +119,20 @@
 		<a
 			href="/"
 			class="flex items-center gap-2.5 font-bold tracking-tight text-neutral-900"
-			aria-label="Editmamei home"
+			aria-label="Editmamei Design Studio home"
 		>
 			<img src="/icons/icon-64.png" alt="" width="32" height="32" class="size-8 shrink-0" />
-			<span class="text-lg">Editmamei</span>
+			<span class="flex flex-col leading-none">
+				<span class="text-lg leading-tight">Editmamei</span>
+				<span
+					class="mt-0.5 text-[10.5px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
+					>Design Studio</span
+				>
+			</span>
 		</a>
 
 		<div class="flex items-center gap-2">
-			<nav class="relative hidden items-center gap-1 md:flex" aria-label="Primary">
+			<nav class="relative hidden items-center gap-1 lg:flex" aria-label="Primary">
 				{#each productNavs as p (p.id)}
 					<div bind:this={wraps[p.id]} onfocusout={(e) => onFocusout(e, p.id)} class="relative">
 						<button
@@ -233,7 +229,7 @@
 			<button
 				bind:this={menuButton}
 				type="button"
-				class="grid size-10 place-items-center rounded-md text-neutral-700 transition-colors hover:bg-neutral-100 md:hidden"
+				class="grid size-10 place-items-center rounded-md text-neutral-700 transition-colors hover:bg-neutral-100 lg:hidden"
 				aria-label={menuOpen ? 'Close menu' : 'Open menu'}
 				aria-expanded={menuOpen}
 				aria-controls={menuOpen ? 'site-nav-menu' : undefined}
@@ -267,7 +263,7 @@
 			bind:this={sheetEl}
 			id="site-nav-menu"
 			aria-label="Site"
-			class="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-neutral-200 bg-white pb-3 shadow-lg md:hidden"
+			class="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-neutral-200 bg-white pb-3 shadow-lg lg:hidden"
 		>
 			<!-- One card per product: its header opens the product page, its pages are listed under it. -->
 			{#each productNavs as p, gi (p.id)}

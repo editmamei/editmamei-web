@@ -334,7 +334,7 @@ tool_timeout_sec = 600`;
 			>
 			·
 			<a
-				href="/desktop/tools"
+				href="/engine/tools"
 				data-tracked
 				onclick={() => track('psmcp-tools-link')}
 				class="font-semibold text-brand underline underline-offset-2"
@@ -382,7 +382,7 @@ tool_timeout_sec = 600`;
 
 		<div class="mt-12 grid gap-4 sm:grid-cols-2">
 			<a
-				href="/desktop#gimp"
+				href="/engine#gimp"
 				data-tracked
 				onclick={() => track('psmcp-xlink-gimp')}
 				class="group rounded-[22px] bg-paper p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-md"

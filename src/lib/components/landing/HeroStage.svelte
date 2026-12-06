@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
+	import ProductIcon from '#lib/components/ProductIcon.svelte';
 
 	let { desktopHref, connectHref }: { desktopHref: string; connectHref: string } = $props();
 
@@ -120,8 +121,8 @@
 				Give your AI a real photo editor<span class="text-accent">.</span>
 			</h1>
 			<p class="mt-5 max-w-[30em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl">
-				Ask a typical AI app to edit your photo and it redraws it. With Editmamei, your AI edits the
-				real one, using professional editing tools.
+				Ask a typical AI app to edit your photo and it redraws it. Editmamei Desktop has your AI
+				edit the real one, in Photoshop or GIMP on your computer, in layers you can keep.
 			</p>
 
 			<div class="mt-8 flex max-w-[30rem] flex-col-reverse gap-3 md:mt-10 lg:flex-col">
@@ -131,21 +132,10 @@
 					onclick={() => track('fork-desktop-hero')}
 					class="group flex flex-1 items-center gap-3.5 rounded-2xl bg-accent px-5 py-4 text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
 				>
-					<svg
-						aria-hidden="true"
-						class="size-8 flex-none"
-						viewBox="0 0 32 32"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linejoin="round"
-						><rect x="6" y="7" width="20" height="13" rx="2" /><path
-							d="M3 24h26l-2 2.5H5L3 24z"
-						/></svg
-					>
+					<ProductIcon id="desktop" class="size-8 flex-none" />
 					<span class="flex flex-col">
-						<span class="text-lg leading-tight font-bold">Edit on your computer</span>
-						<span class="text-sm opacity-75">In Photoshop or GIMP. Free.</span>
+						<span class="text-lg leading-tight font-bold">Download Editmamei Desktop</span>
+						<span class="text-sm opacity-75">Free. Windows, Mac and Linux.</span>
 					</span>
 					<span
 						aria-hidden="true"
@@ -159,16 +149,7 @@
 					onclick={() => track('fork-connect-hero')}
 					class="group flex flex-1 items-center gap-3.5 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-5 py-4 text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
 				>
-					<svg
-						aria-hidden="true"
-						class="size-8 flex-none"
-						viewBox="0 0 32 32"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linejoin="round"
-						><rect x="10" y="3.5" width="12" height="25" rx="3" /><path d="M14 24.5h4" /></svg
-					>
+					<ProductIcon id="connect" class="size-8 flex-none" />
 					<span class="flex flex-col">
 						<span class="text-lg leading-tight font-bold">Edit from any device</span>
 						<span class="text-sm text-white/80">Nothing to install. Free to start.</span>
@@ -180,8 +161,15 @@
 					>
 				</a>
 			</div>
-			<p class="mt-5 text-[15px] text-[#a9bcb4]">
-				Works with Claude, ChatGPT, Cursor and other AI apps.
+			<p class="mt-5 max-w-[30rem] text-[15px] leading-relaxed text-[#a9bcb4]">
+				Chat in the app with the AI model you choose, or use Claude, ChatGPT, Cursor and other AI
+				apps. Only want the MCP server?
+				<a
+					href="/engine"
+					data-track="hero-engine-clicked"
+					class="font-semibold text-[#dfe8e3] underline underline-offset-2 hover:text-accent"
+					>Editmamei Engine</a
+				>.
 			</p>
 		</div>
 
@@ -320,7 +308,8 @@
 	</div>
 
 	<p class="mx-auto max-w-6xl px-4 pb-8 text-[12.5px] leading-normal text-[#8fa59c]">
-		Editmamei is an MCP server for Adobe Photoshop and GIMP, and a hosted MCP connector, so AI apps
-		can edit photos with professional tools.
+		Editmamei Design Studio connects AI to the editors you already have. Editmamei Desktop is an app
+		for Windows, Mac and Linux that drives Adobe Photoshop and GIMP through Editmamei Engine, an MCP
+		server; Editmamei Connect is a hosted MCP connector.
 	</p>
 </section>

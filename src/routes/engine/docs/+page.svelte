@@ -45,7 +45,7 @@
 <Seo
 	title="Editmamei Desktop documentation"
 	description="Editmamei Desktop guides: install, getting started, FAQ, troubleshooting, the GIMP guide, Pro features, privacy and the changelog."
-	path="/desktop/docs"
+	path="/engine/docs"
 />
 
 <PageHero

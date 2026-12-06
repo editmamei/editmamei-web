@@ -89,7 +89,7 @@
 					The
 					<a href={GITHUB_README_URL} class={link}>README on GitHub</a>
 					covers installation, configuration and every tool, and the
-					<a href="/desktop/docs" class={link}>docs page</a> links each guide. Common questions are
+					<a href="/engine/docs" class={link}>docs page</a> links each guide. Common questions are
 					answered in the <a href="/faq" class={link}>FAQ</a>.
 				</dd>
 			</div>

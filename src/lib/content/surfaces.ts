@@ -1,13 +1,15 @@
-// Site navigation. The header's two product menus, the mobile menu and the
-// footer render from these arrays, so adding a page to the menus is a data
-// change here, not a layout change.
+// Site navigation. The header's product menus, the mobile menu and the footer
+// render from these arrays, so adding a page to the menus is a data change
+// here, not a layout change.
 //
-// The site has two products, each a section of its own: Desktop (Photoshop or
-// GIMP on your computer) under /desktop, and Connect (hosted) under /connect,
-// whose sign-up, setup, tool list and account live on connect.editmamei.com.
-// "Editmamei Desktop" is a site label set against Connect; the installed
-// product is still called Editmamei, so the name stays out of install steps,
-// READMEs and listings.
+// The site is Editmamei Design Studio, with three products, each a section of
+// its own:
+// - Desktop (/desktop): the app. Most people start here. It brings the engine
+//   with it, sets up your AI apps, and has its own chat.
+// - Connect (/connect): hosted, nothing to install. Sign-up, setup, tool list
+//   and account live on connect.editmamei.com.
+// - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
+//   the Claude plugin), for AI apps you already use and for developers.
 
 import { CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
 
@@ -18,12 +20,14 @@ export interface NavLink {
 	description?: string;
 	/** Opens connect.editmamei.com rather than a page on this site. */
 	external?: boolean;
-	/** Label in the phone menu, where it sits under both products' own links. */
+	/** Label in the phone menu, where it sits under the products' own links. */
 	sheetLabel?: string;
 }
 
+export type ProductId = 'desktop' | 'connect' | 'engine';
+
 export interface ProductNav {
-	id: 'desktop' | 'connect';
+	id: ProductId;
 	/** The menu button's label. */
 	menu: string;
 	/** The product's page, shown first in its menu with a description. */
@@ -37,13 +41,12 @@ export const desktopNav: ProductNav = {
 	overview: {
 		label: 'Editmamei Desktop',
 		href: '/desktop',
-		description: 'Edit in Photoshop or GIMP, on your computer.'
+		description: 'The app. Your AI, working in Photoshop or GIMP.'
 	},
 	links: [
-		{ label: 'Tools', href: '/desktop/tools' },
-		{ label: 'Pricing', href: '/desktop/pricing' },
 		{ label: 'Download', href: '/desktop/download' },
-		{ label: 'Docs', href: '/desktop/docs' }
+		{ label: 'Pricing', href: '/desktop/pricing' },
+		{ label: 'Activate Pro', href: '/desktop/activate' }
 	]
 };
 
@@ -62,9 +65,24 @@ export const connectNav: ProductNav = {
 	]
 };
 
-export const productNavs: ProductNav[] = [desktopNav, connectNav];
+export const engineNav: ProductNav = {
+	id: 'engine',
+	menu: 'Engine',
+	overview: {
+		label: 'Editmamei Engine',
+		href: '/engine',
+		description: 'The MCP server on its own, for the AI apps you already use.'
+	},
+	links: [
+		{ label: 'Install', href: '/engine#install' },
+		{ label: 'Tools', href: '/engine/tools' },
+		{ label: 'Docs', href: '/engine/docs' }
+	]
+};
 
-/** Top-level nav items after the two product menus, in order. */
+export const productNavs: ProductNav[] = [desktopNav, connectNav, engineNav];
+
+/** Top-level nav items after the product menus, in order. */
 export const primaryNav: NavLink[] = [
 	{ label: 'Pricing', href: '/pricing', sheetLabel: 'Compare pricing' },
 	{ label: 'Gallery', href: '/gallery' },
