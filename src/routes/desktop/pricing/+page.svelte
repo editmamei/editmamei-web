@@ -87,12 +87,12 @@
 			body: 'Edit one hero photo and the rest of the trip follows it, or run the same crop, resize and export across a folder.'
 		},
 		{
-			title: 'Layouts and graphics',
-			body: 'Posters, social posts and ads, delivered as real layers with live type you can edit.'
+			title: 'Layouts and graphics, in the app',
+			body: 'Posters, social posts and ads, delivered as real layers with live type you can edit. Part of Editmamei Desktop.'
 		},
 		{
-			title: 'Short videos',
-			body: 'Turn an edit or a set of photos into a short video, rendered from your own layers.'
+			title: 'Short videos, in the app',
+			body: 'Turn an edit or a set of photos into a short video, rendered from your own layers. Part of Editmamei Desktop.'
 		}
 	];
 
@@ -129,7 +129,7 @@
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
 	eyebrow="Pro pricing"
 	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets, photo sets, layouts and short videos, in Editmamei Desktop and Editmamei Engine alike. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
+	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets and photo sets in Editmamei Desktop and the Engine, plus layouts and short videos in the app. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
 >
 	<a
 		href="/desktop/download"

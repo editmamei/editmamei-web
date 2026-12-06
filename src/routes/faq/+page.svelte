@@ -159,7 +159,7 @@
 		},
 		{
 			q: 'Does Editmamei Engine use my AI credits or tokens?',
-			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client\'s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes; once a look is saved as a template and carried across a shoot, the cost per photo drops sharply. The blog post "What an edit costs" has the measurements.',
+			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client\'s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
 			link: { href: '/blog/what-an-edit-costs', label: 'Read "What an edit costs"' }
 		},
 		{
