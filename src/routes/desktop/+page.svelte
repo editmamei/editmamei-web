@@ -4,6 +4,8 @@
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
+	import StudioRange from '#lib/components/landing/StudioRange.svelte';
 	import { desktopApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
@@ -50,11 +52,15 @@
 		},
 		{
 			title: 'Layouts and graphics',
-			body: 'Posters, social posts and ads, laid out for you and delivered as real layers with live type you can edit.'
+			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as real layers with live type you can edit.'
 		},
 		{
-			title: 'Short videos',
-			body: 'Turn an edit or a set of photos into a short video, sound included, rendered from your own layers.'
+			title: 'Video',
+			body: 'Any video you can describe: an ad, a launch reel, a title sequence, a photo story. Reels up to 45 seconds, wide video up to 90, up to 4K, rendered on your computer.'
+		},
+		{
+			title: 'Music and sound',
+			body: 'Music beds, jingles and sound effects up to 3 minutes, synthesized from code and evened out for loudness. Mix up to eight tracks under a video.'
 		}
 	];
 
@@ -84,7 +90,7 @@
 
 <Seo
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
-	description="An app for Windows, Mac and Linux: your AI edits your photo in Photoshop or GIMP, in layers you can keep. Free; Pro adds mindsets, layouts and video."
+	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and music. Free; Pro adds the design tools."
 	path="/desktop"
 	image="/og/desktop.jpg"
 	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
@@ -113,7 +119,8 @@
 			</h1>
 			<p class="mt-6 max-w-[31em] text-lg leading-relaxed text-[#c3d2cb] md:text-xl">
 				An app for Windows, Mac and Linux. Tell it what you want and your AI does it in Photoshop or
-				GIMP, step by step, in layers you can keep editing by hand.
+				GIMP, step by step, in layers you can keep editing by hand. With Pro it makes the rest too:
+				the ads, the video and the music under it.
 			</p>
 			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
 				<a
@@ -162,6 +169,10 @@
 	</div>
 </section>
 
+<StudioCampaign />
+
+<StudioRange />
+
 <!-- Mindsets -->
 <section
 	id="mindsets"
@@ -206,7 +217,7 @@
 				</h2>
 				<p class="mt-6 text-lg leading-relaxed text-neutral-700">
 					Free covers the editing itself, Camera Raw included. Pro is for whole shoots, your own way
-					of editing, and the things you make from your photos.
+					of editing, and everything you make beyond the photo: layouts, video and music.
 				</p>
 				<p class="mt-6 text-[17px] text-brand">
 					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate),
@@ -227,8 +238,13 @@
 				</div>
 			</div>
 			<div class="grid gap-4 sm:grid-cols-2">
-				{#each pro as p (p.title)}
-					<div class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10">
+				{#each pro as p, i (p.title)}
+					<div
+						class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10 {i === pro.length - 1 &&
+						pro.length % 2
+							? 'sm:col-span-2'
+							: ''}"
+					>
 						<p class="flex items-center gap-2 text-lg font-bold text-brand">
 							{p.title}
 							<span

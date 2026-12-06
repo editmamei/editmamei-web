@@ -1,6 +1,6 @@
 # Editmamei
 
-> Editmamei lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes three ways: Editmamei Desktop, an app for Windows, Mac and Linux with its own chat that edits in Adobe Photoshop or GIMP on your computer; Editmamei Engine, the same editing as an MCP server for AI apps such as Claude Desktop, Claude Code and Cursor; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server. The brand name is Editmamei Design Studio.
+> Editmamei lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes three ways: Editmamei Desktop, an app for Windows, Mac and Linux with its own chat that edits in Adobe Photoshop or GIMP on your computer; Editmamei Engine, the same editing as an MCP server for AI apps such as Claude Desktop, Claude Code and Cursor; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server. The brand name is Editmamei Design Studio: beyond photo editing, Editmamei Desktop with Pro also lays out posters, social posts and ads as real layers, makes video, and writes music and sound effects.
 
 Ask a typical AI app to edit a photo and it generates a new picture from yours, so faces, lettering and fine detail can change. With Editmamei, the AI plans the edit and real editing tools carry it out on the original photo, so what you didn't ask to change stays as it was.
 
@@ -13,7 +13,7 @@ An app for Windows, Mac and Linux that runs on your computer, next to the photo 
 - Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app. Removing the app gives them back the setup they had.
 - Needs macOS 13.5 or later on a Mac. On Linux it needs GIMP 3 (from Flathub, for example).
 - Install with one line in a terminal: on Windows `irm https://downloads.editmamei.com/desktop/install.ps1 | iex` in PowerShell; on Mac and Linux `curl -fsSL https://downloads.editmamei.com/desktop/install.sh | sh`. Or run `npx -y editmamei install`.
-- Free, with Pro for mindsets, photo sets and whole-folder batches, layouts and graphics, and short videos.
+- Free, with Pro for mindsets, photo sets and whole-folder batches, and design tools in the app: layouts and graphics built as real Photoshop or GIMP layers, video (reels up to 45 seconds, wide up to 90), and music and sound effects synthesized from code (no samples, no AI-generated audio).
 - Your photos never come to Editmamei. With a cloud AI provider, your messages and small previews go to that provider under your own key; with Ollama the chat stays on your computer.
 
 ## Editmamei Engine

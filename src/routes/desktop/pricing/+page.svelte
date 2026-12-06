@@ -88,11 +88,15 @@
 		},
 		{
 			title: 'Layouts and graphics, in the app',
-			body: 'Posters, social posts and ads, delivered as real layers with live type you can edit. Part of Editmamei Desktop.'
+			body: 'Posters, title cards, social posts and ads, built as real layers with live type you can edit. Part of Editmamei Desktop.'
 		},
 		{
-			title: 'Short videos, in the app',
-			body: 'Turn an edit or a set of photos into a short video, rendered from your own layers. Part of Editmamei Desktop.'
+			title: 'Video, in the app',
+			body: 'Any video you can describe, from an ad to a launch reel, rendered on your computer. Part of Editmamei Desktop.'
+		},
+		{
+			title: 'Music and sound, in the app',
+			body: 'Music beds, jingles and sound effects, synthesized from code and mixed under your video. Part of Editmamei Desktop.'
 		}
 	];
 
@@ -129,7 +133,7 @@
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
 	eyebrow="Pro pricing"
 	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets and photo sets in Editmamei Desktop and the Engine, plus layouts and short videos in the app. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
+	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets and photo sets in Editmamei Desktop and the Engine, plus layouts, video and music in the app. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
 >
 	<a
 		href="/desktop/download"

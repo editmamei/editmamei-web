@@ -3,22 +3,49 @@
 	import { inView } from '#lib/actions/reveal.ts';
 
 	// A drawing of Editmamei Desktop's chat (sidebar, chat, Pro badges as the app
-	// shows them), replaying the sunset session from the home page hero: the
-	// request, the layers Photoshop made, the result. It is labeled as an
-	// illustration wherever it is used; the layers and the photo are real.
+	// shows them), taking turns between two real sessions: the sunset edit from
+	// the home page hero, and the Lungomare campaign (the edit, four ads, the
+	// cinema spot and its score). It is labeled as an illustration wherever it
+	// is used; the steps and the results are real.
 	let { caption = true }: { caption?: boolean } = $props();
 
-	const request = 'This sunset came out way too dark. Bring the lake back and make the sky glow.';
-	const steps = [
-		'Develop in Camera Raw',
-		'Sky color, masked to the sky',
-		'Sun glow',
-		'Light rays',
-		'Sun reflection on the lake',
-		'Dusk grade',
-		'Vignette',
-		'Detail'
+	const sessions = [
+		{
+			request: 'This sunset came out way too dark. Bring the lake back and make the sky glow.',
+			steps: [
+				'Photoshop · Develop in Camera Raw',
+				'Photoshop · Sky color, masked to the sky',
+				'Photoshop · Sun glow',
+				'Photoshop · Light rays',
+				'Photoshop · Sun reflection on the lake',
+				'Photoshop · Dusk grade',
+				'Photoshop · Vignette',
+				'Photoshop · Detail'
+			],
+			img: { src: '/landing/sunset/sm-8.webp', w: 160, h: 107 },
+			reply:
+				'Done. The lake is back and the sky glows. Eight layers in Photoshop, each one you can change.'
+		},
+		{
+			request:
+				'Make this ride photo pop, then the Lungomare ads: billboard, bus shelter, story, feed. And an 8-second cinema spot with music.',
+			steps: [
+				'Photoshop · Five adjustment layers',
+				'Layout · Billboard, 2880 × 960',
+				'Layout · Bus shelter, 2000 × 3000',
+				'Layout · Story, 1080 × 1920',
+				'Layout · Feed post, 1080 × 1080',
+				'Sound · Score, 8 seconds',
+				'Video · Cinema spot, 1998 × 1080'
+			],
+			img: { src: '/landing/studio/ad-billboard.webp', w: 1440, h: 480 },
+			reply:
+				'Done. Four ads as layered Photoshop files, and the spot with its score, in your folder.'
+		}
 	];
+	let current = $state(0);
+	const session = $derived(sessions[current]);
+	const steps = $derived(session.steps);
 	const nav = [
 		{ label: 'Home' },
 		{ label: 'Chat', active: true },
@@ -30,7 +57,7 @@
 	const SENT = 1.2;
 	const FIRST = 2;
 	const STEP = 0.55;
-	const REPLY = FIRST + STEP * steps.length + 0.4;
+	const REPLY = FIRST + STEP * 8 + 0.4;
 	const LOOP = REPLY + 4.5;
 
 	let t = $state(REPLY + 1);
@@ -46,7 +73,13 @@
 		const tick = (now: number) => {
 			const dt = Math.min(0.1, (now - last) / 1000);
 			last = now;
-			if (visible) t = (t + dt) % LOOP;
+			if (visible) {
+				t += dt;
+				if (t >= LOOP) {
+					t = 0;
+					current = (current + 1) % sessions.length;
+				}
+			}
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -114,10 +147,10 @@
 						class="ml-auto max-w-[88%] rounded-2xl rounded-tr-md bg-brand px-3 py-2 text-[12.5px] leading-snug text-white transition-opacity duration-300 sm:text-[13px]"
 						style="opacity: {t >= SENT ? 1 : 0}"
 					>
-						{request}
+						{session.request}
 					</div>
 					<div class="grid gap-1 text-[11.5px] text-neutral-600 sm:text-[12px]">
-						{#each steps as s, i (s)}
+						{#each steps as s, i (current + s)}
 							<div
 								class="flex items-center gap-1.5 transition-all duration-300 {i < shown
 									? 'opacity-100'
@@ -127,7 +160,7 @@
 									class="grid size-3.5 flex-none place-items-center rounded-full bg-sage text-[8px] text-brand"
 									>✓</span
 								>
-								<span class="truncate">Photoshop · {s}</span>
+								<span class="truncate">{s}</span>
 							</div>
 						{/each}
 					</div>
@@ -137,18 +170,17 @@
 							: 'translate-y-2 opacity-0'}"
 					>
 						<img
-							src="/landing/sunset/sm-8.webp"
+							src={session.img.src}
 							alt=""
-							width="160"
-							height="107"
+							width={session.img.w}
+							height={session.img.h}
 							loading="lazy"
 							class="w-[7.5rem] flex-none rounded-lg sm:w-[9rem]"
 						/>
 						<div
 							class="rounded-2xl rounded-bl-md bg-white px-3 py-2 text-[12.5px] leading-snug text-neutral-800 ring-1 ring-[#e8e3d4] sm:text-[13px]"
 						>
-							Done. The lake is back and the sky glows. Eight layers in Photoshop, each one you can
-							change.
+							{session.reply}
 						</div>
 					</div>
 				</div>
@@ -164,8 +196,8 @@
 	</div>
 	{#if caption}
 		<figcaption class="mt-3 text-[12px] text-[#8fa59c]">
-			An illustration of the app. The request, the layers and the photo come from a real Photoshop
-			session.
+			An illustration of the app. The requests, the steps and the results come from real sessions
+			with Editmamei’s tools.
 		</figcaption>
 	{/if}
 </figure>

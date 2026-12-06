@@ -114,6 +114,14 @@
 	>
 		<!-- Copy (second on phones, so the live photo leads) -->
 		<div class="order-2 lg:order-1">
+			<p
+				class="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-semibold tracking-[0.14em] text-[#a9bcb4] uppercase"
+			>
+				<span class="text-accent">Photos</span><span aria-hidden="true">·</span>
+				<a href="#studio" class="hover:text-accent">Layouts</a><span aria-hidden="true">·</span>
+				<a href="#studio" class="hover:text-accent">Video</a><span aria-hidden="true">·</span>
+				<a href="#studio-range" class="hover:text-accent">Sound</a>
+			</p>
 			<h1
 				id="hero-title"
 				class="text-[clamp(2.7rem,5.4vw,4.6rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
@@ -122,7 +130,8 @@
 			</h1>
 			<p class="mt-5 max-w-[30em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl">
 				Ask a typical AI app to edit your photo and it redraws it. Editmamei Desktop has your AI
-				edit the real one, in Photoshop or GIMP on your computer, in layers you can keep.
+				edit the real one, in Photoshop or GIMP, in layers you can keep. Then it keeps going: the
+				ads, the video, the music.
 			</p>
 
 			<div class="mt-8 flex max-w-[30rem] flex-col-reverse gap-3 md:mt-10 lg:flex-col">
@@ -310,6 +319,7 @@
 	<p class="mx-auto max-w-6xl px-4 pb-8 text-[12.5px] leading-normal text-[#8fa59c]">
 		Editmamei Design Studio connects AI to the editors you already have. Editmamei Desktop is an app
 		for Windows, Mac and Linux that drives Adobe Photoshop and GIMP through Editmamei Engine, an MCP
-		server; Editmamei Connect is a hosted MCP connector.
+		server, and with Pro also makes layouts, video and music; Editmamei Connect is a hosted MCP
+		connector.
 	</p>
 </section>

@@ -61,7 +61,7 @@
 			<p class="mt-1 text-sm text-neutral-600">In Photoshop or GIMP, on your computer</p>
 			<p class="mt-6 text-5xl font-bold tracking-[-0.03em] text-brand">Free</p>
 			<p class="mt-4 text-[16px] leading-relaxed text-neutral-800">
-				One Pro subscription unlocks both, adding mindsets, photo sets, layouts and short videos,
+				One Pro subscription unlocks both, adding mindsets, photo sets, layouts, video and music,
 				for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price('pro-lifetime')} once.
 				The monthly plan has a 7-day free trial.
 			</p>
