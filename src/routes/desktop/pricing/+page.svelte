@@ -88,7 +88,7 @@
 		},
 		{
 			title: 'Layouts and graphics, in the app',
-			body: 'Posters, title cards, social posts and ads, built as real layers with live type you can edit. Part of Editmamei Desktop.'
+			body: 'Posters, title cards, social posts and ads, built as named layers, with text as live type wherever it can be. Part of Editmamei Desktop.'
 		},
 		{
 			title: 'Video, in the app',

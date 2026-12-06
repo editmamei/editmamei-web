@@ -3,13 +3,12 @@
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
 	import BatchWall from '#lib/components/landing/BatchWall.svelte';
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
-	import ConversationBuild from '#lib/components/landing/ConversationBuild.svelte';
 	import HeroStage from '#lib/components/landing/HeroStage.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
-	import ReelShelf from '#lib/components/landing/ReelShelf.svelte';
+	import LayerScrubber from '#lib/components/landing/LayerScrubber.svelte';
 	import StudioRange from '#lib/components/landing/StudioRange.svelte';
 	import { connectApp, desktopApp, faqPage } from '#lib/seo/schema.ts';
 	import { homeMindsetIds } from '#lib/content/mindsets.ts';
@@ -128,8 +127,6 @@
 
 <StudioRange />
 
-<ReelShelf />
-
 <!-- The app -->
 <section
 	id="app"
@@ -173,6 +170,8 @@
 	</div>
 </section>
 
+<LayerScrubber />
+
 <!-- Mindsets -->
 <section id="mindsets" class="bg-cream px-4 py-24 md:py-32" aria-labelledby="mindsets-title">
 	<div class="mx-auto max-w-6xl">
@@ -206,8 +205,6 @@
 		</p>
 	</div>
 </section>
-
-<ConversationBuild />
 
 <BatchWall />
 

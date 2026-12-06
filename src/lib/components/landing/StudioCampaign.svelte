@@ -52,6 +52,7 @@
 
 	const playing = (at: number, len: number) => !paused && time >= at && time < at + len;
 	const pct = (s: number) => `${(s / SPOT_SECONDS) * 100}%`;
+	const SPOT_FRAMES = SPOT_SECONDS * 24;
 	const steps = ['Edit the photo', 'Lay out the ads', 'Make the spot', 'Score it'];
 </script>
 
@@ -182,8 +183,9 @@
 				<p class="font-mono text-sm text-accent">02</p>
 				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
 				<p class="mt-2 max-w-[36em] leading-relaxed text-[#b9c9c2]">
-					Four sizes from the one edited photo. Each is a new Photoshop document with live type and
-					shape layers, so the headline stays text you can change.
+					Four sizes from the one edited photo, each a new Photoshop document with every piece on
+					its own named layer and the photo as a smart object, so you can still move, swap or
+					restyle any of it.
 				</p>
 				<div class="mt-6 grid gap-4">
 					{#each ads.slice(0, 1) as ad (ad.id)}
@@ -252,6 +254,14 @@
 					>
 						<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 					</video>
+					<span
+						class="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded bg-black/45 px-2 py-1 font-mono text-[11px] text-white/85"
+						aria-hidden="true"
+						><span class="size-1.5 rounded-full {paused ? 'bg-white/40' : 'bg-[#ff4d3d]'}"></span>
+						frame {String(Math.min(SPOT_FRAMES, Math.floor(time * 24) + 1)).padStart(4, '0')} / {String(
+							SPOT_FRAMES
+						).padStart(4, '0')}</span
+					>
 					<div class="absolute right-3 bottom-3 flex gap-2">
 						{#if paused}
 							<button

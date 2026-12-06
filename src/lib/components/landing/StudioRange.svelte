@@ -4,6 +4,7 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl } from '#lib/media.ts';
 	import { SCORE_SECONDS, scorePeaks, studioMakes } from '#lib/content/studio.ts';
+	import PosterStack from '#lib/components/landing/PosterStack.svelte';
 
 	// The same tools with no photo at all: an app ad made of motion design, and
 	// a music bed on its own. Both are real outputs.
@@ -68,10 +69,35 @@
 			</p>
 		</div>
 
+		<!-- Lay it out -->
 		<div
-			class="mt-14 grid gap-10 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-14"
+			class="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,15fr)] lg:gap-14"
+		>
+			<div>
+				<h3
+					class="text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+				>
+					Lay it out.
+				</h3>
+				<p class="mt-5 text-[17px] leading-relaxed text-neutral-700">
+					Your AI designs the poster, and Editmamei builds it as a new Photoshop document: five
+					named layers, the photo as a smart object. Text that matches the design comes in as live
+					type; this title mixes two colors, so it stays as pixels on its own layer.
+				</p>
+				<p class="mt-4 text-[13px] text-neutral-500">Photo: Angel Ceballos on Unsplash.</p>
+			</div>
+			<PosterStack />
+		</div>
+
+		<div
+			class="mt-20 grid gap-12 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-14"
 		>
 			<figure class="m-0" use:inView={onOrbitView}>
+				<h3
+					class="mb-5 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+				>
+					This video.
+				</h3>
 				<video
 					bind:this={orbit}
 					muted
@@ -93,6 +119,11 @@
 			</figure>
 
 			<div class="flex flex-col gap-8">
+				<h3
+					class="-mb-3 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-brand"
+				>
+					This track.
+				</h3>
 				<!-- The music bed -->
 				<div class="rounded-[22px] bg-brand-deep p-6 text-paper md:p-7">
 					<div class="flex flex-wrap items-center gap-4">

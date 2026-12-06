@@ -5,7 +5,7 @@
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
-	import ReelShelf from '#lib/components/landing/ReelShelf.svelte';
+	import LayerScrubber from '#lib/components/landing/LayerScrubber.svelte';
 	import StudioRange from '#lib/components/landing/StudioRange.svelte';
 	import { desktopApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -53,7 +53,7 @@
 		},
 		{
 			title: 'Layouts and graphics',
-			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as real layers with live type you can edit.'
+			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as named layers, with text as live type wherever it can be.'
 		},
 		{
 			title: 'Video',
@@ -174,7 +174,7 @@
 
 <StudioRange />
 
-<ReelShelf />
+<LayerScrubber />
 
 <!-- Mindsets -->
 <section
