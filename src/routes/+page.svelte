@@ -1,41 +1,55 @@
 <script lang="ts">
+	// The Design Studio home: short on purpose. One hook, then it sends people
+	// on to the product pages, where the full demos live.
 	import '#lib/components/landing/landing.css';
-	import AppWindow from '#lib/components/landing/AppWindow.svelte';
-	import BatchWall from '#lib/components/landing/BatchWall.svelte';
-	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import HeroStage from '#lib/components/landing/HeroStage.svelte';
-	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
-	import LayerScrubber from '#lib/components/landing/LayerScrubber.svelte';
-	import StudioRange from '#lib/components/landing/StudioRange.svelte';
-	import { connectApp, desktopApp, faqPage } from '#lib/seo/schema.ts';
-	import { homeMindsetIds } from '#lib/content/mindsets.ts';
+	import { ads, scorePeaks } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
-	import { track } from '#lib/analytics/clarity.ts';
+	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
 	import type { ProductId } from '#lib/content/surfaces.ts';
 
-	// Desktop is the front door: the hero and the closing band send people to its
-	// download page. Every way-in click is counted by product and by where on the
-	// page it was made, so the split of interest can be read directly.
 	const DOWNLOAD_HREF = '/desktop/download';
 	const CONNECT_HREF = '/connect';
-	const fork = (product: ProductId, where: string) => () => track(`fork-${product}-${where}`);
 
-	const appPoints = [
+	const makes = [
 		{
-			title: 'Chat with the AI you choose',
-			body: 'Bring a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or run a model on your own computer with Ollama.'
+			name: 'Photos',
+			line: 'Edits in Photoshop or GIMP, every step its own layer you can change by hand.',
+			img: '/landing/layers/trees-5.webp',
+			size: [720, 1080],
+			alt: 'An autumn path, edited in layers',
+			href: '/desktop#layers',
+			pro: false
 		},
 		{
-			title: 'Or keep the AI app you use',
-			body: 'One click sets up Claude Desktop, Claude Code and Cursor to edit through the app, and puts them back if you remove it.'
+			name: 'Layouts',
+			line: 'Posters, ads and social posts, built as named layers with the photo as a smart object.',
+			img: '/landing/layers/poster-flat.webp',
+			size: [720, 900],
+			alt: 'A poster laid out around a portrait',
+			href: '/desktop#layouts',
+			pro: true
 		},
 		{
-			title: 'Photos, layouts, video and sound',
-			body: 'Edits and layouts land in Photoshop or GIMP as layers you can change by hand. Video and music render on your computer.'
+			name: 'Video',
+			line: 'Reels, ads and wide spots up to 4K, with or without a photo, rendered on your computer.',
+			img: '/landing/studio/orbit-poster.webp',
+			size: [540, 960],
+			alt: 'A frame from a motion-design app ad',
+			href: '/desktop#video',
+			pro: true
+		},
+		{
+			name: 'Sound',
+			line: 'Music beds and sound effects, synthesized from code. No samples, nothing to license.',
+			img: null,
+			size: [0, 0],
+			alt: '',
+			href: '/desktop#sound',
+			pro: true
 		}
 	];
 
@@ -43,7 +57,7 @@
 		id: ProductId;
 		name: string;
 		where: string;
-		facts: [string, string][];
+		line: string;
 		cta: string;
 		href: string;
 	}[] = [
@@ -51,194 +65,248 @@
 			id: 'desktop',
 			name: 'Editmamei Desktop',
 			where: 'The app, on your computer',
-			facts: [
-				['Edits in', 'Photoshop or GIMP, on your computer'],
-				['AI', 'Its own chat with the model you choose, or your AI app'],
-				['You get', 'A layered file you can keep editing by hand'],
-				['Price', 'Free. Pro adds mindsets, whole shoots, layouts, video and sound.']
-			],
-			cta: 'Download Desktop',
-			href: DOWNLOAD_HREF
+			line: 'Photoshop or GIMP, the AI you choose, and Pro for mindsets, layouts, video and sound. Free to start.',
+			cta: 'See Desktop',
+			href: '/desktop'
 		},
 		{
 			id: 'connect',
 			name: 'Editmamei Connect',
-			where: 'From any device, nothing to install',
-			facts: [
-				['Edits in', "Editmamei's editor, on our server"],
-				['AI', 'Claude, ChatGPT and other apps that add connectors'],
-				['You get', 'The finished photo, or a layered PSD'],
-				['Price', `150 free credits to start, then packs from ${price('connect-pack-750')}`]
-			],
+			where: 'From any device',
+			line: `Edits on our server from Claude, ChatGPT and other AI apps. Nothing to install, 150 free credits, then packs from ${price('connect-pack-750')}.`,
 			cta: 'See Connect',
 			href: CONNECT_HREF
 		},
 		{
 			id: 'engine',
 			name: 'Editmamei Engine',
-			where: 'The MCP server on its own',
-			facts: [
-				['Edits in', 'Photoshop or GIMP, on your computer'],
-				['AI', 'Claude Code, Cursor and other MCP apps'],
-				['You get', 'The same editing tools, with no app around them'],
-				['Price', 'Free. The same Pro subscription unlocks Pro.']
-			],
+			where: 'For your own AI app',
+			line: 'The MCP server on its own, for Claude Code, Cursor and other MCP apps. Free, and Pro works here too.',
 			cta: 'See Engine',
 			href: '/engine'
 		}
 	];
 
-	const faqs = [
+	const why = [
 		{
-			q: 'Is it only for photos?',
-			a: 'No. Photo editing is where most people start, but with Pro your AI also lays out posters, social posts and ads as real layers, makes videos from reels to wide spots, and writes music and sound effects for them. All of it happens in Editmamei Desktop, on your computer.'
+			title: 'Edited, not generated.',
+			body: 'Your AI drives the editor’s own tools on your photo. Nothing is redrawn, and every change is a layer you can open and adjust.',
+			href: '/desktop#layers',
+			link: 'See an edit, layer by layer'
 		},
 		{
-			q: 'Do I need Photoshop?',
-			a: 'No. Editmamei Desktop works with Photoshop 2026 or later, or with GIMP 3.2, which is free. Connect needs no editor at all: it edits on Editmamei’s server.'
+			title: 'Not a style. An editor.',
+			body: 'Mindsets plan the edit the way a kind of photographer would: what to look at first, where the light goes, what to leave alone.',
+			href: '/desktop#mindsets',
+			link: 'Meet the mindsets'
 		},
 		{
-			q: 'What does it cost?',
-			a: `Editmamei Desktop is free, Camera Raw included. Pro adds mindsets, photo sets edited as one, whole-folder batches, and the design tools for layouts, video and music, for ${price('pro-monthly')} a month (early-adopter rate), ${price('pro-annual')} a year, or ${price('pro-lifetime')} once. Connect starts you with 150 free credits, plus up to 50 more each month on your sign-up date; after that, credit packs start at ${price('connect-pack-750')}.`
-		},
-		{
-			q: 'Which AI does it use?',
-			a: 'The one you choose. The app’s chat works with a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer through Ollama. It can also set up Claude Desktop, Claude Code and Cursor to use it. Connect works in apps that add connectors, like Claude and ChatGPT.'
-		},
-		{
-			q: 'Do my photos leave my computer?',
-			a: 'With Desktop, the edit happens in your editor on your computer, and your photos never come to us. Your AI model sees small previews so it can check its work, and you can switch previews off. With Connect, your photo goes to Editmamei’s server and is deleted 24 hours after upload.'
+			title: 'Your editor, your files.',
+			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and your photos never come to us. You keep the layered file.',
+			href: '/privacy',
+			link: 'What the app sends'
 		}
 	];
+
+	const peaks = scorePeaks.filter((_, i) => i % 2 === 0);
 </script>
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
 	description="Your AI edits the real photo in Photoshop or GIMP, then lays out the ads, makes the video and writes the music. Editmamei Desktop, free on Windows, Mac, Linux."
 	path="/"
-	schema={[desktopApp, connectApp, faqPage(faqs)]}
+	schema={[desktopApp, connectApp]}
 />
 
-<HeroStage desktopHref={DOWNLOAD_HREF} connectHref={CONNECT_HREF} />
+<HeroStage
+	desktopHref={DOWNLOAD_HREF}
+	connectHref={CONNECT_HREF}
+	sections={{ layouts: '/desktop#layouts', video: '/desktop#video', sound: '/desktop#sound' }}
+/>
 
-<CompareLens />
-
-<StudioCampaign />
-
-<StudioRange />
-
-<!-- The app -->
+<!-- One hook: the campaign, as one picture -->
 <section
-	id="app"
-	class="relative isolate overflow-hidden bg-brand-deep px-4 py-24 text-paper md:py-32"
-	aria-labelledby="app-title"
+	class="relative isolate overflow-hidden bg-[#070d0b] px-4 py-24 text-paper md:py-28"
+	aria-labelledby="hook-title"
 >
 	<div
 		class="pointer-events-none absolute inset-0 -z-10"
-		style="background: radial-gradient(50% 45% at 80% 20%, rgba(206,255,140,0.12), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,128,64,0.07), transparent 70%);"
+		style="background: radial-gradient(55% 45% at 30% 0%, rgba(206,255,140,0.10), transparent 70%);"
 		aria-hidden="true"
 	></div>
-	<div
-		class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,10fr)_minmax(0,13fr)] lg:gap-16"
-	>
-		<div>
-			<p class="lp-eyebrow text-accent">Editmamei Desktop</p>
-			<h2 id="app-title" class="lp-h2 lp-rise mt-4" use:reveal>
-				<span><span>One app between</span></span>
-				<span><span>your AI and your editor.</span></span>
-			</h2>
-			<p class="mt-6 max-w-[34em] text-lg leading-relaxed text-[#c9d8d1]">
-				Install it once. It brings everything it needs, finds Photoshop or GIMP, and gives your AI
-				the tools to use them.
+	<div class="mx-auto max-w-6xl">
+		<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+			<div>
+				<p class="lp-eyebrow text-accent">From one photo</p>
+				<h2 id="hook-title" class="lp-h2 lp-rise mt-4 text-[#f7f4ec]" use:reveal>
+					<span><span>One photo.</span></span>
+					<span><span class="text-accent">A whole campaign.</span></span>
+				</h2>
+			</div>
+			<p class="text-lg leading-relaxed text-[#c9d8d1]">
+				One edit in Photoshop became four ads in four sizes, each its own layered document, then an
+				eight-second cinema spot with a score written for it.
 			</p>
-			<ul class="mt-10 grid gap-7">
-				{#each appPoints as p (p.title)}
-					<li class="border-l-2 border-accent/60 pl-5">
-						<p class="text-lg font-bold text-[#f7f4ec]">{p.title}</p>
-						<p class="mt-1.5 leading-relaxed text-[#b9c9c2]">{p.body}</p>
-					</li>
+		</div>
+
+		<div class="mt-12 grid gap-3 md:grid-cols-12 md:gap-4">
+			<figure class="relative m-0 overflow-hidden rounded-[18px] md:col-span-5 md:row-span-2">
+				<img
+					src="/landing/studio/ride-after.webp"
+					width="1400"
+					height="912"
+					alt="A cyclist on a seafront promenade, the edited version"
+					loading="lazy"
+					class="block h-full w-full object-cover"
+				/>
+				<span
+					class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] text-[#f4f1e8]"
+					>The edit · 5 layers</span
+				>
+			</figure>
+			<img
+				src="/landing/studio/ad-billboard.webp"
+				width={ads[0].img[0]}
+				height={ads[0].img[1]}
+				alt="The billboard ad"
+				loading="lazy"
+				class="block w-full rounded-[14px] md:col-span-7"
+			/>
+			<div class="grid grid-cols-3 gap-3 md:col-span-7 md:gap-4">
+				{#each ads.slice(1) as ad (ad.id)}
+					<img
+						src="/landing/studio/ad-{ad.id}.webp"
+						width={ad.img[0]}
+						height={ad.img[1]}
+						alt="The {ad.name.toLowerCase()} ad"
+						loading="lazy"
+						class="block aspect-[3/4] w-full rounded-[14px] object-cover"
+					/>
 				{/each}
-			</ul>
+			</div>
+		</div>
+
+		<div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+			<p class="text-[13px] text-[#7f958c]">
+				Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash.
+			</p>
 			<a
-				href="/desktop"
-				data-track="home-app-see-desktop-clicked"
-				class="mt-10 inline-flex min-h-12 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
-				>See what’s in the app <span aria-hidden="true">→</span></a
+				href="/desktop#studio"
+				class="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
+				>Watch the whole run, with sound <span aria-hidden="true">→</span></a
 			>
 		</div>
-		<div class="lp-fade" use:reveal><AppWindow /></div>
 	</div>
 </section>
 
-<LayerScrubber />
-
-<!-- Mindsets -->
-<section id="mindsets" class="bg-cream px-4 py-24 md:py-32" aria-labelledby="mindsets-title">
+<!-- What do you want to make? -->
+<section class="bg-paper px-4 py-24 md:py-28" aria-labelledby="make-title">
 	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[44rem]">
-			<p class="lp-eyebrow flex items-center gap-2.5 text-terracotta-ink">
-				Mindsets
-				<span class="rounded-full bg-accent px-2 py-0.5 text-[11px] tracking-normal text-brand-deep"
-					>PRO</span
+		<p class="lp-eyebrow text-terracotta-ink">Design Studio</p>
+		<h2 id="make-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
+			<span><span>What do you</span></span>
+			<span><span>want to make?</span></span>
+		</h2>
+		<div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+			{#each makes as m (m.name)}
+				<a
+					href={m.href}
+					class="group flex flex-col overflow-hidden rounded-[22px] bg-white ring-1 ring-brand/10 transition-transform hover:-translate-y-1 motion-reduce:transition-none"
 				>
-			</p>
-			<h2 id="mindsets-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-				<span><span>Not a style.</span></span>
-				<span><span>An editor.</span></span>
-			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-				A mindset is a way of seeing a photo: what to look at first, where the light should go, what
-				to leave alone. Pick one, or build your own, and your AI plans the edit the way that kind of
-				photographer would.
-			</p>
+					<div class="relative aspect-[4/5] overflow-hidden bg-brand-deep">
+						{#if m.img}
+							<img
+								src={m.img}
+								width={m.size[0]}
+								height={m.size[1]}
+								alt={m.alt}
+								loading="lazy"
+								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+							/>
+						{:else}
+							<div class="flex h-full items-center gap-[3px] px-6" aria-hidden="true">
+								{#each peaks as p, i (i)}
+									<span class="flex-1 rounded-full bg-accent/80" style="height: {6 + p * 70}%"
+									></span>
+								{/each}
+							</div>
+						{/if}
+						{#if m.pro}
+							<span
+								class="absolute top-3 right-3 rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-brand-deep"
+								>PRO</span
+							>
+						{/if}
+					</div>
+					<div class="flex flex-1 flex-col p-5">
+						<p class="text-xl font-bold text-brand">{m.name}</p>
+						<p class="mt-1.5 text-[15px] leading-relaxed text-neutral-700">{m.line}</p>
+						<p class="mt-auto pt-4 text-[15px] font-semibold text-brand">
+							See how <span
+								aria-hidden="true"
+								class="inline-block transition-transform group-hover:translate-x-1">→</span
+							>
+						</p>
+					</div>
+				</a>
+			{/each}
 		</div>
-		<div class="mt-14">
-			<MindsetGallery ids={homeMindsetIds} />
-		</div>
-		<p class="mt-10 text-[15px] text-neutral-600">
-			Twelve built in, and you can build your own.
-			<a
-				href="/desktop#mindsets"
-				class="font-semibold text-brand underline underline-offset-2"
-				data-track="home-mindsets-see-all-clicked">See them all</a
-			>.
+		<p class="mt-6 text-[13px] text-neutral-500">
+			Photos: Jakub Tomasik and Angel Ceballos on Unsplash. The video frame is from an ad for a
+			made-up app.
 		</p>
 	</div>
 </section>
 
-<BatchWall />
+<!-- Why us -->
+<section class="bg-cream px-4 py-24 md:py-28" aria-labelledby="why-title">
+	<div class="mx-auto max-w-6xl">
+		<h2 id="why-title" class="lp-h2 lp-rise max-w-[16ch] text-brand" use:reveal>
+			<span><span>Real tools.</span></span>
+			<span><span>Real layers.</span></span>
+		</h2>
+		<div class="mt-12 grid gap-10 md:grid-cols-3">
+			{#each why as w (w.title)}
+				<div class="border-t-2 border-brand/15 pt-6">
+					<p class="text-xl font-bold text-brand">{w.title}</p>
+					<p class="mt-2 leading-relaxed text-neutral-700">{w.body}</p>
+					<a
+						href={w.href}
+						class="mt-3 inline-block font-semibold text-brand underline underline-offset-2"
+						>{w.link}</a
+					>
+				</div>
+			{/each}
+		</div>
+	</div>
+</section>
 
-<!-- Three ways in. `fork` and `install` stay as aliases so older links land here. -->
+<!-- Pick how you work. `fork` and `install` stay as aliases so older links land here. -->
 <section
 	id="ways"
-	class="relative isolate overflow-hidden bg-brand-deep px-4 pt-24 pb-28 text-paper md:pt-32 md:pb-36"
+	class="relative isolate overflow-hidden bg-brand-deep px-4 pt-24 pb-28 text-paper md:pt-28"
 	aria-labelledby="ways-title"
 >
-	<span id="fork" class="block"></span>
-	<span id="install" class="block"></span>
 	<div
 		class="pointer-events-none absolute inset-0 -z-10"
-		style="background: radial-gradient(50% 40% at 50% 0%, rgba(206,255,140,0.14), transparent 70%), radial-gradient(40% 50% at 15% 80%, rgba(255,128,64,0.08), transparent 70%);"
+		style="background: radial-gradient(50% 40% at 50% 0%, rgba(206,255,140,0.14), transparent 70%);"
 		aria-hidden="true"
 	></div>
+	<span id="fork" class="block"></span>
+	<span id="install" class="block"></span>
 	<div class="mx-auto max-w-6xl">
 		<div class="text-center">
-			<p class="lp-eyebrow text-accent">Three ways in</p>
-			<h2 id="ways-title" class="lp-h2 lp-rise mt-4" use:reveal>
-				<span><span>Start with the app.</span></span>
+			<h2 id="ways-title" class="lp-h2 lp-rise" use:reveal>
+				<span><span>Pick how you work.</span></span>
 			</h2>
-			<p class="mx-auto mt-5 max-w-[36em] text-lg text-[#c9d8d1] md:text-xl">
-				Most people want Desktop. No editor, or on your phone? Connect edits on our server. Happy
-				with the AI app you have? The Engine plugs straight into it.
-			</p>
 		</div>
-
-		<div class="mt-16 grid gap-6 lg:grid-cols-[1.15fr_1fr_1fr]">
+		<div class="mt-14 grid gap-6 lg:grid-cols-3">
 			{#each ways as w (w.id)}
 				{@const lead = w.id === 'desktop'}
-				<div
-					class="relative flex flex-col rounded-[22px] p-7 {lead
-						? 'bg-[#163d35] shadow-[0_30px_80px_-30px_rgba(206,255,140,0.35)] ring-2 ring-accent/70'
+				<a
+					href={w.href}
+					class="group relative flex flex-col rounded-[22px] p-7 transition-transform hover:-translate-y-1 motion-reduce:transition-none {lead
+						? 'bg-[#163d35] ring-2 ring-accent/70'
 						: 'bg-white/[0.04] ring-1 ring-white/12'}"
 				>
 					{#if lead}
@@ -260,88 +328,21 @@
 							<div class="text-[14px] text-[#9fb5ac]">{w.where}</div>
 						</div>
 					</div>
-					<dl class="mt-7 grid grid-cols-[76px_1fr] gap-x-4 gap-y-3 text-[15px] leading-snug">
-						{#each w.facts as [k, v] (k)}
-							<dt class="text-[#9fb5ac]">{k}</dt>
-							<dd>{v}</dd>
-						{/each}
-					</dl>
-					<div class="mt-auto pt-8">
-						<a
-							href={w.href}
-							data-tracked
-							onclick={fork(w.id, 'cards')}
-							class="flex min-h-12 items-center justify-center gap-2 rounded-2xl text-[16px] font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transition-none {lead
-								? 'bg-accent text-brand-deep'
-								: 'border-[1.5px] border-accent/40 bg-brand text-white hover:bg-brand-light'}"
-							>{w.cta} <span aria-hidden="true">→</span></a
-						>
-					</div>
-				</div>
+					<p class="mt-6 leading-relaxed text-[#c9d8d1]">{w.line}</p>
+					<p class="mt-auto pt-7 font-bold text-accent">
+						{w.cta} <span aria-hidden="true">→</span>
+					</p>
+				</a>
 			{/each}
 		</div>
-	</div>
-</section>
-
-<!-- First questions, then the way in once more. -->
-<section class="bg-paper px-4 pt-24 pb-28" aria-labelledby="faq-title">
-	<div class="mx-auto max-w-[860px]">
-		<h2 id="faq-title" class="lp-h2 text-brand">Questions people ask first.</h2>
-		<div class="mt-10 border-t border-[#ddd6c4]">
-			{#each faqs as f, i (f.q)}
-				<details class="group border-b border-[#ddd6c4] py-6" open={i === 0}>
-					<summary
-						class="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-brand md:text-2xl [&::-webkit-details-marker]:hidden"
-					>
-						{f.q}
-						<span
-							aria-hidden="true"
-							class="grid size-9 flex-none place-items-center rounded-full border border-brand/20 text-xl leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none"
-							>+</span
-						>
-					</summary>
-					<p class="mt-4 max-w-[44em] text-[17px] leading-relaxed text-neutral-700">{f.a}</p>
-				</details>
-			{/each}
-		</div>
-		<p class="mt-6 text-[15px] text-neutral-600">
-			More in the <a href="/faq" class="font-semibold text-brand underline underline-offset-2"
-				>FAQ</a
+		<p class="mt-10 text-center text-[15px] text-[#9fb5ac]">
+			Questions first? The <a
+				href="/faq"
+				class="font-semibold text-white underline underline-offset-2">FAQ</a
 			>
-			and on the
-			<a href="/pricing" class="font-semibold text-brand underline underline-offset-2"
-				>pricing page</a
-			>.
+			and
+			<a href="/pricing" class="font-semibold text-white underline underline-offset-2">pricing</a> have
+			the answers.
 		</p>
-	</div>
-
-	<div
-		class="lp-stage lp-grain mx-auto mt-24 max-w-6xl overflow-hidden rounded-[28px] px-6 py-16 text-center md:py-24"
-	>
-		<div
-			class="pointer-events-none absolute inset-0 -z-[1]"
-			style="background: radial-gradient(45% 70% at 50% 120%, rgba(206,255,140,0.22), transparent 70%);"
-			aria-hidden="true"
-		></div>
-		<h2 class="lp-h2 lp-rise text-[#f7f4ec]" use:reveal>
-			<span><span>Start with a photo.</span></span>
-			<span><span>Finish the campaign.</span></span>
-		</h2>
-		<div class="mt-10 flex flex-col-reverse justify-center gap-3 sm:flex-row">
-			<a
-				href={CONNECT_HREF}
-				data-tracked
-				onclick={fork('connect', 'footer')}
-				class="inline-flex min-h-13 items-center justify-center rounded-2xl border-[1.5px] border-accent/50 bg-brand px-7 text-[17px] font-bold text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
-				>Edit from any device →</a
-			>
-			<a
-				href={DOWNLOAD_HREF}
-				data-tracked
-				onclick={fork('desktop', 'footer')}
-				class="inline-flex min-h-13 items-center justify-center rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-				>Download Editmamei Desktop →</a
-			>
-		</div>
 	</div>
 </section>

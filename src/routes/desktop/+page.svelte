@@ -1,6 +1,8 @@
 <script lang="ts">
 	import '#lib/components/landing/landing.css';
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
+	import BatchWall from '#lib/components/landing/BatchWall.svelte';
+	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -146,8 +148,10 @@
 	</div>
 </section>
 
+<CompareLens />
+
 <!-- The parts of the app -->
-<section id="app" class="bg-paper px-4 py-24 md:py-28" aria-labelledby="parts-title">
+<section id="app" class="bg-cream px-4 py-24 md:py-28" aria-labelledby="parts-title">
 	<div class="mx-auto max-w-6xl">
 		<div class="max-w-[42rem]">
 			<p class="lp-eyebrow text-terracotta-ink">In the app</p>
@@ -265,6 +269,8 @@
 		</div>
 	</div>
 </section>
+
+<BatchWall />
 
 <!-- Privacy, in three lines -->
 <section class="bg-paper px-4 py-24 md:py-28" aria-labelledby="facts-title">

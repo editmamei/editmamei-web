@@ -36,7 +36,7 @@
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
 			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The home page shows the same street photo both ways.",
-			link: { href: '/#compare', label: 'See the comparison' }
+			link: { href: '/desktop#compare', label: 'See the comparison' }
 		},
 		{
 			q: 'Can I edit a photo in ChatGPT without it being redrawn?',
