@@ -9,6 +9,7 @@
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
+	import ReelShelf from '#lib/components/landing/ReelShelf.svelte';
 	import StudioRange from '#lib/components/landing/StudioRange.svelte';
 	import { connectApp, desktopApp, faqPage } from '#lib/seo/schema.ts';
 	import { homeMindsetIds } from '#lib/content/mindsets.ts';
@@ -126,6 +127,8 @@
 <StudioCampaign />
 
 <StudioRange />
+
+<ReelShelf />
 
 <!-- The app -->
 <section
