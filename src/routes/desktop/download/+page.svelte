@@ -16,15 +16,15 @@
 		RELEASES_URL
 	} from '#lib/links.ts';
 
-	// One tab per system. The page is prerendered with Windows open; in the
-	// browser it opens the visitor's own system. Every tab is in the page, so a
-	// visitor can pick another and search engines read them all.
-	type Os = 'windows' | 'mac' | 'linux' | 'nix';
+	// npm leads; the one-line installers follow, one tab per system. The page is
+	// prerendered with Windows open; in the browser it opens the visitor's own
+	// system. Every tab is in the page, so a visitor can pick another and search
+	// engines read them all.
+	type Os = 'windows' | 'mac' | 'linux';
 	const tabs: { id: Os; label: string }[] = [
 		{ id: 'windows', label: 'Windows' },
 		{ id: 'mac', label: 'Mac' },
-		{ id: 'linux', label: 'Linux' },
-		{ id: 'nix', label: 'NixOS' }
+		{ id: 'linux', label: 'Linux' }
 	];
 	let os = $state<Os>('windows');
 	let phone = $state(false);
@@ -45,7 +45,7 @@
 
 <Seo
 	title="Download Editmamei Desktop for Windows, Mac and Linux"
-	description="Install Editmamei Desktop with one line for Windows, Mac or Linux, or with npm. Free. It brings the Editmamei engine and sets up your AI apps."
+	description="Install Editmamei Desktop with npm, or with one line in PowerShell or Terminal, on Windows, Mac or Linux. Free, and it sets up your AI apps."
 	path="/desktop/download"
 />
 
@@ -53,7 +53,7 @@
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Download' }]}
 	eyebrow="Download"
 	title="Get Editmamei Desktop"
-	lede="Free for Windows, Mac and Linux. One line installs it: it downloads the app, checks its fingerprint and opens it, with no download warning to click through."
+	lede="Free for Windows, Mac and Linux. Install it with one npm command, or with one line in PowerShell or Terminal if you don't have Node.js. Both check the download before anything runs."
 />
 
 <section class="bg-paper px-4 py-14 md:py-20">
@@ -66,8 +66,29 @@
 			</p>
 		{/if}
 
+		<h2 id="npm" class="scroll-mt-20 text-2xl font-bold tracking-[-0.02em] text-brand">
+			Install with npm
+		</h2>
+		<p class="mt-3">
+			Works on Windows, Mac and Linux with Node.js 22 or later. Run it in a terminal and press Enter
+			at the question to install Editmamei Desktop. It checks the download against Editmamei's
+			signing key before anything runs.
+		</p>
+		<div class="mt-4">
+			<CommandLine command="npx -y editmamei install" trackAs="download-npm-copied" />
+		</div>
+		<p class="mt-3 text-[15px] text-neutral-600">
+			Already have the Editmamei engine on this computer? The question then keeps the engine unless
+			you pick Desktop, or run <code class={code}>npx -y editmamei install --desktop</code>.
+		</p>
+
+		<h2 id="one-line" class="mt-16 scroll-mt-20 text-2xl font-bold tracking-[-0.02em] text-brand">
+			Or install with one line
+		</h2>
+		<p class="mt-3">No Node.js? These need nothing else. Pick your computer:</p>
+
 		<div
-			class="flex flex-wrap gap-2 rounded-2xl bg-white p-1.5 ring-1 ring-brand/10"
+			class="mt-5 flex flex-wrap gap-2 rounded-2xl bg-white p-1.5 ring-1 ring-brand/10"
 			role="tablist"
 			aria-label="Your computer"
 		>
@@ -88,9 +109,9 @@
 		</div>
 
 		<div id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" hidden={os !== 'windows'}>
-			<h2 class="mt-10 text-2xl font-bold tracking-[-0.02em] text-brand">
+			<h3 class="mt-8 text-xl font-bold tracking-[-0.02em] text-brand">
 				Windows 10 or 11 (64-bit)
-			</h2>
+			</h3>
 			<ol class="mt-4 list-decimal space-y-2 pl-5">
 				<li>
 					Open PowerShell: click Start, type <strong class="text-brand">PowerShell</strong> and press
@@ -108,9 +129,9 @@
 		</div>
 
 		<div id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden={os !== 'mac'}>
-			<h2 class="mt-10 text-2xl font-bold tracking-[-0.02em] text-brand">
+			<h3 class="mt-8 text-xl font-bold tracking-[-0.02em] text-brand">
 				Mac, Apple Silicon or Intel
-			</h2>
+			</h3>
 			<ol class="mt-4 list-decimal space-y-2 pl-5">
 				<li>
 					Open Terminal: press Command-Space, type <strong class="text-brand">Terminal</strong> and press
@@ -128,9 +149,9 @@
 		</div>
 
 		<div id="panel-linux" role="tabpanel" aria-labelledby="tab-linux" hidden={os !== 'linux'}>
-			<h2 class="mt-10 text-2xl font-bold tracking-[-0.02em] text-brand">
+			<h3 class="mt-8 text-xl font-bold tracking-[-0.02em] text-brand">
 				Linux: Ubuntu 22.04+, Debian 12+ or recent Fedora
-			</h2>
+			</h3>
 			<ol class="mt-4 list-decimal space-y-2 pl-5">
 				<li>Open a terminal.</li>
 				<li>Paste this line and press Enter. It asks for your password to install the package.</li>
@@ -147,17 +168,12 @@
 				Linux, and most distributions still ship GIMP 2.10, which the app can't use. Install GIMP 3
 				from Flathub: <code class={code}>flatpak install flathub org.gimp.GIMP</code>.
 			</p>
-		</div>
-
-		<div id="panel-nix" role="tabpanel" aria-labelledby="tab-nix" hidden={os !== 'nix'}>
-			<h2 class="mt-10 text-2xl font-bold tracking-[-0.02em] text-brand">NixOS</h2>
-			<p class="mt-4">
-				NixOS gets the same app as a Nix package, on x86-64 and ARM64, with GIMP 3 from nixpkgs. The <a
-					href={GITHUB_DESKTOP_NIX_URL}
-					rel="noopener"
-					class={link}>Nix package notes</a
-				> cover installing it to your profile or as an overlay in your system configuration. Update it
-				through Nix rather than the app's own update check.
+			<p class="mt-4 text-[15px] text-neutral-600">
+				<strong class="text-brand">On NixOS?</strong> The same app comes as a Nix package, on x86-64
+				and ARM64, with GIMP 3 from nixpkgs. The
+				<a href={GITHUB_DESKTOP_NIX_URL} rel="noopener" class={link}>Nix package notes</a> cover installing
+				it to your profile or as an overlay in your system configuration. Update it through Nix rather
+				than the app's own update check.
 			</p>
 		</div>
 
@@ -166,40 +182,10 @@
 				>install.ps1</a
 			>
 			and <a href={DESKTOP_INSTALL_SH_URL} class={link}>install.sh</a>. Only paste commands you got
-			from this page.
+			from this page. Both read one option: set <code class={code}>EDITMAMEI_OFFLINE=1</code> before the
+			line to start the app with usage statistics, diagnostics and update checks off. You can change that
+			later in Settings → General.
 		</p>
-
-		<h2 id="npm" class="mt-16 scroll-mt-20 text-2xl font-bold tracking-[-0.02em] text-brand">
-			Or install with npm
-		</h2>
-		<p class="mt-3">
-			If you have Node.js 22 or later, this works on Windows, Mac and Linux. Run it in a terminal
-			and press Enter at the question to install Editmamei Desktop. It checks the download against
-			Editmamei's signing key before anything runs.
-		</p>
-		<div class="mt-4">
-			<CommandLine command="npx -y editmamei install" trackAs="download-npm-copied" />
-		</div>
-		<p class="mt-3 text-[15px] text-neutral-600">
-			Already have the Editmamei engine on this computer? The question then keeps the engine unless
-			you pick Desktop, or run <code class={code}>npx -y editmamei install --desktop</code>.
-		</p>
-
-		<h2 class="mt-16 text-2xl font-bold tracking-[-0.02em] text-brand">Offline mode</h2>
-		<p class="mt-3">
-			To install with usage statistics, diagnostics and update checks off from the very first start,
-			use one of these lines instead. You can change it later in Settings → General.
-		</p>
-		<div class="mt-4 grid gap-3">
-			<CommandLine
-				command={`$env:EDITMAMEI_OFFLINE=1; ${DESKTOP_INSTALL_WINDOWS}`}
-				trackAs="download-offline-windows-copied"
-			/>
-			<CommandLine
-				command={`curl -fsSL ${DESKTOP_INSTALL_SH_URL} | EDITMAMEI_OFFLINE=1 sh`}
-				trackAs="download-offline-unix-copied"
-			/>
-		</div>
 
 		<h2 class="mt-16 text-2xl font-bold tracking-[-0.02em] text-brand">Once it's open</h2>
 		<ul class="mt-4 space-y-3">
