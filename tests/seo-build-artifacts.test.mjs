@@ -100,14 +100,35 @@ test('all structured data parses, and each product stays on its own pages', { sk
 			return (json['@graph'] ?? [json]).map((n) => n['@type']);
 		});
 		if (path.startsWith('/connect')) {
-			assert.ok(!types.includes('SoftwareApplication'), `${path} carries the Desktop entity`);
+			assert.ok(
+				!types.includes('SoftwareApplication'),
+				`${path} carries a Desktop or Engine entity`
+			);
 		}
-		if (path.startsWith('/desktop')) {
+		if (path.startsWith('/desktop') || path.startsWith('/engine')) {
 			assert.ok(!types.includes('WebApplication'), `${path} carries the Connect entity`);
 		}
+		// Desktop (the app) and the Engine (the MCP server) are separate entities.
+		const apps = blocks
+			.map((b) => JSON.parse(b))
+			.flatMap((j) => j['@graph'] ?? [j])
+			.filter((n) => n['@type'] === 'SoftwareApplication')
+			.map((n) => n.name);
+		if (path === '/engine' || path.startsWith('/engine/') || path === '/photoshop-mcp-server') {
+			assert.deepEqual(apps, ['Editmamei Engine'], `${path} should carry only the Engine entity`);
+		}
+		if (path === '/desktop') {
+			assert.deepEqual(apps, ['Editmamei Desktop'], `${path} should carry only the Desktop entity`);
+		}
+		if (path === '/desktop/download') {
+			assert.ok(!apps.includes('Editmamei Engine'), `${path} carries the Engine entity`);
+		}
 		// Each product's own page and pricing page describe it.
-		if (path === '/desktop' || path === '/desktop/pricing') {
-			assert.ok(types.includes('SoftwareApplication'), `${path} lacks the Desktop entity`);
+		if (path === '/desktop/pricing' || path === '/pricing') {
+			assert.ok(
+				apps.includes('Editmamei Desktop') && apps.includes('Editmamei Engine'),
+				`${path} lacks a Desktop or Engine entity`
+			);
 		}
 		if (path === '/connect' || path === '/connect/pricing') {
 			assert.ok(types.includes('WebApplication'), `${path} lacks the Connect entity`);

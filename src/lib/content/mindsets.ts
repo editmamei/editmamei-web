@@ -1,0 +1,132 @@
+// The built-in mindsets and their example edits, as Editmamei Desktop shows them.
+//
+// Each pair is the same one the app bundles (desktop/src-tauri/resources/teasers):
+// the before is the original Unsplash photo, resized; the after is a real
+// Photoshop edit by that mindset from the mindset test rounds, approved by the
+// owner and never retouched by hand. Some mindsets crop (the Cinematographer to
+// a wide frame, the Feed Creator to a portrait), so before and after can differ
+// in shape: they are shown side by side, never stretched to match.
+//
+// One photo per mindset, always: a marketing surface never shows several
+// mindsets on the same photo. The `line` is the mindset's own "what it looks at
+// first", verbatim from the app. Images: static/landing/mindsets/<id>-{before,after}.webp.
+
+export interface MindsetExample {
+	id: string;
+	name: string;
+	/** What this mindset looks at first, verbatim from the app. */
+	line: string;
+	before: { w: number; h: number };
+	after: { w: number; h: number };
+	/** Unsplash credit for the original photo. */
+	credit: { by: string; url: string };
+}
+
+export const mindsetExamples: MindsetExample[] = [
+	{
+		id: 'family_photographer',
+		name: 'The Family Photographer',
+		line: 'The subject, whatever it is (the people, the view, the shop front, the dog), and whether it is bright and clear enough to show off.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 640 },
+		credit: { by: 'Francisco Rioseco', url: 'https://unsplash.com/photos/31HS1aQ1tMw' }
+	},
+	{
+		id: 'darkroom_printer',
+		name: 'The Darkroom Printer',
+		line: 'Where the light falls, and the darkest and brightest things that must hold detail.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 640 },
+		credit: { by: 'Adam Vradenburg', url: 'https://unsplash.com/photos/GA09PKfRIQY' }
+	},
+	{
+		id: 'cinematographer',
+		name: 'The Cinematographer',
+		line: 'Where the light comes from, and what the scene is waiting for.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 401 },
+		credit: { by: 'Tom W', url: 'https://unsplash.com/photos/zwdkxQZu0Ko' }
+	},
+	{
+		id: 'street_photographer',
+		name: 'The Street Photographer',
+		line: 'The shapes: lines, repetition, blocks of light and shadow; then the figure inside them.',
+		before: { w: 960, h: 666 },
+		after: { w: 960, h: 960 },
+		credit: { by: 'Tom Barrett', url: 'https://unsplash.com/photos/hvvRg72aXCw' }
+	},
+	{
+		id: 'explorer',
+		name: 'The Explorer',
+		line: 'What the conditions took: the red that water absorbs, the haze of altitude, the noise of the dark, the thin focus of a close-up.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 640 },
+		credit: { by: 'NEOM', url: 'https://unsplash.com/photos/4AADxUsnufQ' }
+	},
+	{
+		id: 'art_director',
+		name: 'The Art Director',
+		line: 'Where this runs and what it has to say.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 540 },
+		credit: { by: 'Kelly Sikkema', url: 'https://unsplash.com/photos/gZe02U8pcf8' }
+	},
+	{
+		id: 'action_photographer',
+		name: 'The Action Photographer',
+		line: 'The peak: where the action is and the instant it is at its height (the ball, the face, the jump, the note).',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 640 },
+		credit: { by: 'Quino Al', url: 'https://unsplash.com/photos/5L8b05djEfo' }
+	},
+	{
+		id: 'documentarian',
+		name: 'The Documentarian',
+		line: 'What happened here, and what in the frame proves it.',
+		before: { w: 733, h: 1100 },
+		after: { w: 733, h: 1100 },
+		credit: { by: 'qyy qyyy', url: 'https://unsplash.com/photos/oW4mPEcgdEc' }
+	},
+	{
+		id: 'feed_creator',
+		name: 'The Feed Creator',
+		line: 'The hook: the one thing that makes a thumb stop.',
+		before: { w: 960, h: 640 },
+		after: { w: 880, h: 1100 },
+		credit: { by: 'Marcus Bellamy', url: 'https://unsplash.com/photos/fh_6E2g5zTc' }
+	},
+	{
+		id: 'romantic',
+		name: 'The Romantic',
+		line: 'The connection: who looks at whom, the hands, the touch; then the light that wraps them.',
+		before: { w: 733, h: 1100 },
+		after: { w: 880, h: 1100 },
+		credit: { by: 'Jonathan Borba', url: 'https://unsplash.com/photos/-W1-1nSZJw8' }
+	},
+	{
+		id: 'hyperrealist',
+		name: 'The Hyperrealist',
+		line: 'Where the photo holds back: shadows with hidden detail, highlights with color left in them, textures waiting to come out, water or sky that could turn to glass.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 540 },
+		credit: { by: 'Luke Peterson', url: 'https://unsplash.com/photos/DjZ2M-FQYd4' }
+	},
+	{
+		id: 'retoucher',
+		name: 'The Retoucher',
+		line: 'The face: the eyes, then the skin, then the light on it, and what is temporary against what is them.',
+		before: { w: 960, h: 640 },
+		after: { w: 960, h: 640 },
+		credit: { by: 'Barbara Krysztofiak', url: 'https://unsplash.com/photos/SfkPaoE_i34' }
+	}
+];
+
+/** The six the home page shows; /desktop shows all of them. */
+export const homeMindsetIds = [
+	'family_photographer',
+	'darkroom_printer',
+	'cinematographer',
+	'street_photographer',
+	'explorer',
+	'art_director'
+];

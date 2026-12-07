@@ -10,7 +10,7 @@
 <Seo
 	path="/blog"
 	title="Editmamei blog: release notes and write-ups"
-	description="Release notes and write-ups from Editmamei: Desktop for Photoshop and GIMP, and Connect, the photo-editing connector for AI apps."
+	description="Release notes and write-ups from Editmamei: the Desktop app and Engine for Photoshop and GIMP, and Connect, the photo-editing connector for AI apps."
 />
 
 <PageHero

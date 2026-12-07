@@ -93,7 +93,8 @@
 				</div>
 			</dl>
 			<p class="mt-6 text-[13px] text-[#8fa59c]">
-				Desktop with Camera Raw. 47 of the 73 shown; photos with people are left out.
+				Made with the Editmamei Engine and Camera Raw. 47 of the 73 shown; photos with people are
+				left out.
 			</p>
 		</div>
 

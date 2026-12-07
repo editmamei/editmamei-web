@@ -7,7 +7,7 @@
 	import { PRO_FEATURES } from '#lib/content/pro-features.ts';
 	import { toolCounts } from '#lib/content/tools/index.ts';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
-	import { desktopApp, faqPage } from '#lib/seo/schema.ts';
+	import { desktopApp, engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 
 	// ──────────────────────────────────────────────────────────────────────
@@ -27,10 +27,10 @@
 			name: 'Community',
 			price: 'Free',
 			cadence: 'no time limit',
-			body: `More than ${photoshopFeatureFloor} Photoshop features, plus GIMP. A complete edit of any photo.`,
+			body: `More than ${photoshopFeatureFloor} Photoshop features, plus GIMP. A complete edit of any photo, in Desktop or the Engine.`,
 			cta: 'Install free',
 			fine: '',
-			href: '/desktop#install',
+			href: '/desktop/download',
 			dark: false
 		},
 		{
@@ -68,7 +68,43 @@
 		}
 	] as const;
 
+	// What each tier covers, for Desktop and the Engine alike.
+	const freeCovers = [
+		'Editing in Photoshop and GIMP',
+		'Camera Raw and raw files',
+		"The app's own chat, with the AI provider you choose",
+		'Setting up Claude Desktop, Claude Code and Cursor',
+		'Linking Editmamei Connect'
+	];
+
+	const proApp = [
+		{
+			title: 'Mindsets',
+			body: 'Twelve built in, and a builder for your own. Your AI plans each edit the way that kind of photographer would.'
+		},
+		{
+			title: 'Photo sets and whole-folder batches',
+			body: 'Edit one hero photo and the rest of the trip follows it, or run the same crop, resize and export across a folder.'
+		},
+		{
+			title: 'Layouts and graphics, in the app',
+			body: 'Posters, title cards, social posts and ads, built as named layers; in Photoshop, text comes in as live type wherever it can. Part of Editmamei Desktop.'
+		},
+		{
+			title: 'Video, in the app',
+			body: 'Any video you can describe, from an ad to a launch reel, rendered on your computer. Part of Editmamei Desktop.'
+		},
+		{
+			title: 'Music and sound, in the app',
+			body: 'Music beds, jingles and sound effects, synthesized from code and mixed under your video. Part of Editmamei Desktop.'
+		}
+	];
+
 	const billingFaqs = [
+		{
+			q: 'Does one subscription cover Desktop and the Engine?',
+			a: 'Yes. One Pro subscription unlocks Pro in both Editmamei Desktop and Editmamei Engine. It is one license, and it works on up to two of your computers.'
+		},
 		{
 			q: 'Does the free trial need a card?',
 			a: 'Yes. The 7-day free trial is on the monthly plan, and checkout asks for a card to start it. Unless you cancel during the trial, it turns into the monthly plan automatically.'
@@ -85,22 +121,22 @@
 </script>
 
 <Seo
-	title="Editmamei Desktop pricing: free, or Pro from $9 a month"
-	description="Free in Photoshop and GIMP, Camera Raw included. Pro adds mindsets, photo sets and whole-folder batches: $9 a month (7-day trial), $79 a year or $199 once."
+	title="Editmamei Pro pricing: free, or Pro from $9 a month"
+	description="Free in Photoshop and GIMP, Camera Raw included. One Pro subscription unlocks Desktop and Engine: $9 a month (7-day trial), $79 a year or $199 once."
 	path="/desktop/pricing"
 	image="/og/desktop-pricing.jpg"
-	imageAlt="Editmamei Desktop pricing: free, with Pro from $9 a month"
-	schema={[desktopApp, faqPage(billingFaqs)]}
+	imageAlt="Editmamei Pro pricing: free, with Pro from $9 a month"
+	schema={[desktopApp, engineApp, faqPage(billingFaqs)]}
 />
 
 <PageHero
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
-	eyebrow="Desktop pricing"
+	eyebrow="Pro pricing"
 	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Community is free, with no time limit, and develops raw files with Camera Raw. Pro adds mindsets, photo sets edited as one and whole-folder batches. One license covers two of your computers, works offline between checks, and if a subscription lapses you're back on Community, never locked out of your work."
+	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets and photo sets in Editmamei Desktop and the Engine, plus layouts, video and music in the app. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
 >
 	<a
-		href="/desktop#install"
+		href="/desktop/download"
 		data-tracked
 		onclick={() => track('desktop-install-pricing-hero')}
 		class="inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
@@ -164,6 +200,38 @@
 	</div>
 </section>
 
+<section class="bg-white px-4 py-16 md:py-20" aria-labelledby="covers-title">
+	<div class="mx-auto max-w-6xl">
+		<div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
+				<p class="lp-eyebrow text-terracotta-ink">Free</p>
+				<h2 id="covers-title" class="mt-3 text-2xl font-bold text-brand">What Free covers</h2>
+				<ul class="mt-5 grid gap-2.5 text-[16px] leading-relaxed text-neutral-800">
+					{#each freeCovers as item (item)}
+						<li class="flex gap-3">
+							<span aria-hidden="true" class="mt-2.5 size-1.5 flex-none rounded-full bg-brand"
+							></span>
+							<span>{item}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+			<div class="rounded-[22px] bg-brand p-7 text-white">
+				<p class="lp-eyebrow text-accent">Pro</p>
+				<h2 class="mt-3 text-2xl font-bold">What Pro adds</h2>
+				<ul class="mt-5 grid gap-5 sm:grid-cols-2">
+					{#each proApp as p (p.title)}
+						<li>
+							<p class="font-bold text-accent">{p.title}</p>
+							<p class="mt-1 text-[14.5px] leading-relaxed text-white/80">{p.body}</p>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
 <EditionsTable />
 
 <section class="bg-paper px-4 py-20 md:py-24" aria-labelledby="when-title">
@@ -176,8 +244,8 @@
 				layers, masks, selections including Select Subject and Select Sky, sky replacement,
 				content-aware retouching, filters, text and shapes, with previews and histograms to check
 				the result. Pro earns its place when you want the AI to edit the way a photographer would,
-				or one look across a whole shoot. Mindsets work in GIMP too; everything else Pro adds is for
-				Photoshop.
+				or one look across a whole shoot. Mindsets work in GIMP too, and so do the app's layouts,
+				video and sound; everything else Pro adds is for Photoshop.
 			</p>
 		</div>
 		<ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -190,7 +258,7 @@
 		</ul>
 		<p class="mt-8 text-[15px]">
 			<a
-				href="/desktop/tools?edition=pro"
+				href="/engine/tools?edition=pro"
 				class="font-semibold text-brand underline underline-offset-2"
 				>See all {toolCounts.pro} Pro tools <span aria-hidden="true">→</span></a
 			>
@@ -262,11 +330,11 @@
 		></div>
 		<h2 class="lp-h2 text-[#f7f4ec]">Not sure yet? Start free.</h2>
 		<p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#c3d2cb]">
-			Install it for Claude Desktop in one click, or with npm for other AI apps. Add Pro whenever
-			you're ready, with nothing to reinstall.
+			Download Editmamei Desktop, or add the Engine to your AI app with npm. Add Pro whenever you're
+			ready, with nothing to reinstall.
 		</p>
 		<a
-			href="/desktop#install"
+			href="/desktop/download"
 			data-tracked
 			onclick={() => track('desktop-install-pricing-footer')}
 			class="mt-8 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"

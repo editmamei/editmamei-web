@@ -27,15 +27,17 @@ const ORIGIN = 'https://editmamei.com';
 // crawlers the field is unreliable, which also devalues the accurate
 // per-post dates below. /blog has no fixed date of its own: its lastmod is
 // derived in GET from the newest post, since the index changes exactly
-// when the post list does. /desktop/tools uses the TOOLS_SNAPSHOT sentinel:
+// when the post list does. /engine/tools uses the TOOLS_SNAPSHOT sentinel:
 // its lastmod is the date of the generated tool snapshot it renders.
 const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefreq: string }> = [
-	{ path: '/', lastmod: '2026-12-01', priority: '1.0', changefreq: 'weekly' },
-	{ path: '/desktop', lastmod: '2026-12-01', priority: '0.9', changefreq: 'monthly' },
-	{ path: '/desktop/tools', lastmod: 'TOOLS_SNAPSHOT', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/', lastmod: '2026-12-06', priority: '1.0', changefreq: 'weekly' },
+	{ path: '/desktop', lastmod: '2026-12-06', priority: '0.9', changefreq: 'monthly' },
+	{ path: '/desktop/download', lastmod: '2026-12-06', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/desktop/pricing', lastmod: '2026-12-01', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/desktop/activate', lastmod: '2026-12-01', priority: '0.5', changefreq: 'monthly' },
-	{ path: '/desktop/docs', lastmod: '2026-11-18', priority: '0.5', changefreq: 'monthly' },
+	{ path: '/engine', lastmod: '2026-12-06', priority: '0.8', changefreq: 'monthly' },
+	{ path: '/engine/tools', lastmod: 'TOOLS_SNAPSHOT', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/engine/docs', lastmod: '2026-11-18', priority: '0.5', changefreq: 'monthly' },
 	{ path: '/photoshop-mcp-server', lastmod: '2026-12-01', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/connect', lastmod: '2026-11-26', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/connect/pricing', lastmod: '2026-10-23', priority: '0.8', changefreq: 'monthly' },

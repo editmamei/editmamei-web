@@ -1,6 +1,7 @@
-// Structured data (schema.org JSON-LD) for the two products. Organization and
+// Structured data (schema.org JSON-LD) for the three products. Organization and
 // WebSite ship on every page from app.html; each product's entity ships only
-// on its own pages, so /connect never describes Desktop and the reverse. The
+// on its own pages, so /connect never describes Desktop or the Engine and the
+// reverse. The
 // @ids let any page point at an entity without repeating it.
 
 import { snapshot } from '#lib/content/tools/index.ts';
@@ -10,6 +11,7 @@ import { CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 export const ORIGIN = 'https://editmamei.com';
 export const ORG_ID = `${ORIGIN}/#org`;
 export const DESKTOP_ID = `${ORIGIN}/desktop#app`;
+export const ENGINE_ID = `${ORIGIN}/engine#app`;
 export const CONNECT_ID = `${ORIGIN}/connect#app`;
 
 type Json = Record<string, unknown>;
@@ -38,8 +40,26 @@ export const desktopApp: Json = {
 	name: 'Editmamei Desktop',
 	alternateName: 'Editmamei',
 	description:
-		'An MCP server that lets AI apps such as Claude Desktop, Claude Code and Cursor edit photos in Adobe Photoshop or GIMP on your computer, in layers and masks you can keep editing.',
+		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop or GIMP on your computer, in layers and masks you can keep editing. It also sets up Claude Desktop, Claude Code and Cursor.',
 	url: `${ORIGIN}/desktop`,
+	image: `${ORIGIN}/icons/icon-512.png`,
+	applicationCategory: 'DesignApplication',
+	operatingSystem: 'Windows, macOS, Linux',
+	softwareRequirements: 'Adobe Photoshop 2026 or later, or GIMP 3.2',
+	isAccessibleForFree: true,
+	downloadUrl: `${ORIGIN}/desktop/download`,
+	publisher: { '@id': ORG_ID },
+	offers: [offer('Free', 0, '/desktop/pricing')]
+};
+
+export const engineApp: Json = {
+	'@type': 'SoftwareApplication',
+	'@id': ENGINE_ID,
+	name: 'Editmamei Engine',
+	alternateName: 'Editmamei',
+	description:
+		'An MCP server that lets AI apps such as Claude Desktop, Claude Code and Cursor edit photos in Adobe Photoshop or GIMP on your computer, in layers and masks you can keep editing.',
+	url: `${ORIGIN}/engine`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',
 	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP)',
@@ -82,14 +102,14 @@ export const connectApp: Json = {
 
 export const desktopHeroVideo: Json = {
 	'@type': 'VideoObject',
-	name: 'Editmamei Desktop: an AI app replaces a sky in Photoshop',
+	name: 'Editmamei Engine: an AI app replaces a sky in Photoshop',
 	description:
 		'A real session in Claude Desktop and Photoshop, sped up: the AI app replaces the sky over a waterfall, about 8 minutes of work.',
 	thumbnailUrl: `${ORIGIN}/desktop/hero-poster.webp`,
 	contentUrl: mediaUrl('desktop/desktop-hero-1280.mp4'),
 	uploadDate: '2026-10-22',
 	duration: 'PT12S',
-	about: { '@id': DESKTOP_ID }
+	about: { '@id': ENGINE_ID }
 };
 
 export const connectFilmVideo: Json = {

@@ -225,6 +225,7 @@ const PAGE_FILES = {
 	'/pricing': 'src/routes/pricing/+page.svelte',
 	'/desktop': 'src/routes/desktop/+page.svelte',
 	'/desktop/pricing': 'src/routes/desktop/pricing/+page.svelte',
+	'/engine': 'src/routes/engine/+page.svelte',
 	'/connect': 'src/routes/connect/+page.svelte',
 	'/connect/pricing': 'src/routes/connect/pricing/+page.svelte'
 };

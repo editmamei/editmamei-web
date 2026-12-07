@@ -30,9 +30,9 @@
 			<div class="py-7">
 				<dt class="text-xl font-bold text-brand">Support</dt>
 				<dd class="mt-2 text-neutral-700">
-					For installation help, bug reports and general questions about Editmamei Desktop, open a
-					public issue on GitHub first, since the answer will help others too. For anything private,
-					email
+					For installation help, bug reports and general questions about Editmamei Desktop and
+					Editmamei Engine, open a public issue on GitHub first, since the answer will help others
+					too. For anything private, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>.
 				</dd>
 				<dd class="mt-4">
@@ -89,7 +89,7 @@
 					The
 					<a href={GITHUB_README_URL} class={link}>README on GitHub</a>
 					covers installation, configuration and every tool, and the
-					<a href="/desktop/docs" class={link}>docs page</a> links each guide. Common questions are
+					<a href="/engine/docs" class={link}>docs page</a> links each guide. Common questions are
 					answered in the <a href="/faq" class={link}>FAQ</a>.
 				</dd>
 			</div>

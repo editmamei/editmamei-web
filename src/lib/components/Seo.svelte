@@ -43,7 +43,7 @@
 	const ownImage = $derived(image.startsWith('https://'));
 	const imageUrl = $derived(ownImage ? image : `${ORIGIN}${image}`);
 	const DEFAULT_ALT =
-		'Editmamei: give your AI a real photo editor. A dark sunset photo beside the edited version, made from one request, in 8 layers that all stay editable.';
+		'Editmamei Design Studio: a studio assistant for the tools you already use. A sunset photo edited in 8 layers, a poster layout, a billboard ad, a frame from a video and a music waveform.';
 	const alt = $derived(ownImage || image !== '/og-card.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
 	const ld = $derived(schema?.length ? ldScript(...schema) : '');
 </script>

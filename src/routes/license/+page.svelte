@@ -226,7 +226,7 @@ support@editmamei.com`;
 <PageHero
 	eyebrow="License"
 	title="Two licenses, in plain words."
-	lede="Two licenses cover Editmamei Desktop. Community's source is public and source-available; Pro is a separate, paid add-on with its own commercial terms."
+	lede="Two licenses cover Editmamei Desktop and Editmamei Engine. Community's source is public and source-available; Pro is a separate, paid add-on with its own commercial terms."
 >
 	<p class="max-w-[40em] text-[15px] leading-relaxed text-[#a9bcb4]">
 		Editmamei Connect is a hosted service, not software you install, and runs under its own

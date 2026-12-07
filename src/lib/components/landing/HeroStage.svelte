@@ -2,8 +2,24 @@
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
+	import ProductIcon from '#lib/components/ProductIcon.svelte';
 
-	let { desktopHref, connectHref }: { desktopHref: string; connectHref: string } = $props();
+	// headline, lede and the eyebrow's section links can be swapped, so the
+	// draft short home can try other wording on the same stage.
+	let {
+		desktopHref,
+		connectHref,
+		headline = 'A studio assistant for the tools you already use',
+		lede = 'Say what you want, and your AI does it in Photoshop or GIMP, layer by layer. Then it lays out the ads, makes the video and writes the music. You stay the editor.',
+		sections = { layouts: '#studio', video: '#studio', sound: '#studio-range' }
+	}: {
+		desktopHref: string;
+		connectHref: string;
+		/** Without the closing period; the stage adds it in the accent color. */
+		headline?: string;
+		lede?: string;
+		sections?: { layouts: string; video: string; sound: string };
+	} = $props();
 
 	// A real session: desktop Photoshop through Editmamei. Each frame is
 	// the photo as of that layer; the names and settings are the session's own.
@@ -36,6 +52,7 @@
 	let t = $state(DONE + 0.4);
 	let reduced = $state(false);
 	let visible = $state(true);
+	let stopped = $state(false);
 	let tiltX = $state(0);
 	let tiltY = $state(0);
 	let narrow = $state(false);
@@ -75,7 +92,7 @@
 		const tick = (now: number) => {
 			const dt = Math.min(0.1, (now - last) / 1000);
 			last = now;
-			if (visible) t = (t + dt) % LOOP;
+			if (visible && !stopped) t = (t + dt) % LOOP;
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -113,15 +130,25 @@
 	>
 		<!-- Copy (second on phones, so the live photo leads) -->
 		<div class="order-2 lg:order-1">
+			<p
+				class="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-semibold tracking-[0.14em] text-[#a9bcb4] uppercase"
+			>
+				<span class="text-accent">Photos</span><span aria-hidden="true">·</span>
+				<a href={sections.layouts} class="hover:text-accent">Layouts</a><span aria-hidden="true"
+					>·</span
+				>
+				<a href={sections.video} class="hover:text-accent">Video</a><span aria-hidden="true">·</span
+				>
+				<a href={sections.sound} class="hover:text-accent">Sound</a>
+			</p>
 			<h1
 				id="hero-title"
 				class="text-[clamp(2.7rem,5.4vw,4.6rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
 			>
-				Give your AI a real photo editor<span class="text-accent">.</span>
+				{headline}<span class="text-accent">.</span>
 			</h1>
 			<p class="mt-5 max-w-[30em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl">
-				Ask a typical AI app to edit your photo and it redraws it. With Editmamei, your AI edits the
-				real one, using professional editing tools.
+				{lede}
 			</p>
 
 			<div class="mt-8 flex max-w-[30rem] flex-col-reverse gap-3 md:mt-10 lg:flex-col">
@@ -131,21 +158,10 @@
 					onclick={() => track('fork-desktop-hero')}
 					class="group flex flex-1 items-center gap-3.5 rounded-2xl bg-accent px-5 py-4 text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
 				>
-					<svg
-						aria-hidden="true"
-						class="size-8 flex-none"
-						viewBox="0 0 32 32"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linejoin="round"
-						><rect x="6" y="7" width="20" height="13" rx="2" /><path
-							d="M3 24h26l-2 2.5H5L3 24z"
-						/></svg
-					>
+					<ProductIcon id="desktop" class="size-8 flex-none" />
 					<span class="flex flex-col">
-						<span class="text-lg leading-tight font-bold">Edit on your computer</span>
-						<span class="text-sm opacity-75">In Photoshop or GIMP. Free.</span>
+						<span class="text-lg leading-tight font-bold">Download Editmamei Desktop</span>
+						<span class="text-sm opacity-75">Free. Windows, Mac and Linux.</span>
 					</span>
 					<span
 						aria-hidden="true"
@@ -159,16 +175,7 @@
 					onclick={() => track('fork-connect-hero')}
 					class="group flex flex-1 items-center gap-3.5 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-5 py-4 text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
 				>
-					<svg
-						aria-hidden="true"
-						class="size-8 flex-none"
-						viewBox="0 0 32 32"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linejoin="round"
-						><rect x="10" y="3.5" width="12" height="25" rx="3" /><path d="M14 24.5h4" /></svg
-					>
+					<ProductIcon id="connect" class="size-8 flex-none" />
 					<span class="flex flex-col">
 						<span class="text-lg leading-tight font-bold">Edit from any device</span>
 						<span class="text-sm text-white/80">Nothing to install. Free to start.</span>
@@ -180,8 +187,15 @@
 					>
 				</a>
 			</div>
-			<p class="mt-5 text-[15px] text-[#a9bcb4]">
-				Works with Claude, ChatGPT, Cursor and other AI apps.
+			<p class="mt-5 max-w-[30rem] text-[15px] leading-relaxed text-[#a9bcb4]">
+				Chat in the app with the AI model you choose, or use Claude, ChatGPT, Cursor and other AI
+				apps. Only want the MCP server?
+				<a
+					href="/engine"
+					data-track="hero-engine-clicked"
+					class="font-semibold text-[#dfe8e3] underline underline-offset-2 hover:text-accent"
+					>Editmamei Engine</a
+				>.
 			</p>
 		</div>
 
@@ -313,14 +327,24 @@
 					</div>
 				</div>
 			</div>
-			<p class="mt-3 px-4 text-[12px] text-[#8fa59c] sm:px-0">
-				A real session in Photoshop, with Camera Raw. Photo: Signature Edits.
+			<p class="mt-3 flex items-center gap-3 px-4 text-[12px] text-[#8fa59c] sm:px-0">
+				<span>A real session in Photoshop, with Camera Raw. Photo: Signature Edits.</span>
+				{#if !reduced}
+					<button
+						type="button"
+						onclick={() => (stopped = !stopped)}
+						class="ml-auto inline-flex min-h-6 flex-none items-center gap-1 rounded-full px-2 text-[#b9c9c2] hover:bg-white/10 hover:text-white"
+						>{stopped ? 'Play' : 'Pause'}<span class="sr-only"> the edit animation</span></button
+					>
+				{/if}
 			</p>
 		</div>
 	</div>
 
 	<p class="mx-auto max-w-6xl px-4 pb-8 text-[12.5px] leading-normal text-[#8fa59c]">
-		Editmamei is an MCP server for Adobe Photoshop and GIMP, and a hosted MCP connector, so AI apps
-		can edit photos with professional tools.
+		Editmamei Design Studio connects AI to the editors you already have. Editmamei Desktop is an app
+		for Windows, Mac and Linux that drives Adobe Photoshop and GIMP through Editmamei Engine, an MCP
+		server, and with Pro also makes layouts, video and music; Editmamei Connect is a hosted MCP
+		connector.
 	</p>
 </section>

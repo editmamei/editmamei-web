@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { desktopApp, faqPage } from '#lib/seo/schema.ts';
+	import { engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import {
 		photoshopFeatureFloor,
@@ -22,7 +22,7 @@
 
 	const CLIENTS_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/clients.md`;
 
-	const INSTALL_CMD = 'npx -y editmamei install';
+	const INSTALL_CMD = 'npx -y editmamei install --engine-only';
 	const JSON_CONFIG = `{
   "mcpServers": {
     "editmamei": { "command": "npx", "args": ["-y", "editmamei"] }
@@ -89,7 +89,7 @@ tool_timeout_sec = 600`;
 		},
 		{
 			q: 'Does it work with ChatGPT?',
-			a: 'Yes, in the ChatGPT desktop app, in Work mode. Run npx -y editmamei install, then quit and reopen the app. ChatGPT in a browser cannot start a server on your computer; for that, use Editmamei Connect, the hosted version.'
+			a: 'Yes, in the ChatGPT desktop app, in Work mode. Run npx -y editmamei install --engine-only, then quit and reopen the app. ChatGPT in a browser cannot start a server on your computer; for that, use Editmamei Connect, the hosted version.'
 		},
 		{
 			q: 'Which versions of Photoshop does it support?',
@@ -115,8 +115,8 @@ tool_timeout_sec = 600`;
 	description="A free Photoshop MCP server. Your AI app edits in Photoshop on your computer, in adjustment layers and masks you can keep editing. Install with one command."
 	path="/photoshop-mcp-server"
 	image="/og/desktop.jpg"
-	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
-	schema={[desktopApp, faqPage(faqs)]}
+	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use"
+	schema={[engineApp, faqPage(faqs)]}
 />
 
 {#snippet code(id: string, text: string, label: string)}
@@ -137,7 +137,7 @@ tool_timeout_sec = 600`;
 {/snippet}
 
 <PageHero
-	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Photoshop MCP server' }]}
+	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Photoshop MCP server' }]}
 	eyebrow="Photoshop MCP server"
 	title="The Photoshop MCP server for your AI app"
 	lede="Editmamei connects Claude, ChatGPT, Cursor and other AI apps to Adobe Photoshop on your computer. Ask for an edit in the chat, and it happens in Photoshop with Photoshop's own tools, as layers and masks you can keep editing. Free to use."
@@ -175,11 +175,11 @@ tool_timeout_sec = 600`;
 			</p>
 			<p>
 				<a
-					href="/desktop"
+					href="/engine"
 					data-tracked
 					onclick={() => track('psmcp-desktop-link')}
 					class="font-semibold text-brand underline underline-offset-2"
-					>See real requests and results on the Editmamei Desktop page <span aria-hidden="true"
+					>See real requests and results on the Editmamei Engine page <span aria-hidden="true"
 						>→</span
 					></a
 				>
@@ -334,7 +334,7 @@ tool_timeout_sec = 600`;
 			>
 			·
 			<a
-				href="/desktop/tools"
+				href="/engine/tools"
 				data-tracked
 				onclick={() => track('psmcp-tools-link')}
 				class="font-semibold text-brand underline underline-offset-2"
@@ -375,14 +375,14 @@ tool_timeout_sec = 600`;
 		</dl>
 		<p class="mt-8 text-[15px] text-neutral-700">
 			More in the <a
-				href="/faq#desktop"
+				href="/faq#engine"
 				class="font-semibold text-brand underline underline-offset-2">FAQ</a
 			>.
 		</p>
 
 		<div class="mt-12 grid gap-4 sm:grid-cols-2">
 			<a
-				href="/desktop#gimp"
+				href="/engine#gimp"
 				data-tracked
 				onclick={() => track('psmcp-xlink-gimp')}
 				class="group rounded-[22px] bg-paper p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-md"

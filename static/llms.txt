@@ -1,27 +1,39 @@
 # Editmamei
 
-> Editmamei lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes two ways: Editmamei Desktop, an MCP server that lets AI apps such as Claude Desktop, Claude Code and Cursor edit photos in Adobe Photoshop or GIMP on your computer; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server.
+> Editmamei lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes three ways: Editmamei Desktop, an app for Windows, Mac and Linux with its own chat that edits in Adobe Photoshop or GIMP on your computer; Editmamei Engine, the same editing as an MCP server for AI apps such as Claude Desktop, Claude Code and Cursor; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server. The brand name is Editmamei Design Studio: beyond photo editing, Editmamei Desktop with Pro also lays out posters, social posts and ads as real layers, makes video, and writes music and sound effects.
 
-Ask a typical AI app to edit a photo and it generates a new picture from yours, so faces, lettering and fine detail can change. With Editmamei, the AI app plans the edit and real editing tools carry it out on the original photo, so what you didn't ask to change stays as it was.
+Ask a typical AI app to edit a photo and it generates a new picture from yours, so faces, lettering and fine detail can change. With Editmamei, the AI plans the edit and real editing tools carry it out on the original photo, so what you didn't ask to change stays as it was.
 
 ## Editmamei Desktop
 
-An MCP (Model Context Protocol) server that runs on your computer, next to the photo editor it drives.
+An app for Windows, Mac and Linux that runs on your computer, next to the photo editor it drives. It bundles the Editmamei Engine.
+
+- Has its own chat. You pick the AI: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or a model on your own computer with Ollama.
+- Edits in Adobe Photoshop 2026 or later or GIMP 3.2, as layers, masks and adjustment layers you can keep editing by hand.
+- Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app. Removing the app gives them back the setup they had.
+- Needs macOS 13.5 or later on a Mac. On Linux it needs GIMP 3 (from Flathub, for example).
+- Install with one line in a terminal: on Windows `irm https://downloads.editmamei.com/desktop/install.ps1 | iex` in PowerShell; on Mac and Linux `curl -fsSL https://downloads.editmamei.com/desktop/install.sh | sh`. Or run `npx -y editmamei install`.
+- Free, with Pro for mindsets, photo sets and whole-folder batches, and design tools in the app: layouts and graphics built as real Photoshop or GIMP layers, video (reels up to 45 seconds, wide up to 90), and music and sound effects synthesized from code (no samples, no AI-generated audio).
+- Your photos stay on your computer. With a cloud AI provider, your messages and small previews go to that provider (to Editmamei only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report); with Ollama the chat stays on your computer.
+
+## Editmamei Engine
+
+An MCP (Model Context Protocol) server that runs on your computer, next to the photo editor it drives. It is on npm as `editmamei`.
 
 - Edits in Adobe Photoshop 2026 or later (earlier versions back to Photoshop 2020 may also work) or GIMP 3.2, as layers, masks and adjustment layers you can keep editing by hand. Your AI app sees small previews so it can check its work.
 - Runs on Windows 10/11 and macOS 13+, and on Linux with GIMP.
 - Works with AI apps that run MCP servers on your computer: Claude Desktop (one-click extension), Claude Code, Cursor and other MCP apps. It can't run inside a web-only chat app.
 - Install for Claude Desktop: download https://github.com/editmamei/editmamei/releases/latest/download/editmamei.mcpb and install it under Settings → Desktop app → Manage (next to Extensions) → Advanced settings → Install Extension….
-- Install for Claude Code, Cursor and others (needs Node.js 22+): `npm install -g editmamei`, then `editmamei install`, which registers it with Claude Desktop, Claude Code and Cursor. Other apps use the install guide's configuration, which runs `npx -y editmamei`.
+- Install for Claude Code, Cursor and others (needs Node.js 22+): `npm install -g editmamei`, then `editmamei install --engine-only`, which registers it with Claude Desktop, Claude Code and Cursor. Other apps use the install guide's configuration, which runs `npx -y editmamei`.
 - 112 tools: 83 for Photoshop (62 in the free Community edition, 21 more in Pro) and 29 for GIMP (all free).
 - Your photos stay on your computer and are never sent to Editmamei. It sends content-free usage data you can switch off, checks npm for updates, and with Pro checks its license and asks for Pro module updates. None of these carry images, documents or file paths.
 - Not a Photoshop plugin and not made by Adobe: a separate local program that sends Photoshop its instructions. It needs your own Photoshop license for Photoshop editing; GIMP is free.
 - Not for Lightroom or Photoshop Elements.
 
-Editions and prices:
+Editions and prices (one Pro license covers Desktop and the Engine):
 
 - Community: free, source-available under the Functional Source License (FSL-1.1-MIT). Source: https://github.com/editmamei/editmamei
-- Pro: $9 a month (7-day free trial), $79 a year, or $199 once with every future update. One license covers two computers. Pro adds mindsets (the AI edits the way a kind of photographer would, with twelve built in and your own), photo sets that carry one look across a shoot, whole-folder batches, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Camera Raw as a re-editable filter and raw files developed before they open are free. Mindsets work in GIMP too; everything else Pro adds is for Photoshop.
+- Pro: $9 a month (7-day free trial), $79 a year, or $199 once with every future update. One license covers two computers. Pro adds mindsets (the AI edits the way a kind of photographer would, with twelve built in and your own), photo sets that carry one look across a shoot, whole-folder batches, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Camera Raw as a re-editable filter and raw files developed before they open are free. Mindsets work in GIMP too, and in Desktop so do layouts, video and sound; everything else Pro adds is for Photoshop.
 
 ## Editmamei Connect
 
@@ -37,20 +49,22 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 
 ## Links
 
-- [Home](https://editmamei.com): both products, with a side-by-side comparison against a typical AI app's redraw
-- [Editmamei Desktop](https://editmamei.com/desktop): how it works, real sessions, the GIMP section, and install steps
-- [Desktop tools](https://editmamei.com/desktop/tools): every Photoshop and GIMP tool, with what it does and its edition
-- [Desktop pricing](https://editmamei.com/desktop/pricing): Community and Pro
-- [Desktop docs](https://editmamei.com/desktop/docs): the install, getting started, FAQ, troubleshooting and GIMP guides
+- [Home](https://editmamei.com): the products, with a side-by-side comparison against a typical AI app's redraw
+- [Editmamei Desktop](https://editmamei.com/desktop): the app, what it does and what it needs
+- [Download Desktop](https://editmamei.com/desktop/download): the one-line installers, and how to remove it
+- [Pro pricing](https://editmamei.com/desktop/pricing): Community and Pro, for Desktop and the Engine
 - [Activate Pro](https://editmamei.com/desktop/activate)
+- [Editmamei Engine](https://editmamei.com/engine): the MCP server on its own: how it works, real sessions, the GIMP section, and install steps
+- [Engine tools](https://editmamei.com/engine/tools): every Photoshop and GIMP tool, with what it does and its edition
+- [Engine docs](https://editmamei.com/engine/docs): the install, getting started, FAQ, troubleshooting and GIMP guides
 - [Editmamei Connect](https://editmamei.com/connect): how it works, real sessions, and setup
 - [Connect pricing](https://editmamei.com/connect/pricing): free credits, packs and monthly plans
-- [Pricing](https://editmamei.com/pricing): both products side by side
+- [Pricing](https://editmamei.com/pricing): Desktop and Engine beside Connect
 - [Gallery](https://editmamei.com/gallery): real edits, each with its before and after and every step it took
 - [FAQ](https://editmamei.com/faq)
 - [Blog](https://editmamei.com/blog): release notes and write-ups
-- [Privacy (Desktop and this site)](https://editmamei.com/privacy)
+- [Privacy (Desktop, Engine and this site)](https://editmamei.com/privacy)
 - [License](https://editmamei.com/license)
 - [Contact](https://editmamei.com/contact)
 - [npm package](https://www.npmjs.com/package/editmamei)
-- [Full Desktop documentation as one text file](https://editmamei.com/llms-full.txt)
+- [Full Engine documentation as one text file](https://editmamei.com/llms-full.txt)

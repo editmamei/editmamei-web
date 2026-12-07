@@ -7,6 +7,8 @@
 		CONNECT_TOOLS_URL,
 		GITHUB_FAQ_DOCS_URL,
 		GITHUB_GIMP_DOCS_URL,
+		DESKTOP_INSTALL_UNIX,
+		DESKTOP_INSTALL_WINDOWS,
 		GITHUB_TROUBLESHOOTING_DOCS_URL
 	} from '#lib/links.ts';
 
@@ -25,16 +27,16 @@
 	const general: Faq[] = [
 		{
 			q: 'What is Editmamei?',
-			a: "Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes two ways. Editmamei Desktop is an MCP server that runs on your computer and edits in desktop Photoshop or GIMP. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it's edited on Editmamei's server, and there's nothing to install."
+			a: "Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop or GIMP on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it's edited on Editmamei's server, and there's nothing to install."
 		},
 		{
-			q: 'Should I use Editmamei Desktop or Editmamei Connect?',
-			a: 'Desktop if you work in Photoshop or GIMP and want each edit as layers in your own document, on your own computer. Connect if you want to edit from a chat with your AI assistant on any device, including your phone, without installing any editing software.'
+			q: 'Should I use Editmamei Desktop, the Engine or Editmamei Connect?',
+			a: 'Desktop if you work in Photoshop or GIMP and want an app with its own chat, with each edit as layers in your own document, on your own computer. The Engine if you would rather keep using Claude Code, Cursor or another AI app you already have. Connect if you want to edit from a chat with your AI assistant on any device, including your phone, without installing any editing software.'
 		},
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
-			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The home page shows the same street photo both ways.",
-			link: { href: '/#compare', label: 'See the comparison' }
+			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The Desktop page shows the same street photo both ways.",
+			link: { href: '/desktop#compare', label: 'See the comparison' }
 		},
 		{
 			q: 'Can I edit a photo in ChatGPT without it being redrawn?',
@@ -48,19 +50,19 @@
 		},
 		{
 			q: 'Is Editmamei a web app?',
-			a: "Editmamei Desktop isn't: it installs on your computer, as a one-click Claude Desktop extension or an npm package, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI assistant as a connector and your photos are edited on Editmamei's server, so it works in a browser or a phone app with nothing installed."
+			a: "Editmamei Desktop and Editmamei Engine aren't: they install on your computer, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI assistant as a connector and your photos are edited on Editmamei's server, so it works in a browser or a phone app with nothing installed."
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: "Not on the desktop. With Editmamei Desktop your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI assistant you choose, not something Editmamei adds. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
+			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Desktop's problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop's Community edition is free: install it in one click as a Claude Desktop extension, or from npm. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets only; everything else is the same in both editions. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
+			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, and in Desktop also layouts, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
 		},
 		{
 			q: 'Is there a free trial?',
-			a: "Yes. Editmamei Desktop's Pro edition has a 7-day free trial on the monthly plan. It needs a card, and unless you cancel during the trial it turns into the monthly plan automatically. Community is free with no time limit, and if a Pro subscription lapses, Editmamei keeps running as Community rather than locking you out. Editmamei Connect has no trial to start: new accounts get 150 free credits."
+			a: 'Yes. Editmamei Pro, for Desktop and the Engine, has a 7-day free trial on the monthly plan. It needs a card, and unless you cancel during the trial it turns into the monthly plan automatically. Community is free with no time limit, and if a Pro subscription lapses, Editmamei keeps running as Community rather than locking you out. Editmamei Connect has no trial to start: new accounts get 150 free credits.'
 		},
 		{
 			q: 'Is Editmamei open source?',
@@ -75,32 +77,67 @@
 
 	const desktop: Faq[] = [
 		{
+			q: 'What is Editmamei Desktop?',
+			a: 'An app for Windows, Mac and Linux with its own chat. You ask for an edit in plain words, your AI makes it in Photoshop or GIMP on your computer, in layers you can keep editing, and the Editmamei Engine comes bundled inside it. It also sets up your other AI apps.',
+			link: { href: '/desktop', label: 'See Editmamei Desktop' }
+		},
+		{
+			q: 'How do I install Editmamei Desktop?',
+			a: `With one line in a terminal, which is not a browser download, so there is no download warning. On Windows, paste ${DESKTOP_INSTALL_WINDOWS} into PowerShell. On Mac and Linux, run ${DESKTOP_INSTALL_UNIX}. You can also run npx -y editmamei install.`,
+			link: { href: '/desktop/download', label: 'See the download page' }
+		},
+		{
+			q: 'Which AI can the Editmamei Desktop chat use?',
+			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or a model you run on your own computer with Ollama.'
+		},
+		{
+			q: 'Can Editmamei Desktop set up Claude Desktop, Claude Code and Cursor?',
+			a: 'Yes. In the app, Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through it. When you remove the app, they get back the setup they had before.'
+		},
+		{
+			q: 'Which computers does Editmamei Desktop run on?',
+			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. On Linux it needs GIMP 3, for example from Flathub. Photoshop 2026 or later, or GIMP 3.2, does the editing.'
+		},
+		{
+			q: 'How do I uninstall Editmamei Desktop?',
+			a: 'On Windows, go to Settings → Apps → Editmamei Desktop → Uninstall. On a Mac, open the app, choose Settings → AI apps → Stop using Editmamei Desktop, then drag the app from Applications to the Trash. On Linux, choose Settings → AI apps → Stop using Editmamei Desktop, then run sudo apt remove editmamei-desktop (Ubuntu, Debian) or sudo dnf remove editmamei-desktop (Fedora). On NixOS, do the same and run nix profile remove editmamei-desktop. Your AI apps get back the setup they had before.',
+			link: { href: '/desktop/download', label: 'See the removal steps' }
+		}
+	];
+
+	const engine: Faq[] = [
+		{
+			q: 'What is Editmamei Engine?',
+			a: 'The editing half of Editmamei on its own: an MCP server you add to the AI app you already use, such as Claude Code, Cursor or Claude Desktop. It is on npm as editmamei (npx -y editmamei), and it comes as a one-click Claude Desktop extension and a Claude plugin too. Editmamei Desktop includes it.',
+			link: { href: '/engine', label: 'See Editmamei Engine' }
+		},
+		{
 			q: 'Is there an MCP server for Photoshop?',
-			a: 'Editmamei is one: a Model Context Protocol (MCP) server for Adobe Photoshop. Your AI client connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
+			a: 'Editmamei Engine is one: a Model Context Protocol (MCP) server for Adobe Photoshop and GIMP. Your AI client connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
 		},
 		{
 			q: 'Can Claude or another AI assistant edit photos in Photoshop for me?',
-			a: 'Yes: connect Claude Desktop, Claude Code or Cursor to Editmamei Desktop, the Photoshop MCP server described above, and it works the Photoshop tools on your computer, layer by layer, from what you say the photo needs.'
+			a: 'Yes: connect Claude Desktop, Claude Code or Cursor to Editmamei Engine, the Photoshop MCP server described above, and it works the Photoshop tools on your computer, layer by layer, from what you say the photo needs.'
 		},
 		{
 			q: 'Is Editmamei a Photoshop plugin?',
 			a: "No. It is not installed through Adobe's marketplace and does not run inside Photoshop. It runs alongside Photoshop as a separate local program that sends editing instructions to it."
 		},
 		{
-			q: 'Do I need Photoshop to use Editmamei Desktop?',
-			a: 'For Photoshop editing, yes. Editmamei Desktop drives desktop Adobe Photoshop and needs an active Photoshop license and an install on the same computer. Its GIMP 3.2 support (free) works with no Photoshop installed. Editmamei Connect needs no editing software at all.'
+			q: 'Do I need Photoshop to use Editmamei Engine?',
+			a: 'For Photoshop editing, yes. Editmamei Engine drives desktop Adobe Photoshop and needs an active Photoshop license and an install on the same computer. Its GIMP 3.2 support (free) works with no Photoshop installed. Editmamei Connect needs no editing software at all.'
 		},
 		{
 			q: 'Does Editmamei work with GIMP?',
-			a: "Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can't heal, clone, or select a subject or sky yet. The Desktop page has a GIMP section on what it does and how to set it up.",
-			link: { href: '/desktop#gimp', label: 'Using GIMP, on the Desktop page' }
+			a: "Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can't heal, clone, or select a subject or sky yet. The Engine page has a GIMP section on what it does and how to set it up.",
+			link: { href: '/engine#gimp', label: 'Using GIMP, on the Engine page' }
 		},
 		{
 			q: 'Which Photoshop versions does Editmamei support?',
 			a: 'Photoshop 2026 or later, on Windows and macOS. It may also work with earlier versions, back to Photoshop 2020.'
 		},
 		{
-			q: 'Does Editmamei Desktop work on Mac, Windows and Linux?',
+			q: 'Does Editmamei Engine work on Mac, Windows and Linux?',
 			a: 'Photoshop editing runs on macOS 13 and later and on Windows 10 and 11. With GIMP it also runs on Linux, including GIMP installed from Flathub.'
 		},
 		{
@@ -108,21 +145,21 @@
 			a: "No. Editmamei drives desktop Photoshop and GIMP. Photoshop Elements doesn't expose the scripting interface that full Photoshop does, and Lightroom isn't supported either."
 		},
 		{
-			q: 'What data does Editmamei Desktop collect, and how is it used?',
+			q: 'What data does Editmamei Engine collect, and how is it used?',
 			a: 'Nothing about the content of your edits goes to Editmamei: no images, documents or file paths. Editmamei sends content-free usage data (which tools ran, whether they succeeded, how long they took) tied to a random install ID, so it is pseudonymous rather than anonymous, and, with no install ID, daily counts of which editing features and tool options were used, named only from fixed lists. It is on by default, documented field by field, and you can switch it off in your settings. Editmamei also asks the public npm registry for the latest version at startup, with no identifiers, and you can switch that off. On Pro, activation sends the license key and a hashed device ID to a third-party licensing service, a daily check sends it the key, and each Pro startup asks the Editmamei delivery service, with the key, for a newer Pro module. None of these carry images, documents or file paths. Separately, when your AI assistant needs to see an edit, a downscaled preview goes to that assistant, as described above. The privacy page has the full breakdown.',
 			link: { href: '/privacy', label: 'Read the privacy page' }
 		},
 		{
-			q: 'Does Editmamei Desktop need an internet connection?',
-			a: "Editing doesn't. Editmamei Desktop drives the editor on your computer without a network call. Your AI assistant needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check."
+			q: 'Does Editmamei Engine need an internet connection?',
+			a: "Editing doesn't. Editmamei Engine drives the editor on your computer without a network call. Your AI assistant needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check."
 		},
 		{
-			q: 'Which AI clients work with Editmamei Desktop?',
+			q: 'Which AI clients work with Editmamei Engine?',
 			a: 'Any AI client that supports the Model Context Protocol (MCP). The most common starting points today are Claude Desktop, Claude Code, and Cursor. Claude Desktop is the easiest setup if you are not sure where to begin.'
 		},
 		{
-			q: 'Does Editmamei Desktop use my AI credits or tokens?',
-			a: 'Tokens, yes. Editmamei Desktop has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client\'s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes; once a look is saved as a template and carried across a shoot, the cost per photo drops sharply. The blog post "What an edit costs" has the measurements.',
+			q: 'Does Editmamei Engine use my AI credits or tokens?',
+			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client\'s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
 			link: { href: '/blog/what-an-edit-costs', label: 'Read "What an edit costs"' }
 		},
 		{
@@ -130,12 +167,12 @@
 			a: 'Yes, in two parts, both in Pro. A photo set carries the look: the AI edits a hero photo with a mindset, then fits the rest of the set to it photo by photo, each with its own settings. A batch carries the mechanical part, running the crop, resize and export across the whole folder as one Photoshop pass. You review the output rather than redo the work.'
 		},
 		{
-			q: 'Can Editmamei Desktop develop raw files?',
+			q: 'Can Editmamei Engine develop raw files?',
 			a: 'In Photoshop, yes, two ways, both free. It develops the raw file before it opens, with Upright leveling, perspective and lens correction, crop with straighten and your saved Camera Raw presets, and can open the result at 16-bit. It also applies Camera Raw to an open photo as a re-editable filter. In GIMP, opening a raw file needs a raw-develop plug-in installed in GIMP (darktable, RawTherapee or ART).'
 		},
 		{
-			q: 'Does Editmamei Desktop use generative AI to create or alter pixels?',
-			a: "No. Editmamei Desktop uses only the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit, and no generative model touches your pixels."
+			q: 'Does Editmamei Engine use generative AI to create or alter pixels?',
+			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The one exception is Photoshop's own Relight, in Photoshop 2027 and later: a generative feature that runs only when you ask for it, asks you first every time, and spends Adobe Firefly credits from your Adobe account."
 		}
 	];
 
@@ -191,11 +228,10 @@
 	];
 
 	const sections = [
-		{ id: 'about', title: 'About Editmamei', intro: '', faqs: general },
 		{
 			id: 'desktop',
 			title: 'Editmamei Desktop',
-			intro: 'Runs on your computer and edits in desktop Photoshop or GIMP.',
+			intro: 'An app with its own chat that edits in Photoshop or GIMP on your computer.',
 			faqs: desktop
 		},
 		{
@@ -204,7 +240,14 @@
 			intro:
 				"A connector for your AI assistant that edits photos on Editmamei's server. Nothing to install.",
 			faqs: connect
-		}
+		},
+		{
+			id: 'engine',
+			title: 'Editmamei Engine',
+			intro: 'The editing tools as an MCP server, for the AI app you already use.',
+			faqs: engine
+		},
+		{ id: 'about', title: 'About Editmamei', intro: '', faqs: general }
 	];
 
 	const schema = {
@@ -230,8 +273,8 @@
 </script>
 
 <Seo
-	title="Editmamei FAQ: Desktop, Connect, privacy and pricing"
-	description="Answers about Editmamei Desktop, the MCP server for Photoshop and GIMP, and Editmamei Connect, the photo-editing connector: setup, AI apps, privacy and cost."
+	title="Editmamei FAQ: Desktop, Connect, Engine and pricing"
+	description="Answers about Editmamei Desktop, the app, Editmamei Engine, the MCP server, and Editmamei Connect, the hosted connector: setup, AI apps, privacy and cost."
 	path="/faq"
 />
 
@@ -243,7 +286,7 @@
 <PageHero
 	eyebrow="FAQ"
 	title="Questions about Editmamei"
-	lede="Editmamei comes two ways: Desktop edits in Photoshop or GIMP on your computer, and Connect edits the photos you send from any device."
+	lede="Editmamei comes three ways: Desktop is an app that edits in Photoshop or GIMP on your computer, Engine adds the same editing to the AI app you already use, and Connect edits the photos you send from any device."
 >
 	<nav aria-label="FAQ sections" class="flex flex-wrap gap-2">
 		{#each sections as s (s.id)}

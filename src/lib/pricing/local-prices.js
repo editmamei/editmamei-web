@@ -125,6 +125,7 @@ export const PRICE_PAGES = new Set([
 	'/pricing',
 	'/desktop',
 	'/desktop/pricing',
+	'/engine',
 	'/connect',
 	'/connect/pricing'
 ]);

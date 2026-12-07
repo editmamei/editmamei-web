@@ -31,10 +31,12 @@ const SCOPE = {
 	PRO_FEATURES_SENTENCE: proFeaturesSentence(),
 	GITHUB_GIMP_DOCS_URL: 'https://example.invalid/gimp.md',
 	CONNECT_TOOLS_URL: 'https://example.invalid/tools',
-	CONNECT_PRIVACY_URL: 'https://example.invalid/privacy'
+	CONNECT_PRIVACY_URL: 'https://example.invalid/privacy',
+	DESKTOP_INSTALL_WINDOWS: 'irm https://example.invalid/install.ps1 | iex',
+	DESKTOP_INSTALL_UNIX: 'curl -fsSL https://example.invalid/install.sh | sh'
 };
 
-const SECTIONS = ['general', 'desktop', 'connect'];
+const SECTIONS = ['general', 'desktop', 'engine', 'connect'];
 
 function section(name) {
 	const source = readFileSync(FAQ_PAGE, 'utf8');
