@@ -382,13 +382,23 @@
 				for the latest version and, if you choose to install, downloads the update from there. The request
 				carries no install ID. Each update is checked against Editmamei's signature before it installs.
 			</li>
-			<!--
-			Held back until the terminal install ships with the npm beta (owner, 2026-12-05):
 			<li>
 				<strong class="font-semibold text-brand">Installing from a terminal.</strong>
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">npx -y editmamei install --desktop</code> downloads the engine from the public npm registry, then reads the list of app versions and downloads the installer from <code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">downloads.editmamei.com</code>. These requests carry no install ID. The installer is checked against Editmamei's signature before it runs.
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+					>npx -y editmamei install</code
+				>
+				downloads the engine from the public npm registry. If you choose Desktop, it reads the list of
+				app versions and downloads the installer from
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+					>downloads.editmamei.com</code
+				>, checked against Editmamei's signature before it runs. The one-line installers
+				(install.ps1 on Windows, install.sh on Mac and Linux) download the app from
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+					>downloads.editmamei.com</code
+				>
+				and check it against the fingerprint written in the script. None of these requests carry an install
+				ID. On Linux, your package manager may also fetch the libraries the app needs from your distribution.
 			</li>
-			-->
 			<li>
 				<strong class="font-semibold text-brand">Pro activation.</strong>
 				Activating Pro, in the app or from a terminal, sends your license key and a hashed device identifier
