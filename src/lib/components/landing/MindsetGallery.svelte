@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { mindsetExamples, type MindsetExample } from '#lib/content/mindsets.ts';
+	import { tabKeydown } from '#lib/tabs.ts';
 
 	// Pick a mindset, see the photo it was given and what it did with it. Before
 	// and after sit side by side, each in its own shape, because a mindset may
@@ -17,6 +18,7 @@
 	const active = $derived(list.find((m) => m.id === activeId) ?? list[0]);
 	const dark = $derived(tone === 'dark');
 	const img = (id: string, side: 'before' | 'after') => `/landing/mindsets/${id}-${side}.webp`;
+	const choose = (i: number) => (activeId = list[i].id);
 </script>
 
 <div class="grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
@@ -30,9 +32,12 @@
 			<button
 				type="button"
 				role="tab"
+				id="mindset-tab-{m.id}"
 				aria-selected={m.id === active.id}
 				aria-controls="mindset-panel"
+				tabindex={m.id === active.id ? 0 : -1}
 				onclick={() => (activeId = m.id)}
+				onkeydown={(e) => tabKeydown(e, choose)}
 				class="flex-none rounded-full px-4 py-2 text-left text-[15px] font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
 				active.id
 					? dark
@@ -47,7 +52,7 @@
 		{/each}
 	</div>
 
-	<div id="mindset-panel" role="tabpanel" aria-label={active.name} class="min-w-0">
+	<div id="mindset-panel" role="tabpanel" aria-labelledby="mindset-tab-{active.id}" class="min-w-0">
 		<div class="grid grid-cols-2 items-end gap-3 md:gap-5">
 			{#each ['before', 'after'] as const as side (side)}
 				{@const size = active[side]}

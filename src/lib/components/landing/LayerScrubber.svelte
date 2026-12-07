@@ -3,6 +3,7 @@
 	import { inView, reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { layerEdits } from '#lib/content/layer-edits.ts';
+	import { tabKeydown } from '#lib/tabs.ts';
 
 	// One sentence, then the layers it made, one at a time, ending on a held
 	// before and after. Every frame is a real export of that layer state.
@@ -75,6 +76,18 @@
 	}
 
 	const src = (n: number) => `/landing/layers/${edit.key}-${n}.webp`;
+
+	// The layers top first, as a layers panel lists them, each with its step.
+	const topFirst = $derived(edit.layers.map((l, i) => ({ ...l, n: i + 1 })).reverse());
+
+	// What the photo shows right now, for screen readers (the frames are decoration).
+	const showing = $derived(
+		compare
+			? `${edit.alt}: the photo as shot beside the finished edit`
+			: step === 0
+				? `${edit.alt}, as shot`
+				: `${edit.alt}, with ${step} of ${total} layers on, up to ${edit.layers[step - 1].name}`
+	);
 </script>
 
 <section id="layers" class="bg-paper px-4 py-24 md:py-32" aria-labelledby="layers-title">
@@ -104,9 +117,13 @@
 				<button
 					type="button"
 					role="tab"
+					id="layers-tab-{e.key}"
 					aria-selected={i === pick}
+					aria-controls="layers-panel"
+					tabindex={i === pick ? 0 : -1}
 					data-tracked
 					onclick={() => choose(i)}
+					onkeydown={(ev) => tabKeydown(ev, choose)}
 					class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors {i ===
 					pick
 						? 'bg-brand text-white'
@@ -121,6 +138,9 @@
 		</div>
 
 		<div
+			id="layers-panel"
+			role="tabpanel"
+			aria-labelledby="layers-tab-{edit.key}"
 			class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)] lg:gap-14"
 			use:inView={onView}
 		>
@@ -154,27 +174,14 @@
 						<span>Layers</span>
 						<span class="font-mono tracking-normal">{step}/{total} on</span>
 					</div>
-					<ol class="flex flex-col-reverse gap-1">
-						<li>
-							<button
-								type="button"
-								onclick={() => show(0)}
-								class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[14.5px] transition-colors {step ===
-									0 && !compare
-									? 'bg-brand text-white'
-									: 'text-neutral-500 hover:bg-cream'}"
-							>
-								<span>Background</span>
-								<span class="text-[12px] opacity-70">As shot</span>
-							</button>
-						</li>
-						{#each edit.layers as l, i (edit.key + l.name)}
-							{@const on = i < step}
-							{@const current = i === step - 1 && !compare}
+					<ol class="flex flex-col gap-1" aria-label="Layers, top first">
+						{#each topFirst as l (edit.key + l.name)}
+							{@const on = l.n <= step}
+							{@const current = l.n === step && !compare}
 							<li>
 								<button
 									type="button"
-									onclick={() => show(i + 1)}
+									onclick={() => show(l.n)}
 									class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[14.5px] transition-all duration-300 {current
 										? 'bg-brand text-white'
 										: on
@@ -195,6 +202,19 @@
 								</button>
 							</li>
 						{/each}
+						<li>
+							<button
+								type="button"
+								onclick={() => show(0)}
+								class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[14.5px] transition-colors {step ===
+									0 && !compare
+									? 'bg-brand text-white'
+									: 'text-neutral-500 hover:bg-cream'}"
+							>
+								<span>Background</span>
+								<span class="text-[12px] opacity-70">As shot</span>
+							</button>
+						</li>
 					</ol>
 				</div>
 				<div class="mt-4 flex flex-wrap items-center gap-3 text-[14px]">
@@ -231,10 +251,11 @@
 						class="relative overflow-hidden bg-neutral-200"
 						style="aspect-ratio: {edit.size[0]} / {edit.size[1]}"
 					>
+						<p class="sr-only">{showing}</p>
 						{#each states as n (edit.key + n)}
 							<img
 								src={src(n)}
-								alt={n === 0 ? `${edit.alt}, as shot` : ''}
+								alt=""
 								width={edit.size[0]}
 								height={edit.size[1]}
 								loading="lazy"

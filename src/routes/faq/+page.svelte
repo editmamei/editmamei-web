@@ -96,7 +96,7 @@
 		},
 		{
 			q: 'Which computers does Editmamei Desktop run on?',
-			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. On Linux it needs GIMP 3, for example from Flathub. Photoshop 2026 or later, or GIMP 3.2, does the editing.'
+			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. On Linux it needs GIMP 3.2 or later, for example from Flathub. Photoshop 2026 or later, or GIMP 3.2, does the editing.'
 		},
 		{
 			q: 'How do I uninstall Editmamei Desktop?',

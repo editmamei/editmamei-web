@@ -34,6 +34,8 @@
 		{ name: 'Vignette', detail: 'Radial · Multiply 60%' },
 		{ name: 'Detail', detail: 'High pass · Overlay' }
 	];
+	// Top layer first, as a layers panel lists them; i is the layer's step.
+	const topFirst = layers.map((layer, i) => ({ layer, i })).reverse();
 	const frames = Array.from({ length: 9 }, (_, i) => `/landing/sunset/${i}.webp`);
 	const small = Array.from({ length: 9 }, (_, i) => `/landing/sunset/sm-${i}.webp`);
 
@@ -292,8 +294,8 @@
 						<span class="tracking-[0.12em] uppercase">Layers</span>
 						<span class="font-mono">{started}/8</span>
 					</div>
-					<ol class="flex flex-col-reverse gap-1">
-						{#each layers as layer, i (layer.name)}
+					<ol class="flex flex-col gap-1">
+						{#each topFirst as { layer, i } (layer.name)}
 							<li
 								class="flex items-center gap-2 rounded-lg px-2 py-1.5 transition-all duration-500 motion-reduce:transition-none {i <
 								started

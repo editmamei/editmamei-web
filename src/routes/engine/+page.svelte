@@ -100,8 +100,8 @@
 	title="Editmamei Engine: the Photoshop and GIMP MCP server"
 	description="Add Photoshop and GIMP to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
-	image="/og/desktop.jpg"
-	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use"
+	image="/og/engine.jpg"
+	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use. A real session in Claude Desktop beside Photoshop."
 	schema={[engineApp, desktopHeroVideo]}
 />
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import '#lib/components/landing/landing.css';
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
 	import BatchWall from '#lib/components/landing/BatchWall.svelte';
@@ -16,6 +17,15 @@
 	import { track } from '#lib/analytics/clarity.ts';
 
 	const DOWNLOAD_HREF = '/desktop/download';
+
+	// Until Desktop 1.0 this address was the engine's page, and links to its
+	// sections are still out there (as is /photoshop#…, which redirects here).
+	// Those sections live on /engine now, under the same ids.
+	const ENGINE_SECTIONS = new Set(['how', 'edit-flow', 'process', 'gimp', 'limits']);
+	onMount(() => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		if (ENGINE_SECTIONS.has(id) && !document.getElementById(id)) location.replace(`/engine#${id}`);
+	});
 
 	// What the app does, one card per part of it, in the order of its sidebar.
 	const parts = [
@@ -88,7 +98,7 @@
 		['Windows', '10 or 11, 64-bit'],
 		['Mac', 'Apple Silicon or Intel, macOS 13.5 or later'],
 		['Linux', 'Ubuntu 22.04+, Debian 12+, recent Fedora or NixOS; x86-64 or ARM64'],
-		['Editor', 'Photoshop 2026 or later, or GIMP 3.2 (free). On Linux, GIMP 3.']
+		['Editor', 'Photoshop 2026 or later, or GIMP 3.2 (free). On Linux, GIMP 3.2 or later.']
 	];
 </script>
 
@@ -96,8 +106,6 @@
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
 	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and music. Free; Pro adds the design tools."
 	path="/desktop"
-	image="/og/desktop.jpg"
-	imageAlt="Editmamei Desktop: your AI, working in your Photoshop"
 	schema={[desktopApp]}
 />
 

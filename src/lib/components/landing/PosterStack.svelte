@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { POSTER_PAPER, POSTER_SIZE, posterLayers } from '#lib/content/layer-edits.ts';
 
+	const topFirst = posterLayers.map((l, i) => ({ l, i })).reverse();
+
 	// The layout tool's poster, pulled apart into its Photoshop layers as the
 	// section scrolls into view. Each plane is that layer's real pixels.
 	let el = $state<HTMLDivElement>();
@@ -83,8 +85,8 @@
 		<p class="text-[11px] font-semibold tracking-[0.14em] text-neutral-500 uppercase">
 			Layers, top first
 		</p>
-		<ol class="mt-3 flex flex-col-reverse gap-1.5">
-			{#each posterLayers as l, i (l.name)}
+		<ol class="mt-3 flex flex-col gap-1.5">
+			{#each topFirst as { l, i } (l.name)}
 				<li>
 					<button
 						type="button"

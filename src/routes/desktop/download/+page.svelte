@@ -3,6 +3,7 @@
 	import CommandLine from '#lib/components/CommandLine.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { tabKeydown } from '#lib/tabs.ts';
 	import {
 		CONNECT_URL,
 		DESKTOP_INSTALL_PS1_URL,
@@ -99,7 +100,9 @@
 					id="tab-{t.id}"
 					aria-selected={os === t.id}
 					aria-controls="panel-{t.id}"
+					tabindex={os === t.id ? 0 : -1}
 					onclick={() => (os = t.id)}
+					onkeydown={(e) => tabKeydown(e, (i) => (os = tabs[i].id))}
 					class="min-h-11 flex-1 rounded-xl px-4 text-[15px] font-bold transition-colors {os ===
 					t.id
 						? 'bg-brand text-white'
@@ -164,13 +167,14 @@
 				from your apps.
 			</p>
 			<p class="mt-4 rounded-2xl bg-cream px-5 py-4 text-[15px]">
-				<strong class="text-brand">Linux edits with GIMP 3.</strong> There is no Photoshop for
-				Linux, and most distributions still ship GIMP 2.10, which the app can't use. Install GIMP 3
-				from Flathub: <code class={code}>flatpak install flathub org.gimp.GIMP</code>.
+				<strong class="text-brand">Linux edits with GIMP 3.2 or later.</strong> There is no
+				Photoshop for Linux, and most distributions still ship an older GIMP the app can't use.
+				Install the current GIMP from Flathub:
+				<code class={code}>flatpak install flathub org.gimp.GIMP</code>.
 			</p>
 			<p class="mt-4 text-[15px] text-neutral-600">
 				<strong class="text-brand">On NixOS?</strong> The same app comes as a Nix package, on x86-64
-				and ARM64, with GIMP 3 from nixpkgs. The
+				and ARM64, with GIMP from nixpkgs. The
 				<a href={GITHUB_DESKTOP_NIX_URL} rel="noopener" class={link}>Nix package notes</a> cover installing
 				it to your profile or as an overlay in your system configuration. Update it through Nix rather
 				than the app's own update check.

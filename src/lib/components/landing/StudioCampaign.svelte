@@ -175,8 +175,8 @@
 						class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
 					/>
 				</div>
-				<ol class="mt-4 flex flex-col-reverse gap-1.5 text-[13.5px]" aria-label="Layers, top first">
-					{#each rideLayers as l (l.name)}
+				<ol class="mt-4 flex flex-col gap-1.5 text-[13.5px]" aria-label="Layers, top first">
+					{#each [...rideLayers].reverse() as l (l.name)}
 						<li
 							class="flex items-center justify-between rounded-lg bg-white/[0.05] px-3 py-1.5 ring-1 ring-white/8"
 						>

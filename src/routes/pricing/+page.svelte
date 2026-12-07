@@ -62,7 +62,7 @@
 			<p class="mt-6 text-5xl font-bold tracking-[-0.03em] text-brand">Free</p>
 			<p class="mt-4 text-[16px] leading-relaxed text-neutral-800">
 				One Pro subscription unlocks both, adding mindsets and photo sets, plus layouts, video and
-				music in Desktop, for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price(
+				sound in Desktop, for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price(
 					'pro-lifetime'
 				)} once. The monthly plan has a 7-day free trial.
 			</p>
