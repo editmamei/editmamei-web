@@ -177,7 +177,7 @@ test("the router's redirects survive the Worker running first: a 404 from Svelte
 	assert.equal(moved.status, 301);
 	assert.equal(moved.headers.get('location'), '/desktop');
 	assert.equal(
-		(await withAssetRedirects(at('/gimp', 'HEAD'), kit404, router(301, '/desktop#gimp'))).status,
+		(await withAssetRedirects(at('/gimp', 'HEAD'), kit404, router(301, '/engine#gimp'))).status,
 		301
 	);
 	// Not a redirect from the router: SvelteKit's 404 stands.

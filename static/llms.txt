@@ -11,9 +11,9 @@ An app for Windows, Mac and Linux that runs on your computer, next to the photo 
 - Has its own chat. You pick the AI: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or a model on your own computer with Ollama.
 - Edits in Adobe Photoshop 2026 or later or GIMP 3.2, as layers, masks and adjustment layers you can keep editing by hand.
 - Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app. Removing the app gives them back the setup they had.
-- Needs macOS 13.5 or later on a Mac. On Linux it needs GIMP 3 (from Flathub, for example).
+- Needs macOS 13.5 or later on a Mac. On Linux it needs GIMP 3.2 or later (from Flathub, for example).
 - Install with one line in a terminal: on Windows `irm https://downloads.editmamei.com/desktop/install.ps1 | iex` in PowerShell; on Mac and Linux `curl -fsSL https://downloads.editmamei.com/desktop/install.sh | sh`. Or run `npx -y editmamei install`.
-- Free, with Pro for mindsets, photo sets and whole-folder batches, and design tools in the app: layouts and graphics built as real Photoshop or GIMP layers, video (reels up to 45 seconds, wide up to 90), and music and sound effects synthesized from code (no samples, no AI-generated audio).
+- Free, with Pro for mindsets, photo sets and whole-folder batches, and design tools in the app: layouts and graphics built as real Photoshop or GIMP layers, video (reels up to 45 seconds, wide up to 90), and music and sound effects written note by note and played on recorded instruments or synthesizers (no AI-generated audio).
 - Your photos stay on your computer. With a cloud AI provider, your messages and small previews go to that provider (to Editmamei only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report); with Ollama the chat stays on your computer.
 
 ## Editmamei Engine

@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<!-- Source of static/og/engine.jpg. Screenshot at a 1200x630 viewport as JPEG. Same look as og-card.html; paths are relative to this folder. -->
+		<style>
+			@font-face {
+				font-family: B;
+				src: url(../static/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+				font-weight: 200 800;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				font-family: B, sans-serif;
+				color: #f7f4ec;
+				background:
+					radial-gradient(60% 70% at 80% 30%, rgba(206, 255, 140, 0.1), transparent 70%),
+					radial-gradient(50% 60% at 0% 100%, rgba(40, 110, 90, 0.35), transparent 70%), #08130f;
+			}
+			.l {
+				position: absolute;
+				left: 72px;
+				top: 64px;
+				width: 500px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+			}
+			.brand img {
+				width: 52px;
+				height: 52px;
+				border-radius: 14px;
+			}
+			.wm {
+				font-size: 29px;
+				font-weight: 700;
+				letter-spacing: -0.02em;
+				line-height: 1;
+			}
+			.ds {
+				font-size: 12.5px;
+				font-weight: 700;
+				letter-spacing: 0.2em;
+				color: #ceff8c;
+				margin-top: 5px;
+			}
+			h1 {
+				margin-top: 40px;
+				font-size: 56px;
+				line-height: 1;
+				font-weight: 700;
+				letter-spacing: -0.04em;
+			}
+			h1 i {
+				font-style: normal;
+				color: #ceff8c;
+			}
+			p.s {
+				margin-top: 24px;
+				font-size: 22px;
+				line-height: 1.35;
+				color: #c3d2cb;
+			}
+			.url {
+				position: absolute;
+				left: 72px;
+				bottom: 52px;
+				font-size: 21px;
+				font-weight: 700;
+				color: #ceff8c;
+			}
+			.shot {
+				position: absolute;
+				left: 610px;
+				top: 92px;
+				width: 560px;
+				height: 315px;
+				border-radius: 16px;
+				overflow: hidden;
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				box-shadow: 0 40px 80px -30px #000;
+			}
+			.shot img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.cap {
+				position: absolute;
+				left: 610px;
+				top: 426px;
+				padding: 8px 14px;
+				font-size: 15px;
+				font-weight: 700;
+				border-radius: 999px;
+				color: #ceff8c;
+				background: rgba(20, 32, 28, 0.72);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+			}
+			.row {
+				position: absolute;
+				left: 610px;
+				bottom: 48px;
+				display: flex;
+				gap: 8px;
+			}
+			.row span {
+				padding: 7px 14px;
+				border-radius: 999px;
+				font-size: 15px;
+				font-weight: 700;
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+				color: #dfe8e3;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="l">
+			<div class="brand">
+				<img src="../static/icons/icon-512.png" />
+				<div>
+					<div class="wm">Editmamei</div>
+					<div class="ds">ENGINE</div>
+				</div>
+			</div>
+			<h1>Photoshop and GIMP, inside the AI app you already use<i>.</i></h1>
+			<p class="s">Layers and masks you can keep editing, on your computer. Free.</p>
+		</div>
+		<div class="url">editmamei.com/engine</div>
+		<div class="shot"><img src="../static/desktop/hero-poster.webp" /></div>
+		<div class="cap">A real session · Claude Desktop + Photoshop</div>
+		<div class="row"><span>Claude</span><span>Cursor</span><span>Any MCP app</span></div>
+	</body>
+</html>

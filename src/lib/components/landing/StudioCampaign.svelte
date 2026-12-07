@@ -175,8 +175,8 @@
 						class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
 					/>
 				</div>
-				<ol class="mt-4 flex flex-col-reverse gap-1.5 text-[13.5px]" aria-label="Layers, top first">
-					{#each rideLayers as l (l.name)}
+				<ol class="mt-4 flex flex-col gap-1.5 text-[13.5px]" aria-label="Layers, top first">
+					{#each [...rideLayers].reverse() as l (l.name)}
 						<li
 							class="flex items-center justify-between rounded-lg bg-white/[0.05] px-3 py-1.5 ring-1 ring-white/8"
 						>
@@ -323,9 +323,9 @@
 				<p class="font-mono text-sm text-accent">04</p>
 				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Score it</h3>
 				<p class="mt-2 leading-relaxed text-[#b9c9c2]">
-					The music is notes, not samples. Your AI writes the track as code, the app plays it on
-					synthesizers and evens out the loudness. These are the spot's notes, following the
-					picture.
+					The music is written as notes. Your AI writes the track as code, and the app plays it on
+					recorded instruments or synthesizers and evens out the loudness. This spot's score is
+					synthesizers only; these are its notes, following the picture.
 				</p>
 				<div class="mt-6 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10" aria-hidden="true">
 					<div class="relative grid gap-2">

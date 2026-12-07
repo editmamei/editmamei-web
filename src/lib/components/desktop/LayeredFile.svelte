@@ -49,6 +49,8 @@
 			note: 'A soft darkening at the edges that draws the eye to the boat.'
 		}
 	];
+	// Top layer first, as a layers panel lists them; i is the layer's step.
+	const topFirst = layers.map((layer, i) => ({ layer, i })).reverse();
 	const N = layers.length;
 
 	// 0 = the original; n = layers 1..n on.
@@ -153,25 +155,8 @@
 					<span class="tracking-[0.12em] uppercase">Layers</span>
 					<span>Tap one to see the photo up to it</span>
 				</div>
-				<ol class="flex flex-col-reverse gap-1">
-					<li>
-						<button
-							type="button"
-							onclick={() => pick(0)}
-							aria-pressed={shown === 0}
-							class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors {shown ===
-							0
-								? 'bg-white/12 ring-1 ring-accent/60'
-								: 'hover:bg-white/5'}"
-						>
-							<span class="size-2 flex-none rounded-full bg-white/40"></span>
-							<span class="flex min-w-0 flex-col">
-								<span class="truncate font-semibold">Background</span>
-								<span class="text-[11.5px] text-[#9fb5ac]">Your original</span>
-							</span>
-						</button>
-					</li>
-					{#each layers as layer, i (layer.name)}
+				<ol class="flex flex-col gap-1" aria-label="Layers, top first">
+					{#each topFirst as { layer, i } (layer.name)}
 						<li>
 							<button
 								type="button"
@@ -194,6 +179,23 @@
 							</button>
 						</li>
 					{/each}
+					<li>
+						<button
+							type="button"
+							onclick={() => pick(0)}
+							aria-pressed={shown === 0}
+							class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors {shown ===
+							0
+								? 'bg-white/12 ring-1 ring-accent/60'
+								: 'hover:bg-white/5'}"
+						>
+							<span class="size-2 flex-none rounded-full bg-white/40"></span>
+							<span class="flex min-w-0 flex-col">
+								<span class="truncate font-semibold">Background</span>
+								<span class="text-[11.5px] text-[#9fb5ac]">Your original</span>
+							</span>
+						</button>
+					</li>
 				</ol>
 			</div>
 		</div>
