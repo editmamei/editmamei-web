@@ -23,7 +23,7 @@
 	// Those sections live on /engine now, under the same ids.
 	const ENGINE_SECTIONS = new Set(['how', 'edit-flow', 'process', 'gimp', 'limits']);
 	onMount(() => {
-		const id = decodeURIComponent(location.hash.slice(1));
+		const id = location.hash.slice(1);
 		if (ENGINE_SECTIONS.has(id) && !document.getElementById(id)) location.replace(`/engine#${id}`);
 	});
 
@@ -74,7 +74,7 @@
 		},
 		{
 			title: 'Music and sound',
-			body: 'Music beds, jingles and sound effects up to 3 minutes, synthesized from code and evened out for loudness. Mix up to eight tracks under a video.'
+			body: 'Music beds, jingles and sound effects up to 3 minutes, written note by note and played on recorded instruments or synthesizers, then evened out for loudness. Mix up to eight tracks under a video.'
 		}
 	];
 
@@ -104,7 +104,7 @@
 
 <Seo
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
-	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and music. Free; Pro adds the design tools."
+	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and sound. Free; Pro adds the design tools."
 	path="/desktop"
 	schema={[desktopApp]}
 />
@@ -235,7 +235,7 @@
 				</h2>
 				<p class="mt-6 text-lg leading-relaxed text-neutral-700">
 					Free covers the editing itself, Camera Raw included. Pro is for whole shoots, your own way
-					of editing, and everything you make beyond the photo: layouts, video and music.
+					of editing, and everything you make beyond the photo: layouts, video and sound.
 				</p>
 				<p class="mt-6 text-[17px] text-brand">
 					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate),

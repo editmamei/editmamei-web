@@ -96,7 +96,7 @@
 		},
 		{
 			title: 'Music and sound, in the app',
-			body: 'Music beds, jingles and sound effects, synthesized from code and mixed under your video. Part of Editmamei Desktop.'
+			body: 'Music beds, jingles and sound effects, played on recorded instruments or synthesizers and mixed under your video. Part of Editmamei Desktop.'
 		}
 	];
 

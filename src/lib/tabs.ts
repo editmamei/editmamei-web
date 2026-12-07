@@ -3,6 +3,8 @@
 // gets focus is selected. Pair it with tabindex={selected ? 0 : -1} on each
 // tab so Tab moves past the row in one step.
 export function tabKeydown(e: KeyboardEvent, select: (index: number) => void) {
+	// Leave Alt+arrow (back and forward) and other shortcuts to the browser.
+	if (e.altKey || e.ctrlKey || e.metaKey) return;
 	const tab = e.currentTarget as HTMLElement;
 	const tabs = Array.from(
 		tab.closest('[role="tablist"]')?.querySelectorAll<HTMLElement>('[role="tab"]') ?? []
