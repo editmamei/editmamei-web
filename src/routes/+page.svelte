@@ -44,7 +44,7 @@
 		},
 		{
 			name: 'Sound',
-			line: 'Music beds and sound effects, synthesized from code. No samples, nothing to license.',
+			line: 'Music beds and sound effects, played on recorded instruments or synthesizers. Nothing to license.',
 			img: null,
 			size: [0, 0],
 			alt: '',

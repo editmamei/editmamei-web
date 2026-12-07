@@ -206,7 +206,8 @@
 						src={mediaUrl('desktop/studio-score.mp4')}
 					></audio>
 					<p class="mt-5 text-[13.5px] leading-relaxed text-[#b9c9c2]">
-						Synthesized from code: no samples, no AI-generated audio, and nothing to license.
+						This track was played on synthesizers from code: no AI-generated audio, and nothing to
+						license.
 					</p>
 				</div>
 

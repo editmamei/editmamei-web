@@ -323,9 +323,9 @@
 				<p class="font-mono text-sm text-accent">04</p>
 				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Score it</h3>
 				<p class="mt-2 leading-relaxed text-[#b9c9c2]">
-					The music is notes, not samples. Your AI writes the track as code, the app plays it on
-					synthesizers and evens out the loudness. These are the spot's notes, following the
-					picture.
+					The music is written as notes. Your AI writes the track as code, and the app plays it on
+					recorded instruments or synthesizers and evens out the loudness. This spot's score is
+					synthesizers only; these are its notes, following the picture.
 				</p>
 				<div class="mt-6 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10" aria-hidden="true">
 					<div class="relative grid gap-2">
