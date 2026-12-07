@@ -55,6 +55,7 @@
 		muted = !muted;
 		if (!muted) {
 			track('studio-spot-sound-on');
+			held = false;
 			if (spot.paused) spot.play().catch(() => {});
 		}
 	}

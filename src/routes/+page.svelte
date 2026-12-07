@@ -102,7 +102,7 @@
 		},
 		{
 			title: 'Your editor, your files.',
-			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and you keep the layered file. Your photos come to us only if you choose Editmamei AI for the chat.',
+			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and you keep the layered file. Your photos come to us only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report.',
 			href: '/privacy',
 			link: 'What the app sends'
 		}

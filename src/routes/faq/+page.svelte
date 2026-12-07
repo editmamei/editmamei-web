@@ -54,7 +54,7 @@
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
+			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Desktop's problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
 		},
 		{
 			q: 'Is Editmamei free?',
@@ -172,7 +172,7 @@
 		},
 		{
 			q: 'Does Editmamei Engine use generative AI to create or alter pixels?',
-			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The one exception is Photoshop's own Relight, in Photoshop 2027 and later: a generative feature that runs only when you ask for it, and asks you first every time."
+			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The one exception is Photoshop's own Relight, in Photoshop 2027 and later: a generative feature that runs only when you ask for it, asks you first every time, and spends Adobe Firefly credits from your Adobe account."
 		}
 	];
 
