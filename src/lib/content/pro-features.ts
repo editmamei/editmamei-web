@@ -19,28 +19,28 @@ export const PRO_FEATURES: ProFeature[] = [
 	{
 		title: 'A whole folder in one pass',
 		detail:
-			'One recipe runs across a folder as a single Photoshop batch, and you can ask what it would touch before anything opens.'
+			'One recipe runs across a folder in Photoshop or GIMP, and you can ask what it would touch before anything opens.'
 	},
 	{
-		title: 'Precise placement and warp',
+		title: 'Graphics, videos and sound',
 		detail:
-			'Name a spot ("halfway between the two boats", "along the roofline") and Editmamei measures it before anything is placed. Warps bend a layer to follow a curve, reach a target, or bulge around a point.'
+			'Posters, social graphics, short videos and soundtracks, made from any AI app connected to Editmamei. A graphic opens as a layered document with live text, and fonts and instruments download the first time they are needed.'
 	},
 	{
-		title: 'Edits and text aimed at an object',
+		title: 'Mark up the photo',
 		detail:
-			'Name an object, such as "the dog" or "the car", and Editmamei finds it, then removes it with Content-Aware Fill, or keeps it and blurs or darkens everything around it. It can also fit editable text to the object, flat or arced.'
+			'In AI apps that show interactive panels, your assistant can open the photo for you to box an area or tap a spot, so "brighten this bit" means exactly the bit you mean.'
 	},
 	{
-		title: 'Named objects, faces and subjects',
+		title: 'Warp',
 		detail:
-			'Select "the surfboard" from 80 object categories, a named feature of a face (eyes, lips, skin, teeth), or one subject among several. All of it runs on your computer.'
+			'Bend a layer with a warp style or a mesh, or select an area, like a tilted sign, and warp the layer to fill it, following its edges or in perspective.'
 	},
 	{
-		title: 'Actions and scripting',
-		detail: 'Play your recorded Photoshop Actions, or run a script when no specific tool fits.'
+		title: 'Scripting',
+		detail: 'Run a script in Photoshop when no specific tool fits.'
 	}
 ];
 
 export const PRO_FEATURES_SENTENCE =
-	'Pro adds mindsets, photo sets edited as one, folder batch, precise placement and warp, edits and text aimed at a named object, selections of a named object, a face feature or one subject among several, and Photoshop Actions and scripting.';
+	'Pro adds mindsets, photo sets edited as one, folder batch, graphics, videos and sound, marking up the photo, warp, and scripting.';

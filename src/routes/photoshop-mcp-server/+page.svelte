@@ -85,7 +85,7 @@ tool_timeout_sec = 600`;
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Yes. The free edition uses more than ${photoshopFeatureFloor} of Photoshop's features, from Curves and Select Subject to Content-Aware Fill, enough for a full edit of any photo. Camera Raw is included. Pro adds mindsets, Warp, your recorded Actions and batch editing across a folder.`
+			a: `Yes. The free edition uses more than ${photoshopFeatureFloor} of Photoshop's features, from Curves and Select Subject to Content-Aware Fill, enough for a full edit of any photo. Camera Raw and your recorded Actions are included. Pro adds mindsets, Warp, batch editing across a folder, and graphics, videos and sound.`
 		},
 		{
 			q: 'Does it work with ChatGPT?',
@@ -324,8 +324,8 @@ tool_timeout_sec = 600`;
 		</ul>
 		<p class="mt-8 max-w-[48rem] text-[16px] leading-relaxed text-neutral-800">
 			<strong class="text-brand">Pro adds</strong> mindsets, which edit the way a kind of
-			photographer would, photo sets edited as one, Warp, your recorded Actions, selections of a
-			named object or a face, and batch runs across a whole folder.
+			photographer would, photo sets edited as one, Warp, batch runs across a whole folder, and
+			graphics, videos and sound made from any AI app.
 			<a
 				href="/desktop/pricing"
 				data-tracked

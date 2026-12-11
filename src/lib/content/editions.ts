@@ -44,13 +44,25 @@ export const editionGroups: EditionGroup[] = [
 			both('Masks', 'Layer, vector and clipping masks'),
 			both('Channel tools', 'Saved selections, Apply Image, Calculations'),
 			both('Content-aware retouch', 'Content-Aware Fill, Patch, Content-Aware Move'),
-			both('Text and layer styles', 'Font, color, alignment; drop shadow, stroke, glow'),
+			both(
+				'Remove a thing by name',
+				'"The person on the right", found on your computer and filled'
+			),
+			both(
+				'Generative Remove',
+				"Photoshop's own, on your Adobe account's generative credits; asks you first"
+			),
+			both(
+				'Text and layer styles',
+				'Font, color, alignment, text fitted to an object; drop shadow, stroke, glow'
+			),
 			both(
 				'Transforms and straightening',
-				'Move, scale, rotate, skew; rotate and flip the canvas; guides'
+				'Move, scale, rotate, skew, pin onto a selection; rotate and flip the canvas; guides'
 			),
 			both('Shapes and pen paths', 'Shape layers, editable paths, path to selection'),
 			both('Scene awareness', 'Finds faces and objects on your computer and selects named things'),
+			both('Your recorded Actions', 'List the Actions you recorded in Photoshop and play one'),
 			both(
 				'Camera Raw, re-editable',
 				'The Camera Raw Filter as a Smart Filter you can change later'
@@ -73,16 +85,16 @@ export const editionGroups: EditionGroup[] = [
 			proOnly('Mindsets', 'Edits planned the way a kind of photographer works, or your own way'),
 			proOnly('A set of photos as one', 'Edit a hero photo, then fit the rest of the set to it'),
 			proOnly('Folder batch', 'Crop, resize, rotate and export a whole folder in one pass'),
-			proOnly('Precise placement', 'Name a spot and Editmamei measures it before placing'),
-			proOnly('Warp', 'Warp styles, pinned-edge mesh, bend along a curve, bulge or pinch'),
+			proOnly('Warp', 'Warp styles, a mesh, or a layer warped into a selection'),
 			proOnly(
-				'Edits and text aimed at an object',
-				'Remove a named object, blur or darken around it, or fit text to it'
+				'Graphics, videos and sound',
+				'Posters, short videos and soundtracks, from any AI app'
 			),
-			proOnly('Named-object selections', '"The surfboard", from 80 object categories'),
-			proOnly('Face features', 'A face mesh with eye, lip, skin and teeth selections'),
-			proOnly('One subject among several', 'Aim Select Subject at the subject you name'),
-			proOnly('Actions and scripting', 'Play recorded Actions; run a script when no tool fits')
+			proOnly(
+				'Mark up the photo',
+				'Box an area or tap a spot to show your assistant what you mean'
+			),
+			proOnly('Scripting', 'Run a script when no tool fits')
 		]
 	},
 	{
@@ -96,7 +108,10 @@ export const editionGroups: EditionGroup[] = [
 			both('Checkpoints', 'Save and restore points in place of undo'),
 			both('Previews and histograms'),
 			both('.xcf save and export'),
-			proOnly('Mindsets', 'The same mindsets and photo sets as in Photoshop')
+			both('Raw files', 'Developed through darktable or RawTherapee, whichever you have'),
+			both('Match a pasted layer', 'Pull its color and tone toward the photo around it'),
+			proOnly('Mindsets', 'The same mindsets and photo sets as in Photoshop'),
+			proOnly('Folder batch', 'The same folder batch as in Photoshop')
 		]
 	}
 ];
