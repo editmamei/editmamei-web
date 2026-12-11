@@ -6,6 +6,7 @@
 	import { tabKeydown } from '#lib/tabs.ts';
 	import {
 		CONNECT_URL,
+		CURSOR_INSTALL_URL,
 		DESKTOP_INSTALL_PS1_URL,
 		DESKTOP_INSTALL_SH_URL,
 		DESKTOP_INSTALL_UNIX,
@@ -15,7 +16,8 @@
 		GITHUB_INSTALLATION_DOCS_URL,
 		GITHUB_TROUBLESHOOTING_DOCS_URL,
 		MCPB_DOWNLOAD_URL,
-		RELEASES_URL
+		RELEASES_URL,
+		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
 
 	// npm leads; the one-line installers follow, one tab per system. The page is
@@ -43,6 +45,9 @@
 
 	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]';
 	const link = 'font-semibold text-brand underline underline-offset-2';
+	const button =
+		'mt-4 inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light';
+	const CLAUDE_CODE_CMD = 'claude mcp add --scope user editmamei -- npx -y editmamei';
 </script>
 
 <Seo
@@ -154,24 +159,53 @@
 			<p class="mt-3">
 				Already working in an AI app? Add only the engine to it. The same steps update it.
 			</p>
-			<ul class="mt-4 space-y-3">
-				<li>
-					<strong class="text-brand">Claude Desktop:</strong> install the
-					<code class={code}>.mcpb</code> under Settings → Desktop app → Manage (next to Extensions) →
-					Advanced settings → Install Extension…, then restart Claude Desktop.
-				</li>
-				<li>
-					<strong class="text-brand">Claude Code, Cursor and other MCP apps:</strong>
-					<code class={code}>npx -y editmamei install</code>, then restart them. An app that runs
-					<code class={code}>npx -y editmamei</code> picks up each new version when it restarts.
-				</li>
-			</ul>
-			<a
-				href={MCPB_DOWNLOAD_URL}
-				data-track="download-page-mcpb-clicked"
-				class="mt-5 inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
+			<h3 class="mt-7 text-lg font-bold text-brand">Claude Desktop</h3>
+			<p class="mt-2">
+				Download the extension, then install it under Settings → Desktop app → Manage (next to
+				Extensions) → Advanced settings → Install Extension…, and restart Claude Desktop.
+			</p>
+			<a href={MCPB_DOWNLOAD_URL} data-track="download-page-mcpb-clicked" class={button}
 				>Download editmamei.mcpb</a
 			>
+
+			<h3 class="mt-8 text-lg font-bold text-brand">Cursor or VS Code</h3>
+			<p class="mt-2">One click adds it. The app asks first, and needs Node.js 22 or later.</p>
+			<div class="flex flex-wrap gap-x-3">
+				<a
+					href={CURSOR_INSTALL_URL}
+					target="_blank"
+					rel="noopener"
+					data-track="download-page-cursor-clicked"
+					class={button}>Add to Cursor</a
+				>
+				<a
+					href={VSCODE_INSTALL_URL}
+					target="_blank"
+					rel="noopener"
+					data-track="download-page-vscode-clicked"
+					class={button}>Add to VS Code</a
+				>
+			</div>
+
+			<h3 class="mt-8 text-lg font-bold text-brand">Claude Code</h3>
+			<div class="mt-3">
+				<CommandLine command={CLAUDE_CODE_CMD} trackAs="download-claude-code-copied" />
+			</div>
+
+			<h3 class="mt-8 text-lg font-bold text-brand">Any other AI app</h3>
+			<p class="mt-2">
+				With Node.js 22 or later, this finds the AI apps on your computer, ChatGPT and Codex
+				included, and adds the engine to each one. Then restart them.
+			</p>
+			<div class="mt-3">
+				<CommandLine command="npx -y editmamei install" trackAs="download-engine-npm-copied" />
+			</div>
+
+			<p class="mt-8 text-[15px] text-neutral-600">
+				Updating? Apps that run <code class={code}>npx -y editmamei</code> pick up each new version
+				when they restart. For Claude Desktop, install the new <code class={code}>.mcpb</code> the same
+				way.
+			</p>
 		</div>
 
 		<h2 class="mt-16 text-xl font-bold tracking-[-0.02em] text-brand">More details</h2>
