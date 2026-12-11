@@ -17,7 +17,7 @@
 					href={link.href}
 					rel={link.external ? 'noopener' : undefined}
 					data-track="{product.id}-page-{slug(link.label)}-clicked"
-					class="group flex h-full min-h-24 items-center justify-between gap-4 rounded-[22px] p-6 transition-shadow hover:shadow-lg {i ===
+					class="group flex h-full items-center justify-between gap-4 rounded-[22px] px-5 py-4 transition-shadow hover:shadow-lg sm:min-h-24 sm:p-6 {i ===
 					0
 						? 'bg-brand text-white'
 						: 'bg-white text-brand ring-1 ring-brand/10'}"

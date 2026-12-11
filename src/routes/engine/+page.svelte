@@ -112,12 +112,12 @@
 <ProductLinks product={engineNav} />
 
 <!-- Pointer to the app, which sets the Engine up for you. -->
-<section class="bg-paper px-4 pt-10 md:pt-14" aria-label="Editmamei Desktop">
+<section class="bg-paper px-4 pt-3 pb-10 sm:pt-4 md:pb-14" aria-label="Editmamei Desktop">
 	<div class="mx-auto max-w-6xl">
 		<a
 			href="/desktop"
 			data-track="engine-desktop-card-clicked"
-			class="group flex items-center justify-between gap-4 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-lg"
+			class="group flex items-center justify-between gap-4 rounded-[22px] bg-white px-5 py-4 ring-1 ring-brand/10 transition-shadow hover:shadow-lg sm:p-6"
 		>
 			<span>
 				<span class="block text-lg font-bold text-brand">Want an app with its own chat?</span>
