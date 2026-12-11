@@ -113,7 +113,7 @@
 				</div>
 			</div>
 
-			<!-- One column per product, then shared reading and the company. -->
+			<!-- One column per product, then shared reading and help. -->
 			{#each productNavs as p (p.id)}
 				<div>
 					<p class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">{p.menu}</p>
@@ -171,21 +171,12 @@
 							></a
 						>
 					</li>
-					<li>
-						<a
-							href="https://launchator.com"
-							target="_blank"
-							data-tracked
-							onclick={() => track('footer-outbound-launchator')}
-							class="hover:text-neutral-950">Launchator</a
-						>
-					</li>
 				</ul>
 			</div>
 
-			<!-- Company: help, accounts and the legal pages -->
+			<!-- Help: contact, bugs and the subscription (legal pages sit in the bottom bar) -->
 			<div>
-				<p class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">Company</p>
+				<p class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">Help</p>
 				<ul class="mt-3 space-y-2 text-sm text-neutral-700">
 					<li><a href="/contact" class="hover:text-neutral-950">Contact</a></li>
 					<li>
@@ -211,9 +202,6 @@
 							></a
 						>
 					</li>
-					<li><a href="/privacy" class="hover:text-neutral-950">Privacy</a></li>
-					<li><a href="/security" class="hover:text-neutral-950">Security</a></li>
-					<li><a href="/license" class="hover:text-neutral-950">License</a></li>
 				</ul>
 			</div>
 		</div>
