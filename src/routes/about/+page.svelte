@@ -1,5 +1,4 @@
 <script lang="ts">
-	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	const link = 'font-semibold text-brand underline underline-offset-2';
@@ -11,14 +10,9 @@
 	path="/about"
 />
 
-<PageHero
-	eyebrow="About"
-	title="About Editmamei"
-	lede="AI orchestration, not generation. Your AI plans the edit, and real editing tools carry it out, on layers you can keep editing."
-/>
-
 <section class="bg-paper px-4 py-14 md:py-20">
 	<div class="mx-auto max-w-3xl space-y-14 text-[16px] leading-relaxed text-neutral-700">
+		<h1 class="text-4xl font-bold tracking-[-0.02em] text-brand">About Editmamei</h1>
 		<div>
 			<h2 class="text-2xl font-bold text-brand">Why Editmamei exists</h2>
 			<p class="mt-4">
