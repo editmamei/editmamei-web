@@ -41,11 +41,11 @@
 		},
 		{
 			title: 'Batch',
-			body: 'The same crop, resize and export across a whole folder, run by Photoshop itself.'
+			body: 'The same crop, resize and export across a whole folder, in Photoshop or GIMP.'
 		},
 		{
-			title: 'Precision',
-			body: 'Placement by name, warps, and selections of a named object or a face.'
+			title: 'Graphics, videos and sound',
+			body: 'Posters, short videos and soundtracks, plus warps and marking up the photo.'
 		}
 	];
 
