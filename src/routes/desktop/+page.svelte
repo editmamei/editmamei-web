@@ -6,6 +6,8 @@
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
+	import ProductLinks from '#lib/components/ProductLinks.svelte';
+	import { desktopNav } from '#lib/content/surfaces.ts';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
 	import LayerScrubber from '#lib/components/landing/LayerScrubber.svelte';
@@ -155,6 +157,8 @@
 		<AppWindow />
 	</div>
 </section>
+
+<ProductLinks product={desktopNav} class="pb-10 md:pb-14" />
 
 <CompareLens />
 

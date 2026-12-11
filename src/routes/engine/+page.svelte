@@ -5,6 +5,8 @@
 	import LayeredFile from '#lib/components/desktop/LayeredFile.svelte';
 	import RequestCards from '#lib/components/desktop/RequestCards.svelte';
 	import InstallSection from '#lib/components/InstallSection.svelte';
+	import ProductLinks from '#lib/components/ProductLinks.svelte';
+	import { engineNav } from '#lib/content/surfaces.ts';
 	import Seo from '#lib/components/Seo.svelte';
 	import { engineApp, desktopHeroVideo } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -106,6 +108,8 @@
 />
 
 <DesktopHero />
+
+<ProductLinks product={engineNav} />
 
 <!-- Pointer to the app, which sets the Engine up for you. -->
 <section class="bg-paper px-4 pt-10 md:pt-14" aria-label="Editmamei Desktop">

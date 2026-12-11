@@ -3,6 +3,8 @@
 	import '#lib/components/landing/landing.css';
 	import ConnectFlow from '#lib/components/connect/ConnectFlow.svelte';
 	import ConnectHero from '#lib/components/connect/ConnectHero.svelte';
+	import ProductLinks from '#lib/components/ProductLinks.svelte';
+	import { connectNav } from '#lib/content/surfaces.ts';
 	import UseCases from '#lib/components/connect/UseCases.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { connectApp, connectFilmVideo } from '#lib/seo/schema.ts';
@@ -108,6 +110,8 @@
 />
 
 <ConnectHero startHref={CONNECT_URL} />
+
+<ProductLinks product={connectNav} class="pb-10 md:pb-14" />
 
 <!-- How it works. `how-it-works` stays as an alias for older links. -->
 <section

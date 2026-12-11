@@ -82,17 +82,16 @@
 
 	const topLinkClass =
 		'rounded-md px-3 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950';
-	const sheetLinkClass =
-		'flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-[15px] text-neutral-800 hover:bg-neutral-50 hover:text-neutral-950';
-	const sheetHeadClass =
-		'flex items-center gap-3 rounded-xl bg-paper px-3 py-2 ring-1 ring-brand/10 hover:ring-brand/30';
+	const sheetRowClass = 'flex min-h-16 items-center gap-3.5 rounded-xl px-2 py-3 hover:bg-paper';
+	const sheetButtonClass =
+		'flex min-h-12 items-center justify-center rounded-xl bg-paper text-[15px] font-semibold text-brand hover:bg-cream';
 </script>
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} />
 
 {#snippet sheetHead(p: ProductNav)}
 	<span
-		class="grid size-8 flex-none place-items-center rounded-lg {p.id === 'desktop'
+		class="grid size-10 flex-none place-items-center rounded-[10px] {p.id === 'desktop'
 			? 'bg-accent text-brand-deep'
 			: p.id === 'connect'
 				? 'bg-brand text-accent'
@@ -102,10 +101,18 @@
 		<ProductIcon id={p.id} class="size-5" />
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col">
-		<span class="text-[16px] leading-tight font-bold text-brand">{p.overview.label}</span>
-		<span class="mt-0.5 text-[12.5px] leading-snug text-neutral-600">{p.overview.description}</span>
+		<span class="text-[18px] leading-tight font-bold text-brand">{p.menu}</span>
+		<span class="mt-0.5 text-[14px] leading-snug text-neutral-600">{p.tagline}</span>
 	</span>
-	<span aria-hidden="true" class="text-lg text-brand">→</span>
+	<svg class="size-[18px] flex-none text-brand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+		<path
+			d="M9 6 L15 12 L9 18"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		/>
+	</svg>
 {/snippet}
 
 {#snippet arrow()}
@@ -259,54 +266,47 @@
 	</div>
 
 	{#if menuOpen}
+		<div
+			class="absolute inset-x-0 top-full h-[100dvh] bg-brand-deep/45 lg:hidden"
+			aria-hidden="true"
+		></div>
 		<nav
 			bind:this={sheetEl}
 			id="site-nav-menu"
 			aria-label="Site"
-			class="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-neutral-200 bg-white pb-3 shadow-lg lg:hidden"
+			class="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-[22px] bg-white px-3 pt-2 pb-4 shadow-[0_18px_40px_rgba(15,41,34,0.18)] lg:hidden"
 		>
-			<!-- One card per product: its header opens the product page, its pages are listed under it. -->
-			{#each productNavs as p, gi (p.id)}
-				<div class="px-3 pt-2.5">
-					{#if gi === 0}
-						<a
-							bind:this={firstSheetLink}
-							href={p.overview.href}
-							onclick={closeAll}
-							aria-current={isCurrent(p.overview.href) ? 'page' : undefined}
-							class={sheetHeadClass}>{@render sheetHead(p)}</a
-						>
-					{:else}
-						<a
-							href={p.overview.href}
-							onclick={closeAll}
-							aria-current={isCurrent(p.overview.href) ? 'page' : undefined}
-							class={sheetHeadClass}>{@render sheetHead(p)}</a
-						>
-					{/if}
-					<ul aria-label="{p.overview.label} pages" class="mt-0.5 ml-11 grid">
-						{#each p.links as link (link.href)}
-							<li>
-								<a
-									href={link.href}
-									onclick={closeAll}
-									aria-current={isCurrent(link.href) ? 'page' : undefined}
-									class={sheetLinkClass}
-									>{link.label}{#if link.external}{@render arrow()}{/if}</a
-								>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-			<ul class="mx-3 mt-2 flex flex-wrap gap-x-1 border-t border-neutral-100 pt-1.5">
+			<!-- One row per product. Each product page carries the links to its own pages. -->
+			<ul class="grid">
+				{#each productNavs as p, gi (p.id)}
+					<li>
+						{#if gi === 0}
+							<a
+								bind:this={firstSheetLink}
+								href={p.overview.href}
+								onclick={closeAll}
+								aria-current={isCurrent(p.overview.href) ? 'page' : undefined}
+								class={sheetRowClass}>{@render sheetHead(p)}</a
+							>
+						{:else}
+							<a
+								href={p.overview.href}
+								onclick={closeAll}
+								aria-current={isCurrent(p.overview.href) ? 'page' : undefined}
+								class={sheetRowClass}>{@render sheetHead(p)}</a
+							>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+			<ul class="mt-2 grid grid-cols-3 gap-1.5 border-t border-neutral-100 pt-3">
 				{#each primaryNav as link (link.href)}
 					<li>
 						<a
 							href={link.href}
 							onclick={closeAll}
 							aria-current={isCurrent(link.href) ? 'page' : undefined}
-							class={sheetLinkClass}>{link.sheetLabel ?? link.label}</a
+							class={sheetButtonClass}>{link.label}</a
 						>
 					</li>
 				{/each}
@@ -315,7 +315,7 @@
 						href={GITHUB_REPO_URL}
 						rel="noopener noreferrer"
 						onclick={closeAll}
-						class={sheetLinkClass}>GitHub</a
+						class={sheetButtonClass}>GitHub</a
 					>
 				</li>
 			</ul>
