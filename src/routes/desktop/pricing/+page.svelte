@@ -133,7 +133,7 @@
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
 	eyebrow="Pro pricing"
 	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets and photo sets in Editmamei Desktop and the Engine, plus layouts, video and sound in the app. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
+	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets, photo sets, folder batch, graphics, video and sound, in Editmamei Desktop and the Engine. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
 >
 	<a
 		href="/desktop/download"
@@ -244,8 +244,8 @@
 				layers, masks, selections including Select Subject and Select Sky, sky replacement,
 				content-aware retouching, filters, text and shapes, with previews and histograms to check
 				the result. Pro earns its place when you want the AI to edit the way a photographer would,
-				or one look across a whole shoot. Mindsets work in GIMP too, and so do the app's layouts,
-				video and sound; everything else Pro adds is for Photoshop.
+				or one look across a whole shoot. Mindsets work in GIMP too, and so do photo sets, folder
+				batch, graphics, video and sound; only warp and scripting are for Photoshop alone.
 			</p>
 		</div>
 		<ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

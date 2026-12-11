@@ -58,7 +58,7 @@
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, and in Desktop also layouts, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
+			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
 		},
 		{
 			q: 'Is there a free trial?',
