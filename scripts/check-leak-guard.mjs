@@ -39,23 +39,24 @@ const SELF_PATH = fileURLToPath(import.meta.url);
 // Auto-generated from Editmamei/src/core/tool-tiers.ts (entries
 // classified 'dev' or 'none'). Do NOT hand-edit — re-run
 // `npm run sync:leak-guard` from Editmamei to refresh.
-// Source: 24 dev/none tier names at sync time.
+// Source: 25 dev/none tier names at sync time.
 const BLOCKED = [
-	'gimp_batch',
-	'gimp_compose',
-	'gimp_develop_raw',
-	'gimp_fill',
 	'gimp_look',
-	'gimp_mark_up',
-	'gimp_match_layer',
 	'gimp_preset_look',
 	'gimp_retouch',
-	'make_graphic',
-	'make_sound',
-	'make_video',
+	'pc_add_adjustment_layer',
+	'pc_close_document',
+	'pc_export',
+	'pc_get_preview',
+	'pc_inspect',
+	'pc_list_commands',
+	'pc_open_document',
+	'pc_ping',
+	'pc_run_steps',
+	'pc_select',
+	'ps_add_text_to_object',
 	'ps_apply_brush_stroke',
-	'ps_compose',
-	'ps_make_video',
+	'ps_edit_object',
 	'ps_portrait_touchup',
 	'ps_stroke_face_contour',
 	'ps_template_apply',
