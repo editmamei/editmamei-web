@@ -12,6 +12,7 @@
 		DESKTOP_INSTALL_WINDOWS,
 		DESKTOP_NOTICES_URL,
 		GITHUB_DESKTOP_NIX_URL,
+		GITHUB_INSTALLATION_DOCS_URL,
 		GITHUB_TROUBLESHOOTING_DOCS_URL,
 		MCPB_DOWNLOAD_URL,
 		RELEASES_URL
@@ -260,21 +261,20 @@
 		<!-- The engine's update notice links to this page, so its update steps stay here. -->
 		<div id="engine" class="mt-20 scroll-mt-20 rounded-[22px] bg-cream p-7 md:p-9">
 			<p class="lp-eyebrow text-terracotta-ink">Editmamei Engine</p>
-			<h2 class="mt-2 text-2xl font-bold tracking-[-0.02em] text-brand">
-				Updating the engine on its own
-			</h2>
+			<h2 class="mt-2 text-2xl font-bold tracking-[-0.02em] text-brand">Just the engine</h2>
 			<p class="mt-3">
-				If the Editmamei engine told you a new version is available, pick the way you installed it.
-				New here? You want the app above; it keeps its engine up to date by itself.
+				If you already work in an AI app and only need the engine, install it into that app one of
+				these ways. The same steps update it when the engine tells you a new version is out. The app
+				above comes with its own engine and keeps it up to date by itself.
 			</p>
 			<h3 class="mt-7 text-lg font-bold text-brand">Claude Desktop extension (.mcpb)</h3>
 			<p class="mt-2">
-				Download the current <code class={code}>.mcpb</code> and reinstall it under
+				Download the <code class={code}>.mcpb</code> and install it under
 				<strong class="font-semibold text-brand"
 					>Settings → Desktop app → Manage (next to Extensions) → Advanced settings → Install
 					Extension…</strong
-				>, then restart Claude Desktop. Your settings are kept. If you use Pro, check the license
-				key field is still filled in afterwards.
+				>, then restart Claude Desktop. To update, install the new one the same way: your settings
+				are kept, and if you use Pro, check the license key field is still filled in afterwards.
 			</p>
 			<a
 				href={MCPB_DOWNLOAD_URL}
@@ -284,9 +284,15 @@
 			>
 			<h3 class="mt-7 text-lg font-bold text-brand">Claude Code, Cursor and other MCP apps</h3>
 			<p class="mt-2">
-				If your AI app runs <code class={code}>npx -y editmamei</code>, there is nothing to
-				download: it fetches the latest version each time it starts, so restarting the app is
-				enough. If you installed globally with npm, run
+				With Node.js 22 or later, run <code class={code}>npx -y editmamei install</code>. It finds
+				the AI apps on your computer, adds the engine to each one, and you restart them. The
+				<a href={GITHUB_INSTALLATION_DOCS_URL} rel="noopener" class={link}>installation guide</a>
+				covers adding it to an app by hand.
+			</p>
+			<p class="mt-2">
+				To update, there is usually nothing to do: an AI app that runs
+				<code class={code}>npx -y editmamei</code> fetches the latest version each time it starts,
+				so restarting it is enough. If you installed globally with npm, run
 				<code class={code}>npm install -g editmamei@latest</code> and restart your AI app.
 			</p>
 			<p class="mt-5 text-[15px] text-neutral-600">
