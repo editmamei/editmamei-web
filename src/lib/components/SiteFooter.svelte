@@ -178,6 +178,7 @@
 			<div>
 				<p class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">Help</p>
 				<ul class="mt-3 space-y-2 text-sm text-neutral-700">
+					<li><a href="/about" class="hover:text-neutral-950">About</a></li>
 					<li><a href="/contact" class="hover:text-neutral-950">Contact</a></li>
 					<li>
 						<a

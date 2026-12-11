@@ -43,6 +43,7 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/connect/pricing', lastmod: '2026-10-23', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/pricing', lastmod: '2026-12-01', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/faq', lastmod: '2026-12-10', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/about', lastmod: '2026-12-11', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/contact', lastmod: '2026-10-23', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/license', lastmod: '2026-10-23', priority: '0.4', changefreq: 'yearly' },
 	{ path: '/privacy', lastmod: '2026-12-05', priority: '0.4', changefreq: 'yearly' },
