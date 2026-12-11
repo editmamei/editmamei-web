@@ -1,23 +1,26 @@
-// The /tools directory data: the generated tool list joined with the
+// The /engine/tools directory data: the generated tool list joined with the
 // written copy and categories. Importing this module validates the join and
 // throws on any mismatch, which fails `npm run build`. The same checks run
 // under `npm test` (tests/tools-directory.test.mjs).
 
 import snapshotJson from './tools.generated.json';
-import { CATEGORIES, GROUP_TO_CATEGORY, type Category, type CategoryId } from './categories';
+import { CATEGORIES, type Category, type CategoryId } from './categories';
 import { TOOL_COPY, type ToolMedia } from './tool-copy';
 
 export type Editor = 'photoshop' | 'gimp';
 export type Edition = 'community' | 'pro';
 
 export interface Tool {
-	/** Tool identifier, also the row's anchor (`/engine/tools#ps_select_subject`). */
+	/** Tool name, also the row's anchor (`/engine/tools#select`). */
 	id: string;
-	editor: Editor;
-	edition: Edition;
-	/** Capability group from the code. */
-	group: string;
+	/** The family heading in docs/tools.md. */
+	family: string;
 	category: CategoryId;
+	edition: Edition;
+	/** Editors the tool runs in. Empty when it needs none. */
+	editors: Editor[];
+	/** What differs by editor, in the doc's words. */
+	editorsNote?: string;
 	task: string;
 	summary: string;
 	keywords: string[];
@@ -26,24 +29,20 @@ export interface Tool {
 
 interface GeneratedTool {
 	id: string;
-	editor: string;
+	family: string;
 	edition: string;
-	group: string;
+	editors: string[];
+	editorsNote?: string;
 }
 
 const EDITORS: Editor[] = ['photoshop', 'gimp'];
 const EDITIONS: Edition[] = ['community', 'pro'];
 
-/** `ps_select_subject` becomes `select-subject`; `gimp_add_adjustment` becomes `gimp-add-adjustment`. */
-export function slugFor(id: string): string {
-	return (id.startsWith('ps_') ? id.slice(3) : id).replaceAll('_', '-');
-}
-
 function build(): Tool[] {
 	const problems: string[] = [];
 	const generated = snapshotJson.tools as GeneratedTool[];
 	const generatedIds = new Set(generated.map((t) => t.id));
-	const categoryIds = new Set(CATEGORIES.map((c) => c.id));
+	const categoryByLabel = new Map(CATEGORIES.map((c) => [c.label, c.id]));
 
 	for (const id of Object.keys(TOOL_COPY)) {
 		if (!generatedIds.has(id)) {
@@ -58,19 +57,24 @@ function build(): Tool[] {
 			problems.push(`${g.id} has no entry in tool-copy.ts`);
 			continue;
 		}
-		if (!EDITORS.includes(g.editor as Editor)) problems.push(`${g.id}: unknown editor ${g.editor}`);
 		if (!EDITIONS.includes(g.edition as Edition)) {
 			problems.push(`${g.id}: edition ${g.edition} is not community or pro`);
 		}
-		const category = copy.category ?? GROUP_TO_CATEGORY[g.group];
-		if (!category) problems.push(`${g.id}: group ${g.group} has no category in categories.ts`);
-		else if (!categoryIds.has(category)) problems.push(`${g.id}: unknown category ${category}`);
+		for (const e of g.editors) {
+			if (!EDITORS.includes(e as Editor)) problems.push(`${g.id}: unknown editor ${e}`);
+		}
+		const category = categoryByLabel.get(g.family);
+		if (!category) {
+			problems.push(`${g.id}: family "${g.family}" is not listed in categories.ts`);
+			continue;
+		}
 		tools.push({
 			id: g.id,
-			editor: g.editor as Editor,
-			edition: g.edition as Edition,
-			group: g.group,
+			family: g.family,
 			category,
+			edition: g.edition as Edition,
+			editors: g.editors as Editor[],
+			editorsNote: g.editorsNote,
 			task: copy.task,
 			summary: copy.summary,
 			keywords: copy.keywords ?? [],
@@ -87,8 +91,6 @@ function build(): Tool[] {
 	return tools.sort(
 		(a, b) =>
 			categoryOrder.get(a.category)! - categoryOrder.get(b.category)! ||
-			EDITORS.indexOf(a.editor) - EDITORS.indexOf(b.editor) ||
-			EDITIONS.indexOf(a.edition) - EDITIONS.indexOf(b.edition) ||
 			copyOrder.get(a.id)! - copyOrder.get(b.id)!
 	);
 }
@@ -107,9 +109,11 @@ function count(pred: (t: Tool) => boolean): number {
 /** Counts for copy anywhere on the site, so no page types a number by hand. */
 export const toolCounts = {
 	total: tools.length,
-	photoshop: count((t) => t.editor === 'photoshop'),
-	gimp: count((t) => t.editor === 'gimp'),
-	gimpCommunity: count((t) => t.editor === 'gimp' && t.edition === 'community'),
+	/** Tools that run in Photoshop, at least in part. */
+	photoshop: count((t) => t.editors.includes('photoshop')),
+	/** Tools that run in GIMP, at least in part. */
+	gimp: count((t) => t.editors.includes('gimp')),
+	community: count((t) => t.edition === 'community'),
 	pro: count((t) => t.edition === 'pro')
 };
 

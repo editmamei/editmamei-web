@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { track } from '#lib/analytics/clarity.ts';
-	import type { Tool } from '#lib/content/tools/index.ts';
+	import type { Editor, Tool } from '#lib/content/tools/index.ts';
 	import ToolMedia from './ToolMedia.svelte';
+
+	const EDITOR_LABEL: Record<Editor, string> = { photoshop: 'Photoshop', gimp: 'GIMP' };
 
 	let { tool, showEditor = true }: { tool: Tool; showEditor?: boolean } = $props();
 
@@ -25,17 +27,24 @@
 	<div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
 		<div class="min-w-0">
 			<h3 id={tool.id} class="scroll-mt-24 text-base font-semibold text-neutral-950">
-				{tool.task}<span class="sr-only"> ({tool.editor === 'gimp' ? 'GIMP' : 'Photoshop'})</span>
+				{tool.task}{#if tool.editors.length > 0}<span class="sr-only">
+						({tool.editors.map((e) => EDITOR_LABEL[e]).join(' and ')})</span
+					>{/if}
 			</h3>
 			<p class="mt-1 text-sm leading-relaxed text-neutral-700">{tool.summary}</p>
+			{#if tool.editorsNote}
+				<p class="mt-1 text-xs leading-relaxed text-neutral-600">{tool.editorsNote}</p>
+			{/if}
 		</div>
 		<div class="flex shrink-0 flex-wrap gap-1.5 md:justify-end">
 			{#if showEditor}
-				<span
-					class="rounded-full border border-neutral-300 px-2 py-0.5 text-xs whitespace-nowrap text-neutral-700"
-				>
-					{tool.editor === 'gimp' ? 'GIMP' : 'Photoshop'}
-				</span>
+				{#each tool.editors as e (e)}
+					<span
+						class="rounded-full border border-neutral-300 px-2 py-0.5 text-xs whitespace-nowrap text-neutral-700"
+					>
+						{EDITOR_LABEL[e]}
+					</span>
+				{/each}
 			{/if}
 			<span
 				class="rounded-full border px-2 py-0.5 text-xs whitespace-nowrap {tool.edition === 'pro'

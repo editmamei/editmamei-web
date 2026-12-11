@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Writes src/lib/content/tools/tools.generated.json, the list of shipped
- * tools behind the /tools directory, from the public editmamei repo's tool
- * tables (src/core/tool-tiers.ts and src/core/tool-groups.ts).
+ * Writes src/lib/content/tools/tools.generated.json, the list of tools behind
+ * the /engine/tools directory, from the public editmamei repo's docs/tools.md.
  *
  * Usage:
  *   node scripts/sync-tools.mjs [--source <editmamei checkout>] [--date YYYY-MM-DD] [--check]
@@ -14,12 +13,15 @@
  *           used otherwise.
  * --check   Compare only. Exits 1 if the committed file is out of date.
  *
- * Only tools at tier 'community' or 'pro' are written. Rows at any other
- * tier never reach the output. The output is sorted by id so reruns are
- * byte-identical.
+ * docs/tools.md holds one table per family. Each `## <Family>` heading is
+ * followed by `| Tool | What it does | Edition | Editors |` and one row per
+ * tool: `| `name` | text | Community or Pro | editors text |`. A public test
+ * pins that table to the tools a build serves. Any table row that does not
+ * parse throws, so a format change fails the sync instead of dropping a tool.
+ * The output is sorted by id so reruns are byte-identical.
  */
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -34,130 +36,120 @@ export const OUTPUT_PATH = join(
 	'tools.generated.json'
 );
 
-export const SHIPPED_TIERS = new Set(['community', 'pro']);
-
-/**
- * Rows the tier table still classifies as 'pro' that the current Pro module
- * does not register. The table keeps them so a host can boot against an
- * older module; they are not tools anyone can call today. The Pro module's
- * registration list is not public, so this list is kept by hand. The sync
- * fails if a name here disappears from the table, so the list can only
- * shrink on purpose.
- */
-export const NOT_REGISTERED = [
-	'ps_warp_layer_mesh',
-	'ps_warp_layer_along',
-	'ps_warp_layer_region',
-	'ps_warp_layer_to'
+const HEADER_CELLS = ['Tool', 'What it does', 'Edition', 'Editors'];
+const ROW_NAME = /^`([a-z][a-z0-9_]*)`$/;
+const EDITORS_LEAD = [
+	[/^both\b/i, ['photoshop', 'gimp']],
+	[/^photoshop only\b/i, ['photoshop']],
+	[/^gimp only\b/i, ['gimp']],
+	[/^none needed\b/i, []]
 ];
 
-const EDITOR_PREFIXES = [
-	['ps_', 'photoshop'],
-	['gimp_', 'gimp']
-];
-
-/** One table row: `key: 'value',` with optional quotes on either side and an optional trailing `// comment`. */
-const ROW = /^\s*(['"]?)([a-z][a-z0-9_]*)\1\s*:\s*(['"])([a-z_]+)\3\s*,?\s*(?:\/\/.*)?$/;
-
-/** Any line that starts with a property key, parseable or not. */
-const KEY_LINE = /^\s*(['"]?)[A-Za-z_$][\w$]*\1\s*:/;
+/**
+ * Reads the Editors column. A cell that opens with Both, Photoshop only, GIMP
+ * only or None needed gives the list, and any text after the first sentence is
+ * the note. A cell that opens with an op name instead (`open_raw`: both. The
+ * rest: Photoshop only.) lists every editor it names and keeps the whole cell as
+ * the note. An empty cell means no editor. Anything else throws.
+ */
+export function parseEditors(cell) {
+	const text = cell.replaceAll('`', '').trim();
+	if (text === '') return { editors: [] };
+	for (const [lead, editors] of EDITORS_LEAD) {
+		const m = lead.exec(text);
+		if (!m) continue;
+		const rest = text
+			.slice(m[0].length)
+			.replace(/^\s*(?:only)?\./i, '')
+			.trim();
+		return rest ? { editors, editorsNote: rest } : { editors };
+	}
+	const named = [];
+	if (/\bboth\b/i.test(text)) named.push('photoshop', 'gimp');
+	else {
+		if (/\bphotoshop\b/i.test(text)) named.push('photoshop');
+		if (/\bgimp\b/i.test(text)) named.push('gimp');
+	}
+	if (named.length === 0) throw new Error(`Editors cell names no editor: "${text}"`);
+	return { editors: named, editorsNote: text };
+}
 
 /**
- * Parses `export const <name> ... = { key: 'value', ... };` from TypeScript
- * source into a Map. Comment lines are skipped. A duplicate key throws, and
- * so does any key line in the table that the row pattern cannot read, so a
- * new row shape fails the sync instead of silently dropping the tool.
+ * Parses docs/tools.md into the tool list. Rows keep the order of the doc;
+ * the caller sorts. Also checks the doc's own "N tools in all" line when it
+ * is there.
  */
-export function parseTable(source, name) {
-	const header = new RegExp(`export const ${name}\\b[^=]*=\\s*\\{`).exec(source);
-	if (!header) throw new Error(`${name} not found`);
-	const bodyStart = header.index + header[0].length;
-	const end = source.indexOf('\n};', bodyStart);
-	if (end < 0) throw new Error(`${name}: closing "};" not found`);
-	const body = source.slice(bodyStart, end).replace(/\/\*[\s\S]*?\*\//g, '');
-	const table = new Map();
-	const keyLines = [];
-	const unparsed = [];
-	for (const line of body.split('\n')) {
-		if (line.trimStart().startsWith('//') || !KEY_LINE.test(line)) continue;
-		keyLines.push(line);
-		const m = ROW.exec(line);
-		if (!m) {
-			unparsed.push(line.trim());
+export function parseToolsDoc(markdown) {
+	const tools = [];
+	const seen = new Set();
+	const families = [];
+	let family = null;
+	let sawHeader = false;
+	for (const [i, raw] of markdown.replace(/\r\n/g, '\n').split('\n').entries()) {
+		const line = raw.trim();
+		const where = `docs/tools.md line ${i + 1}`;
+		const heading = /^##\s+(.+)$/.exec(line);
+		if (heading) {
+			family = heading[1].trim();
+			sawHeader = false;
 			continue;
 		}
-		if (table.has(m[2])) throw new Error(`${name}: duplicate key ${m[2]}`);
-		table.set(m[2], m[4]);
+		if (!line.startsWith('|')) continue;
+		if (!family) throw new Error(`${where}: table row before any family heading`);
+		const cells = line
+			.replace(/^\|/, '')
+			.replace(/\|$/, '')
+			.split('|')
+			.map((c) => c.trim());
+		if (cells.length !== 4) throw new Error(`${where}: expected 4 columns, got ${cells.length}`);
+		if (cells[0] === 'Tool') {
+			if (cells.join('|') !== HEADER_CELLS.join('|')) {
+				throw new Error(`${where}: unexpected table header "${cells.join(' | ')}"`);
+			}
+			sawHeader = true;
+			continue;
+		}
+		if (/^-+$/.test(cells[0])) continue;
+		if (!sawHeader) throw new Error(`${where}: table row without a header row`);
+		const name = ROW_NAME.exec(cells[0]);
+		if (!name) throw new Error(`${where}: tool name "${cells[0]}" is not a backticked identifier`);
+		const id = name[1];
+		if (seen.has(id)) throw new Error(`${where}: duplicate tool ${id}`);
+		seen.add(id);
+		if (!cells[1]) throw new Error(`${where}: ${id} has no description`);
+		const edition = { community: 'community', pro: 'pro' }[cells[2].toLowerCase()];
+		if (!edition)
+			throw new Error(`${where}: ${id} has edition "${cells[2]}", not Community or Pro`);
+		if (!families.includes(family)) families.push(family);
+		tools.push({ id, family, edition, ...parseEditors(cells[3]) });
 	}
-	if (table.size === 0) throw new Error(`${name}: no rows parsed`);
-	if (table.size !== keyLines.length) {
-		throw new Error(
-			`${name}: parsed ${table.size} rows but the table has ${keyLines.length} key lines` +
-				(unparsed.length ? ` (unparsed: ${unparsed.join(' | ')})` : '')
-		);
-	}
-	return table;
-}
-
-export function editorOf(id) {
-	for (const [prefix, editor] of EDITOR_PREFIXES) if (id.startsWith(prefix)) return editor;
-	throw new Error(`${id}: unknown editor prefix (expected ps_ or gimp_)`);
-}
-
-/**
- * Builds the sorted tool list.
- *
- * @param {object} input
- * @param {Map<string, string>} input.tiers   tool id -> tier
- * @param {Map<string, string>} input.groups  tool id -> capability group
- * @param {(id: string) => boolean} [input.hasImplementation]
- *   Optional check that a 'community' row has source behind it.
- */
-export function buildTools({ tiers, groups, hasImplementation }) {
-	for (const id of NOT_REGISTERED) {
-		if (!tiers.has(id)) {
+	if (tools.length === 0) throw new Error('docs/tools.md: no tool rows found');
+	const total = /\*\*(\d+) tools in all: (\d+) in Community and (\d+) in Pro\.?\*\*/.exec(markdown);
+	if (total) {
+		const pro = tools.filter((t) => t.edition === 'pro').length;
+		const want = [Number(total[1]), Number(total[2]), Number(total[3])];
+		const got = [tools.length, tools.length - pro, pro];
+		if (want.join() !== got.join()) {
 			throw new Error(
-				`${id} is no longer in the tier table. Remove it from NOT_REGISTERED in scripts/sync-tools.mjs.`
+				`docs/tools.md says ${want.join('/')} (all/community/pro) but its rows give ${got.join('/')}`
 			);
 		}
 	}
-	const skip = new Set(NOT_REGISTERED);
-	const tools = [];
-	for (const [id, tier] of tiers) {
-		if (!SHIPPED_TIERS.has(tier) || skip.has(id)) continue;
-		const group = groups.get(id);
-		if (!group) throw new Error(`${id} has no capability group in tool-groups.ts`);
-		if (tier === 'community' && hasImplementation && !hasImplementation(id)) {
-			throw new Error(`${id} is 'community' but no source file under src/ names it`);
-		}
-		tools.push({ id, editor: editorOf(id), edition: tier, group });
-	}
-	tools.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 	return tools;
 }
 
-function* walkTs(dir) {
-	for (const entry of readdirSync(dir)) {
-		const full = join(dir, entry);
-		if (statSync(full).isDirectory()) yield* walkTs(full);
-		else if (full.endsWith('.ts')) yield full;
-	}
-}
-
-/** Returns a predicate: does any src/ file other than the two tables quote this id? */
-function implementationIndex(sourceRoot) {
-	const srcDir = join(sourceRoot, 'src');
-	const tables = new Set(['core/tool-tiers.ts', 'core/tool-groups.ts']);
-	let text = '';
-	for (const file of walkTs(srcDir)) {
-		if (tables.has(relative(srcDir, file).replaceAll('\\', '/'))) continue;
-		text += readFileSync(file, 'utf8');
-	}
-	return (id) => text.includes(`'${id}'`);
+export function sortTools(tools) {
+	return [...tools].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 export function serialize(snapshot) {
-	return `${JSON.stringify(snapshot, null, '\t')}\n`;
+	// Short string arrays go on one line, as Prettier writes them, so `npm run lint` passes on the file.
+	const json = JSON.stringify(snapshot, null, '\t').replace(
+		/\[\n(?:\t+"[^"\n]*",?\n)+\t*\]/g,
+		(block) =>
+			block.replace(/\n\t*/g, ' ').replace('[ ', '[').replace(' ]', ']').replace(/, ?\]/, ']')
+	);
+	return `${json}\n`;
 }
 
 function today() {
@@ -186,19 +178,14 @@ function main() {
 	const sourceRoot = resolve(
 		args.source ?? process.env.EDITMAMEI_SRC ?? join(REPO_ROOT, '..', 'Editmamei')
 	);
-	const tiersFile = join(sourceRoot, 'src', 'core', 'tool-tiers.ts');
-	if (!existsSync(tiersFile)) {
+	const docFile = join(sourceRoot, 'docs', 'tools.md');
+	if (!existsSync(docFile)) {
 		throw new Error(
-			`No tool-tiers.ts under ${sourceRoot}. Pass --source <editmamei checkout> or set EDITMAMEI_SRC.`
+			`No docs/tools.md under ${sourceRoot}. Pass --source <editmamei checkout> or set EDITMAMEI_SRC.`
 		);
 	}
-	const tiers = parseTable(readFileSync(tiersFile, 'utf8'), 'TOOL_TIERS');
-	const groups = parseTable(
-		readFileSync(join(sourceRoot, 'src', 'core', 'tool-groups.ts'), 'utf8'),
-		'TOOL_GROUPS'
-	);
 	const pkg = JSON.parse(readFileSync(join(sourceRoot, 'package.json'), 'utf8'));
-	const tools = buildTools({ tiers, groups, hasImplementation: implementationIndex(sourceRoot) });
+	const tools = sortTools(parseToolsDoc(readFileSync(docFile, 'utf8')));
 
 	const previous = existsSync(OUTPUT_PATH) ? JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')) : null;
 	const unchanged =
@@ -217,8 +204,7 @@ function main() {
 	const current = existsSync(OUTPUT_PATH) ? readFileSync(OUTPUT_PATH, 'utf8') : '';
 
 	const counts = tools.reduce((acc, t) => {
-		const key = `${t.editor}/${t.edition}`;
-		acc[key] = (acc[key] ?? 0) + 1;
+		acc[t.edition] = (acc[t.edition] ?? 0) + 1;
 		return acc;
 	}, {});
 	const summary = Object.entries(counts)

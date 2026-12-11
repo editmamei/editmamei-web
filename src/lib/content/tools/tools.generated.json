@@ -2,681 +2,358 @@
 	"_generated": "Do not edit. Regenerate with `node scripts/sync-tools.mjs --source <editmamei>`.",
 	"source": {
 		"package": "editmamei",
-		"version": "1.12.0"
+		"version": "1.13.2"
 	},
-	"snapshotDate": "2026-12-01",
+	"snapshotDate": "2026-12-10",
 	"tools": [
 		{
-			"id": "gimp_add_adjustment",
-			"editor": "gimp",
+			"id": "actions",
+			"family": "Automation",
 			"edition": "community",
-			"group": "adjust"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "gimp_add_effect",
-			"editor": "gimp",
+			"id": "add_adjustment",
+			"family": "Editing",
 			"edition": "community",
-			"group": "filter"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_bake",
-			"editor": "gimp",
+			"id": "add_effect",
+			"family": "Editing",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_canvas",
-			"editor": "gimp",
+			"id": "apply_image",
+			"family": "Editing",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "gimp_checkpoint",
-			"editor": "gimp",
+			"id": "bake",
+			"family": "Editing",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "new_layer: Photoshop only."
 		},
 		{
-			"id": "gimp_close_document",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "gimp_compare",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "verify"
-		},
-		{
-			"id": "gimp_convert_image_mode",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "gimp_create_document",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "gimp_crop_document",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "gimp_edit_photo_set",
-			"editor": "gimp",
+			"id": "batch",
+			"family": "Automation",
 			"edition": "pro",
-			"group": "mindsets"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_export",
-			"editor": "gimp",
+			"id": "canvas_size",
+			"family": "Photos",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_filter",
-			"editor": "gimp",
+			"id": "close_photo",
+			"family": "Photos",
 			"edition": "community",
-			"group": "filter"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_get_histogram",
-			"editor": "gimp",
+			"id": "compare",
+			"family": "Photos",
 			"edition": "community",
-			"group": "verify"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_get_preview",
-			"editor": "gimp",
+			"id": "convert_mode",
+			"family": "Photos",
 			"edition": "community",
-			"group": "verify"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_get_selection_preview",
-			"editor": "gimp",
+			"id": "crop",
+			"family": "Photos",
 			"edition": "community",
-			"group": "verify"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_inspect",
-			"editor": "gimp",
+			"id": "develop",
+			"family": "Editing",
 			"edition": "community",
-			"group": "inspect"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "open_raw: both. The rest: Photoshop only."
 		},
 		{
-			"id": "gimp_layer",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "gimp_layer_mask",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "gimp_modify_selection",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "select"
-		},
-		{
-			"id": "gimp_my_mindset",
-			"editor": "gimp",
+			"id": "edit_set",
+			"family": "Mindsets and looks",
 			"edition": "pro",
-			"group": "mindsets"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_open_document",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "gimp_overview",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "gimp_ping",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "gimp_place_image",
-			"editor": "gimp",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "gimp_plan_edit",
-			"editor": "gimp",
+			"id": "execute_script",
+			"family": "Automation",
 			"edition": "pro",
-			"group": "mindsets"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "gimp_resize_image",
-			"editor": "gimp",
+			"id": "export_photo",
+			"family": "Photos",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_save_xcf",
-			"editor": "gimp",
+			"id": "fill",
+			"family": "Design",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_select",
-			"editor": "gimp",
+			"id": "find_objects",
+			"family": "Editing",
 			"edition": "community",
-			"group": "select"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "gimp_text",
-			"editor": "gimp",
+			"id": "get_histogram",
+			"family": "Photos",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "gimp_transform_canvas",
-			"editor": "gimp",
+			"id": "guides",
+			"family": "Design",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "gimp_transform_layer",
-			"editor": "gimp",
+			"id": "history",
+			"family": "Photos",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "Undo and redo: Photoshop only."
 		},
 		{
-			"id": "ps_add_adjustment_layer",
-			"editor": "photoshop",
+			"id": "inspect",
+			"family": "Photos",
 			"edition": "community",
-			"group": "adjust"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "Photoshop only: file metadata and smart object details."
 		},
 		{
-			"id": "ps_add_fill_layer",
-			"editor": "photoshop",
+			"id": "layer",
+			"family": "Editing",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "Stamp visible, merge visible, ungroup and rasterize: Photoshop only."
 		},
 		{
-			"id": "ps_add_layer_style",
-			"editor": "photoshop",
+			"id": "layer_mask",
+			"family": "Editing",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_add_text_to_object",
-			"editor": "photoshop",
+			"id": "layer_style",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "list_folder",
+			"family": "Photos",
+			"edition": "community",
+			"editors": []
+		},
+		{
+			"id": "make_graphic",
+			"family": "Design",
 			"edition": "pro",
-			"group": "perception"
+			"editors": []
 		},
 		{
-			"id": "ps_apply_adjustment",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "adjust"
-		},
-		{
-			"id": "ps_apply_camera_raw",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "filter"
-		},
-		{
-			"id": "ps_apply_image",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "ps_bake_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_batch",
-			"editor": "photoshop",
+			"id": "make_sound",
+			"family": "Video and sound",
 			"edition": "pro",
-			"group": "automation"
+			"editors": []
 		},
 		{
-			"id": "ps_calculations",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "ps_clipping_mask",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "ps_close_document",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_compare_regions",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "verify"
-		},
-		{
-			"id": "ps_convert_image_mode",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_convert_to_smart_object",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_copy_to_new_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_create_document",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_create_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_crop_document",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_delete_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_detect",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "perception"
-		},
-		{
-			"id": "ps_detect_landmarks",
-			"editor": "photoshop",
+			"id": "make_video",
+			"family": "Video and sound",
 			"edition": "pro",
-			"group": "face"
+			"editors": []
 		},
 		{
-			"id": "ps_develop_raw",
-			"editor": "photoshop",
+			"id": "manage_filters",
+			"family": "Editing",
 			"edition": "community",
-			"group": "filter"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_document",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_duplicate_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_edit_object",
-			"editor": "photoshop",
+			"id": "mark_up",
+			"family": "Photos",
 			"edition": "pro",
-			"group": "perception"
+			"editors": []
 		},
 		{
-			"id": "ps_edit_photo_set",
-			"editor": "photoshop",
+			"id": "match_layer",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["gimp"]
+		},
+		{
+			"id": "modify_selection",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "my_mindset",
+			"family": "Mindsets and looks",
 			"edition": "pro",
-			"group": "mindsets"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_execute_script",
-			"editor": "photoshop",
+			"id": "new_canvas",
+			"family": "Photos",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "open_photo",
+			"family": "Photos",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "path",
+			"family": "Design",
+			"edition": "community",
+			"editors": ["photoshop"]
+		},
+		{
+			"id": "place_image",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "plan_edit",
+			"family": "Mindsets and looks",
 			"edition": "pro",
-			"group": "automation"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_export",
-			"editor": "photoshop",
+			"id": "preview",
+			"family": "Photos",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_fill_layer",
-			"editor": "photoshop",
+			"id": "read_scene",
+			"family": "Editing",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "ps_filter",
-			"editor": "photoshop",
+			"id": "relight",
+			"family": "Editing",
 			"edition": "community",
-			"group": "filter"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "ps_get_histogram",
-			"editor": "photoshop",
+			"id": "replace_sky",
+			"family": "Editing",
 			"edition": "community",
-			"group": "verify"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "ps_get_layer_bounds_diff",
-			"editor": "photoshop",
+			"id": "report_problem",
+			"family": "Help",
 			"edition": "community",
-			"group": "verify"
+			"editors": []
 		},
 		{
-			"id": "ps_get_preview",
-			"editor": "photoshop",
+			"id": "resize",
+			"family": "Photos",
 			"edition": "community",
-			"group": "inspect"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_get_selection_preview",
-			"editor": "photoshop",
+			"id": "retouch",
+			"family": "Editing",
 			"edition": "community",
-			"group": "verify"
+			"editors": ["photoshop"]
 		},
 		{
-			"id": "ps_group",
-			"editor": "photoshop",
+			"id": "run_steps",
+			"family": "Automation",
 			"edition": "community",
-			"group": "layers"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_guides",
-			"editor": "photoshop",
+			"id": "saved_selection",
+			"family": "Editing",
 			"edition": "community",
-			"group": "document"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_inspect",
-			"editor": "photoshop",
+			"id": "select",
+			"family": "Editing",
 			"edition": "community",
-			"group": "inspect"
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "AI modes: Photoshop only."
 		},
 		{
-			"id": "ps_layer_mask",
-			"editor": "photoshop",
+			"id": "selection_preview",
+			"family": "Editing",
 			"edition": "community",
-			"group": "masks"
+			"editors": ["photoshop", "gimp"]
 		},
 		{
-			"id": "ps_list_actions",
-			"editor": "photoshop",
+			"id": "shape",
+			"family": "Design",
+			"edition": "community",
+			"editors": ["photoshop"]
+		},
+		{
+			"id": "smart_object",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["photoshop"]
+		},
+		{
+			"id": "status",
+			"family": "Help",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "text",
+			"family": "Design",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"],
+			"editorsNote": "on_object and warp: Photoshop only."
+		},
+		{
+			"id": "tool_guide",
+			"family": "Help",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "transform_image",
+			"family": "Photos",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "transform_layer",
+			"family": "Editing",
+			"edition": "community",
+			"editors": ["photoshop", "gimp"]
+		},
+		{
+			"id": "warp_layer",
+			"family": "Editing",
 			"edition": "pro",
-			"group": "automation"
-		},
-		{
-			"id": "ps_list_capabilities",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_merge",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_modify_selection",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select"
-		},
-		{
-			"id": "ps_move_layer_to_position",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_my_mindset",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "mindsets"
-		},
-		{
-			"id": "ps_open_document",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_overview",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_path",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "ps_ping",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_place_image",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_plan_edit",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "mindsets"
-		},
-		{
-			"id": "ps_play_action",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "automation"
-		},
-		{
-			"id": "ps_rasterize_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_read_scene",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "perception"
-		},
-		{
-			"id": "ps_redo",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_relight",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "adjust"
-		},
-		{
-			"id": "ps_replace_sky",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select_ai"
-		},
-		{
-			"id": "ps_report_problem",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_resize_image",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_resolve_placement",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "perception"
-		},
-		{
-			"id": "ps_retouch",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "retouch"
-		},
-		{
-			"id": "ps_save_psd",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_select",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select"
-		},
-		{
-			"id": "ps_select_by_reference",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "perception"
-		},
-		{
-			"id": "ps_select_face_feature",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "face"
-		},
-		{
-			"id": "ps_select_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_select_object",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "select_ai"
-		},
-		{
-			"id": "ps_select_sky",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select_ai"
-		},
-		{
-			"id": "ps_select_subject",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select_ai"
-		},
-		{
-			"id": "ps_select_subject_instance",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "select_ai"
-		},
-		{
-			"id": "ps_selection_channel",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "select"
-		},
-		{
-			"id": "ps_sequence",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "automation"
-		},
-		{
-			"id": "ps_set_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_shape",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_text",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "type"
-		},
-		{
-			"id": "ps_transform_canvas",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "document"
-		},
-		{
-			"id": "ps_transform_layer",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "layers"
-		},
-		{
-			"id": "ps_undo",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "core"
-		},
-		{
-			"id": "ps_vector_mask",
-			"editor": "photoshop",
-			"edition": "community",
-			"group": "masks"
-		},
-		{
-			"id": "ps_warp_layer",
-			"editor": "photoshop",
-			"edition": "pro",
-			"group": "layers"
+			"editors": ["photoshop"]
 		}
 	]
 }

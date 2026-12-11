@@ -52,8 +52,13 @@
 		])
 	);
 
+	/** A tool that needs no editor works whichever editor is picked. */
+	function inEditor(t: Tool, editor: EditorFilter): boolean {
+		return editor === 'all' || t.editors.length === 0 || t.editors.includes(editor);
+	}
+
 	function matches(t: Tool, f: Filters, ignore?: Facet): boolean {
-		if (ignore !== 'editor' && f.editor !== 'all' && t.editor !== f.editor) return false;
+		if (ignore !== 'editor' && !inEditor(t, f.editor)) return false;
 		if (ignore !== 'edition' && f.edition !== 'all' && t.edition !== f.edition) return false;
 		if (ignore !== 'category' && f.category !== 'all' && t.category !== f.category) return false;
 		const terms = f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -64,7 +69,11 @@
 
 	function countFor(facet: Facet, value: string): number {
 		return tools.filter(
-			(t) => matches(t, filters, facet) && (value === 'all' || t[facet] === value)
+			(t) =>
+				matches(t, filters, facet) &&
+				(facet === 'editor'
+					? inEditor(t, value as EditorFilter)
+					: value === 'all' || t[facet] === value)
 		).length;
 	}
 
@@ -154,7 +163,7 @@
 				oninput={onSearchInput}
 				maxlength="100"
 				autocomplete="off"
-				placeholder="sky, crop, curves, ps_select_subject"
+				placeholder="sky, crop, curves, select"
 				class="w-full max-w-xl rounded-lg border border-neutral-300 px-3 py-2 text-base focus:border-brand focus:outline-2 focus:outline-brand/30"
 			/>
 		</div>
@@ -210,7 +219,7 @@
 
 	<div class="mt-8 grid gap-8 md:grid-cols-[13rem_1fr]">
 		<fieldset class="md:sticky md:top-20 md:self-start">
-			<legend class="mb-1.5 text-sm font-medium text-neutral-800">Category</legend>
+			<legend class="mb-1.5 text-sm font-medium text-neutral-800">Family</legend>
 			<div class="flex flex-wrap gap-1.5 md:flex-col md:gap-0.5">
 				{#each [{ id: 'all', label: 'All' }, ...categories] as c (c.id)}
 					{@const n = countFor('category', c.id)}
@@ -256,7 +265,7 @@
 				<p
 					class="mt-4 rounded-xl border border-neutral-200 bg-paper px-5 py-3 text-sm text-neutral-700"
 				>
-					Pro tools unlock with a license. In GIMP, Pro adds mindsets only.
+					Pro tools unlock with a license.
 					<a
 						href="/desktop/pricing"
 						class="text-brand underline underline-offset-2 hover:no-underline">See pricing</a

@@ -8,13 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-	NOT_REGISTERED,
-	buildTools,
-	editorOf,
-	parseTable,
-	serialize
-} from '../scripts/sync-tools.mjs';
+import { parseEditors, parseToolsDoc, serialize, sortTools } from '../scripts/sync-tools.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -23,10 +17,9 @@ const TOOLS_DIR = join(REPO_ROOT, 'src', 'lib', 'content', 'tools');
 const snapshot = JSON.parse(readFileSync(join(TOOLS_DIR, 'tools.generated.json'), 'utf8'));
 const copySource = readFileSync(join(TOOLS_DIR, 'tool-copy.ts'), 'utf8');
 const categoriesSource = readFileSync(join(TOOLS_DIR, 'categories.ts'), 'utf8');
-const indexSource = readFileSync(join(TOOLS_DIR, 'index.ts'), 'utf8');
 
-/** Tool ids keyed in TOOL_COPY (one tab of indentation, unquoted key). */
-const copyIds = Array.from(copySource.matchAll(/^\t((?:ps|gimp)_[a-z0-9_]+): \{/gm), (m) => m[1]);
+/** Tool names keyed in TOOL_COPY (one tab of indentation, unquoted key). */
+const copyIds = Array.from(copySource.matchAll(/^\t([a-z][a-z0-9_]*): \{/gm), (m) => m[1]);
 
 /** The block of text for one TOOL_COPY entry. */
 function copyEntry(id) {
@@ -35,10 +28,9 @@ function copyEntry(id) {
 	return copySource.slice(start, end);
 }
 
-const categoryIds = Array.from(categoriesSource.matchAll(/^\t\tid: '([a-z]+)',$/gm), (m) => m[1]);
-const groupBlock = categoriesSource.match(/GROUP_TO_CATEGORY[\s\S]*?\n\};/);
-const groupToCategory = new Map(
-	Array.from(groupBlock[0].matchAll(/^\t([a-z_]+): '([a-z]+)',?$/gm), (m) => [m[1], m[2]])
+const categoryLabels = Array.from(
+	categoriesSource.matchAll(/^\t\tlabel: '([^']+)',$/gm),
+	(m) => m[1]
 );
 
 /** dev/none names from the leak guard's generated BLOCKED list. */
@@ -49,14 +41,13 @@ const blocked = (() => {
 	return Array.from(m[1].matchAll(/'([^']+)'/g), (x) => x[1]);
 })();
 
-// Mirrors slugFor() in src/lib/content/tools/index.ts; the test below pins the two.
-const slugFor = (id) => (id.startsWith('ps_') ? id.slice(3) : id).replaceAll('_', '-');
-
 test('snapshot holds only community and pro tools, with known editors', () => {
 	assert.ok(snapshot.tools.length > 0);
 	for (const t of snapshot.tools) {
 		assert.ok(['community', 'pro'].includes(t.edition), `${t.id}: edition ${t.edition}`);
-		assert.equal(t.editor, editorOf(t.id), `${t.id}: editor does not match its prefix`);
+		assert.ok(t.family, `${t.id}: no family`);
+		assert.ok(Array.isArray(t.editors), `${t.id}: editors is not a list`);
+		for (const e of t.editors) assert.ok(['photoshop', 'gimp'].includes(e), `${t.id}: editor ${e}`);
 	}
 });
 
@@ -69,9 +60,10 @@ test('no dev or none tool appears in the snapshot or the copy', () => {
 	}
 });
 
-test('unregistered table rows never reach the snapshot', () => {
-	const ids = new Set(snapshot.tools.map((t) => t.id));
-	for (const name of NOT_REGISTERED) assert.ok(!ids.has(name), `${name} is in the snapshot`);
+test('no old-style tool identifier appears in the snapshot or the copy', () => {
+	const old = /\b(?:ps|gimp|pc)_[a-z]/;
+	assert.ok(!old.test(JSON.stringify(snapshot)), 'tools.generated.json names an old tool');
+	assert.ok(!old.test(copySource), 'tool-copy.ts names an old tool');
 });
 
 test('every generated tool has copy, and every copy entry is a generated tool', () => {
@@ -82,13 +74,16 @@ test('every generated tool has copy, and every copy entry is a generated tool', 
 	for (const id of written) assert.ok(generated.has(id), `tool-copy.ts has stale entry ${id}`);
 });
 
-test('every tool lands in a known category', () => {
+test('every tool lands in a listed family', () => {
+	assert.ok(categoryLabels.length > 0);
 	for (const t of snapshot.tools) {
-		const override = copyEntry(t.id).match(/category: '([a-z]+)'/)?.[1];
-		const category = override ?? groupToCategory.get(t.group);
-		assert.ok(category, `${t.id}: group ${t.group} has no category`);
-		assert.ok(categoryIds.includes(category), `${t.id}: unknown category ${category}`);
+		assert.ok(
+			categoryLabels.includes(t.family),
+			`${t.id}: family "${t.family}" is not in categories.ts`
+		);
 	}
+	const used = new Set(snapshot.tools.map((t) => t.family));
+	for (const label of categoryLabels) assert.ok(used.has(label), `family "${label}" has no tool`);
 });
 
 test('every copy entry has a task and a summary of about 120 characters at most', () => {
@@ -110,136 +105,100 @@ test('copy uses no em-dashes', () => {
 	}
 });
 
-test('counts per editor and per edition add up to the total', () => {
-	const by = (key) =>
-		snapshot.tools.reduce((acc, t) => ({ ...acc, [t[key]]: (acc[t[key]] ?? 0) + 1 }), {});
-	const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-	assert.equal(sum(by('editor')), snapshot.tools.length);
-	assert.equal(sum(by('edition')), snapshot.tools.length);
-	// In GIMP, Pro adds the mindset tools only; the directory's Pro note says so.
-	const gimpPro = snapshot.tools.filter((t) => t.editor === 'gimp' && t.edition === 'pro');
-	assert.equal(gimpPro.length, 3, 'the three GIMP mindset tools');
-	assert.ok(
-		gimpPro.every((t) => t.group === 'mindsets'),
-		`GIMP Pro tools outside mindsets: ${gimpPro.map((t) => t.id).join(', ')}`
-	);
-});
-
 test('snapshot metadata is well formed and the list is sorted', () => {
 	assert.match(snapshot.snapshotDate, /^\d{4}-\d{2}-\d{2}$/);
 	assert.ok(!Number.isNaN(Date.parse(snapshot.snapshotDate)));
 	assert.match(snapshot.source.version, /^\d+\.\d+\.\d+/);
 	const ids = snapshot.tools.map((t) => t.id);
 	assert.deepEqual(ids, [...ids].sort());
-});
-
-test('slugs are unique and kebab-case', () => {
-	assert.ok(indexSource.includes(`(id.startsWith('ps_') ? id.slice(3) : id).replaceAll('_', '-')`));
-	const slugs = snapshot.tools.map((t) => slugFor(t.id));
-	assert.equal(new Set(slugs).size, slugs.length, 'duplicate slug');
-	for (const s of slugs) assert.match(s, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+	assert.equal(new Set(ids).size, ids.length, 'duplicate tool name');
+	for (const id of ids) assert.match(id, /^[a-z][a-z0-9_]*$/);
 });
 
 // Generator
 
-const TIERS_TS = `
-export const TOOL_TIERS: Record<string, Tier> = {
-  // a comment line: ps_commented: 'community',
-  ps_b: 'community',
-  ps_a: 'pro',
-  ps_dev_thing: 'dev',
-  ps_gone_thing: 'none',
-${NOT_REGISTERED.map((id) => `  ${id}: 'pro',`).join('\n')}
-  gimp_c: 'community',
-};
-`;
-const GROUPS_TS = `
-export const TOOL_GROUPS: Record<string, ToolGroup> = {
-  ps_b: 'core',
-  ps_a: 'filter',
-  ps_dev_thing: 'retouch',
-  ps_gone_thing: 'retouch',
-${NOT_REGISTERED.map((id) => `  ${id}: 'layers',`).join('\n')}
-  gimp_c: 'document',
-};
+const DOC = `
+# Tools
+
+**3 tools in all: 2 in Community and 1 in Pro.**
+
+## Help
+
+Some words.
+
+| Tool | What it does | Edition | Editors |
+| --- | --- | --- | --- |
+| \`status\` | Lists what is connected. | Community | Both |
+| \`report_problem\` | Writes a bundle. | Community | None needed |
+
+## Editing
+
+| Tool | What it does | Edition | Editors |
+| --- | --- | --- | --- |
+| \`select\` | Makes a selection. | Pro | Both. AI modes: Photoshop only. |
+
+## Closing
+
+No table here.
 `;
 
-test('generator keeps community and pro rows only, and drops unregistered rows', () => {
-	const tools = buildTools({
-		tiers: parseTable(TIERS_TS, 'TOOL_TIERS'),
-		groups: parseTable(GROUPS_TS, 'TOOL_GROUPS')
-	});
-	assert.deepEqual(tools, [
-		{ id: 'gimp_c', editor: 'gimp', edition: 'community', group: 'document' },
-		{ id: 'ps_a', editor: 'photoshop', edition: 'pro', group: 'filter' },
-		{ id: 'ps_b', editor: 'photoshop', edition: 'community', group: 'core' }
+test('generator reads families, editions and editors from the doc', () => {
+	assert.deepEqual(sortTools(parseToolsDoc(DOC)), [
+		{ id: 'report_problem', family: 'Help', edition: 'community', editors: [] },
+		{
+			id: 'select',
+			family: 'Editing',
+			edition: 'pro',
+			editors: ['photoshop', 'gimp'],
+			editorsNote: 'AI modes: Photoshop only.'
+		},
+		{ id: 'status', family: 'Help', edition: 'community', editors: ['photoshop', 'gimp'] }
 	]);
 });
 
-test('generator output is deterministic regardless of table order', () => {
-	const tiers = parseTable(TIERS_TS, 'TOOL_TIERS');
-	const groups = parseTable(GROUPS_TS, 'TOOL_GROUPS');
-	const reversed = new Map([...tiers].reverse());
-	const a = serialize({ tools: buildTools({ tiers, groups }) });
-	const b = serialize({ tools: buildTools({ tiers: reversed, groups }) });
+test('generator output is deterministic regardless of doc order', () => {
+	const tools = parseToolsDoc(DOC);
+	const a = serialize({ tools: sortTools(tools) });
+	const b = serialize({ tools: sortTools([...tools].reverse()) });
 	assert.equal(a, b);
 	assert.ok(a.endsWith('}\n'));
 });
 
-test('generator fails loudly on drift', () => {
-	const tiers = parseTable(TIERS_TS, 'TOOL_TIERS');
-	const groups = parseTable(GROUPS_TS, 'TOOL_GROUPS');
-
-	const withoutRow = new Map(tiers);
-	withoutRow.delete(NOT_REGISTERED[0]);
-	assert.throws(() => buildTools({ tiers: withoutRow, groups }), /NOT_REGISTERED/);
-
-	const ungrouped = new Map(groups);
-	ungrouped.delete('ps_b');
-	assert.throws(() => buildTools({ tiers, groups: ungrouped }), /no capability group/);
-
-	assert.throws(
-		() => buildTools({ tiers, groups, hasImplementation: (id) => id !== 'ps_b' }),
-		/no source file/
-	);
-
-	const foreign = new Map(tiers).set('lr_x', 'community');
-	assert.throws(
-		() => buildTools({ tiers: foreign, groups: new Map(groups).set('lr_x', 'core') }),
-		/unknown editor prefix/
-	);
-
-	assert.throws(
-		() => parseTable(`${TIERS_TS}\n`.replace('ps_a:', 'ps_b:'), 'TOOL_TIERS'),
-		/duplicate/
-	);
+test('editors cells parse into lists and notes', () => {
+	assert.deepEqual(parseEditors('Both'), { editors: ['photoshop', 'gimp'] });
+	assert.deepEqual(parseEditors('Photoshop only'), { editors: ['photoshop'] });
+	assert.deepEqual(parseEditors('GIMP only'), { editors: ['gimp'] });
+	assert.deepEqual(parseEditors('None needed'), { editors: [] });
+	assert.deepEqual(parseEditors(''), { editors: [] });
+	assert.deepEqual(parseEditors('Both. Undo and redo: Photoshop only.'), {
+		editors: ['photoshop', 'gimp'],
+		editorsNote: 'Undo and redo: Photoshop only.'
+	});
+	assert.deepEqual(parseEditors('`open_raw`: both. The rest: Photoshop only.'), {
+		editors: ['photoshop', 'gimp'],
+		editorsNote: 'open_raw: both. The rest: Photoshop only.'
+	});
+	assert.throws(() => parseEditors('Sometimes'), /names no editor/);
 });
 
-test('parser reads trailing comments and double-quoted values', () => {
-	const src = `
-export const TOOL_TIERS: Record<string, Tier> = {
-  ps_a: 'pro', // shipped in 1.0
-  ps_b: "community",
-  "ps_c": 'community',  // quoted key
-  /* block: 'ignored' */
-};
-`;
-	assert.deepEqual(
-		[...parseTable(src, 'TOOL_TIERS')],
-		[
-			['ps_a', 'pro'],
-			['ps_b', 'community'],
-			['ps_c', 'community']
-		]
+test('generator fails loudly on a row it cannot read', () => {
+	const bad = (from, to) => () => parseToolsDoc(DOC.replace(from, to));
+	assert.throws(bad('| Community | Both |', '| Free | Both |'), /not Community or Pro/);
+	assert.throws(bad('`status`', 'status'), /backticked identifier/);
+	assert.throws(bad('| Both |\n| `report', '| Both | extra |\n| `report'), /4 columns/);
+	assert.throws(bad('| Lists what is connected. |', '|  |'), /no description/);
+	assert.throws(bad('`report_problem`', '`status`'), /duplicate/);
+	assert.throws(
+		bad('| Tool | What it does | Edition | Editors |', '| Tool | Text | Edition | Editors |'),
+		/header/
 	);
-});
-
-test('parser throws when a key line in the table cannot be read', () => {
-	const src = `
-export const TOOL_TIERS: Record<string, Tier> = {
-  ps_a: 'pro',
-  ps_b: TIER_COMMUNITY,
-};
-`;
-	assert.throws(() => parseTable(src, 'TOOL_TIERS'), /parsed 1 rows but the table has 2 key lines/);
+	assert.throws(
+		bad(
+			'**3 tools in all: 2 in Community and 1 in Pro.**',
+			'**4 tools in all: 3 in Community and 1 in Pro.**'
+		),
+		/rows give/
+	);
+	assert.throws(() => parseToolsDoc('# Tools\n\nNo tables.'), /no tool rows/);
+	assert.throws(() => parseToolsDoc('| `a` | b | Pro | Both |'), /before any family/);
 });

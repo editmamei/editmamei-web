@@ -9,7 +9,7 @@
 
 <Seo
 	title="Every MCP tool for Photoshop and GIMP · Editmamei Engine"
-	description="All {toolCounts.total} MCP tools Editmamei Engine gives your AI app: {toolCounts.photoshop} for Photoshop, {toolCounts.gimp} for GIMP, each with what it does and whether it's free or Pro."
+	description="All {toolCounts.total} MCP tools Editmamei Engine gives your AI app, one set for Photoshop and GIMP, with what each does and whether it's free or Pro."
 	path="/engine/tools"
 	image="/og/tools.jpg"
 	imageAlt="Every MCP tool for Photoshop and GIMP in Editmamei Engine"
@@ -20,11 +20,11 @@
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Tools' }]}
 	eyebrow="Engine tools"
 	title="Every MCP tool for Photoshop and GIMP."
-	lede="Each row is one MCP tool your AI app can call, with what it does and whether it's free or Pro. Most cover a whole family of operations, so one row can stand for several things you'd do by hand in Photoshop or GIMP."
+	lede="One set of tools works the same way in Photoshop and in GIMP. Each row is one MCP tool your AI app can call, with what it does, which editors it runs in and whether it's free or Pro. Where an option exists in only one editor, the row says so."
 >
 	<p class="text-sm text-[#9fb5ac]">
-		{toolCounts.photoshop} MCP tools for Photoshop · {toolCounts.gimp} for GIMP · Editmamei {snapshot.version},
-		updated {snapshot.date} · Connect's tools are on
+		{toolCounts.total} MCP tools · {toolCounts.community} Community, {toolCounts.pro} Pro · Editmamei
+		{snapshot.version}, updated {snapshot.date} · Connect's tools are on
 		<a href={CONNECT_TOOLS_URL} class="font-semibold text-accent underline underline-offset-2"
 			>connect.editmamei.com</a
 		>

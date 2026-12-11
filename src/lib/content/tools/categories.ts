@@ -1,21 +1,16 @@
-// Reader-facing categories for the /tools directory, in page order.
-// Every capability group in tools.generated.json maps to one category below;
-// a tool whose group sits in the wrong place for a photographer sets its own
-// `category` in tool-copy.ts instead.
+// The families in docs/tools.md of the public repo, in the doc's order. A
+// tool's `family` in tools.generated.json is the family's label, so a label
+// here must match the doc's `## <Family>` heading exactly. The build fails if
+// a generated tool names a family that is not listed.
 
 export type CategoryId =
-	| 'files'
-	| 'layers'
-	| 'selections'
-	| 'tone'
-	| 'filters'
-	| 'retouch'
-	| 'text'
-	| 'scene'
-	| 'check'
+	| 'help'
+	| 'photos'
+	| 'editing'
+	| 'design'
+	| 'video-sound'
 	| 'mindsets'
-	| 'automation'
-	| 'session';
+	| 'automation';
 
 export interface Category {
 	id: CategoryId;
@@ -25,87 +20,40 @@ export interface Category {
 
 export const CATEGORIES: Category[] = [
 	{
-		id: 'files',
-		label: 'Files and canvas',
-		blurb: 'Open, create, save and export, then crop, resize, rotate and convert the whole image.'
+		id: 'help',
+		label: 'Help',
+		blurb: 'See which editors are connected, learn how to call a tool, and report a problem.'
 	},
 	{
-		id: 'layers',
-		label: 'Layers and composition',
-		blurb: 'Build and arrange the layer stack, bring in other images, and move or reshape layers.'
+		id: 'photos',
+		label: 'Photos',
+		blurb: 'Open, view, size and save a photo, and check it with previews and measurements.'
 	},
 	{
-		id: 'selections',
-		label: 'Selections and masks',
+		id: 'editing',
+		label: 'Editing',
 		blurb:
-			'Choose which pixels an edit touches: by shape, tone or color, by name, or with masks, paths and channels.'
+			'Change what is in the photo: selections, adjustments, effects, layers, retouching and raw.'
 	},
 	{
-		id: 'tone',
-		label: 'Tone and color',
-		blurb:
-			'Curves, levels, exposure, color and raw development, kept editable wherever the editor allows.'
+		id: 'design',
+		label: 'Design',
+		blurb: 'Text, shapes, paths, guides and fills.'
 	},
 	{
-		id: 'filters',
-		label: 'Filters and effects',
-		blurb: 'Blur, sharpen, noise and stylized effects, applied so the original layer is kept.'
-	},
-	{
-		id: 'retouch',
-		label: 'Retouch',
-		blurb: 'Remove distractions, move things around, and replace the sky.'
-	},
-	{
-		id: 'text',
-		label: 'Text and shapes',
-		blurb: 'Editable text and vector shapes.'
-	},
-	{
-		id: 'scene',
-		label: 'Scene awareness',
-		blurb:
-			'On-device vision that finds faces, objects, sky and horizon, so edits are aimed at measured positions.'
-	},
-	{
-		id: 'check',
-		label: 'Check the result',
-		blurb: 'Previews, histograms and measurements the AI uses to check each step.'
+		id: 'video-sound',
+		label: 'Video and sound',
+		blurb: 'Make a video or a soundtrack.'
 	},
 	{
 		id: 'mindsets',
-		label: 'Mindsets',
-		blurb:
-			'Edits planned the way a kind of photographer would work, a set of photos edited as one, and mindsets of your own.'
+		label: 'Mindsets and looks',
+		blurb: 'Plan and review an edit the way a chosen kind of editor would.'
 	},
 	{
 		id: 'automation',
 		label: 'Automation',
-		blurb: 'Run several steps at once, play recorded Actions, or process a whole folder.'
-	},
-	{
-		id: 'session',
-		label: 'Session and setup',
-		blurb: 'Connection checks, orientation for the AI, undo and redo, checkpoints and bug reports.'
+		blurb:
+			'Run several tool calls at once, play recorded Actions, process a folder, or run a script when no tool fits.'
 	}
 ];
-
-/** Code capability group (from tool-groups.ts) to reader-facing category. */
-export const GROUP_TO_CATEGORY: Record<string, CategoryId> = {
-	core: 'session',
-	inspect: 'check',
-	verify: 'check',
-	document: 'files',
-	select: 'selections',
-	select_ai: 'selections',
-	masks: 'selections',
-	adjust: 'tone',
-	filter: 'filters',
-	retouch: 'retouch',
-	layers: 'layers',
-	type: 'text',
-	perception: 'scene',
-	face: 'scene',
-	mindsets: 'mindsets',
-	automation: 'automation'
-};
