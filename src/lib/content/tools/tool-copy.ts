@@ -280,13 +280,16 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	retouch: {
 		task: 'Remove or repair part of the photo',
 		summary:
-			"Repairs from the photo's own pixels: content-aware fill, patch and move, plus generative remove. Can remove a thing by name.",
+			"Repairs from the photo's own pixels: fill, patch, move, heal and clone, plus generative remove. Removes a thing by name.",
 		keywords: [
 			'Content-Aware Fill',
 			'Patch',
 			'Content-Aware Move',
 			'generative remove',
-			'remove object'
+			'remove object',
+			'healing brush',
+			'clone stamp',
+			'spot healing'
 		]
 	},
 	find_objects: {
@@ -346,6 +349,12 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		task: 'Draw a shape',
 		summary: 'Draws a vector rectangle, ellipse or line.',
 		keywords: ['rectangle', 'ellipse', 'line', 'vector']
+	},
+	paint: {
+		task: 'Paint a brush stroke',
+		summary:
+			'Paints one stroke along points: brush, pencil, eraser, dodge, burn, sponge, blur, sharpen or smudge.',
+		keywords: ['brush', 'dodge and burn', 'eraser', 'smudge']
 	},
 	path: {
 		task: 'Work with paths',

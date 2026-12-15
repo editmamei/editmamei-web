@@ -2,158 +2,158 @@
 	"_generated": "Do not edit. Regenerate with `node scripts/sync-tools.mjs --source <editmamei>`.",
 	"source": {
 		"package": "editmamei",
-		"version": "1.13.2"
+		"version": "2.0.2"
 	},
-	"snapshotDate": "2026-12-10",
+	"snapshotDate": "2026-12-15",
 	"tools": [
 		{
 			"id": "actions",
 			"family": "Automation",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "add_adjustment",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "add_effect",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "apply_image",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "bake",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "new_layer: Photoshop only."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "new_layer: Photoshop and PhotoCraft only."
 		},
 		{
 			"id": "batch",
 			"family": "Automation",
 			"edition": "pro",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "canvas_size",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "close_photo",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "compare",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "convert_mode",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "crop",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "develop",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "open_raw: both. The rest: Photoshop only."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "open_raw: all three. adjust_layer and read_layer: Photoshop and PhotoCraft. The rest: Photoshop only."
 		},
 		{
 			"id": "edit_set",
 			"family": "Mindsets and looks",
 			"edition": "pro",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "execute_script",
 			"family": "Automation",
 			"edition": "pro",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "export_photo",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "fill",
 			"family": "Design",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "find_objects",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "get_histogram",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "guides",
 			"family": "Design",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "history",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "Undo and redo: Photoshop only."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "Undo and redo: Photoshop and PhotoCraft only."
 		},
 		{
 			"id": "inspect",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "Photoshop only: file metadata and smart object details."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "File metadata and smart object details: Photoshop and PhotoCraft only."
 		},
 		{
 			"id": "layer",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "Stamp visible, merge visible, ungroup and rasterize: Photoshop only."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "Stamp visible, merge visible, ungroup and rasterize: Photoshop and PhotoCraft only."
 		},
 		{
 			"id": "layer_mask",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "layer_style",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "list_folder",
@@ -183,7 +183,7 @@
 			"id": "manage_filters",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "mark_up",
@@ -195,67 +195,73 @@
 			"id": "match_layer",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["gimp"]
+			"editors": ["gimp", "photocraft"]
 		},
 		{
 			"id": "modify_selection",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "my_mindset",
 			"family": "Mindsets and looks",
 			"edition": "pro",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "new_canvas",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "open_photo",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
+		},
+		{
+			"id": "paint",
+			"family": "Design",
+			"edition": "community",
+			"editors": ["photocraft"]
 		},
 		{
 			"id": "path",
 			"family": "Design",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "place_image",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "plan_edit",
 			"family": "Mindsets and looks",
 			"edition": "pro",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "preview",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "read_scene",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "relight",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "replace_sky",
@@ -273,87 +279,88 @@
 			"id": "resize",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "retouch",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"],
+			"editorsNote": "generative_remove: Photoshop only. heal, clone and spot_heal: PhotoCraft only."
 		},
 		{
 			"id": "run_steps",
 			"family": "Automation",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "saved_selection",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "select",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
-			"editorsNote": "AI modes: Photoshop only."
+			"editors": ["photoshop", "gimp", "photocraft"],
+			"editorsNote": "AI modes: Photoshop and PhotoCraft only."
 		},
 		{
 			"id": "selection_preview",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "shape",
 			"family": "Design",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "smart_object",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		},
 		{
 			"id": "status",
 			"family": "Help",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "text",
 			"family": "Design",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"],
+			"editors": ["photoshop", "gimp", "photocraft"],
 			"editorsNote": "on_object and warp: Photoshop only."
 		},
 		{
 			"id": "tool_guide",
 			"family": "Help",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "transform_image",
 			"family": "Photos",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "transform_layer",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp"]
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "warp_layer",
 			"family": "Editing",
 			"edition": "pro",
-			"editors": ["photoshop"]
+			"editors": ["photoshop", "photocraft"]
 		}
 	]
 }
