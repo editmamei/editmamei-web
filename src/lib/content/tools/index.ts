@@ -7,7 +7,7 @@ import snapshotJson from './tools.generated.json';
 import { CATEGORIES, type Category, type CategoryId } from './categories';
 import { TOOL_COPY, type ToolMedia } from './tool-copy';
 
-export type Editor = 'photoshop' | 'gimp';
+export type Editor = 'photoshop' | 'gimp' | 'photocraft';
 export type Edition = 'community' | 'pro';
 
 export interface Tool {
@@ -35,7 +35,7 @@ interface GeneratedTool {
 	editorsNote?: string;
 }
 
-const EDITORS: Editor[] = ['photoshop', 'gimp'];
+const EDITORS: Editor[] = ['photoshop', 'gimp', 'photocraft'];
 const EDITIONS: Edition[] = ['community', 'pro'];
 
 function build(): Tool[] {
@@ -113,6 +113,8 @@ export const toolCounts = {
 	photoshop: count((t) => t.editors.includes('photoshop')),
 	/** Tools that run in GIMP, at least in part. */
 	gimp: count((t) => t.editors.includes('gimp')),
+	/** Tools that run in PhotoCraft, at least in part. */
+	photocraft: count((t) => t.editors.includes('photocraft')),
 	community: count((t) => t.edition === 'community'),
 	pro: count((t) => t.edition === 'pro')
 };

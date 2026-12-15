@@ -9,10 +9,16 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { trackOnce } from '#lib/analytics/clarity.ts';
-	import { categories, tools, type CategoryId, type Tool } from '#lib/content/tools/index.ts';
+	import {
+		categories,
+		tools,
+		type CategoryId,
+		type Editor,
+		type Tool
+	} from '#lib/content/tools/index.ts';
 	import ToolRow from './ToolRow.svelte';
 
-	type EditorFilter = 'all' | 'photoshop' | 'gimp';
+	type EditorFilter = 'all' | 'photoshop' | 'gimp' | 'photocraft';
 	type EditionFilter = 'all' | 'community' | 'pro';
 	type CategoryFilter = 'all' | CategoryId;
 	type Facet = 'editor' | 'edition' | 'category';
@@ -27,8 +33,12 @@
 	const EDITOR_OPTIONS: { value: EditorFilter; label: string }[] = [
 		{ value: 'all', label: 'All' },
 		{ value: 'photoshop', label: 'Photoshop' },
-		{ value: 'gimp', label: 'GIMP' }
-	];
+		{ value: 'gimp', label: 'GIMP' },
+		{ value: 'photocraft', label: 'PhotoCraft' }
+	].filter(
+		// An editor shows as a filter once the snapshot lists a tool for it.
+		(o) => o.value === 'all' || tools.some((t) => t.editors.includes(o.value as Editor))
+	) as { value: EditorFilter; label: string }[];
 	const EDITION_OPTIONS: { value: EditionFilter; label: string }[] = [
 		{ value: 'all', label: 'All' },
 		{ value: 'community', label: 'Community' },
@@ -96,7 +106,7 @@
 
 	function readQuery(params: URLSearchParams) {
 		const e = params.get('editor');
-		if (e === 'photoshop' || e === 'gimp') editor = e;
+		if (EDITOR_OPTIONS.some((o) => o.value === e && e !== 'all')) editor = e as EditorFilter;
 		const ed = params.get('edition');
 		if (ed === 'community' || ed === 'pro') edition = ed;
 		const c = params.get('category');

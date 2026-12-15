@@ -47,7 +47,8 @@ test('snapshot holds only community and pro tools, with known editors', () => {
 		assert.ok(['community', 'pro'].includes(t.edition), `${t.id}: edition ${t.edition}`);
 		assert.ok(t.family, `${t.id}: no family`);
 		assert.ok(Array.isArray(t.editors), `${t.id}: editors is not a list`);
-		for (const e of t.editors) assert.ok(['photoshop', 'gimp'].includes(e), `${t.id}: editor ${e}`);
+		for (const e of t.editors)
+			assert.ok(['photoshop', 'gimp', 'photocraft'].includes(e), `${t.id}: editor ${e}`);
 	}
 });
 
@@ -169,6 +170,26 @@ test('editors cells parse into lists and notes', () => {
 	assert.deepEqual(parseEditors('Photoshop only'), { editors: ['photoshop'] });
 	assert.deepEqual(parseEditors('GIMP only'), { editors: ['gimp'] });
 	assert.deepEqual(parseEditors('None needed'), { editors: [] });
+	assert.deepEqual(parseEditors('All three'), { editors: ['photoshop', 'gimp', 'photocraft'] });
+	assert.deepEqual(parseEditors('Photoshop and PhotoCraft'), {
+		editors: ['photoshop', 'photocraft']
+	});
+	assert.deepEqual(parseEditors('GIMP and PhotoCraft'), { editors: ['gimp', 'photocraft'] });
+	assert.deepEqual(parseEditors('PhotoCraft only'), { editors: ['photocraft'] });
+	assert.deepEqual(parseEditors('All three. Undo and redo: Photoshop and PhotoCraft only.'), {
+		editors: ['photoshop', 'gimp', 'photocraft'],
+		editorsNote: 'Undo and redo: Photoshop and PhotoCraft only.'
+	});
+	assert.deepEqual(
+		parseEditors(
+			'`open_raw`: all three. `adjust_layer` and `read_layer`: Photoshop and PhotoCraft. The rest: Photoshop only.'
+		),
+		{
+			editors: ['photoshop', 'gimp', 'photocraft'],
+			editorsNote:
+				'open_raw: all three. adjust_layer and read_layer: Photoshop and PhotoCraft. The rest: Photoshop only.'
+		}
+	);
 	assert.deepEqual(parseEditors(''), { editors: [] });
 	assert.deepEqual(parseEditors('Both. Undo and redo: Photoshop only.'), {
 		editors: ['photoshop', 'gimp'],

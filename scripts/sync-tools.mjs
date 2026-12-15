@@ -38,16 +38,22 @@ export const OUTPUT_PATH = join(
 
 const HEADER_CELLS = ['Tool', 'What it does', 'Edition', 'Editors'];
 const ROW_NAME = /^`([a-z][a-z0-9_]*)`$/;
+const ALL_EDITORS = ['photoshop', 'gimp', 'photocraft'];
 const EDITORS_LEAD = [
+	[/^all three\b/i, ALL_EDITORS],
 	[/^both\b/i, ['photoshop', 'gimp']],
+	[/^photoshop and photocraft\b/i, ['photoshop', 'photocraft']],
+	[/^gimp and photocraft\b/i, ['gimp', 'photocraft']],
 	[/^photoshop only\b/i, ['photoshop']],
 	[/^gimp only\b/i, ['gimp']],
+	[/^photocraft only\b/i, ['photocraft']],
 	[/^none needed\b/i, []]
 ];
 
 /**
- * Reads the Editors column. A cell that opens with Both, Photoshop only, GIMP
- * only or None needed gives the list, and any text after the first sentence is
+ * Reads the Editors column. A cell that opens with All three, Both, a pair
+ * (Photoshop and PhotoCraft), one editor's name and "only", or None needed
+ * gives the list, and any text after the first sentence is
  * the note. A cell that opens with an op name instead (`open_raw`: both. The
  * rest: Photoshop only.) lists every editor it names and keeps the whole cell as
  * the note. An empty cell means no editor. Anything else throws.
@@ -65,11 +71,13 @@ export function parseEditors(cell) {
 		return rest ? { editors, editorsNote: rest } : { editors };
 	}
 	const named = [];
-	if (/\bboth\b/i.test(text)) named.push('photoshop', 'gimp');
+	if (/\ball three\b/i.test(text)) named.push(...ALL_EDITORS);
+	else if (/\bboth\b/i.test(text)) named.push('photoshop', 'gimp');
 	else {
 		if (/\bphotoshop\b/i.test(text)) named.push('photoshop');
 		if (/\bgimp\b/i.test(text)) named.push('gimp');
 	}
+	if (/\bphotocraft\b/i.test(text) && !named.includes('photocraft')) named.push('photocraft');
 	if (named.length === 0) throw new Error(`Editors cell names no editor: "${text}"`);
 	return { editors: named, editorsNote: text };
 }

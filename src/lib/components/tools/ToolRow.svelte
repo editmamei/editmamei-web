@@ -3,7 +3,12 @@
 	import type { Editor, Tool } from '#lib/content/tools/index.ts';
 	import ToolMedia from './ToolMedia.svelte';
 
-	const EDITOR_LABEL: Record<Editor, string> = { photoshop: 'Photoshop', gimp: 'GIMP' };
+	const EDITOR_LABEL: Record<Editor, string> = {
+		photoshop: 'Photoshop',
+		gimp: 'GIMP',
+		photocraft: 'PhotoCraft'
+	};
+	const LIST = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
 	let { tool, showEditor = true }: { tool: Tool; showEditor?: boolean } = $props();
 
@@ -28,7 +33,7 @@
 		<div class="min-w-0">
 			<h3 id={tool.id} class="scroll-mt-24 text-base font-semibold text-neutral-950">
 				{tool.task}{#if tool.editors.length > 0}<span class="sr-only">
-						({tool.editors.map((e) => EDITOR_LABEL[e]).join(' and ')})</span
+						({LIST.format(tool.editors.map((e) => EDITOR_LABEL[e]))})</span
 					>{/if}
 			</h3>
 			<p class="mt-1 text-sm leading-relaxed text-neutral-700">{tool.summary}</p>
