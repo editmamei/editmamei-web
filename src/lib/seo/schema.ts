@@ -62,9 +62,9 @@ export const engineApp: Json = {
 	url: `${ORIGIN}/engine`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',
-	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP)',
+	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP or PhotoCraft)',
 	softwareRequirements:
-		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6 (Windows), and an AI app that supports MCP',
+		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6, and an AI app that supports MCP',
 	softwareVersion: snapshot.version,
 	isAccessibleForFree: true,
 	downloadUrl: 'https://www.npmjs.com/package/editmamei',

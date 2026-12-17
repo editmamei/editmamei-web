@@ -31,8 +31,8 @@ PhotoCraft stays off until you switch it on with a few settings in your AI app's
 runs beside Photoshop and GIMP rather than replacing either. [The PhotoCraft
 guide](https://github.com/editmamei/editmamei/blob/main/docs/photocraft.md) has the setup and
 the list of what PhotoCraft does differently. Generative Remove and sky replacement are Photoshop
-features, so they stay in Photoshop. We've tested with PhotoCraft 0.24.6 on Windows, and [the
-Engine page](/engine#photocraft) has the short version of the setup.
+features, so they stay in Photoshop. [The Engine page](/engine#photocraft) has the short version
+of the setup.
 
 ## Brush strokes and healing
 

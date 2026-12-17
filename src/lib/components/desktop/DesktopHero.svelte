@@ -77,7 +77,7 @@
 			</div>
 			<p class="mt-5 text-[14px] text-[#a9bcb4]">
 				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6 · Windows, macOS, and Linux with GIMP
-				· PhotoCraft on Windows · Claude Desktop, ChatGPT, Cursor and more
+				or PhotoCraft · Claude Desktop, ChatGPT, Cursor and more
 			</p>
 		</div>
 
