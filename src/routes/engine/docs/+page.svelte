@@ -34,6 +34,11 @@
 			note: 'Editing with GIMP 3.2, no Photoshop needed.'
 		},
 		{
+			label: 'PhotoCraft guide',
+			href: `${BLOB}/docs/photocraft.md`,
+			note: 'Switching PhotoCraft on, in its window or headless.'
+		},
+		{
 			label: 'Pro features',
 			href: `${BLOB}/docs/pro-features.md`,
 			note: 'What Pro adds and how to activate it.'
@@ -45,7 +50,7 @@
 
 <Seo
 	title="Editmamei Engine documentation"
-	description="Editmamei Engine guides: install, getting started, FAQ, troubleshooting, the GIMP guide, Pro features, privacy and the changelog."
+	description="Editmamei Engine guides: install, getting started, FAQ, troubleshooting, the GIMP and PhotoCraft guides, Pro features, privacy and the changelog."
 	path="/engine/docs"
 	schema={[engineApp]}
 />
@@ -54,7 +59,7 @@
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Docs' }]}
 	eyebrow="Docs"
 	title="Editmamei Engine documentation"
-	lede="Editmamei Engine is the MCP server that lets your AI app edit photos in Photoshop or GIMP on your computer. Most of its guides live in the public repository on GitHub; pick one below."
+	lede="Editmamei Engine is the MCP server that lets your AI app edit photos in Photoshop, GIMP or PhotoCraft on your computer. Most of its guides live in the public repository on GitHub; pick one below."
 />
 
 <section class="bg-paper px-4 py-14 md:py-20">

@@ -221,8 +221,8 @@
 				<h3 class="text-lg font-bold text-white">Requirements</h3>
 				<ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-[#c9d8d1]">
 					<li>
-						Adobe Photoshop 2026 or later, or GIMP 3.2. Earlier Photoshop versions may also work,
-						back to Photoshop 2020.
+						Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6. Earlier Photoshop versions
+						may also work, back to Photoshop 2020. PhotoCraft is tested on Windows.
 					</li>
 					<li>
 						Windows 10/11 or macOS 13+ (Apple Silicon or Intel). With GIMP it also runs on Linux,

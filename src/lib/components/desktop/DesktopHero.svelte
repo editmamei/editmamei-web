@@ -48,14 +48,16 @@
 				id="desktop-title"
 				class="mt-4 text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
 			>
-				Photoshop and GIMP, inside the AI app you already use<span class="text-accent">.</span>
+				Photoshop, GIMP and PhotoCraft, inside the AI app you already use<span class="text-accent"
+					>.</span
+				>
 			</h1>
 			<p
 				class="mx-auto mt-5 max-w-[34em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl"
 			>
 				Add the editing tools to Claude Code, Cursor, Claude Desktop and other MCP apps. Your AI
-				makes the edit in Photoshop or GIMP on your computer, in layers and masks you can keep
-				working on, and checks the result before it hands it back.
+				makes the edit in Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you
+				can keep working on, and checks the result before it hands it back.
 			</p>
 			<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row md:mt-10">
 				<a
@@ -74,8 +76,8 @@
 				>
 			</div>
 			<p class="mt-5 text-[14px] text-[#a9bcb4]">
-				Photoshop 2026 or later, or GIMP 3.2 · Windows, macOS, and Linux with GIMP · Claude Desktop,
-				ChatGPT, Cursor and more
+				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6 · Windows, macOS, and Linux with GIMP
+				· PhotoCraft on Windows · Claude Desktop, ChatGPT, Cursor and more
 			</p>
 		</div>
 
@@ -136,6 +138,7 @@
 
 	<p class="mx-auto max-w-6xl px-4 pb-8 text-[12.5px] leading-normal text-[#8fa59c]">
 		Editmamei Engine is an MCP server: it lets AI apps such as Claude Desktop, ChatGPT and Cursor
-		edit photos in Adobe Photoshop or GIMP on your computer. Free, with Pro for whole shoots.
+		edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer. Free, with Pro for whole
+		shoots.
 	</p>
 </section>

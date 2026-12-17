@@ -113,7 +113,7 @@
 		},
 		{
 			q: 'Is there an MCP server for Photoshop?',
-			a: 'Editmamei Engine is one: a Model Context Protocol (MCP) server for Adobe Photoshop and GIMP. Your AI client connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
+			a: 'Editmamei Engine is one: a Model Context Protocol (MCP) server for Adobe Photoshop, GIMP and PhotoCraft. Your AI client connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
 		},
 		{
 			q: 'Can Claude or another AI assistant edit photos in Photoshop for me?',
@@ -125,12 +125,17 @@
 		},
 		{
 			q: 'Do I need Photoshop to use Editmamei Engine?',
-			a: 'For Photoshop editing, yes. Editmamei Engine drives desktop Adobe Photoshop and needs an active Photoshop license and an install on the same computer. Its GIMP 3.2 support (free) works with no Photoshop installed. Editmamei Connect needs no editing software at all.'
+			a: 'For Photoshop editing, yes. Editmamei Engine drives desktop Adobe Photoshop and needs an active Photoshop license and an install on the same computer. Its GIMP 3.2 and PhotoCraft support (free) works with no Photoshop installed. Editmamei Connect needs no editing software at all.'
 		},
 		{
 			q: 'Does Editmamei work with GIMP?',
 			a: "Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can't heal, clone, or select a subject or sky yet. The Engine page has a GIMP section on what it does and how to set it up.",
 			link: { href: '/engine#gimp', label: 'Using GIMP, on the Engine page' }
+		},
+		{
+			q: 'Does Editmamei work with PhotoCraft?',
+			a: "Yes, free, with PhotoCraft 0.24.6 on Windows. PhotoCraft is an open-source photo editor. It runs in the PhotoCraft window, where you watch every edit happen, or headless with previews in chat. Adjustments stay adjustment layers, effects stay Smart Filters and masks stay real layer masks you can change by hand. It can also paint brush strokes and heal, clone and spot heal, which run only in PhotoCraft. Generative Remove and sky replacement stay in Photoshop. Pro's mindsets, photo sets, batches, warps and scripts work in PhotoCraft too. The Engine page has a PhotoCraft section on how to set it up.",
+			link: { href: '/engine#photocraft', label: 'Using PhotoCraft, on the Engine page' }
 		},
 		{
 			q: 'Which Photoshop versions does Editmamei support?',

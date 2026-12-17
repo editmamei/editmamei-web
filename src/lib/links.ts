@@ -85,6 +85,9 @@ export const GITHUB_SECURITY_ADVISORY_URL = `${GITHUB_REPO_URL}/security/advisor
 export const GITHUB_FAQ_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/faq.md`;
 export const GITHUB_AI_CLIENT_FAQ_URL = `${GITHUB_FAQ_DOCS_URL}#which-ai-client-should-i-use`;
 export const GITHUB_GIMP_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/gimp.md`;
+export const GITHUB_PHOTOCRAFT_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/photocraft.md`;
+// PhotoCraft's own releases. Link only here: fake PhotoCraft downloads were advertised in 2026.
+export const PHOTOCRAFT_RELEASES_URL = 'https://github.com/storytold/photocraft/releases';
 export const GITHUB_GETTING_STARTED_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/getting-started.md`;
 export const GITHUB_INSTALLATION_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/installation.md`;
 export const GITHUB_TROUBLESHOOTING_DOCS_URL = `${GITHUB_REPO_URL}/blob/main/docs/troubleshooting.md`;

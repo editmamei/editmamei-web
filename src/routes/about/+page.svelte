@@ -46,8 +46,8 @@
 						<a href="/engine" class={link}>Editmamei Engine</a>
 					</dt>
 					<dd class="mt-1">
-						The Photoshop and GIMP MCP server. Add it to Claude Code, Cursor and other MCP apps, and
-						your AI edits on your computer, in layers you can keep editing.
+						The Photoshop MCP server, with GIMP and PhotoCraft. Add it to Claude Code, Cursor and
+						other MCP apps, and your AI edits on your computer, in layers you can keep editing.
 					</dd>
 				</div>
 				<div class="py-5">

@@ -14,13 +14,17 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { toolCounts } from '#lib/content/tools/index.ts';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
-	import { GITHUB_GIMP_DOCS_URL as GIMP_GUIDE_URL } from '#lib/links.ts';
+	import {
+		GITHUB_GIMP_DOCS_URL as GIMP_GUIDE_URL,
+		GITHUB_PHOTOCRAFT_DOCS_URL as PHOTOCRAFT_GUIDE_URL,
+		PHOTOCRAFT_RELEASES_URL
+	} from '#lib/links.ts';
 
 	// What travels where. Checked against /privacy and the public privacy doc.
 	const facts = [
 		{
 			title: 'The edit happens on your computer.',
-			body: 'Photoshop or GIMP does every step, on the full-size photo, with its own tools. Nothing is redrawn.'
+			body: 'Photoshop, GIMP or PhotoCraft does every step, on the full-size photo, with its own tools. Nothing is redrawn.'
 		},
 		{
 			title: 'Your AI sees small previews.',
@@ -43,7 +47,7 @@
 		},
 		{
 			title: 'Batch',
-			body: 'The same crop, resize and export across a whole folder, in Photoshop or GIMP.'
+			body: 'The same crop, resize and export across a whole folder, in Photoshop, GIMP or PhotoCraft.'
 		},
 		{
 			title: 'Graphics, videos and sound',
@@ -77,11 +81,33 @@
 		'Raw camera files without a raw plug-in in GIMP (darktable, RawTherapee or ART).'
 	];
 
+	// PhotoCraft, checked against docs/photocraft.md (the two ways to run it, and "What PhotoCraft does differently").
+	const photocraftFacts = [
+		{
+			title: 'Layers you can reopen',
+			body: 'Adjustments land as adjustment layers, effects as Smart Filters and masks as real layer masks, so you can open any step in PhotoCraft and change it by hand.'
+		},
+		{
+			title: 'In its window or headless',
+			body: 'Start PhotoCraft with its control server on and every edit shows up in the window as it happens. Or let Editmamei run it in the background and follow the edit through previews in the chat.'
+		},
+		{
+			title: 'Brush strokes and healing',
+			body: 'Your AI can paint a stroke with a brush, pencil, eraser, dodge, burn, sponge, blur, sharpen or smudge tool, and heal, clone or spot heal. Both run in PhotoCraft only.'
+		}
+	];
+	const photocraftNotYet = [
+		'Generative Remove and sky replacement, which are Photoshop features.',
+		'A raw file’s own settings and presets. Raw files open, and develop works on a layer.',
+		'Text set on an object, or warped text. Text goes where it is placed.',
+		'Actions in a headless session. In the PhotoCraft window, Actions list and play.'
+	];
+
 	// Honest limits, checked against the public docs (faq.md, pro-features.md).
 	const notYet = [
 		{
 			title: 'Lightroom',
-			body: 'Editmamei works in Photoshop and in GIMP. It does not drive Lightroom.'
+			body: 'Editmamei works in Photoshop, GIMP and PhotoCraft. It does not drive Lightroom.'
 		},
 		{
 			title: 'Photoshop Elements',
@@ -99,8 +125,8 @@
 </script>
 
 <Seo
-	title="Editmamei Engine: the Photoshop and GIMP MCP server"
-	description="Add Photoshop and GIMP to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
+	title="Editmamei Engine: Photoshop, GIMP and PhotoCraft MCP server"
+	description="Add Photoshop, GIMP and PhotoCraft to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
 	image="/og/engine.jpg"
 	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use. A real session in Claude Desktop beside Photoshop."
@@ -150,8 +176,8 @@
 			</h2>
 			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1]">
 				Editmamei connects your AI app to the editor on your own machine. Your AI decides each step,
-				Editmamei carries it out in Photoshop or GIMP, and a small preview comes back so your AI can
-				see what changed.
+				Editmamei carries it out in Photoshop, GIMP or PhotoCraft, and a small preview comes back so
+				your AI can see what changed.
 			</p>
 		</div>
 
@@ -202,7 +228,10 @@
 				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
 					Photoshop 2026 or later on Windows or macOS. Or
 					<a href="#gimp" class="font-semibold text-brand underline underline-offset-2">GIMP 3.2</a
-					>, which is free and also runs on Linux.
+					>, which is free and also runs on Linux, or
+					<a href="#photocraft" class="font-semibold text-brand underline underline-offset-2"
+						>PhotoCraft</a
+					>, which is free and open source.
 				</p>
 			</div>
 			<div class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
@@ -252,9 +281,9 @@
 					<span class="text-lg font-semibold text-brand">{price('free')}</span>
 				</div>
 				<p class="mt-4 mb-6 text-[16px] leading-relaxed text-neutral-800">
-					More than {photoshopFeatureFloor} Photoshop features, plus GIMP: adjustment layers, masks, selections,
-					Select Subject and Select Sky, sky replacement, retouching, filters and text. Enough for a full
-					edit of any photo.
+					More than {photoshopFeatureFloor} Photoshop features, plus GIMP and PhotoCraft: adjustment layers,
+					masks, selections, Select Subject and Select Sky, sky replacement, retouching, filters and text.
+					Enough for a full edit of any photo.
 				</p>
 				<a
 					href="#install"
@@ -386,6 +415,95 @@
 				<h3 class="text-xl font-bold text-brand">Not in GIMP yet</h3>
 				<ul class="mt-4 grid gap-2.5 text-[15px] leading-relaxed text-neutral-700">
 					{#each gimpNotYet as item (item)}
+						<li class="flex gap-3">
+							<span aria-hidden="true" class="mt-2.5 size-1.5 flex-none rounded-full bg-neutral-400"
+							></span>
+							<span>{item}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- PhotoCraft, checked against docs/photocraft.md. -->
+<section
+	id="photocraft"
+	class="scroll-mt-20 bg-white px-4 py-20 md:py-28"
+	aria-labelledby="photocraft-title"
+>
+	<div class="mx-auto max-w-6xl">
+		<p class="lp-eyebrow text-terracotta-ink">Using PhotoCraft</p>
+		<h2 id="photocraft-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
+			<span><span>Adjustment layers,</span></span>
+			<span><span>in an open-source editor.</span></span>
+		</h2>
+		<p class="mt-6 max-w-[42rem] text-lg leading-relaxed text-neutral-700">
+			PhotoCraft is a free, open-source photo editor, and Editmamei drives it with the same tools as
+			Photoshop and GIMP. {toolCounts.photocraft} of the {toolCounts.total} tools run in PhotoCraft, and
+			Pro's mindsets, photo sets, batches, warps and scripts work there too. We've tested it with PhotoCraft
+			0.24.6 on Windows.
+		</p>
+
+		<div class="mt-12 grid gap-5 md:grid-cols-3">
+			{#each photocraftFacts as f (f.title)}
+				<div class="rounded-[22px] bg-paper p-6 ring-1 ring-brand/10">
+					<h3 class="text-lg font-bold text-brand">{f.title}</h3>
+					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">{f.body}</p>
+				</div>
+			{/each}
+		</div>
+
+		<div class="mt-10 grid gap-8 lg:grid-cols-2">
+			<div>
+				<h3 class="text-xl font-bold text-brand">Set it up</h3>
+				<ol class="mt-4 grid gap-3 text-[15.5px] leading-relaxed text-neutral-800">
+					<li class="flex gap-3">
+						<span
+							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
+							>1</span
+						>
+						<span
+							>Install PhotoCraft from <a
+								href={PHOTOCRAFT_RELEASES_URL}
+								class="font-semibold text-brand underline underline-offset-2"
+								>its releases on GitHub</a
+							>, the official download.</span
+						>
+					</li>
+					<li class="flex gap-3">
+						<span
+							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
+							>2</span
+						>
+						<span
+							>Install Editmamei with the <a
+								href="#install"
+								class="font-semibold text-brand underline underline-offset-2">steps below</a
+							>. It's the same install for every editor.</span
+						>
+					</li>
+					<li class="flex gap-3">
+						<span
+							class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
+							>3</span
+						>
+						<span
+							>Add the PhotoCraft settings from the <a
+								href={PHOTOCRAFT_GUIDE_URL}
+								class="font-semibold text-brand underline underline-offset-2">PhotoCraft guide</a
+							>
+							to your AI app's config, for the window or headless. Then restart your AI app and ask “Is
+							PhotoCraft ready?”</span
+						>
+					</li>
+				</ol>
+			</div>
+			<div class="rounded-[22px] bg-paper p-6 ring-1 ring-brand/10">
+				<h3 class="text-xl font-bold text-brand">Not in PhotoCraft</h3>
+				<ul class="mt-4 grid gap-2.5 text-[15px] leading-relaxed text-neutral-700">
+					{#each photocraftNotYet as item (item)}
 						<li class="flex gap-3">
 							<span aria-hidden="true" class="mt-2.5 size-1.5 flex-none rounded-full bg-neutral-400"
 							></span>

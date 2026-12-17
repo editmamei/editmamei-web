@@ -8,8 +8,8 @@
 </script>
 
 <Seo
-	title="Every MCP tool for Photoshop and GIMP · Editmamei Engine"
-	description="All {toolCounts.total} MCP tools Editmamei Engine gives your AI app, one set for Photoshop and GIMP, with what each does and whether it's free or Pro."
+	title="MCP tools for Photoshop, GIMP and PhotoCraft · Editmamei"
+	description="All {toolCounts.total} MCP tools Editmamei Engine gives your AI app, one set for Photoshop, GIMP and PhotoCraft, with what each does and whether it's free or Pro."
 	path="/engine/tools"
 	image="/og/tools.jpg"
 	imageAlt="Every MCP tool for Photoshop and GIMP in Editmamei Engine"
@@ -19,8 +19,8 @@
 <PageHero
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Tools' }]}
 	eyebrow="Engine tools"
-	title="Every MCP tool for Photoshop and GIMP."
-	lede="One set of tools works the same way in Photoshop and in GIMP. Each row is one MCP tool your AI app can call, with what it does, which editors it runs in and whether it's free or Pro. Where an option exists in only one editor, the row says so."
+	title="Every MCP tool for Photoshop, GIMP and PhotoCraft."
+	lede="One set of tools works the same way in Photoshop, GIMP and PhotoCraft. Each row is one MCP tool your AI app can call, with what it does, which editors it runs in and whether it's free or Pro. Where an option exists in only one editor, the row says so."
 >
 	<p class="text-sm text-[#9fb5ac]">
 		{toolCounts.total} MCP tools · {toolCounts.community} Community, {toolCounts.pro} Pro · Editmamei

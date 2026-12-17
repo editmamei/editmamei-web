@@ -35,7 +35,7 @@
 				class="mb-3 aspect-[3/4] w-20 rounded-md object-cover shadow-lg ring-1 ring-white/15"
 				loading="lazy"
 			/>
-			<div class="fl-node-title">Photoshop or GIMP</div>
+			<div class="fl-node-title">Photoshop, GIMP or PhotoCraft</div>
 			<div class="fl-node-sub">Your full-size photo stays here, and the edit happens here</div>
 		</div>
 

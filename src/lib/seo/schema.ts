@@ -58,13 +58,13 @@ export const engineApp: Json = {
 	name: 'Editmamei Engine',
 	alternateName: 'Editmamei',
 	description:
-		'An MCP server that lets AI apps such as Claude Desktop, Claude Code and Cursor edit photos in Adobe Photoshop or GIMP on your computer, in layers and masks you can keep editing.',
+		'An MCP server that lets AI apps such as Claude Desktop, Claude Code and Cursor edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing.',
 	url: `${ORIGIN}/engine`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',
 	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP)',
 	softwareRequirements:
-		'Adobe Photoshop 2026 or later, or GIMP 3.2, and an AI app that supports MCP',
+		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6 (Windows), and an AI app that supports MCP',
 	softwareVersion: snapshot.version,
 	isAccessibleForFree: true,
 	downloadUrl: 'https://www.npmjs.com/package/editmamei',
