@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<!-- Source of static/og/tools.jpg. Screenshot at a 1200x630 viewport as JPEG. Same look as og-engine.html; paths are relative to this folder. No tool counts: they change with every release. -->
+		<style>
+			@font-face {
+				font-family: B;
+				src: url(../static/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+				font-weight: 200 800;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				font-family: B, sans-serif;
+				color: #f7f4ec;
+				background:
+					radial-gradient(60% 70% at 80% 30%, rgba(206, 255, 140, 0.1), transparent 70%),
+					radial-gradient(50% 60% at 0% 100%, rgba(40, 110, 90, 0.35), transparent 70%), #08130f;
+			}
+			.l {
+				position: absolute;
+				left: 72px;
+				top: 64px;
+				width: 520px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+			}
+			.brand img {
+				width: 52px;
+				height: 52px;
+				border-radius: 14px;
+			}
+			.wm {
+				font-size: 29px;
+				font-weight: 700;
+				letter-spacing: -0.02em;
+				line-height: 1;
+			}
+			.ds {
+				font-size: 12.5px;
+				font-weight: 700;
+				letter-spacing: 0.2em;
+				color: #ceff8c;
+				margin-top: 5px;
+			}
+			h1 {
+				margin-top: 40px;
+				font-size: 58px;
+				line-height: 1;
+				font-weight: 700;
+				letter-spacing: -0.04em;
+			}
+			h1 i {
+				font-style: normal;
+				color: #ceff8c;
+			}
+			p.s {
+				margin-top: 24px;
+				font-size: 22px;
+				line-height: 1.35;
+				color: #c3d2cb;
+			}
+			.url {
+				position: absolute;
+				left: 72px;
+				bottom: 52px;
+				font-size: 21px;
+				font-weight: 700;
+				color: #ceff8c;
+			}
+			.eds {
+				position: absolute;
+				left: 640px;
+				top: 96px;
+				width: 500px;
+				display: grid;
+				gap: 12px;
+			}
+			.ed {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				padding: 22px 26px;
+				border-radius: 20px;
+				background: rgba(255, 255, 255, 0.05);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+			}
+			.ed.first {
+				background: #ceff8c;
+				color: #0f2922;
+				border-color: #ceff8c;
+			}
+			.ed b {
+				font-size: 34px;
+				font-weight: 700;
+				letter-spacing: -0.03em;
+			}
+			.ed span {
+				font-size: 16px;
+				font-weight: 600;
+				opacity: 0.8;
+			}
+			.row {
+				position: absolute;
+				left: 640px;
+				top: 432px;
+				width: 500px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.row span {
+				padding: 7px 14px;
+				border-radius: 999px;
+				font-size: 15px;
+				font-weight: 700;
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+				color: #dfe8e3;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="l">
+			<div class="brand">
+				<img src="../static/icons/icon-512.png" />
+				<div>
+					<div class="wm">Editmamei</div>
+					<div class="ds">ENGINE</div>
+				</div>
+			</div>
+			<h1>Every tool for Photoshop, GIMP and PhotoCraft<i>.</i></h1>
+			<p class="s">What each tool does, which editors run it, and whether it's free or Pro.</p>
+		</div>
+		<div class="url">editmamei.com/engine/tools</div>
+		<div class="eds">
+			<div class="ed first"><b>Photoshop</b><span>Windows and macOS</span></div>
+			<div class="ed"><b>GIMP</b><span>Windows, macOS and Linux</span></div>
+			<div class="ed"><b>PhotoCraft</b><span>Windows</span></div>
+		</div>
+		<div class="row">
+			<span>Editing</span><span>Photos</span><span>Design</span><span>Mindsets and looks</span
+			><span>Automation</span><span>Video and sound</span>
+		</div>
+	</body>
+</html>

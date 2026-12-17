@@ -12,7 +12,7 @@
 	description="All {toolCounts.total} MCP tools Editmamei Engine gives your AI app, one set for Photoshop, GIMP and PhotoCraft, with what each does and whether it's free or Pro."
 	path="/engine/tools"
 	image="/og/tools.jpg"
-	imageAlt="Every MCP tool for Photoshop and GIMP in Editmamei Engine"
+	imageAlt="Every Editmamei Engine tool for Photoshop, GIMP and PhotoCraft"
 	schema={[engineApp]}
 />
 
