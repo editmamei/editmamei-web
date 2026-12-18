@@ -36,7 +36,7 @@
 		{
 			label: 'PhotoCraft guide',
 			href: `${BLOB}/docs/photocraft.md`,
-			note: 'Switching PhotoCraft on, in its window or headless.'
+			note: 'Using PhotoCraft, in its window or headless, and its optional settings.'
 		},
 		{
 			label: 'Pro features',

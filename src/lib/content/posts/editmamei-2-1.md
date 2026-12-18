@@ -4,6 +4,7 @@ description: Editmamei Engine 2.1 adds a third editor. The same tools that edit 
 seoTitle: 'Editmamei Engine 2.1: AI photo editing in PhotoCraft'
 seoDescription: 'Editmamei Engine 2.1 brings its tools to PhotoCraft: the same calls as in Photoshop and GIMP, with adjustment layers and Smart Filters, windowed or headless.'
 date: 2026-12-17
+updated: 2026-12-18
 ---
 
 When Engine 2.0 came out on December 11, the point of one set of tools was that a new editor could
@@ -27,8 +28,8 @@ Run PhotoCraft with its window open and every edit shows up there as it happens.
 headless: Editmamei starts PhotoCraft in the background for the session, and you follow the edit
 through previews in the conversation.
 
-PhotoCraft stays off until you switch it on with a few settings in your AI app's config, and it
-runs beside Photoshop and GIMP rather than replacing either. [The PhotoCraft
+Since Engine 2.1.1 there is nothing to switch on: when PhotoCraft is installed, Editmamei finds
+it on its own. It runs beside Photoshop and GIMP rather than replacing either. [The PhotoCraft
 guide](https://github.com/editmamei/editmamei/blob/main/docs/photocraft.md) has the setup and
 the list of what PhotoCraft does differently. Generative Remove and sky replacement are Photoshop
 features, so they stay in Photoshop. [The Engine page](/engine#photocraft) has the short version

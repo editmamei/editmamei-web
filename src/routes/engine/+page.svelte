@@ -89,7 +89,7 @@
 		},
 		{
 			title: 'In its window or headless',
-			body: 'Start PhotoCraft with its control server on and every edit shows up in the window as it happens. Or let Editmamei run it in the background and follow the edit through previews in the chat.'
+			body: 'Open PhotoCraft and allow AI agents, and every edit shows up in the window as it happens. Or leave it closed: Editmamei runs it in the background and you follow the edit through previews in the chat.'
 		},
 		{
 			title: 'Brush strokes and healing',
@@ -489,12 +489,12 @@
 							>3</span
 						>
 						<span
-							>Add the PhotoCraft settings from the <a
+							>Restart your AI app and ask “Is PhotoCraft ready?” Editmamei finds PhotoCraft on its
+							own. To watch the edits in its window, allow AI agents in the ArtCraft Launcher
+							(Settings › AI agents). The <a
 								href={PHOTOCRAFT_GUIDE_URL}
 								class="font-semibold text-brand underline underline-offset-2">PhotoCraft guide</a
-							>
-							to your AI app's config, for the window or headless. Then restart your AI app and ask “Is
-							PhotoCraft ready?”</span
+							> has the optional settings.</span
 						>
 					</li>
 				</ol>
