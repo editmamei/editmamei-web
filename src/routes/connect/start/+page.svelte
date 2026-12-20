@@ -1,23 +1,28 @@
 <script lang="ts">
-	// Where "Try Connect" leads. One job: get Connect into the AI app the visitor
-	// already has, with steps that work on a phone. Every panel is in the page, so
-	// it reads without JavaScript. Not for search: /connect is the page that ranks.
+	// Where "Get started" on a phone leads: our own chat first, then Connect in the AI
+	// app the visitor already has, with steps that work on a phone. Every panel is in
+	// the page, so it reads without JavaScript. Not for search: /connect is the page that ranks.
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { CHATGPT_APP_URL, CONNECT_MCP_URL } from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
 
+	// Only preview builds set this, while the chat is not open to visitors: without it
+	// the tab is not in the page at all.
+	const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
+
 	const apps = [
-		{ id: 'chatgpt', label: 'ChatGPT' },
+		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),
 		{ id: 'claude', label: 'Claude' },
+		{ id: 'chatgpt', label: 'ChatGPT' },
 		{ id: 'other', label: 'Other' }
-	] as const;
-	let app = $state<(typeof apps)[number]['id']>('chatgpt');
+	];
+	let app = $state(apps[0].id);
 
 	const solid =
-		'flex min-h-15 w-full items-center justify-center rounded-2xl bg-brand px-8 text-[20px] font-bold text-white transition-colors hover:bg-brand-light';
+		'flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-[16px] font-semibold text-white transition-colors hover:bg-brand-light';
 	const strong = 'font-bold text-brand';
-	const address = 'font-mono text-[15px] font-semibold break-all text-brand select-all';
+	const address = 'font-mono text-[14px] font-semibold break-all text-brand select-all';
 </script>
 
 <Seo
@@ -28,19 +33,19 @@
 />
 
 {#snippet step(n: number, title: string)}
-	<div class="flex gap-4">
+	<div class="flex items-center gap-3">
 		<span
-			class="grid size-10 flex-none place-items-center rounded-full bg-sage text-[19px] font-bold text-brand"
+			class="grid size-7 flex-none place-items-center rounded-full bg-sage text-[14px] font-bold text-brand"
 			aria-hidden="true">{n}</span
 		>
-		<h2 class="pt-1 text-[22px] leading-tight font-bold tracking-[-0.02em] text-brand">{title}</h2>
+		<h2 class="text-[17px] leading-tight font-semibold tracking-[-0.01em] text-brand">{title}</h2>
 	</div>
 {/snippet}
 
 {#snippet signUp(n: number)}
 	<li>
 		{@render step(n, 'Create your free account')}
-		<p class="mt-1.5 pl-14">
+		<p class="mt-1.5 pl-10">
 			Connect’s sign-in opens. Confirm your email and you have 150 free credits.
 		</p>
 	</li>
@@ -49,23 +54,21 @@
 {#snippet ask(n: number)}
 	<li>
 		{@render step(n, 'Ask for an edit')}
-		<p class="mt-1.5 pl-14">
+		<p class="mt-1.5 pl-10">
 			Say what you want, such as “Use Editmamei to remove the trash can from my photo.” Connect
 			gives you a place to add the photo.
 		</p>
 	</li>
 {/snippet}
 
-<div class="bg-paper text-[17px] leading-relaxed text-brand/85 md:text-[18px]">
-	<div class="mx-auto max-w-[40rem] px-5 pt-9 pb-16 md:pt-14 md:pb-24">
-		<h1
-			class="text-[clamp(2.75rem,2rem+3vw,4rem)] leading-none font-[750] tracking-[-0.04em] text-brand"
-		>
-			Start with Connect
+<div class="bg-paper text-[15px] leading-relaxed text-brand/85 md:text-[16px]">
+	<div class="mx-auto max-w-[34rem] px-5 pt-8 pb-14 md:pt-14 md:pb-24">
+		<h1 class="text-[30px] leading-tight font-bold tracking-[-0.03em] text-brand md:text-[38px]">
+			Get started
 		</h1>
-		<p class="mt-4 text-[19px] leading-normal">Which AI app do you use?</p>
+		<p class="mt-1.5 text-[16px] leading-normal">Where do you want to edit?</p>
 
-		<div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Your AI app">
+		<div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Where to edit">
 			{#each apps as a (a.id)}
 				<button
 					type="button"
@@ -76,25 +79,45 @@
 					tabindex={app === a.id ? 0 : -1}
 					onclick={() => (app = a.id)}
 					onkeydown={(e) => tabKeydown(e, (n) => (app = apps[n].id))}
-					class="min-h-12 rounded-2xl border-2 border-brand px-4 text-[17px] font-bold transition-colors {app ===
+					class="min-h-11 rounded-full border px-4 text-[14px] font-semibold transition-colors {app ===
 					a.id
-						? 'bg-brand text-white'
-						: 'text-brand hover:bg-sage'}">{a.label}</button
+						? 'border-brand bg-brand text-white'
+						: 'border-brand/25 text-brand hover:bg-sage'}">{a.label}</button
 				>
 			{/each}
 		</div>
+
+		{#if chatUrl}
+			<div
+				id="start-panel-chat"
+				role="tabpanel"
+				aria-labelledby="start-chat"
+				hidden={app !== 'chat'}
+				class="mt-7"
+			>
+				<p class="text-[16px]">
+					Edit right in your browser. Add a photo, say what you want, and download the result.
+				</p>
+				<a href={chatUrl} data-track="connect-start-chat-clicked" class="{solid} mt-5"
+					>Open Editmamei Chat</a
+				>
+				<p class="mt-3 text-center text-[13px]">
+					Free to start: a new account comes with 150 credits.
+				</p>
+			</div>
+		{/if}
 
 		<div
 			id="start-panel-chatgpt"
 			role="tabpanel"
 			aria-labelledby="start-chatgpt"
 			hidden={app !== 'chatgpt'}
-			class="mt-9"
+			class="mt-7"
 		>
-			<ol class="grid grid-cols-1 gap-9">
+			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Add Editmamei to ChatGPT')}
-					<p class="mt-1.5 mb-4 pl-14">
+					<p class="mt-1.5 mb-4 pl-10">
 						Open its page and tap <strong class={strong}>Connect</strong>.
 					</p>
 					<a
@@ -115,22 +138,23 @@
 			role="tabpanel"
 			aria-labelledby="start-claude"
 			hidden={app !== 'claude'}
-			class="mt-9"
+			class="mt-7"
 		>
-			<ol class="grid grid-cols-1 gap-9">
+			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Copy Connect’s address')}
-					<p class="mt-1.5 mb-4 pl-14"><span class={address}>{CONNECT_MCP_URL}</span></p>
+					<p class="mt-1.5 mb-4 pl-10"><span class={address}>{CONNECT_MCP_URL}</span></p>
 					<CopyLinkButton
 						value={CONNECT_MCP_URL}
 						label="Copy the address"
 						trackAs="connect-start-claude-copied"
 						tone="solid"
+						compact
 					/>
 				</li>
 				<li>
 					{@render step(2, 'Add it at claude.ai')}
-					<p class="mt-1.5 pl-14">
+					<p class="mt-1.5 pl-10">
 						Use your browser, not the Claude app. At
 						<a
 							href="https://claude.ai"
@@ -152,22 +176,23 @@
 			role="tabpanel"
 			aria-labelledby="start-other"
 			hidden={app !== 'other'}
-			class="mt-9"
+			class="mt-7"
 		>
-			<ol class="grid grid-cols-1 gap-9">
+			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Copy Connect’s address')}
-					<p class="mt-1.5 mb-4 pl-14"><span class={address}>{CONNECT_MCP_URL}</span></p>
+					<p class="mt-1.5 mb-4 pl-10"><span class={address}>{CONNECT_MCP_URL}</span></p>
 					<CopyLinkButton
 						value={CONNECT_MCP_URL}
 						label="Copy the address"
 						trackAs="connect-start-other-copied"
 						tone="solid"
+						compact
 					/>
 				</li>
 				<li>
 					{@render step(2, 'Add it in your AI app')}
-					<p class="mt-1.5 pl-14">
+					<p class="mt-1.5 pl-10">
 						Look for connectors or MCP servers in its settings, and add a remote one with that
 						address. Muse, Cursor and VS Code can all do it.
 					</p>
@@ -177,7 +202,7 @@
 			</ol>
 		</div>
 
-		<p class="mt-12 border-t border-brand/18 pt-6 text-[16px]">
+		<p class="mt-10 border-t border-brand/18 pt-5 text-[14px]">
 			Uploaded photos are deleted after 24 hours.
 			<a href="/connect" class="font-semibold text-brand underline underline-offset-2"
 				>More about Connect</a

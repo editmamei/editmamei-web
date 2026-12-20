@@ -25,6 +25,10 @@ jobs:
   # the Cloudflare token (V1).
   build:
     runs-on: ubuntu-latest
+    env:
+      # Shows the Editmamei Chat tab on /connect/start. Previews only: the chat is
+      # not open to visitors yet, so the live builds leave this out.
+      VITE_CHAT_URL: https://editmamei-chat.editmamei.workers.dev/
     steps:
       - name: Refuse to run from any ref but dev
         if: github.ref != 'refs/heads/dev'

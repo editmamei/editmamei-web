@@ -41,3 +41,21 @@ test('the home button on a phone leads to the start page, which has both ways in
 	assert.ok(start.includes('https://chatgpt.com/plugins/'), 'the ChatGPT listing link is gone');
 	assert.ok(start.includes('https://connect.editmamei.com/mcp'), 'the connector address is gone');
 });
+
+test('the chat is offered only in a build that has its address', { skip }, () => {
+	const start = readFileSync(join(BUILD_DIR, 'connect', 'start.html'), 'utf8');
+	assert.equal(start.includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL));
+	const tabs = [
+		...start.matchAll(/<button[^>]*role="tab" id="start-(\w+)" aria-selected="(\w+)"/g)
+	];
+	const order = ['claude', 'chatgpt', 'other'];
+	if (process.env.VITE_CHAT_URL) order.unshift('chat');
+	assert.deepEqual(
+		tabs.map((tab) => tab[1]),
+		order
+	);
+	assert.deepEqual(
+		tabs.map((tab) => tab[2]),
+		order.map((_, i) => String(i === 0))
+	);
+});

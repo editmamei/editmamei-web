@@ -8,13 +8,15 @@
 		value,
 		label,
 		trackAs,
-		tone = 'outline'
+		tone = 'outline',
+		compact = false
 	}: {
 		value: string;
 		label: string;
 		/** Event name (kebab-case, ends in -copied). */
 		trackAs: string;
 		tone?: 'solid' | 'outline';
+		compact?: boolean;
 	} = $props();
 
 	let copied = $state(false);
@@ -38,8 +40,9 @@
 	type="button"
 	data-tracked
 	onclick={copy}
-	class="min-h-15 w-full rounded-2xl border-2 border-brand px-6 text-[20px] font-bold transition-colors {tone ===
-	'solid'
+	class="w-full border-brand px-6 transition-colors {compact
+		? 'min-h-12 rounded-xl border text-[16px] font-semibold'
+		: 'min-h-15 rounded-2xl border-2 text-[20px] font-bold'} {tone === 'solid'
 		? 'bg-brand text-white hover:bg-brand-light'
 		: 'text-brand hover:bg-paper'}"
 	><span aria-live="polite">{copied ? 'Copied' : label}</span></button
