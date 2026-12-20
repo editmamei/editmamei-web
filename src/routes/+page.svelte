@@ -93,7 +93,12 @@
 		</div>
 		<p class="text-[16px] leading-relaxed text-brand/75">
 			<span class="phone:hidden">For Windows, Mac and Linux.</span>
-			<span class="hidden phone:inline">Works in the AI app on your phone.</span>
+			<a
+				href="/desktop"
+				data-track="home-hero-see-desktop"
+				class="hidden min-h-11 items-center font-semibold text-brand underline underline-offset-4 phone:inline-flex"
+				>Have a computer? See the desktop app</a
+			>
 		</p>
 	</section>
 

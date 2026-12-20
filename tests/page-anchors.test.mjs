@@ -42,6 +42,12 @@ test('the home button on a phone leads to the start page, which has both ways in
 	assert.ok(start.includes('https://connect.editmamei.com/mcp'), 'the connector address is gone');
 });
 
+test('the first screen on a phone links to the desktop app', { skip }, () => {
+	const home = readFileSync(join(BUILD_DIR, 'index.html'), 'utf8');
+	const link = home.match(/<a[^>]*data-track="home-hero-see-desktop"[^>]*>/)?.[0];
+	assert.ok(link?.includes('href="/desktop"'), 'the desktop link is gone');
+});
+
 test('the chat is offered only in a build that has its address', { skip }, () => {
 	const start = readFileSync(join(BUILD_DIR, 'connect', 'start.html'), 'utf8');
 	assert.equal(start.includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL));

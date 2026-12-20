@@ -62,13 +62,14 @@
 {/snippet}
 
 <div class="bg-paper text-[15px] leading-relaxed text-brand/85 md:text-[16px]">
-	<div class="mx-auto max-w-[34rem] px-5 pt-8 pb-14 md:pt-14 md:pb-24">
+	<div class="mx-auto max-w-[34rem] px-5 pt-6 pb-10 md:pt-14 md:pb-24">
 		<h1 class="text-[30px] leading-tight font-bold tracking-[-0.03em] text-brand md:text-[38px]">
 			Get started
 		</h1>
 		<p class="mt-1.5 text-[16px] leading-normal">Where do you want to edit?</p>
 
-		<div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Where to edit">
+		<!-- One row on every phone: the padding gives way first, then the type at 320 px. -->
+		<div class="mt-4 flex rounded-xl bg-sage p-1" role="tablist" aria-label="Where to edit">
 			{#each apps as a (a.id)}
 				<button
 					type="button"
@@ -79,10 +80,10 @@
 					tabindex={app === a.id ? 0 : -1}
 					onclick={() => (app = a.id)}
 					onkeydown={(e) => tabKeydown(e, (n) => (app = apps[n].id))}
-					class="min-h-11 rounded-full border px-4 text-[14px] font-semibold transition-colors {app ===
+					class="min-h-10 flex-auto rounded-lg px-1 text-[13px] font-semibold whitespace-nowrap transition-colors min-[360px]:text-[14px] {app ===
 					a.id
-						? 'border-brand bg-brand text-white'
-						: 'border-brand/25 text-brand hover:bg-sage'}">{a.label}</button
+						? 'bg-brand text-white'
+						: 'text-brand hover:bg-brand/8'}">{a.label}</button
 				>
 			{/each}
 		</div>
@@ -93,7 +94,7 @@
 				role="tabpanel"
 				aria-labelledby="start-chat"
 				hidden={app !== 'chat'}
-				class="mt-7"
+				class="mt-5"
 			>
 				<p class="text-[16px]">
 					Edit right in your browser. Add a photo, say what you want, and download the result.
@@ -112,7 +113,7 @@
 			role="tabpanel"
 			aria-labelledby="start-chatgpt"
 			hidden={app !== 'chatgpt'}
-			class="mt-7"
+			class="mt-5"
 		>
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
@@ -138,7 +139,7 @@
 			role="tabpanel"
 			aria-labelledby="start-claude"
 			hidden={app !== 'claude'}
-			class="mt-7"
+			class="mt-5"
 		>
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
@@ -176,7 +177,7 @@
 			role="tabpanel"
 			aria-labelledby="start-other"
 			hidden={app !== 'other'}
-			class="mt-7"
+			class="mt-5"
 		>
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
@@ -202,7 +203,7 @@
 			</ol>
 		</div>
 
-		<p class="mt-10 border-t border-brand/18 pt-5 text-[14px]">
+		<p class="mt-7 border-t border-brand/18 pt-5 text-[14px]">
 			Uploaded photos are deleted after 24 hours.
 			<a href="/connect" class="font-semibold text-brand underline underline-offset-2"
 				>More about Connect</a
