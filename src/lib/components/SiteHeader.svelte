@@ -23,15 +23,8 @@
 		open = open === id ? null : id;
 		if (open) track(`nav-${id}-opened`);
 	}
-	// On a phone or tablet Connect comes first: Desktop can't be installed there.
-	// Read when the menu opens, the only time it is drawn.
-	let sheetNavs = $state(productNavs);
 	function toggleMenu() {
 		menuOpen = !menuOpen;
-		if (menuOpen && window.matchMedia('(hover: none) and (pointer: coarse)').matches)
-			sheetNavs = [...productNavs].sort(
-				(a, b) => Number(b.id === 'connect') - Number(a.id === 'connect')
-			);
 		// Move focus into the sheet so keyboard users land on the first item.
 		if (menuOpen) queueMicrotask(() => firstSheetLink?.focus());
 	}
@@ -82,10 +75,10 @@
 
 	// The bar's button follows the section you're in: inside Connect or Engine it
 	// starts that product; everywhere else it installs Desktop, the front door. The
-	// home page and the install page carry that button themselves. On a phone or
-	// tablet it is Try Connect everywhere, except on the pages that open with it.
+	// home page and the install page carry that button themselves.
 	const showCta = $derived(!home && page.url.pathname !== '/desktop/download');
-	const showTryConnect = $derived(!home && page.url.pathname !== TRY_CONNECT_HREF);
+	// A phone or tablet can't install Desktop: there the button is Get started.
+	const showGetStarted = $derived(!home && page.url.pathname !== TRY_CONNECT_HREF);
 	const cta = $derived(
 		page.url.pathname.startsWith('/connect')
 			? { label: 'Start free', href: CONNECT_URL, id: 'connect' }
@@ -271,13 +264,13 @@
 				</nav>
 			{/if}
 
-			{#if showTryConnect}
+			{#if showGetStarted}
 				<a
 					href={TRY_CONNECT_HREF}
 					data-tracked
-					onclick={() => track('nav-cta-try-connect')}
-					class="hidden min-h-11 items-center rounded-xl bg-brand px-4 text-[15px] font-semibold text-white transition-colors hover:bg-brand-light phone:inline-flex"
-					>Try Connect</a
+					onclick={() => track('nav-cta-get-started')}
+					class="hidden rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-light phone:inline-block"
+					>Get started</a
 				>
 			{/if}
 			{#if showCta}
@@ -342,7 +335,7 @@
 		>
 			<!-- One row per product. Each product page carries the links to its own pages. -->
 			<ul class="grid">
-				{#each sheetNavs as p, gi (p.id)}
+				{#each productNavs as p, gi (p.id)}
 					<li>
 						{#if gi === 0}
 							<a

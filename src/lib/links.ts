@@ -72,7 +72,7 @@ export const CONNECT_URL = 'https://connect.editmamei.com';
 export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
 export const CHATGPT_APP_URL =
 	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
-/** Where every "Try Connect" button leads. Change it here, nowhere else. */
+/** Where "Get started" on a phone leads, and every "Try Connect" button. Change it here, nowhere else. */
 export const TRY_CONNECT_HREF = '/connect/start';
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
 export const CONNECT_PRIVACY_URL = `${CONNECT_URL}/privacy`;

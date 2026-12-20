@@ -21,20 +21,16 @@
 		compact = false,
 		tone = 'light',
 		placement,
-		showIntro = true,
-		size = 'small'
+		showIntro = true
 	}: {
 		compact?: boolean;
 		tone?: 'light' | 'dark';
 		placement?: string;
 		showIntro?: boolean;
-		/** `large` is for a section that is about the form: full width, thumb-sized. */
-		size?: 'small' | 'large';
 	} = $props();
 
 	const uid = $derived(placement ?? (compact ? 'footer' : 'blog'));
 	const dark = $derived(tone === 'dark');
-	const large = $derived(size === 'large');
 
 	// Which surface sent this signup. Defaults to the placement; a link that
 	// arrives with ?src= (the CLI and the update notice both do) wins, so a
@@ -153,7 +149,7 @@
 	method="POST"
 	action={`${SUBSCRIBE_API_URL}/v1/subscribe`}
 	onsubmit={submit}
-	class={compact || large ? '' : 'rounded-xl border border-neutral-200 bg-cream p-6'}
+	class={compact ? '' : 'rounded-xl border border-neutral-200 bg-cream p-6'}
 >
 	{#if !showIntro}
 		<!-- The container supplies the heading. -->
@@ -172,7 +168,7 @@
 		<p class="mt-3 text-sm text-neutral-600">New releases and new posts.</p>
 	{/if}
 
-	<div class="mt-3 flex gap-2 {large ? 'flex-col' : 'flex-wrap'}">
+	<div class="mt-3 flex flex-wrap gap-2">
 		<label class="sr-only" for={`subscribe-email-${uid}`}>Email address</label>
 		<input
 			id={`subscribe-email-${uid}`}
@@ -183,20 +179,16 @@
 			required
 			autocomplete="email"
 			placeholder="you@example.com"
-			class={large
-				? 'min-h-14 w-full rounded-2xl border-2 border-accent/40 bg-brand-deep px-5 text-[18px] text-white placeholder:text-paper/55 focus:border-accent focus:outline-none'
-				: dark
-					? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-accent focus:outline-none'
-					: 'min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none'}
+			class={dark
+				? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-accent focus:outline-none'
+				: 'min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none'}
 		/>
 		<button
 			type="submit"
 			disabled={status === 'sending'}
-			class={large
-				? 'min-h-15 w-full cursor-pointer rounded-2xl bg-accent px-8 text-[20px] font-bold text-brand-deep hover:bg-accent/90 disabled:cursor-default disabled:opacity-60'
-				: dark
-					? 'cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-brand-deep hover:bg-accent/90 disabled:cursor-default disabled:opacity-60'
-					: 'cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-default disabled:opacity-60'}
+			class={dark
+				? 'cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-brand-deep hover:bg-accent/90 disabled:cursor-default disabled:opacity-60'
+				: 'cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-default disabled:opacity-60'}
 		>
 			{status === 'sending' ? 'Sending' : 'Subscribe'}
 		</button>
@@ -227,11 +219,7 @@
 	</div>
 
 	<p
-		class="mt-3 {large
-			? 'text-[15px] text-paper/75'
-			: dark
-				? 'text-xs text-neutral-400'
-				: 'text-xs text-neutral-500'}"
+		class={dark ? 'mt-3 text-xs text-neutral-400' : 'mt-3 text-xs text-neutral-500'}
 		role="status"
 		aria-live="polite"
 	>
