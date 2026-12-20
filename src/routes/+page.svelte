@@ -1,348 +1,263 @@
 <script lang="ts">
-	// The Design Studio home: short on purpose. One hook, then it sends people
-	// on to the product pages, where the full demos live.
-	import '#lib/components/landing/landing.css';
-	import HeroStage from '#lib/components/landing/HeroStage.svelte';
-	import ProductIcon from '#lib/components/ProductIcon.svelte';
+	// The Design Studio home, short on purpose: about 250 words and five sections.
+	// The first screen says what Editmamei is and how to get it, with no demo.
+	// The work, the critic and the prices come after it.
+	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
+	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { ads, scorePeaks } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
-	import { reveal } from '#lib/actions/reveal.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
-	import type { ProductId } from '#lib/content/surfaces.ts';
 
-	const DOWNLOAD_HREF = '/desktop/download';
-	const CONNECT_HREF = '/connect';
+	const INSTALL_HREF = '/desktop/download';
 
-	const makes = [
-		{
-			name: 'Photos',
-			line: 'Edits in Photoshop or GIMP, every step its own layer you can change by hand.',
-			img: '/landing/layers/trees-5.webp',
-			size: [720, 1080],
-			alt: 'An autumn path, edited in layers',
-			href: '/desktop#layers',
-			pro: false
-		},
-		{
-			name: 'Layouts',
-			line: 'Posters, ads and social posts, built as named layers with the photo as a smart object.',
-			img: '/landing/layers/poster-flat.webp',
-			size: [720, 900],
-			alt: 'A poster laid out around a portrait',
-			href: '/desktop#layouts',
-			pro: true
-		},
-		{
-			name: 'Video',
-			line: 'Reels, ads and wide spots up to 4K, with or without a photo, rendered on your computer.',
-			img: '/landing/studio/orbit-poster.webp',
-			size: [540, 960],
-			alt: 'A frame from a motion-design app ad',
-			href: '/desktop#video',
-			pro: true
-		},
-		{
-			name: 'Sound',
-			line: 'Music beds and sound effects, played on recorded instruments or synthesizers. Nothing to license.',
-			img: null,
-			size: [0, 0],
-			alt: '',
-			href: '/desktop#sound',
-			pro: true
-		}
+	const button =
+		'inline-flex min-h-15 items-center justify-center rounded-2xl px-8 text-[20px] font-bold transition-colors max-md:w-full';
+	const solid = `${button} bg-brand text-white hover:bg-brand-light`;
+	const heading =
+		'text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] leading-[1.04] font-[750] tracking-[-0.035em] text-balance';
+	const caption = 'pt-3 text-[15px] leading-snug text-brand/85 md:text-[16px]';
+	const pro =
+		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-[13px] leading-normal font-bold text-brand-deep';
+	const picture = 'block w-full object-cover md:h-[440px] md:aspect-auto';
+
+	// The critic's own boxes, as percentages of the photo.
+	const marks = [
+		{ n: 1, left: 63.1, top: 53.5, width: 10.2, height: 41.9 },
+		{ n: 2, left: 0.3, top: 60.7, width: 34.1, height: 16.7 }
+	];
+	const notes = [
+		'The rider holds 9% of the attention. This style wants 30%.',
+		'The wall pulls 19%. Darken it or crop past it.'
 	];
 
-	const ways: {
-		id: ProductId;
-		name: string;
-		where: string;
-		line: string;
-		cta: string;
-		href: string;
-	}[] = [
+	const plans = [
 		{
-			id: 'desktop',
-			name: 'Editmamei Desktop',
-			where: 'The app, on your computer',
-			line: 'Photoshop or GIMP, the AI you choose, and Pro for mindsets, layouts, video and sound. Free to start.',
-			cta: 'See Desktop',
-			href: '/desktop'
+			name: 'Free',
+			cost: price('free'),
+			body: 'Photo editing in Photoshop and GIMP.'
 		},
 		{
-			id: 'connect',
-			name: 'Editmamei Connect',
-			where: 'From any device',
-			line: `Edits on our server from Claude, ChatGPT and other AI apps. Nothing to install, 150 free credits, then packs from ${price('connect-pack-750')}.`,
-			cta: 'See Connect',
-			href: CONNECT_HREF
-		},
-		{
-			id: 'engine',
-			name: 'Editmamei Engine',
-			where: 'For your own AI app',
-			line: 'The MCP server on its own, for Claude Code, Cursor and other MCP apps. Free, and Pro works here too.',
-			cta: 'See Engine',
-			href: '/engine'
+			name: 'Pro',
+			cost: `${price('pro-monthly')} a month`,
+			body: 'The critic, photo sets, layouts, video and sound. 7-day trial.'
 		}
 	];
-
-	const why = [
-		{
-			title: 'Edited, not generated.',
-			body: 'Your AI drives the editor’s own tools on your photo. Nothing is redrawn, and every change is a layer you can open and adjust.',
-			href: '/desktop#layers',
-			link: 'See an edit, layer by layer'
-		},
-		{
-			title: 'Not a style. An editor.',
-			body: 'Mindsets plan the edit the way a kind of photographer would: what to look at first, where the light goes, what to leave alone.',
-			href: '/desktop#mindsets',
-			link: 'Meet the mindsets'
-		},
-		{
-			title: 'Your editor, your files.',
-			body: 'With Desktop the work happens in Photoshop or GIMP on your computer, and you keep the layered file. Your photos come to us only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report.',
-			href: '/privacy',
-			link: 'What the app sends'
-		}
-	];
-
-	const peaks = scorePeaks.filter((_, i) => i % 2 === 0);
 </script>
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
-	description="Your AI edits the real photo in Photoshop or GIMP, then lays out the ads, makes the video and writes the music. Editmamei Desktop, free on Windows, Mac, Linux."
+	description="A design studio that runs your creative apps. Say what you need and your AI makes it in Photoshop, GIMP and our own video and sound tools. Free to install."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
 
-<HeroStage
-	desktopHref={DOWNLOAD_HREF}
-	connectHref={CONNECT_HREF}
-	sections={{ layouts: '/desktop#layouts', video: '/desktop#video', sound: '/desktop#sound' }}
-/>
-
-<!-- One hook: the campaign, as one picture -->
-<section
-	class="relative isolate overflow-hidden bg-[#070d0b] px-4 py-24 text-paper md:py-28"
-	aria-labelledby="hook-title"
->
-	<div
-		class="pointer-events-none absolute inset-0 -z-10"
-		style="background: radial-gradient(55% 45% at 30% 0%, rgba(206,255,140,0.10), transparent 70%);"
-		aria-hidden="true"
-	></div>
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-			<div>
-				<p class="lp-eyebrow text-accent">From one photo</p>
-				<h2 id="hook-title" class="lp-h2 lp-rise mt-4 text-[#f7f4ec]" use:reveal>
-					<span><span>One photo.</span></span>
-					<span><span class="text-accent">A whole campaign.</span></span>
-				</h2>
-			</div>
-			<p class="text-lg leading-relaxed text-[#c9d8d1]">
-				One edit in Photoshop became four ads in four sizes, each its own layered document, then an
-				eight-second cinema spot with a score written for it.
-			</p>
+<div class="bg-paper text-brand">
+	<!-- The first screen. The header sits over the top of it, with no bar of its own. -->
+	<section
+		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-36 pb-18 text-center md:min-h-[min(100svh,56rem)] md:px-10 md:pt-28 md:pb-24"
+	>
+		<div
+			class="absolute inset-0 -z-10 [mask-image:linear-gradient(black_45%,transparent_90%)]"
+			aria-hidden="true"
+		>
+			<StudioRing />
 		</div>
-
-		<div class="mt-12 grid gap-3 md:grid-cols-12 md:gap-4">
-			<figure class="relative m-0 overflow-hidden rounded-[18px] md:col-span-5 md:row-span-2">
-				<img
-					src="/landing/studio/ride-after.webp"
-					width="1400"
-					height="912"
-					alt="A cyclist on the coast road below Vesuvius, the edited version"
-					loading="lazy"
-					class="block h-full w-full object-cover"
-				/>
-				<span
-					class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] text-[#f4f1e8]"
-					>The edit · 5 layers</span
-				>
-			</figure>
-			<img
-				src="/landing/studio/ad-billboard.webp"
-				width={ads[0].img[0]}
-				height={ads[0].img[1]}
-				alt="The billboard ad"
-				loading="lazy"
-				class="block w-full rounded-[14px] md:col-span-7"
-			/>
-			<div class="grid grid-cols-3 gap-3 md:col-span-7 md:gap-4">
-				{#each ads.slice(1) as ad (ad.id)}
-					<img
-						src="/landing/studio/ad-{ad.id}.webp"
-						width={ad.img[0]}
-						height={ad.img[1]}
-						alt="The {ad.name.toLowerCase()} ad"
-						loading="lazy"
-						class="block aspect-[3/4] w-full rounded-[14px] object-cover"
-					/>
-				{/each}
-			</div>
-		</div>
-
-		<div class="mt-8 flex flex-wrap items-center justify-between gap-4">
-			<p class="text-[13px] text-[#7f958c]">
-				Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash.
-			</p>
+		<p class="text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.02em]">
+			Editmamei
+		</p>
+		<h1
+			class="mt-6 max-w-[21.25rem] text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.1] font-bold tracking-[-0.03em] text-balance md:mt-8 md:max-w-[47.5rem]"
+		>
+			A design studio that runs your creative apps.
+		</h1>
+		<p
+			class="mt-4 max-w-[20.6rem] text-[19px] leading-normal text-balance text-brand/85 md:mt-5 md:max-w-[35rem] md:text-[22px]"
+		>
+			Say what you need. Your AI makes it in Photoshop, GIMP and our own video and sound tools.
+		</p>
+		<div class="mt-8 mb-5 flex w-full flex-col justify-center gap-3.5 md:mt-11 md:mb-6 md:flex-row">
+			<a href={INSTALL_HREF} data-track="home-hero-install" class={solid}>Install free</a>
 			<a
-				href="/desktop#studio"
-				class="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
-				>Watch the whole run, with sound <span aria-hidden="true">→</span></a
+				href="#work"
+				data-track="home-hero-see-work"
+				class="{button} border-2 border-brand hover:bg-sage">See what it makes</a
 			>
 		</div>
-	</div>
-</section>
-
-<!-- What do you want to make? -->
-<section class="bg-paper px-4 py-24 md:py-28" aria-labelledby="make-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Design Studio</p>
-		<h2 id="make-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-			<span><span>What do you</span></span>
-			<span><span>want to make?</span></span>
-		</h2>
-		<div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-			{#each makes as m (m.name)}
+		<p class="text-[16px] leading-relaxed text-brand/75">
+			For Windows, Mac and Linux.<span class="md:hidden"
+				><br />On your phone?
 				<a
-					href={m.href}
-					class="group flex flex-col overflow-hidden rounded-[22px] bg-white ring-1 ring-brand/10 transition-transform hover:-translate-y-1 motion-reduce:transition-none"
-				>
-					<div class="relative aspect-[4/5] overflow-hidden bg-brand-deep">
-						{#if m.img}
-							<img
-								src={m.img}
-								width={m.size[0]}
-								height={m.size[1]}
-								alt={m.alt}
-								loading="lazy"
-								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-							/>
-						{:else}
-							<div class="flex h-full items-center gap-[3px] px-6" aria-hidden="true">
-								{#each peaks as p, i (i)}
-									<span class="flex-1 rounded-full bg-accent/80" style="height: {6 + p * 70}%"
-									></span>
-								{/each}
-							</div>
-						{/if}
-						{#if m.pro}
-							<span
-								class="absolute top-3 right-3 rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-brand-deep"
-								>PRO</span
-							>
-						{/if}
-					</div>
-					<div class="flex flex-1 flex-col p-5">
-						<p class="text-xl font-bold text-brand">{m.name}</p>
-						<p class="mt-1.5 text-[15px] leading-relaxed text-neutral-700">{m.line}</p>
-						<p class="mt-auto pt-4 text-[15px] font-semibold text-brand">
-							See how <span
-								aria-hidden="true"
-								class="inline-block transition-transform group-hover:translate-x-1">→</span
-							>
-						</p>
-					</div>
-				</a>
-			{/each}
-		</div>
-		<p class="mt-6 text-[13px] text-neutral-500">
-			Photos: Jakub Tomasik and Angel Ceballos on Unsplash. The video frame is from an ad for a
-			made-up app.
+					href="/connect"
+					data-track="home-hero-connect"
+					class="font-semibold text-brand underline underline-offset-[3px]">Try Connect</a
+				></span
+			>
 		</p>
-	</div>
-</section>
+	</section>
 
-<!-- Why us -->
-<section class="bg-cream px-4 py-24 md:py-28" aria-labelledby="why-title">
-	<div class="mx-auto max-w-6xl">
-		<h2 id="why-title" class="lp-h2 lp-rise max-w-[16ch] text-brand" use:reveal>
-			<span><span>Real tools.</span></span>
-			<span><span>Real layers.</span></span>
-		</h2>
-		<div class="mt-12 grid gap-10 md:grid-cols-3">
-			{#each why as w (w.title)}
-				<div class="border-t-2 border-brand/15 pt-6">
-					<p class="text-xl font-bold text-brand">{w.title}</p>
-					<p class="mt-2 leading-relaxed text-neutral-700">{w.body}</p>
-					<a
-						href={w.href}
-						class="mt-3 inline-block font-semibold text-brand underline underline-offset-2"
-						>{w.link}</a
-					>
+	<!-- What it makes -->
+	<section
+		id="work"
+		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-14 pb-16 md:px-10 md:pt-10 md:pb-32"
+		aria-labelledby="work-title"
+	>
+		<h2 id="work-title" class={heading}>Photos, layouts, video and sound.</h2>
+		<div
+			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
+		>
+			<figure class="m-0 max-md:col-span-2">
+				<img
+					src="/landing/sunset/8.webp"
+					width="1600"
+					height="1067"
+					alt="A lake at sunset with a glowing sky, after the edit"
+					loading="lazy"
+					class="{picture} aspect-[16/10]"
+				/>
+				<figcaption class={caption}>
+					<strong class="block text-brand">A photo edit</strong>Photoshop, in layers
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/ad-shelter.webp"
+					width="640"
+					height="960"
+					alt="A bus shelter poster for a cycling tour company: Ride the long way"
+					loading="lazy"
+					class="{picture} aspect-[2/3]"
+				/>
+				<figcaption class={caption}>
+					<strong class="block text-brand">A poster</strong>Photoshop, seven layers
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/orbit-poster.webp"
+					width="540"
+					height="960"
+					alt="A still from an app ad: notification cards pile up around a red ring"
+					loading="lazy"
+					class="{picture} aspect-[2/3] object-[center_45%]"
+				/>
+				<figcaption class={caption}>
+					<strong class="block text-brand">An app ad</strong>Video, no photo needed
+				</figcaption>
+			</figure>
+			<figure class="m-0 max-md:col-span-2">
+				<div class="md:h-[440px]"><ScoreLanes /></div>
+				<figcaption class={caption}>
+					<strong class="block text-brand">The music for an ad</strong>Written and played note by
+					note
+				</figcaption>
+			</figure>
+		</div>
+		<p class="mt-7 text-[14px] leading-normal text-brand/75 md:mt-13">
+			All made with Editmamei. All but the photo edit are Pro. Lungomare and the app in the ad are
+			made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
+		</p>
+	</section>
+
+	<!-- The critic -->
+	<section class="bg-brand-deep text-paper" aria-labelledby="critic-title">
+		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-32">
+			<h2 id="critic-title" class="{heading} text-white">
+				It does the work. Then it critiques it.
+			</h2>
+			<p
+				class="mt-4 max-w-[38.75rem] text-[18px] leading-normal text-paper/80 md:mt-5 md:text-[22px]"
+			>
+				When your AI plans a photo edit, a critic checks the result against that plan and fixes what
+				it can.
+				<span class={pro}>Pro</span>
+			</p>
+			<div class="mt-8 grid gap-5 md:mt-14 lg:grid-cols-[2fr_1fr] lg:items-center lg:gap-12">
+				<div class="relative">
+					<img
+						src="/landing/studio/ride-after.webp"
+						width="1400"
+						height="912"
+						alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
+						loading="lazy"
+						class="block h-auto w-full"
+					/>
+					{#each marks as m (m.n)}
+						<div
+							class="absolute border-2 border-accent md:border-[3px]"
+							style="left: {m.left}%; top: {m.top}%; width: {m.width}%; height: {m.height}%"
+							aria-hidden="true"
+						>
+							<span
+								class="absolute bottom-full -left-0.5 min-w-6 bg-accent px-1.5 py-0.5 text-center text-[14px] leading-normal font-bold text-brand-deep md:-left-[3px] md:min-w-8.5 md:px-2.5 md:text-[19px]"
+								>{m.n}</span
+							>
+						</div>
+					{/each}
+				</div>
+				<ol>
+					{#each notes as note, i (note)}
+						<li
+							class="flex gap-3.5 border-t border-white/22 py-4 text-[19px] leading-snug md:py-5.5 md:text-[23px]"
+						>
+							<span class="w-5.5 flex-none font-bold text-accent">{i + 1}</span>
+							<span>{note}</span>
+						</li>
+					{/each}
+				</ol>
+			</div>
+			<p class="mt-8 text-[14px] leading-normal text-paper/70 md:mt-14">
+				Its real notes on one of our own edits, shortened. Photo: Margo Evardson on Unsplash.
+			</p>
+		</div>
+	</section>
+
+	<!-- What stays the same -->
+	<section class="bg-accent text-brand-deep" aria-labelledby="constant-title">
+		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-36">
+			<h2
+				id="constant-title"
+				class="max-w-[73.75rem] text-[clamp(2.4rem,1.4rem+4.2vw,4.9rem)] leading-[0.98] font-[780] tracking-[-0.045em] text-balance"
+			>
+				AI models change.<br />How your photo is edited shouldn’t.
+			</h2>
+			<p class="mt-6 max-w-[42.5rem] text-[19px] leading-[1.45] text-pretty md:mt-9 md:text-[24px]">
+				Pick any model you like. The studio keeps one set of calls for every app and, with Pro, a
+				critic that measures with no AI model.
+			</p>
+		</div>
+	</section>
+
+	<!-- Install and prices. `fork`, `install` and `ways` stay so older links land here. -->
+	<section
+		id="install"
+		class="mx-auto flex max-w-[56.25rem] flex-col items-center px-4 pt-16 pb-16 text-center md:px-10 md:pt-34 md:pb-24"
+		aria-labelledby="start-title"
+	>
+		<span id="fork"></span><span id="ways"></span>
+		<h2 id="start-title" class={heading}>Open the studio.</h2>
+		<a href={INSTALL_HREF} data-track="home-closing-install" class="{solid} mt-7 md:mt-9"
+			>Install free</a
+		>
+		<p class="mt-6 max-w-[30rem] text-[17px] leading-normal text-balance text-brand/75">
+			For photos you need Photoshop or GIMP. Bring an AI key, a local model or the AI app you
+			already use.
+		</p>
+		<div class="mt-12 grid w-full gap-7 text-left md:mt-16 md:grid-cols-2 md:gap-10">
+			{#each plans as p (p.name)}
+				<div class="border-t-2 border-brand pt-4">
+					<h3 class="text-[22px] font-bold tracking-[-0.025em] md:text-[26px]">
+						{p.name}, {p.cost}
+					</h3>
+					<p class="mt-2 text-[18px] leading-normal text-brand/85">{p.body}</p>
 				</div>
 			{/each}
 		</div>
-	</div>
-</section>
-
-<!-- Pick how you work. `fork` and `install` stay as aliases so older links land here. -->
-<section
-	id="ways"
-	class="relative isolate overflow-hidden bg-brand-deep px-4 pt-24 pb-28 text-paper md:pt-28"
-	aria-labelledby="ways-title"
->
-	<div
-		class="pointer-events-none absolute inset-0 -z-10"
-		style="background: radial-gradient(50% 40% at 50% 0%, rgba(206,255,140,0.14), transparent 70%);"
-		aria-hidden="true"
-	></div>
-	<span id="fork" class="block"></span>
-	<span id="install" class="block"></span>
-	<div class="mx-auto max-w-6xl">
-		<div class="text-center">
-			<h2 id="ways-title" class="lp-h2 lp-rise" use:reveal>
-				<span><span>Pick how you work.</span></span>
-			</h2>
-		</div>
-		<div class="mt-14 grid gap-6 lg:grid-cols-3">
-			{#each ways as w (w.id)}
-				{@const lead = w.id === 'desktop'}
-				<a
-					href={w.href}
-					class="group relative flex flex-col rounded-[22px] p-7 transition-transform hover:-translate-y-1 motion-reduce:transition-none {lead
-						? 'bg-[#163d35] ring-2 ring-accent/70'
-						: 'bg-white/[0.04] ring-1 ring-white/12'}"
-				>
-					{#if lead}
-						<span
-							class="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-[12px] font-bold text-brand-deep"
-							>Start here</span
-						>
-					{/if}
-					<div class="flex items-center gap-3.5">
-						<span
-							class="grid size-11 flex-none place-items-center rounded-xl {lead
-								? 'bg-accent text-brand-deep'
-								: 'bg-white/8 text-accent'}"
-						>
-							<ProductIcon id={w.id} class="size-6" />
-						</span>
-						<div>
-							<div class="text-[1.35rem] leading-tight font-bold tracking-[-0.02em]">{w.name}</div>
-							<div class="text-[14px] text-[#9fb5ac]">{w.where}</div>
-						</div>
-					</div>
-					<p class="mt-6 leading-relaxed text-[#c9d8d1]">{w.line}</p>
-					<p class="mt-auto pt-7 font-bold text-accent">
-						{w.cta} <span aria-hidden="true">→</span>
-					</p>
-				</a>
-			{/each}
-		</div>
-		<p class="mt-10 text-center text-[15px] text-[#9fb5ac]">
-			Questions first? The <a
-				href="/faq"
-				class="font-semibold text-white underline underline-offset-2">FAQ</a
+		<p class="mt-8 text-[17px]">
+			<a
+				href="/pricing"
+				data-track="home-closing-pricing"
+				class="font-semibold underline underline-offset-[3px]">See all prices</a
 			>
-			and
-			<a href="/pricing" class="font-semibold text-white underline underline-offset-2">pricing</a> have
-			the answers.
 		</p>
-	</div>
-</section>
+	</section>
+</div>

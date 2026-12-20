@@ -330,7 +330,7 @@
 		></div>
 		<h2 class="lp-h2 text-[#f7f4ec]">Not sure yet? Start free.</h2>
 		<p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#c3d2cb]">
-			Download Editmamei Desktop, or add the Engine to your AI app with npm. Add Pro whenever you're
+			Install Editmamei Desktop, or add the Engine to your AI app with npm. Add Pro whenever you're
 			ready, with nothing to reinstall.
 		</p>
 		<a

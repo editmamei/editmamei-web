@@ -49,9 +49,9 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 
 ## Links
 
-- [Home](https://editmamei.com): the products, with a side-by-side comparison against a typical AI app's redraw
+- [Home](https://editmamei.com): what Editmamei is, what it makes, and how to install it
 - [Editmamei Desktop](https://editmamei.com/desktop): the app, what it does and what it needs
-- [Download Desktop](https://editmamei.com/desktop/download): the one-line installers, and how to remove it
+- [Install Desktop](https://editmamei.com/desktop/download): the one-line installers, and how to remove it
 - [Pro pricing](https://editmamei.com/desktop/pricing): Community and Pro, for Desktop and the Engine
 - [Activate Pro](https://editmamei.com/desktop/activate)
 - [Editmamei Engine](https://editmamei.com/engine): the MCP server on its own: how it works, real sessions, the GIMP section, and install steps

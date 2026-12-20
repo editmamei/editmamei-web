@@ -84,7 +84,7 @@
 		{
 			q: 'How do I install Editmamei Desktop?',
 			a: `With one line in a terminal, which is not a browser download, so there is no download warning. On Windows, paste ${DESKTOP_INSTALL_WINDOWS} into PowerShell. On Mac and Linux, run ${DESKTOP_INSTALL_UNIX}. You can also run npx -y editmamei install.`,
-			link: { href: '/desktop/download', label: 'See the download page' }
+			link: { href: '/desktop/download', label: 'See the install page' }
 		},
 		{
 			q: 'Which AI can the Editmamei Desktop chat use?',
@@ -101,7 +101,7 @@
 		{
 			q: 'How do I uninstall Editmamei Desktop?',
 			a: 'On Windows, go to Settings → Apps → Editmamei Desktop → Uninstall. On a Mac, open the app, choose Settings → AI apps → Stop using Editmamei Desktop, then drag the app from Applications to the Trash. On Linux, choose Settings → AI apps → Stop using Editmamei Desktop, then run sudo apt remove editmamei-desktop (Ubuntu, Debian) or sudo dnf remove editmamei-desktop (Fedora). On NixOS, do the same and run nix profile remove editmamei-desktop. Your AI apps get back the setup they had before.',
-			link: { href: '/desktop/download', label: 'See the removal steps' }
+			link: { href: '/desktop/download#remove', label: 'See the removal steps' }
 		}
 	];
 

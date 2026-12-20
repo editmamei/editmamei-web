@@ -11,7 +11,7 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
+import { CONNECT_TOOLS_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
@@ -46,9 +46,9 @@ export const desktopNav: ProductNav = {
 	tagline: 'The app for Photoshop and GIMP',
 	links: [
 		{
-			label: 'Download',
+			label: 'Install',
 			href: '/desktop/download',
-			description: 'Install it on Windows, Mac or Linux.'
+			description: 'On Windows, Mac or Linux.'
 		},
 		{ label: 'Pricing', href: '/desktop/pricing', description: 'What is free and what Pro adds.' },
 		{
@@ -115,4 +115,11 @@ export const productNavs: ProductNav[] = [desktopNav, connectNav, engineNav];
 export const primaryNav: NavLink[] = [
 	{ label: 'Pricing', href: '/pricing' },
 	{ label: 'Blog', href: '/blog' }
+];
+
+/** The home page's bar on a computer. Phones keep the full menu. */
+export const homeNav: NavLink[] = [
+	{ label: 'Pricing', href: '/pricing' },
+	{ label: 'Docs', href: '/engine/docs' },
+	{ label: 'GitHub', href: GITHUB_REPO_URL }
 ];

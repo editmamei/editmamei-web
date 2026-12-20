@@ -18,7 +18,7 @@
 	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 
-	const DOWNLOAD_HREF = '/desktop/download';
+	const INSTALL_HREF = '/desktop/download';
 
 	// Until Desktop 1.0 this address was the engine's page, and links to its
 	// sections are still out there (as is /photoshop#…, which redirects here).
@@ -138,11 +138,11 @@
 			</p>
 			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
 				<a
-					href={DOWNLOAD_HREF}
+					href={INSTALL_HREF}
 					data-tracked
 					onclick={() => track('desktop-hero-download')}
 					class="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					>Download free <span aria-hidden="true">→</span></a
+					>Install free <span aria-hidden="true">→</span></a
 				>
 				<a
 					href="#pro"
@@ -309,7 +309,7 @@
 	</div>
 </section>
 
-<!-- What you need, then the download -->
+<!-- What you need, then the install line -->
 <section
 	id="install"
 	class="scroll-mt-16 bg-brand-deep px-4 py-24 text-paper md:py-28"
@@ -333,7 +333,7 @@
 				it, with no download warning to click through. npm works too.
 			</p>
 			<a
-				href={DOWNLOAD_HREF}
+				href={INSTALL_HREF}
 				data-tracked
 				onclick={() => track('desktop-install-download')}
 				class="mt-7 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
