@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { track } from '#lib/analytics/clarity.ts';
+	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import CommandLine from '#lib/components/CommandLine.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { tabKeydown } from '#lib/tabs.ts';
 	import {
-		CONNECT_URL,
 		CURSOR_INSTALL_URL,
 		DESKTOP_INSTALL_PS1_URL,
 		DESKTOP_INSTALL_SH_URL,
@@ -15,8 +14,10 @@
 		GITHUB_DESKTOP_NIX_URL,
 		GITHUB_INSTALLATION_DOCS_URL,
 		GITHUB_TROUBLESHOOTING_DOCS_URL,
+		INSTALL_SHORT_URL,
 		MCPB_DOWNLOAD_URL,
 		RELEASES_URL,
+		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
 
@@ -81,18 +82,6 @@
 	// right one is there from the first paint. A link to one section shows the steps.
 	let showSteps = $state(false);
 
-	const SHORT_LINK = 'https://editmamei.com/download';
-	let linkCopied = $state(false);
-	async function copyLink() {
-		track('download-phone-link-copied');
-		try {
-			await navigator.clipboard.writeText(SHORT_LINK);
-			linkCopied = true;
-		} catch {
-			/* no clipboard access; the address is written under the button */
-		}
-	}
-
 	/** The button goes away once pressed, so focus moves on to the steps it opened. */
 	async function revealSteps() {
 		showSteps = true;
@@ -156,25 +145,25 @@
 		<h1
 			class="text-[clamp(2.75rem,2rem+3vw,4rem)] leading-none font-[750] tracking-[-0.04em] text-brand"
 		>
-			Install Editmamei <span class="for-phone">on your computer</span>
+			Install Editmamei <span class="hidden phone:inline">on your computer</span>
 		</h1>
 	</div>
 
 	<!-- Phones and tablets -->
-	<div class="for-phone">
+	<div class="hidden phone:block">
 		<div class="mx-auto max-w-[56.25rem] px-5 pt-5 pb-12 md:px-10">
 			<p>
 				Editmamei works with Photoshop or GIMP on Windows, Mac or Linux. Send yourself the link and
 				open it there.
 			</p>
-			<button
-				type="button"
-				data-tracked
-				onclick={copyLink}
-				class="mt-6 min-h-15 w-full rounded-2xl bg-brand px-8 text-[20px] font-bold text-white transition-colors hover:bg-brand-light"
-				><span aria-live="polite">{linkCopied ? 'Link copied' : 'Copy the install link'}</span
-				></button
-			>
+			<div class="mt-6">
+				<CopyLinkButton
+					value={INSTALL_SHORT_URL}
+					label="Copy the install link"
+					trackAs="download-phone-link-copied"
+					tone="solid"
+				/>
+			</div>
 			<p class="mt-4 text-[16px]">
 				Or type <strong class={strong}>editmamei.com/download</strong> on your computer.
 			</p>
@@ -191,7 +180,7 @@
 					are free.
 				</p>
 				<a
-					href={CONNECT_URL}
+					href={TRY_CONNECT_HREF}
 					data-track="download-phone-connect-clicked"
 					class="{outline} mt-6 min-h-15 w-full text-[20px]">Try Connect</a
 				>
@@ -210,7 +199,7 @@
 	</div>
 
 	<!-- Computers -->
-	<div class="for-computer" class:shown={showSteps}>
+	<div class="for-computer {showSteps ? '' : 'phone:hidden'}">
 		<section
 			id="one-line"
 			class="mx-auto max-w-[56.25rem] scroll-mt-20 px-5 pb-16 md:px-10 md:pb-20"
@@ -516,22 +505,3 @@
 		</section>
 	</div>
 </div>
-
-<style>
-	/* A touch screen with no mouse is a phone or tablet, whatever its width. A laptop with a touch screen
-	   still has a mouse, so it gets the steps. */
-	.for-phone {
-		display: none;
-	}
-	@media (hover: none) and (pointer: coarse) {
-		.for-phone {
-			display: revert;
-		}
-		.for-computer {
-			display: none;
-		}
-		.for-computer.shown {
-			display: block;
-		}
-	}
-</style>

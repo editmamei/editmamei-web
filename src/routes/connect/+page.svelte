@@ -13,6 +13,8 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl } from '#lib/media.ts';
 	import {
+		CHATGPT_APP_URL,
+		CONNECT_MCP_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_TERMS_URL,
 		CONNECT_TOOLS_URL,
@@ -24,15 +26,12 @@
 	// Policy; this page shows it and hands off. Two rules: the editor running
 	// underneath is never named, and a credit is never defined in public copy.
 
-	const MCP_URL = 'https://connect.editmamei.com/mcp';
-	const CHATGPT_APP_URL =
-		'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
 	let copied = $state(false);
 	let copiedTimer = 0;
 	onDestroy(() => clearTimeout(copiedTimer));
 	async function copyUrl() {
 		try {
-			await navigator.clipboard.writeText(MCP_URL);
+			await navigator.clipboard.writeText(CONNECT_MCP_URL);
 			copied = true;
 			track('connect-copy-url');
 			clearTimeout(copiedTimer);
@@ -259,7 +258,9 @@
 				<div
 					class="mt-5 flex items-center gap-2 rounded-xl border border-white/15 bg-black/30 p-1.5 pl-3"
 				>
-					<code class="min-w-0 flex-1 truncate font-mono text-[13.5px] text-accent">{MCP_URL}</code>
+					<code class="min-w-0 flex-1 truncate font-mono text-[13.5px] text-accent"
+						>{CONNECT_MCP_URL}</code
+					>
 					<button
 						type="button"
 						data-tracked

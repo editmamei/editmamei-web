@@ -43,6 +43,8 @@ export const VSCODE_INSTALL_URL =
 export const DESKTOP_DOWNLOADS_ORIGIN = 'https://downloads.editmamei.com';
 export const DESKTOP_INSTALL_PS1_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/install.ps1`;
 export const DESKTOP_INSTALL_SH_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/install.sh`;
+/** Short enough to type on a computer. Redirects to the install page. */
+export const INSTALL_SHORT_URL = 'https://editmamei.com/download';
 export const DESKTOP_NOTICES_URL = `${DESKTOP_DOWNLOADS_ORIGIN}/desktop/THIRD-PARTY-NOTICES.md`;
 export const DESKTOP_INSTALL_WINDOWS = `irm ${DESKTOP_INSTALL_PS1_URL} | iex`;
 export const DESKTOP_INSTALL_UNIX = `curl -fsSL ${DESKTOP_INSTALL_SH_URL} | sh`;
@@ -67,6 +69,11 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGexcJ1fvBW-6tnA';
 // Terms and Privacy Policy. This site describes it and links out; it never
 // restates Connect's policies (they are separate products with separate data).
 export const CONNECT_URL = 'https://connect.editmamei.com';
+export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
+export const CHATGPT_APP_URL =
+	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
+/** Where every "Try Connect" button leads. Change it here, nowhere else. */
+export const TRY_CONNECT_HREF = '/connect/start';
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
 export const CONNECT_PRIVACY_URL = `${CONNECT_URL}/privacy`;
 export const EDITMAMEI_AI_PRIVACY_URL = 'https://ai.editmamei.com/privacy';

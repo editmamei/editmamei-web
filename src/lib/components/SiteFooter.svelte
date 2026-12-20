@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { track } from '#lib/analytics/clarity.ts';
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
 	import { cookieConsent } from '#lib/stores/cookieConsent.ts';
@@ -108,7 +109,8 @@
 					</li>
 				</ul>
 
-				<div class="mt-6 max-w-md">
+				<!-- The phone home has its own form just above the footer. -->
+				<div class="mt-6 max-w-md {page.url.pathname === '/' ? 'phone:hidden' : ''}">
 					<SubscribeForm compact />
 				</div>
 			</div>

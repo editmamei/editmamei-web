@@ -2,6 +2,13 @@
 @plugin '@tailwindcss/typography';
 
 /*
+ * `phone:` is a touch screen with no mouse: a phone or tablet, whatever its width. A laptop with a touch
+ * screen still has a mouse, so it counts as a computer. The two get different pages at the same address,
+ * chosen here so the right one is there from the first paint.
+ */
+@custom-variant phone (@media (hover: none) and (pointer: coarse));
+
+/*
  * Bricolage Grotesque — the brand typeface (headings, body, wordmark).
  * Self-hosted variable woff2 (weight 200–800, optical sizing applies
  * automatically by size). No Google Fonts request — keeps the static build
