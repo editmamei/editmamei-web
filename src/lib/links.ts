@@ -72,6 +72,8 @@ export const CONNECT_URL = 'https://connect.editmamei.com';
 export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
 export const CHATGPT_APP_URL =
 	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
+/** Connect's page in Claude's connector directory, where anyone adds it in a tap. */
+export const CLAUDE_CONNECTOR_URL = 'https://claude.ai/directory/editmamei-connect';
 /** Where "Get started" on a phone leads, and every "Try Connect" button. Change it here, nowhere else. */
 export const TRY_CONNECT_HREF = '/connect/start';
 /**

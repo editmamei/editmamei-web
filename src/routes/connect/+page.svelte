@@ -15,6 +15,7 @@
 	import { mediaUrl } from '#lib/media.ts';
 	import {
 		CHATGPT_APP_URL,
+		CLAUDE_CONNECTOR_URL,
 		CONNECT_MCP_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_TERMS_URL,
@@ -253,8 +254,28 @@
 			<li class="lp-glass flex min-w-0 flex-col rounded-[22px] p-6">
 				<p class="text-sm font-bold text-accent">1 · Add the connector</p>
 				<p class="mt-3 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					In Claude, open Settings, then Connectors, and add a custom connector with this URL. Other
-					AI apps have a similar setting.
+					In Claude or ChatGPT, add Editmamei Connect from its listing.
+				</p>
+				<div class="mt-3 flex flex-wrap gap-2">
+					<a
+						href={CLAUDE_CONNECTOR_URL}
+						target="_blank"
+						rel="noopener"
+						data-track="connect-add-to-claude-clicked"
+						class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[15px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+						>Add to Claude <span aria-hidden="true">→</span></a
+					>
+					<a
+						href={CHATGPT_APP_URL}
+						target="_blank"
+						rel="noopener"
+						data-track="connect-add-to-chatgpt-clicked"
+						class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[15px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+						>Add to ChatGPT <span aria-hidden="true">→</span></a
+					>
+				</div>
+				<p class="mt-5 text-[15.5px] leading-relaxed text-[#dfe8e3]">
+					Other AI apps take this address as a connector, often called a custom connector.
 				</p>
 				<div
 					class="mt-5 flex items-center gap-2 rounded-xl border border-white/15 bg-black/30 p-1.5 pl-3"
@@ -270,17 +291,6 @@
 						>{copied ? 'Copied' : 'Copy'}</button
 					><span class="sr-only" aria-live="polite">{copied ? 'Link copied' : ''}</span>
 				</div>
-				<p class="mt-5 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					In ChatGPT, add Editmamei Connect from its app listing.
-				</p>
-				<a
-					href={CHATGPT_APP_URL}
-					target="_blank"
-					rel="noopener"
-					data-track="connect-add-to-chatgpt-clicked"
-					class="mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-accent px-5 text-[15px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					>Add to ChatGPT <span aria-hidden="true">→</span></a
-				>
 			</li>
 			<li class="lp-glass flex min-w-0 flex-col rounded-[22px] p-6">
 				<p class="text-sm font-bold text-accent">2 · Sign up with your email</p>

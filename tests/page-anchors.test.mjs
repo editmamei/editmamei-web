@@ -139,3 +139,13 @@ test('the chat is offered only in a build that has its address', { skip }, () =>
 		order.map((_, i) => String(i === 0))
 	);
 });
+
+test('Claude and ChatGPT are added from their directory listings', { skip }, () => {
+	for (const file of ['connect/start.html', 'connect.html']) {
+		const html = page(file);
+		assert.ok(html.includes('href="https://claude.ai/directory/editmamei-connect"'), file);
+		assert.ok(html.includes('href="https://chatgpt.com/plugins/'), file);
+	}
+	// The Claude steps no longer send people to Settings for a custom connector.
+	assert.ok(!text(page('connect/start.html')).includes('add a custom connector and paste'));
+});

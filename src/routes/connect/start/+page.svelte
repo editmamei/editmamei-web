@@ -4,7 +4,12 @@
 	// the page, so it reads without JavaScript. Not for search: /connect is the page that ranks.
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { CHAT_URL as chatUrl, CHATGPT_APP_URL, CONNECT_MCP_URL } from '#lib/links.ts';
+	import {
+		CHAT_URL as chatUrl,
+		CHATGPT_APP_URL,
+		CLAUDE_CONNECTOR_URL,
+		CONNECT_MCP_URL
+	} from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
 
 	const apps = [
@@ -139,32 +144,21 @@
 		>
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
-					{@render step(1, 'Copy Connect’s address')}
-					<p class="mt-1.5 mb-4 pl-10"><span class={address}>{CONNECT_MCP_URL}</span></p>
-					<CopyLinkButton
-						value={CONNECT_MCP_URL}
-						label="Copy the address"
-						trackAs="connect-start-claude-copied"
-						tone="solid"
-						compact
-					/>
-				</li>
-				<li>
-					{@render step(2, 'Add it at claude.ai')}
-					<p class="mt-1.5 pl-10">
-						Use your browser, not the Claude app. At
-						<a
-							href="https://claude.ai"
-							target="_blank"
-							rel="noopener"
-							data-track="connect-start-claude-opened"
-							class="font-semibold text-brand underline underline-offset-2">claude.ai</a
-						>, open Settings, then Connectors, add a custom connector and paste the address. It then
-						shows up in the Claude app on your phone.
+					{@render step(1, 'Add Editmamei to Claude')}
+					<p class="mt-1.5 mb-4 pl-10">
+						Open its page in Claude’s directory and add it. It then shows up in the Claude app on
+						your phone too.
 					</p>
+					<a
+						href={CLAUDE_CONNECTOR_URL}
+						target="_blank"
+						rel="noopener"
+						data-track="connect-start-claude-clicked"
+						class={solid}>Open in Claude</a
+					>
 				</li>
-				{@render signUp(3)}
-				{@render ask(4)}
+				{@render signUp(2)}
+				{@render ask(3)}
 			</ol>
 		</div>
 

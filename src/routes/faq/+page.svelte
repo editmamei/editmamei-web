@@ -189,7 +189,7 @@
 		},
 		{
 			q: 'How do I add Editmamei Connect to my AI assistant?',
-			a: 'Add https://connect.editmamei.com/mcp as a remote MCP server, which some assistants call a custom connector, and sign up with your email address when it asks you to sign in. On claude.ai, that is Settings › Connectors › Add custom connector, and it then shows up in the Claude desktop and phone apps too. In Claude Code, run claude mcp add --transport http editmamei-connect https://connect.editmamei.com/mcp, then run /mcp and choose it to sign in.'
+			a: 'In Claude and ChatGPT, add it from their directories: search for Editmamei, or use the buttons on the Get started page. It then shows up in their desktop and phone apps too. In any other assistant, add https://connect.editmamei.com/mcp as a remote MCP server, which some call a custom connector. Either way, sign up with your email address when it asks you to sign in. In Claude Code, run claude mcp add --transport http editmamei-connect https://connect.editmamei.com/mcp, then run /mcp and choose it to sign in.'
 		},
 		{
 			q: 'Can I edit photos from my phone with Editmamei Connect?',
