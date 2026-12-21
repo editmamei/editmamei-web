@@ -39,7 +39,7 @@ Editions and prices (one Pro license covers Desktop and the Engine):
 
 A hosted, remote MCP server that your AI app adds as a connector. Nothing to install, and no editing software needed.
 
-- Add https://connect.editmamei.com/mcp as a custom connector (in Claude: Settings → Connectors → Add custom connector). Works in Claude on the web, desktop and phone, ChatGPT, and other AI apps that add remote MCP servers with a sign-in, such as Cursor and VS Code. You sign up with your email address the first time it asks you to sign in.
+- In Claude and ChatGPT, add it from their directories: Claude at https://claude.ai/directory/editmamei-connect, ChatGPT at https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9. It then works in their web, desktop and phone apps. Other AI apps that add remote MCP servers with a sign-in, such as Cursor and VS Code, take https://connect.editmamei.com/mcp as a custom connector. You sign up with your email address the first time it asks you to sign in.
 - Ask for an edit and your AI app gives you an upload link: send up to ten photos from your phone's camera roll or your computer. Connect edits them on Editmamei's server and hands back a download link that lasts 24 hours.
 - Edits the original photo with ordinary editing tools: selections, masks, adjustments, filters, crops and retouching. AI is used to find what to select (a subject, the sky, an object you name) and to fill in where you remove something. It doesn't generate images.
 - Exports JPEG, PNG, WebP or TIFF, or a layered PSD to keep working on. RAW files up to 100 MiB work on the larger workspace.

@@ -146,6 +146,7 @@ test('Claude and ChatGPT are added from their directory listings', { skip }, () 
 		assert.ok(html.includes('href="https://claude.ai/directory/editmamei-connect"'), file);
 		assert.ok(html.includes('href="https://chatgpt.com/plugins/'), file);
 	}
-	// The Claude steps no longer send people to Settings for a custom connector.
-	assert.ok(!text(page('connect/start.html')).includes('add a custom connector and paste'));
+	// Claude is not set up through Settings and a custom connector any more, on the steps or in the FAQ.
+	for (const file of ['connect/start.html', 'faq.html'])
+		assert.doesNotMatch(text(page(file)), /Settings\W+Connectors|custom connector and paste/, file);
 });
