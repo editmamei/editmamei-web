@@ -2,7 +2,7 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { CONNECT_URL } from '#lib/links.ts';
+	import { TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { connectApp, faqPage } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 
@@ -65,7 +65,7 @@
 	lede="Every account starts with free credits and a monthly top-up on its sign-up date. When you want more, buy a pack or a monthly plan in your Connect account."
 >
 	<a
-		href={CONNECT_URL}
+		href={TRY_CONNECT_HREF}
 		data-tracked
 		onclick={() => track('connect-start-pricing')}
 		class="inline-flex min-h-13 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-7 text-[17px] font-bold text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"

@@ -69,17 +69,6 @@ export const connectNav: ProductNav = {
 	},
 	tagline: 'Edit from any device',
 	links: [
-		// Only in a build that has the web chat's address (preview builds, while it is not open).
-		...(CHAT_URL
-			? [
-					{
-						label: 'Editmamei Chat',
-						href: CHAT_URL,
-						external: true,
-						description: 'Edit in your browser, with nothing to set up.'
-					}
-				]
-			: []),
 		{
 			label: 'Open Connect',
 			href: CONNECT_URL,
@@ -96,7 +85,18 @@ export const connectNav: ProductNav = {
 			href: CONNECT_TOOLS_URL,
 			external: true,
 			description: 'Every tool Connect has.'
-		}
+		},
+		// Last, so Open Connect stays the page's main action. Only in a build that has the web chat's address (preview builds, while it is not open).
+		...(CHAT_URL
+			? [
+					{
+						label: 'Editmamei Chat',
+						href: CHAT_URL,
+						external: true,
+						description: 'Edit in your browser, with nothing to set up.'
+					}
+				]
+			: [])
 	]
 };
 

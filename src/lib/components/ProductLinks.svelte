@@ -10,7 +10,12 @@
 </script>
 
 <nav aria-label="{product.overview.label} pages" class="bg-paper px-4 pt-10 md:pt-14 {className}">
-	<ul class="mx-auto grid max-w-6xl gap-3 sm:grid-cols-3 sm:gap-4">
+	<!-- Four cards sit two by two, then in one row: three columns would leave one alone. -->
+	<ul
+		class="mx-auto grid max-w-6xl gap-3 sm:gap-4 {product.links.length === 4
+			? 'sm:grid-cols-2 lg:grid-cols-4'
+			: 'sm:grid-cols-3'}"
+	>
 		{#each product.links as link, i (link.href)}
 			<li>
 				<a

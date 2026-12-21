@@ -60,9 +60,12 @@ test(
 	'a computer is offered the web chat beside Install only where the build has it',
 	{ skip },
 	() => {
-		const home = page('index.html');
-		for (const name of ['home-hero-chat', 'home-closing-chat']) {
-			const tag = home.match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];
+		for (const [file, name] of [
+			['index.html', 'home-hero-chat'],
+			['index.html', 'home-closing-chat'],
+			['connect.html', 'connect-hero-chat']
+		]) {
+			const tag = page(file).match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];
 			if (process.env.VITE_CHAT_URL)
 				assert.ok(tag?.includes(`href="${process.env.VITE_CHAT_URL}"`), name);
 			else assert.equal(tag, undefined, `${name} is in a build without the chat`);
@@ -88,10 +91,16 @@ test(
 	}
 );
 
-test('every Start free on the Connect page leads to Get started', { skip }, () => {
-	const starts = anchors(page('connect.html')).filter((a) => text(a).startsWith('Start free'));
-	assert.ok(starts.length >= 3, `only ${starts.length} Start free links`);
-	for (const a of starts) assert.match(a, /href="\/connect\/start"/, a);
+test('every Start free for Connect leads to Get started', { skip }, () => {
+	for (const [file, least] of [
+		['connect.html', 3],
+		['connect/pricing.html', 1],
+		['pricing.html', 1]
+	]) {
+		const starts = anchors(page(file)).filter((a) => text(a).startsWith('Start free'));
+		assert.ok(starts.length >= least, `${file}: only ${starts.length} Start free links`);
+		for (const a of starts) assert.match(a, /href="\/connect\/start"/, `${file}: ${a}`);
+	}
 });
 
 test('a button to the install page says what it gives on a phone', { skip }, () => {

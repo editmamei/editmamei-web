@@ -5,6 +5,7 @@
 	import ConnectHero from '#lib/components/connect/ConnectHero.svelte';
 	import ProductLinks from '#lib/components/ProductLinks.svelte';
 	import { connectNav } from '#lib/content/surfaces.ts';
+	import { CHAT_URL } from '#lib/links.ts';
 	import UseCases from '#lib/components/connect/UseCases.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { connectApp, connectFilmVideo } from '#lib/seo/schema.ts';
@@ -305,7 +306,11 @@
 				class="inline-flex min-h-13 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-7 text-[17px] font-bold text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
 				>Start free <span aria-hidden="true">→</span></a
 			>
-			<span class="text-[14px] text-[#a9bcb4]">The next page shows the steps for your AI app.</span>
+			<span class="text-[14px] text-[#a9bcb4]"
+				>{CHAT_URL
+					? 'The next page shows how to start, in your browser or in your AI app.'
+					: 'The next page shows the steps for your AI app.'}</span
+			>
 		</div>
 
 		<!-- The launch film has a soundtrack, so it waits for a click instead of autoplaying. -->

@@ -3,7 +3,7 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { CONNECT_URL } from '#lib/links.ts';
+	import { TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { connectApp, desktopApp, engineApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 
@@ -101,7 +101,7 @@
 					>See Connect pricing <span aria-hidden="true" class="ml-1.5">→</span></a
 				>
 				<a
-					href={CONNECT_URL}
+					href={TRY_CONNECT_HREF}
 					class="text-[15px] font-semibold text-accent underline underline-offset-4">Start free</a
 				>
 			</div>

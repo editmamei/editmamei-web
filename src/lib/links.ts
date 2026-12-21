@@ -76,9 +76,11 @@ export const CHATGPT_APP_URL =
 export const TRY_CONNECT_HREF = '/connect/start';
 /**
  * Editmamei Chat, the web chat. Only preview builds set VITE_CHAT_URL while the chat is not
- * open to visitors: without it every mention of the chat is left out of the page.
+ * open to visitors: without it every mention of the chat is left out of the page. A value that
+ * is not an https address counts as unset.
  */
-export const CHAT_URL: string | undefined = import.meta.env.VITE_CHAT_URL || undefined;
+const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
+export const CHAT_URL = chatUrl?.startsWith('https://') ? chatUrl : undefined;
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
 export const CONNECT_PRIVACY_URL = `${CONNECT_URL}/privacy`;
 export const EDITMAMEI_AI_PRIVACY_URL = 'https://ai.editmamei.com/privacy';

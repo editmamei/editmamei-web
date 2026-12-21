@@ -282,7 +282,7 @@
 					href={cta.href}
 					data-tracked
 					onclick={() => track(`nav-cta-${cta.id}`)}
-					class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-light phone:hidden"
+					class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-brand-light phone:hidden"
 				>
 					{cta.label}
 				</a>
