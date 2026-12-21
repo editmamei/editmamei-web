@@ -103,6 +103,12 @@ test('every Start free for Connect leads to Get started', { skip }, () => {
 	}
 });
 
+test('Open Connect stays the first card on the Connect page', { skip }, () => {
+	const cards = [...page('connect.html').matchAll(/data-track="connect-page-([\w-]+)-clicked"/g)];
+	assert.equal(cards[0]?.[1], 'open-connect');
+	if (process.env.VITE_CHAT_URL) assert.equal(cards.at(-1)?.[1], 'editmamei-chat');
+});
+
 test('a button to the install page says what it gives on a phone', { skip }, () => {
 	for (const file of ['desktop.html', 'desktop/pricing.html', 'pricing.html']) {
 		const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
