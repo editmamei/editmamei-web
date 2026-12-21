@@ -129,7 +129,7 @@
 
 {#snippet arrow()}
 	<span aria-hidden="true" class="text-neutral-400">↗</span><span class="sr-only"
-		>(opens another site)</span
+		>(goes to another site)</span
 	>
 {/snippet}
 

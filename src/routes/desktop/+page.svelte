@@ -338,7 +338,7 @@
 				data-tracked
 				onclick={() => track('desktop-install-download')}
 				class="mt-7 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-				><InstallLabel computer="Get the install line" /> <span aria-hidden="true">→</span></a
+				><InstallLabel /> <span aria-hidden="true">→</span></a
 			>
 		</div>
 	</div>

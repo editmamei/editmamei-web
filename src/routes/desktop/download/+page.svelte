@@ -5,6 +5,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { tabKeydown } from '#lib/tabs.ts';
 	import {
+		CHAT_URL,
 		CURSOR_INSTALL_URL,
 		DESKTOP_INSTALL_PS1_URL,
 		DESKTOP_INSTALL_SH_URL,
@@ -17,7 +18,6 @@
 		INSTALL_SHORT_URL,
 		MCPB_DOWNLOAD_URL,
 		RELEASES_URL,
-		CHAT_URL,
 		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';

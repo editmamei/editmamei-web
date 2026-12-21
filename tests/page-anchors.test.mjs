@@ -48,6 +48,10 @@ test('the first screen on a phone links to the desktop app', { skip }, () => {
 	assert.ok(link?.includes('href="/desktop"'), 'the desktop link is gone');
 });
 
+// The address the build was given: links.ts keeps the chat only for an https one.
+const CHAT = /^https:\/\//.test(process.env.VITE_CHAT_URL ?? '')
+	? process.env.VITE_CHAT_URL
+	: undefined;
 const page = (file) => readFileSync(join(BUILD_DIR, file), 'utf8');
 const anchors = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
 const text = (a) =>
@@ -66,11 +70,10 @@ test(
 			['connect.html', 'connect-hero-chat']
 		]) {
 			const tag = page(file).match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];
-			if (process.env.VITE_CHAT_URL)
-				assert.ok(tag?.includes(`href="${process.env.VITE_CHAT_URL}"`), name);
+			if (CHAT) assert.ok(tag?.includes(`href="${CHAT}"`), name);
 			else assert.equal(tag, undefined, `${name} is in a build without the chat`);
 		}
-		if (process.env.VITE_CHAT_URL) {
+		if (CHAT) {
 			// The sentences around the chat link read whole (a block start drops a leading space).
 			const words = (file) => text(page(file).replace(/<!--[\s\S]*?-->/g, ''));
 			assert.ok(
@@ -86,7 +89,7 @@ test(
 			'desktop/download.html',
 			'connect/start.html'
 		]) {
-			assert.equal(page(file).includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL), file);
+			assert.equal(page(file).includes('Editmamei Chat'), Boolean(CHAT), file);
 		}
 	}
 );
@@ -106,14 +109,14 @@ test('every Start free for Connect leads to Get started', { skip }, () => {
 test('Open Connect stays the first card on the Connect page', { skip }, () => {
 	const cards = [...page('connect.html').matchAll(/data-track="connect-page-([\w-]+)-clicked"/g)];
 	assert.equal(cards[0]?.[1], 'open-connect');
-	if (process.env.VITE_CHAT_URL) assert.equal(cards.at(-1)?.[1], 'editmamei-chat');
+	if (CHAT) assert.equal(cards.at(-1)?.[1], 'editmamei-chat');
 });
 
 test('a button to the install page says what it gives on a phone', { skip }, () => {
 	for (const file of ['desktop.html', 'desktop/pricing.html', 'pricing.html']) {
 		const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
 		assert.ok(toInstall.length > 0, `${file} has no install link`);
-		for (const a of toInstall.filter((a) => /Install free|install line/.test(text(a)))) {
+		for (const a of toInstall.filter((a) => /Install free/.test(text(a)))) {
 			assert.ok(text(a).includes('Get the install link'), `${file}: ${text(a)}`);
 		}
 	}
@@ -121,12 +124,12 @@ test('a button to the install page says what it gives on a phone', { skip }, () 
 
 test('the chat is offered only in a build that has its address', { skip }, () => {
 	const start = readFileSync(join(BUILD_DIR, 'connect', 'start.html'), 'utf8');
-	assert.equal(start.includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL));
+	assert.equal(start.includes('Editmamei Chat'), Boolean(CHAT));
 	const tabs = [
 		...start.matchAll(/<button[^>]*role="tab" id="start-(\w+)" aria-selected="(\w+)"/g)
 	];
 	const order = ['claude', 'chatgpt', 'other'];
-	if (process.env.VITE_CHAT_URL) order.unshift('chat');
+	if (CHAT) order.unshift('chat');
 	assert.deepEqual(
 		tabs.map((tab) => tab[1]),
 		order
