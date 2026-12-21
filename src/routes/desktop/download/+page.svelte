@@ -17,6 +17,7 @@
 		INSTALL_SHORT_URL,
 		MCPB_DOWNLOAD_URL,
 		RELEASES_URL,
+		CHAT_URL,
 		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
@@ -176,13 +177,15 @@
 					Or edit a photo right here.
 				</h2>
 				<p class="mt-4">
-					Editmamei Connect works from your phone, with nothing to install. Your first 150 credits
-					are free.
+					{#if CHAT_URL}Edit in your browser, or in the AI app you already use, with nothing to
+						install.{:else}Editmamei Connect works from your phone, with nothing to install.{/if} Your
+					first 150 credits are free.
 				</p>
 				<a
 					href={TRY_CONNECT_HREF}
 					data-track="download-phone-connect-clicked"
-					class="{outline} mt-6 min-h-15 w-full text-[20px]">Try Connect</a
+					class="{outline} mt-6 min-h-15 w-full text-[20px]"
+					>{CHAT_URL ? 'Get started' : 'Try Connect'}</a
 				>
 			</div>
 		</div>

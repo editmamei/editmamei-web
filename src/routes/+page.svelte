@@ -5,13 +5,15 @@
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { TRY_CONNECT_HREF } from '#lib/links.ts';
+	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
 
 	// One page for everyone. Only the button differs: a computer installs Desktop, a
-	// phone or tablet can't, so there it says Get started and leads to Connect.
+	// phone or tablet can't, so there it says Get started and leads to Connect. Where the
+	// build has the web chat, a computer is offered it as a text link beside Install.
 	const INSTALL_HREF = '/desktop/download';
+	const textLink = 'font-semibold text-brand underline underline-offset-4';
 
 	const button =
 		'inline-flex min-h-15 items-center justify-center rounded-2xl px-8 text-[20px] font-bold transition-colors max-md:w-full';
@@ -92,7 +94,11 @@
 			>
 		</div>
 		<p class="text-[16px] leading-relaxed text-brand/75">
-			<span class="phone:hidden">For Windows, Mac and Linux.</span>
+			<span class="phone:hidden"
+				>For Windows, Mac and Linux{#if CHAT_URL}. Or
+					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
+					>.{:else}.{/if}</span
+			>
 			<a
 				href="/desktop"
 				data-track="home-hero-see-desktop"
@@ -258,10 +264,18 @@
 				already use.</span
 			>
 			<span class="hidden phone:inline"
-				>On your phone you need only the AI app you already use. On a computer, the studio works in
+				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On
+					your phone you need only the AI app you already use.{/if} On a computer, the studio works in
 				your own Photoshop or GIMP.</span
 			>
 		</p>
+		{#if CHAT_URL}
+			<p class="mt-3 text-[17px] leading-normal text-brand/75 phone:hidden">
+				No Photoshop or GIMP? <a href={CHAT_URL} data-track="home-closing-chat" class={textLink}
+					>Edit in your browser</a
+				>.
+			</p>
+		{/if}
 		<div class="mt-12 grid w-full gap-7 text-left md:mt-16 md:grid-cols-2 md:gap-10">
 			{#each plans as p (p.name)}
 				<div class="border-t-2 border-brand pt-4">

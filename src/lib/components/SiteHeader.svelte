@@ -2,7 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { CONNECT_URL, GITHUB_REPO_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
+	import { GITHUB_REPO_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { homeNav, primaryNav, productNavs, type ProductNav } from '#lib/content/surfaces.ts';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 
@@ -73,15 +73,18 @@
 	// the same menu as every other page.
 	const home = $derived(page.url.pathname === '/');
 
-	// The bar's button follows the section you're in: inside Connect or Engine it
-	// starts that product; everywhere else it installs Desktop, the front door. The
-	// home page and the install page carry that button themselves.
-	const showCta = $derived(!home && page.url.pathname !== '/desktop/download');
+	// The bar's button follows the section you're in and says where it goes: inside
+	// Connect it starts free on Get started, inside Engine its install, everywhere else Desktop's
+	// install, the front door. A page that is the button's own destination, and the
+	// home page, carry the button themselves.
+	const showCta = $derived(
+		!home && page.url.pathname !== '/desktop/download' && page.url.pathname !== TRY_CONNECT_HREF
+	);
 	// A phone or tablet can't install Desktop: there the button is Get started.
 	const showGetStarted = $derived(!home && page.url.pathname !== TRY_CONNECT_HREF);
 	const cta = $derived(
 		page.url.pathname.startsWith('/connect')
-			? { label: 'Start free', href: CONNECT_URL, id: 'connect' }
+			? { label: 'Start free', href: TRY_CONNECT_HREF, id: 'connect' }
 			: page.url.pathname.startsWith('/engine')
 				? { label: 'Install', href: '/engine#install', id: 'engine' }
 				: { label: 'Install', href: '/desktop/download', id: 'desktop' }
@@ -126,7 +129,7 @@
 
 {#snippet arrow()}
 	<span aria-hidden="true" class="text-neutral-400">↗</span><span class="sr-only"
-		>(opens connect.editmamei.com)</span
+		>(opens another site)</span
 	>
 {/snippet}
 
@@ -153,7 +156,8 @@
 				class="shrink-0 {home ? 'size-10' : 'size-8'}"
 			/>
 			{#if !home}
-				<span class="flex flex-col leading-none">
+				<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
+				<span class="flex flex-col leading-none max-[359px]:hidden">
 					<span class="text-lg leading-tight">Editmamei</span>
 					<span
 						class="mt-0.5 text-[10.5px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
@@ -269,7 +273,7 @@
 					href={TRY_CONNECT_HREF}
 					data-tracked
 					onclick={() => track('nav-cta-get-started')}
-					class="hidden rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-light phone:inline-block"
+					class="hidden rounded-md bg-brand px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-brand-light phone:inline-block"
 					>Get started</a
 				>
 			{/if}

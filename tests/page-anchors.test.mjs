@@ -48,6 +48,62 @@ test('the first screen on a phone links to the desktop app', { skip }, () => {
 	assert.ok(link?.includes('href="/desktop"'), 'the desktop link is gone');
 });
 
+const page = (file) => readFileSync(join(BUILD_DIR, file), 'utf8');
+const anchors = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
+const text = (a) =>
+	a
+		.replace(/<[^>]+>/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+
+test(
+	'a computer is offered the web chat beside Install only where the build has it',
+	{ skip },
+	() => {
+		const home = page('index.html');
+		for (const name of ['home-hero-chat', 'home-closing-chat']) {
+			const tag = home.match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];
+			if (process.env.VITE_CHAT_URL)
+				assert.ok(tag?.includes(`href="${process.env.VITE_CHAT_URL}"`), name);
+			else assert.equal(tag, undefined, `${name} is in a build without the chat`);
+		}
+		if (process.env.VITE_CHAT_URL) {
+			// The sentences around the chat link read whole (a block start drops a leading space).
+			const words = (file) => text(page(file).replace(/<!--[\s\S]*?-->/g, ''));
+			assert.ok(
+				words('index.html').includes('For Windows, Mac and Linux. Or edit in your browser.')
+			);
+			assert.ok(words('index.html').includes('or in the AI app you already use. On a computer'));
+			assert.ok(words('desktop/download.html').includes('with nothing to install. Your first'));
+		}
+		// Without the address, no page names the chat or links to it.
+		for (const file of [
+			'index.html',
+			'connect.html',
+			'desktop/download.html',
+			'connect/start.html'
+		]) {
+			assert.equal(page(file).includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL), file);
+		}
+	}
+);
+
+test('every Start free on the Connect page leads to Get started', { skip }, () => {
+	const starts = anchors(page('connect.html')).filter((a) => text(a).startsWith('Start free'));
+	assert.ok(starts.length >= 3, `only ${starts.length} Start free links`);
+	for (const a of starts) assert.match(a, /href="\/connect\/start"/, a);
+});
+
+test('a button to the install page says what it gives on a phone', { skip }, () => {
+	for (const file of ['desktop.html', 'desktop/pricing.html', 'pricing.html']) {
+		const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
+		assert.ok(toInstall.length > 0, `${file} has no install link`);
+		for (const a of toInstall.filter((a) => /Install free|install line/.test(text(a)))) {
+			assert.ok(text(a).includes('Get the install link'), `${file}: ${text(a)}`);
+		}
+	}
+});
+
 test('the chat is offered only in a build that has its address', { skip }, () => {
 	const start = readFileSync(join(BUILD_DIR, 'connect', 'start.html'), 'utf8');
 	assert.equal(start.includes('Editmamei Chat'), Boolean(process.env.VITE_CHAT_URL));

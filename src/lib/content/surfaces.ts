@@ -11,14 +11,14 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CONNECT_TOOLS_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
+import { CHAT_URL, CONNECT_TOOLS_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
 	href: string;
 	/** Short line under the label in a product menu. */
 	description?: string;
-	/** Opens connect.editmamei.com rather than a page on this site. */
+	/** Opens another site (connect.editmamei.com, the web chat) rather than a page on this one. */
 	external?: boolean;
 }
 
@@ -69,6 +69,17 @@ export const connectNav: ProductNav = {
 	},
 	tagline: 'Edit from any device',
 	links: [
+		// Only in a build that has the web chat's address (preview builds, while it is not open).
+		...(CHAT_URL
+			? [
+					{
+						label: 'Editmamei Chat',
+						href: CHAT_URL,
+						external: true,
+						description: 'Edit in your browser, with nothing to set up.'
+					}
+				]
+			: []),
 		{
 			label: 'Open Connect',
 			href: CONNECT_URL,

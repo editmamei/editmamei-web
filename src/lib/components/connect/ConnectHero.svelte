@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
+	import { CHAT_URL } from '#lib/links.ts';
 
 	let { startHref }: { startHref: string } = $props();
 
@@ -140,6 +141,16 @@
 				150 free credits to start, plus up to 50 more each month on your sign-up date. Works in
 				Claude, ChatGPT and other AI apps that add connectors.
 			</p>
+			{#if CHAT_URL}
+				<p class="mt-2 text-[14px] leading-relaxed text-[#a9bcb4]">
+					No AI app? <a
+						href={CHAT_URL}
+						data-track="connect-hero-chat"
+						class="font-semibold text-[#dfe8e3] underline decoration-white/30 underline-offset-4 hover:decoration-white/70"
+						>Edit in your browser with Editmamei Chat</a
+					>.
+				</p>
+			{/if}
 		</div>
 
 		<figure class="m-0" use:inView={setVisible}>

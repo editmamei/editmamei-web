@@ -4,12 +4,8 @@
 	// the page, so it reads without JavaScript. Not for search: /connect is the page that ranks.
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { CHATGPT_APP_URL, CONNECT_MCP_URL } from '#lib/links.ts';
+	import { CHAT_URL as chatUrl, CHATGPT_APP_URL, CONNECT_MCP_URL } from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
-
-	// Only preview builds set this, while the chat is not open to visitors: without it
-	// the tab is not in the page at all.
-	const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
 
 	const apps = [
 		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),

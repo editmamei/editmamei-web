@@ -33,7 +33,7 @@
 					<span aria-hidden="true" class="text-xl transition-transform group-hover:translate-x-1"
 						>{link.external ? '↗' : '→'}</span
 					>
-					{#if link.external}<span class="sr-only">(opens connect.editmamei.com)</span>{/if}
+					{#if link.external}<span class="sr-only">(opens another site)</span>{/if}
 				</a>
 			</li>
 		{/each}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { track } from '#lib/analytics/clarity.ts';
@@ -76,7 +77,8 @@
 				>
 				<a
 					href="/desktop/download"
-					class="text-[15px] font-semibold text-brand underline underline-offset-4">Install free</a
+					class="text-[15px] font-semibold text-brand underline underline-offset-4"
+					><InstallLabel /></a
 				>
 			</div>
 		</div>

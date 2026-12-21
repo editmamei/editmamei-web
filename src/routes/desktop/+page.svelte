@@ -5,6 +5,7 @@
 	import BatchWall from '#lib/components/landing/BatchWall.svelte';
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
+	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import ProductIcon from '#lib/components/ProductIcon.svelte';
 	import ProductLinks from '#lib/components/ProductLinks.svelte';
 	import { desktopNav } from '#lib/content/surfaces.ts';
@@ -142,7 +143,7 @@
 					data-tracked
 					onclick={() => track('desktop-hero-download')}
 					class="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					>Install free <span aria-hidden="true">→</span></a
+					><InstallLabel /> <span aria-hidden="true">→</span></a
 				>
 				<a
 					href="#pro"
@@ -337,7 +338,7 @@
 				data-tracked
 				onclick={() => track('desktop-install-download')}
 				class="mt-7 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-				>Get the install line <span aria-hidden="true">→</span></a
+				><InstallLabel computer="Get the install line" /> <span aria-hidden="true">→</span></a
 			>
 		</div>
 	</div>

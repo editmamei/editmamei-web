@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/components/landing/landing.css';
+	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import EditionsTable from '#lib/components/EditionsTable.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -140,7 +141,7 @@
 		data-tracked
 		onclick={() => track('desktop-install-pricing-hero')}
 		class="inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-		>Install free <span aria-hidden="true">→</span></a
+		><InstallLabel /> <span aria-hidden="true">→</span></a
 	>
 </PageHero>
 
@@ -181,7 +182,10 @@
 						onclick={() => track(`desktop-plan-${p.id}`)}
 						class="mt-auto inline-flex min-h-12 items-center justify-center rounded-2xl px-5 text-[16px] font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transition-none {p.dark
 							? 'bg-accent text-brand-deep'
-							: 'bg-brand text-white hover:bg-brand-light'}">{p.cta}</a
+							: 'bg-brand text-white hover:bg-brand-light'}"
+						>{#if p.href === '/desktop/download'}<InstallLabel
+								computer={p.cta}
+							/>{:else}{p.cta}{/if}</a
 					>
 					<!-- Same slot on every card, so the buttons line up across the row. -->
 					<p class="mt-2.5 min-h-10 text-center text-xs leading-relaxed text-neutral-500">
@@ -338,7 +342,7 @@
 			data-tracked
 			onclick={() => track('desktop-install-pricing-footer')}
 			class="mt-8 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-			>Install free <span aria-hidden="true">→</span></a
+			><InstallLabel /> <span aria-hidden="true">→</span></a
 		>
 	</div>
 </section>
