@@ -359,7 +359,7 @@
 			<span><span>Free to start.</span></span>
 			<span><span>Pay as you go after that.</span></span>
 		</h2>
-		<div class="mt-12 grid gap-5 lg:grid-cols-3">
+		<div class="mt-12 grid gap-5 lg:grid-cols-2">
 			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
 				<h3 class="text-xl font-bold text-brand">Free</h3>
 				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
@@ -372,14 +372,6 @@
 				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
 					750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.
 					Pack credits never expire.
-				</p>
-			</div>
-			<div class="rounded-[22px] bg-brand p-7 text-white">
-				<h3 class="text-xl font-bold">Monthly</h3>
-				<p class="mt-3 text-[16px] leading-relaxed text-white/85">
-					1,500 credits a month for {price('connect-monthly-1500')}, or 7,500 for {price(
-						'connect-monthly-7500'
-					)}. Unused monthly credits expire when the plan renews.
 				</p>
 			</div>
 		</div>

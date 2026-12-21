@@ -243,9 +243,8 @@
 					of editing, and everything you make beyond the photo: layouts, video and sound.
 				</p>
 				<p class="mt-6 text-[17px] text-brand">
-					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate),
-					{price('pro-annual')} a year, or {price('pro-lifetime')} once. One subscription covers Desktop
-					and the Engine.
+					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate) or
+					{price('pro-annual')} a year. One subscription covers Desktop and the Engine.
 				</p>
 				<div class="mt-8 flex flex-wrap gap-3">
 					<a

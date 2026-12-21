@@ -63,9 +63,8 @@
 			<p class="mt-6 text-5xl font-bold tracking-[-0.03em] text-brand">Free</p>
 			<p class="mt-4 text-[16px] leading-relaxed text-neutral-800">
 				One Pro subscription unlocks both, adding mindsets and photo sets, plus layouts, video and
-				sound in Desktop, for {price('pro-monthly')} a month, {price('pro-annual')} a year, or {price(
-					'pro-lifetime'
-				)} once. The monthly plan has a 7-day free trial.
+				sound in Desktop, for {price('pro-monthly')} a month or {price('pro-annual')} a year. The monthly
+				plan has a 7-day free trial.
 			</p>
 			<div class="mt-auto flex flex-wrap items-center gap-4 pt-8">
 				<a
@@ -90,7 +89,7 @@
 			<p class="mt-4 text-[16px] leading-relaxed text-white/85">
 				Plus up to 50 more each month on your sign-up date. After that, credit packs start at {price(
 					'connect-pack-750'
-				)}, and monthly plans at {price('connect-monthly-1500')}.
+				)}.
 			</p>
 			<div class="mt-auto flex flex-wrap items-center gap-4 pt-8">
 				<a

@@ -73,8 +73,7 @@ export const engineApp: Json = {
 	offers: [
 		offer('Community', 0, '/desktop/pricing'),
 		offer('Pro monthly', 9, '/desktop/pricing', every(9, 'P1M')),
-		offer('Pro yearly', 79, '/desktop/pricing', every(79, 'P1Y')),
-		offer('Pro perpetual', 199, '/desktop/pricing')
+		offer('Pro yearly', 79, '/desktop/pricing', every(79, 'P1Y'))
 	]
 };
 
@@ -94,9 +93,7 @@ export const connectApp: Json = {
 	offers: [
 		offer('Free credits', 0, '/connect/pricing'),
 		offer('750 credits', 7, '/connect/pricing'),
-		offer('2,000 credits', 15, '/connect/pricing'),
-		offer('1,500 credits a month', 10, '/connect/pricing', every(10, 'P1M')),
-		offer('7,500 credits a month', 35, '/connect/pricing', every(35, 'P1M'))
+		offer('2,000 credits', 15, '/connect/pricing')
 	]
 };
 
