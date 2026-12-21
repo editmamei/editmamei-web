@@ -22,13 +22,6 @@
 			price: `From ${price('connect-pack-750')}`,
 			cadence: 'pay once',
 			body: `750 credits for ${price('connect-pack-750')}, or 2,000 for ${price('connect-pack-2000')}. Pack credits never expire.`,
-			dark: false
-		},
-		{
-			name: 'Monthly plans',
-			price: `From ${price('connect-monthly-1500')}`,
-			cadence: 'a month',
-			body: `1,500 credits a month for ${price('connect-monthly-1500')}, or 7,500 for ${price('connect-monthly-7500')}. Unused monthly credits expire when the plan renews.`,
 			dark: true
 		}
 	];
@@ -51,7 +44,7 @@
 
 <Seo
 	title="Editmamei Connect pricing: 150 free credits, packs from $7"
-	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. Credit packs from $7 never expire; plans start at $10."
+	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. Credit packs from $7 never expire."
 	path="/connect/pricing"
 	image="/og/connect-pricing.jpg"
 	imageAlt="Editmamei Connect pricing: 150 free credits, then packs from $7"
@@ -62,7 +55,7 @@
 	crumbs={[{ label: 'Editmamei Connect', href: '/connect' }, { label: 'Pricing' }]}
 	eyebrow="Connect pricing"
 	title="Connect is free to start. Pay as you go after that."
-	lede="Every account starts with free credits and a monthly top-up on its sign-up date. When you want more, buy a pack or a monthly plan in your Connect account."
+	lede="Every account starts with free credits and a monthly top-up on its sign-up date. When you want more, buy a pack in your Connect account."
 >
 	<a
 		href={CONNECT_URL}
@@ -75,7 +68,7 @@
 
 <section class="bg-paper px-4 py-16 md:py-20">
 	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-5 lg:grid-cols-3">
+		<div class="grid gap-5 lg:grid-cols-2">
 			{#each plans as p (p.name)}
 				<div
 					class="flex flex-col rounded-[22px] p-7 {p.dark

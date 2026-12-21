@@ -43,7 +43,7 @@ test('the price table has every currency for every price, and no dollar amount m
 	);
 });
 
-const PAGE = `<!doctype html><html lang="en"><head><title>Pro from $9</title><meta name="description" content="Packs from $7"><script type="application/ld+json">{"a":"$9"}</script></head><body><p>Pro for $9 a month, $79 a year, or $199 once. Packs from $7, and $10.</p><span aria-label="$35">$35</span><p>Not ours: $4, $9.50, $1,000.</p><script>const p = "$9";</script><p>Free: $0</p></body></html>`;
+const PAGE = `<!doctype html><html lang="en"><head><title>Pro from $9</title><meta name="description" content="Packs from $7"><script type="application/ld+json">{"a":"$9"}</script></head><body><p>Pro for $9 a month, $79 a year, $29 less. Packs from $7, and $15.</p><span aria-label="$15">$15</span><p>Not ours: $4, $9.50, $1,000.</p><script>const p = "$9";</script><p>Free: $0</p></body></html>`;
 
 test('the rewrite marks the page and swaps the body text, leaving the head, scripts and other amounts alone', () => {
 	const eur = localizeHtml(PAGE, 'eur', { swap: true, map });
@@ -54,15 +54,15 @@ test('the rewrite marks the page and swaps the body text, leaving the head, scri
 			eur.includes('{"a":"$9"}')
 	);
 	assert.ok(
-		eur.includes('<p>Pro for €10 a month, €85 a year, or €215 once. Packs from €8, and €11.</p>')
+		eur.includes('<p>Pro for €10 a month, €85 a year, €35 less. Packs from €8, and €16.</p>')
 	);
-	assert.ok(eur.includes('<span aria-label="€38">€38</span>'));
+	assert.ok(eur.includes('<span aria-label="€16">€16</span>'));
 	assert.ok(eur.includes('<p>Not ours: $4, $9.50, $1,000.</p>'));
 	assert.ok(eur.includes('<script>const p = "$9";</script>'));
 	assert.ok(eur.includes('<p>Free: €0</p>'));
 	const gbp = localizeHtml(PAGE, 'gbp', { swap: true, map });
 	assert.ok(
-		gbp.includes('<p>Pro for £8 a month, £72 a year, or £179 once. Packs from £7, and £9.</p>')
+		gbp.includes('<p>Pro for £8 a month, £72 a year, £24 less. Packs from £7, and £14.</p>')
 	);
 	// Off the price pages, only the mark.
 	assert.equal(

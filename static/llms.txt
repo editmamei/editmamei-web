@@ -33,7 +33,7 @@ An MCP (Model Context Protocol) server that runs on your computer, next to the p
 Editions and prices (one Pro license covers Desktop and the Engine):
 
 - Community: free, source-available under the Functional Source License (FSL-1.1-MIT). Source: https://github.com/editmamei/editmamei
-- Pro: $9 a month (7-day free trial), $79 a year, or $199 once with every future update. One license covers two computers. Pro adds mindsets (the AI edits the way a kind of photographer would, with twelve built in and your own), photo sets that carry one look across a shoot, whole-folder batches, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Camera Raw as a re-editable filter and raw files developed before they open are free. Mindsets work in GIMP too, and in Desktop so do layouts, video and sound; everything else Pro adds is for Photoshop.
+- Pro: $9 a month (7-day free trial), or $79 a year. One license covers two computers. Pro adds mindsets (the AI edits the way a kind of photographer would, with twelve built in and your own), photo sets that carry one look across a shoot, whole-folder batches, precise placement and warp, edits and selections aimed at a named object, face or subject, and Photoshop Actions and scripting. Camera Raw as a re-editable filter and raw files developed before they open are free. Mindsets work in GIMP too, and in Desktop so do layouts, video and sound; everything else Pro adds is for Photoshop.
 
 ## Editmamei Connect
 
@@ -44,7 +44,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - Edits the original photo with ordinary editing tools: selections, masks, adjustments, filters, crops and retouching. AI is used to find what to select (a subject, the sky, an object you name) and to fill in where you remove something. It doesn't generate images.
 - Exports JPEG, PNG, WebP or TIFF, or a layered PSD to keep working on. RAW files up to 100 MiB work on the larger workspace.
 - Uploads are deleted 24 hours after upload. Connect has its own Terms of Service and Privacy Policy: https://connect.editmamei.com/terms and https://connect.editmamei.com/privacy
-- Pricing: new accounts start with 150 free credits and get up to 50 more each month on their sign-up date. Credit packs (750 for $7, 2,000 for $15) never expire; monthly plans are 1,500 credits for $10 or 7,500 for $35.
+- Pricing: new accounts start with 150 free credits and get up to 50 more each month on their sign-up date. Credit packs (750 for $7, 2,000 for $15) never expire.
 - Connect's own overview, with every tool: https://connect.editmamei.com/llms.txt
 
 ## Links
@@ -58,7 +58,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - [Engine tools](https://editmamei.com/engine/tools): every Photoshop and GIMP tool, with what it does and its edition
 - [Engine docs](https://editmamei.com/engine/docs): the install, getting started, FAQ, troubleshooting and GIMP guides
 - [Editmamei Connect](https://editmamei.com/connect): how it works, real sessions, and setup
-- [Connect pricing](https://editmamei.com/connect/pricing): free credits, packs and monthly plans
+- [Connect pricing](https://editmamei.com/connect/pricing): free credits and packs
 - [Pricing](https://editmamei.com/pricing): Desktop and Engine beside Connect
 - [Gallery](https://editmamei.com/gallery): real edits, each with its before and after and every step it took
 - [FAQ](https://editmamei.com/faq)

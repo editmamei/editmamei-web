@@ -26,11 +26,8 @@ const API = 'https://api.polar.sh';
 const SOURCES = {
 	'pro-monthly': { link: 'polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh' },
 	'pro-annual': { link: 'polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb' },
-	'pro-lifetime': { link: 'polar_cl_Q7TCkUeGqGBmO5qfq2qaLMbtCiMXXKJtL9A014TEJw3' },
 	'connect-pack-750': { product: '2be718cb-a1dd-4029-9b09-43a554a1eb2c' },
-	'connect-pack-2000': { product: '78c11ecc-c70d-4c27-b716-929a0cb758e0' },
-	'connect-monthly-1500': { product: '20b36c7b-64c6-46c4-a5d8-00137dfd7614' },
-	'connect-monthly-7500': { product: '289025b2-d026-48ca-a899-8615f5f696b9' }
+	'connect-pack-2000': { product: '78c11ecc-c70d-4c27-b716-929a0cb758e0' }
 };
 
 async function get(path) {

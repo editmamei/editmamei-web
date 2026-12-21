@@ -17,8 +17,7 @@
 	// ──────────────────────────────────────────────────────────────────────
 	const CHECKOUT = {
 		monthly: 'https://buy.polar.sh/polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh',
-		annual: 'https://buy.polar.sh/polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb',
-		perpetual: 'https://buy.polar.sh/polar_cl_Q7TCkUeGqGBmO5qfq2qaLMbtCiMXXKJtL9A014TEJw3'
+		annual: 'https://buy.polar.sh/polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb'
 	};
 
 	const plans = [
@@ -54,17 +53,6 @@
 			fine: '',
 			href: CHECKOUT.annual,
 			dark: true
-		},
-		{
-			id: 'perpetual',
-			name: 'Pro perpetual',
-			price: price('pro-lifetime'),
-			cadence: 'once',
-			body: 'Pay once, with every future update included.',
-			cta: 'Get Pro perpetual',
-			fine: '',
-			href: CHECKOUT.perpetual,
-			dark: false
 		}
 	] as const;
 
@@ -110,10 +98,6 @@
 			a: 'Yes. The 7-day free trial is on the monthly plan, and checkout asks for a card to start it. Unless you cancel during the trial, it turns into the monthly plan automatically.'
 		},
 		{
-			q: 'What does the perpetual license include?',
-			a: 'Every future update. You pay once, and the license is not revoked.'
-		},
-		{
 			q: 'What happens if Pro stops validating?',
 			a: 'Pro checks its license about once a day. If a subscription lapses, or the check keeps failing for more than seven days, the Pro tools stop and the free Community edition keeps working. Mindsets you made stay on your computer and come back when the license is valid again.'
 		}
@@ -122,7 +106,7 @@
 
 <Seo
 	title="Editmamei Pro pricing: free, or Pro from $9 a month"
-	description="Free in Photoshop and GIMP, Camera Raw included. One Pro subscription unlocks Desktop and Engine: $9 a month (7-day trial), $79 a year or $199 once."
+	description="Free in Photoshop and GIMP, Camera Raw included. One Pro subscription unlocks Desktop and Engine: $9 a month (7-day trial) or $79 a year."
 	path="/desktop/pricing"
 	image="/og/desktop-pricing.jpg"
 	imageAlt="Editmamei Pro pricing: free, with Pro from $9 a month"
@@ -146,7 +130,7 @@
 
 <section class="bg-paper px-4 py-16 md:py-20">
 	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+		<div class="grid gap-5 lg:grid-cols-3">
 			{#each plans as p (p.id)}
 				<div
 					class="flex flex-col rounded-[22px] p-7 {p.dark
