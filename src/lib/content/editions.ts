@@ -60,7 +60,7 @@ export const editionGroups: EditionGroup[] = [
 			both('Adjustment layers', 'Curves, Levels, Hue/Saturation, Brightness/Contrast'),
 			both('Filters', 'Blur, sharpen, noise reduction, High Pass and more'),
 			both('Selections', 'Magic Wand, rectangle, color and luminance range, feather, refine edge'),
-			both('Select Subject and Select Sky', 'Photoshop’s own AI selections'),
+			both('Select Subject and Select Sky', 'The editor’s own AI selections'),
 			both('Sky replacement', 'From a preset or your own file. Photoshop only'),
 			both('Masks', 'Layer, vector and clipping masks'),
 			both('Channel tools', 'Saved selections, Apply Image, Calculations'),
@@ -79,7 +79,7 @@ export const editionGroups: EditionGroup[] = [
 			),
 			both(
 				'Text and layer styles',
-				'Font, color, alignment, text fitted to an object; drop shadow, stroke, glow'
+				'Font, color, alignment, text fitted to an object (Photoshop); drop shadow, stroke, glow'
 			),
 			both(
 				'Transforms and straightening',

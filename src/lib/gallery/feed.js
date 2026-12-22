@@ -329,26 +329,6 @@ export function pickFeatured(sorted) {
 	return [...featured, ...rest.slice(0, 3 - featured.length)];
 }
 
-/**
- * Tile span class for the wall, by aspect ratio; `big` picks a larger span.
- * @param {number} width
- * @param {number} height
- * @param {boolean} big
- */
-export function tileSpan(width, height, big) {
-	const r = width / height;
-	if (r > 1.3) return big ? 'bw' : 'w';
-	if (r < 0.85) return big ? 'b' : 't';
-	return big ? 'b' : '';
-}
-
-/** Stable 0..1 value from an id, so the prerendered wall order never changes. @param {string} s */
-export function idHash(s) {
-	let h = 5381;
-	for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
-	return (h % 1000) / 1000;
-}
-
 /** "2026-10-13" rendered for humans, pinned to UTC so the date never shifts. @param {string} iso */
 export function formatDate(iso) {
 	return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {

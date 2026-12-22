@@ -42,7 +42,7 @@
 </svelte:head>
 
 {#if failed}
-	<StatusPage title="That didn't go through">
+	<StatusPage title="That didn’t go through">
 		<p>
 			The confirmation service couldn’t be reached. Try this link again in a moment, or use the
 			second link in the email, which confirms directly.

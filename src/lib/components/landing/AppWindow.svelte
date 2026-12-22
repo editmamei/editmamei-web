@@ -7,8 +7,6 @@
 	// the home page hero, and the Lungomare campaign (the edit, four ads, the
 	// cinema spot and its score). It is labeled as an illustration wherever it
 	// is used; the steps and the results are real.
-	let { caption = true }: { caption?: boolean } = $props();
-
 	const sessions = [
 		{
 			request: 'This sunset came out way too dark. Bring the lake back and make the sky glow.',
@@ -209,13 +207,11 @@
 			</div>
 		</div>
 	</div>
-	{#if caption}
-		<figcaption class="mt-6 text-center text-fine text-balance text-brand/75">
-			<span class="sr-only"
-				>The drawing shows a chat: a request to bring back a dark sunset photo, eight steps done in
-				Photoshop, and the finished photo.</span
-			>
-			An illustration of the app. The steps and the results come from real sessions with Editmamei’s tools.
-		</figcaption>
-	{/if}
+	<figcaption class="mt-6 text-center text-fine text-balance text-brand/75">
+		<span class="sr-only"
+			>The drawing shows a chat: a request to bring back a dark sunset photo, eight steps done in
+			Photoshop, and the finished photo.</span
+		>
+		An illustration of the app. The steps and the results come from real sessions with Editmamei’s tools.
+	</figcaption>
 </figure>

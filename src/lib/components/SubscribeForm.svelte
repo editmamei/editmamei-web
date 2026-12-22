@@ -181,7 +181,7 @@
 			autocomplete="email"
 			placeholder="you@example.com"
 			class={dark
-				? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-brand/75 focus:border-accent focus:outline-none'
+				? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-paper/75 focus:border-accent'
 				: 'min-h-12 min-w-0 flex-1 basis-40 rounded-xl border border-brand/50 bg-white px-3.5 text-copy text-brand placeholder:text-brand/75 focus:border-brand'}
 		/>
 		<button
@@ -220,7 +220,7 @@
 	</div>
 
 	<p
-		class={dark ? 'mt-3 text-fine text-brand/75' : 'mt-3 text-fine text-brand/75'}
+		class={dark ? 'mt-3 text-fine text-paper/85' : 'mt-3 text-fine text-brand/75'}
 		role="status"
 		aria-live="polite"
 	>

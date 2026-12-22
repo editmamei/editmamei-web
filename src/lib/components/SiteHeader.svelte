@@ -74,6 +74,11 @@
 		document.documentElement.style.overflow = menuOpen ? 'hidden' : '';
 	});
 
+	// A wider window has no menu button, so nothing would be left to close the menu with.
+	function onResize() {
+		if (menuOpen && menuButton?.offsetParent === null) menuOpen = false;
+	}
+
 	afterNavigate(closeAll);
 
 	const isCurrent = (href: string) => page.url.pathname === href;
@@ -109,7 +114,7 @@
 		'flex min-h-12 items-center justify-center rounded-xl bg-paper text-fine font-semibold text-brand hover:bg-cream';
 </script>
 
-<svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} />
+<svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onresize={onResize} />
 
 {#snippet sheetHead(p: ProductNav)}
 	<span

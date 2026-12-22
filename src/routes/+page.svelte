@@ -89,7 +89,8 @@
 		</div>
 		<p class="text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
-				>Works with Photoshop, GIMP and PhotoCraft, on Windows, Mac and Linux{#if CHAT_URL}. Or
+				>For Windows, Mac and Linux. Works with the Photoshop, GIMP or PhotoCraft you already have{#if CHAT_URL}.
+					Or
 					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
 					>.{:else}.{/if}</span
 			>
@@ -430,8 +431,8 @@
 		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
 				>For photos you need Photoshop, or GIMP or PhotoCraft, which are both free. For the AI,
-				connect the app you already use, or pick a provider in Editmamei Desktop. The AI is billed
-				by them, not by us.</span
+				connect the app you already use, or pick a provider in Editmamei Desktop. Whoever provides
+				the AI bills you for it, not us.</span
 			>
 			<span class="hidden phone:inline"
 				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On

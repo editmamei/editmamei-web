@@ -151,6 +151,8 @@ export function resetOnceGuards(): void {
  * describes ("session storage to correlate page views within a single tab").
  */
 const TAB_ID_KEY = 'editmamei-clarity-tab';
+/** Clarity's own key for the same purpose. */
+const CLARITY_TAB_KEY = '_cltk';
 
 function tabSessionId(): string | null {
 	if (typeof window === 'undefined') return null;
@@ -178,7 +180,7 @@ function tabSessionId(): string | null {
  * @param path - Pathname of the page being viewed, used as the custom page ID.
  */
 export function identifyPage(path: string): void {
-	if (typeof window === 'undefined') return;
+	if (typeof window === 'undefined' || !window.clarity) return;
 	const id = tabSessionId();
 	if (!id) return;
 	try {
@@ -191,7 +193,8 @@ export function identifyPage(path: string): void {
 
 /**
  * The visitor's answer to the cookie banner. Yes loads Clarity and files this page under the tab's
- * session. No stops it and has it clear its own cookies; on the next page it is not loaded at all.
+ * session. No stops it, has it clear its own cookies and forgets the tab's id; it is not loaded again
+ * until another yes.
  */
 export function setConsent(granted: boolean): void {
 	if (typeof window === 'undefined') return;
@@ -202,6 +205,9 @@ export function setConsent(granted: boolean): void {
 		} else {
 			window.clarity?.('consent', false);
 			window.clarity?.('stop');
+			window.clarity = undefined;
+			sessionStorage.removeItem(TAB_ID_KEY);
+			sessionStorage.removeItem(CLARITY_TAB_KEY);
 		}
 	} catch {
 		// Clarity errors must never break the page.

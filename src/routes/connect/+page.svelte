@@ -55,7 +55,7 @@
 		},
 		{
 			title: 'Your AI checks its work',
-			body: 'It gets small previews and measurements of the photo as it goes, the same as a photo you put in any chat.'
+			body: 'It gets measurements and small previews of the photo. Your AI app handles a preview like any photo you put in a chat.'
 		}
 	];
 
@@ -216,7 +216,7 @@
 			<ol class="mt-8 grid gap-9 md:mt-12 lg:grid-cols-3 lg:gap-10">
 				<li class="min-w-0 border-t-2 border-brand-deep pt-4">
 					<h3 class="text-card font-bold">1. Add Connect</h3>
-					<p class="mt-2 text-copy">In Claude or ChatGPT, add it from its page.</p>
+					<p class="mt-2 text-copy">In Claude or ChatGPT, open Connect’s page and add it.</p>
 					<div class="mt-4 flex flex-wrap gap-3">
 						<a
 							href={CLAUDE_CONNECTOR_URL}

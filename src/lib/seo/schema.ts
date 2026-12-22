@@ -47,7 +47,7 @@ export const desktopApp: Json = {
 	name: 'Editmamei Desktop',
 	alternateName: 'Editmamei',
 	description:
-		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing. With Pro it makes design, video and sound too. It also sets up Claude Desktop, Claude Code and Cursor.',
+		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing. With Pro it makes design, video and sound too. It also sets up Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app.',
 	url: `${ORIGIN}/desktop`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',

@@ -30,7 +30,7 @@
 		},
 		{
 			title: 'Your photos never come to us',
-			body: 'Editmamei never sends us your photos or previews. It sends content-free usage data, including which editing features are used, which you can turn off, checks for updates, and with Pro checks its license and asks us for Pro module updates.'
+			body: 'Editmamei never sends us your photos or previews. It sends usage data with nothing from your work in it, such as which editing features are used, and you can turn that off. It also checks for updates. With Pro, it checks your license and asks us for module updates.'
 		}
 	];
 

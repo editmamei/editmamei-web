@@ -60,7 +60,7 @@
 		},
 		{
 			title: 'Your other AI apps',
-			body: 'Set up Claude Desktop, Claude Code or Cursor in one click, and they get the same tools.'
+			body: 'Set up Claude Desktop, Claude Code, Cursor or the ChatGPT desktop app in one click, and they get the same tools.'
 		}
 	];
 

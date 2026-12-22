@@ -80,7 +80,9 @@
 				});
 				c('consent');
 				// Off the critical path: the script loads when the page is idle, and queued calls replay.
+				// Unless the visitor has taken the yes back by then.
 				var load = function () {
+					if (window.clarity !== c) return;
 					var s = document.createElement('script');
 					s.async = true;
 					s.src = 'https://www.clarity.ms/tag/wzto9hvwmu';

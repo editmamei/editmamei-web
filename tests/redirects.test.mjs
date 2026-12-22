@@ -54,11 +54,13 @@ test('_redirects has rules, each a permanent 301 between site paths', () => {
 	}
 });
 
-test('every redirect target is a real page', () => {
+test('every redirect target is a real page or file', () => {
 	const pages = diskRoutes();
 	for (const { from, to } of rules()) {
 		const path = bare(to.split('#')[0].split('?')[0]);
-		assert.ok(pages.has(path), `${from} redirects to ${to}, but ${path} has no +page.svelte`);
+		if (/\.\w+$/.test(path))
+			assert.ok(existsSync(join(REPO_ROOT, 'static', path)), `${from}: no file at static${path}`);
+		else assert.ok(pages.has(path), `${from} redirects to ${to}, but ${path} has no +page.svelte`);
 	}
 });
 
@@ -75,16 +77,19 @@ test("a redirect target's #fragment exists on its page", () => {
 	}
 });
 
-test('no redirect source is a real page it would shadow', () => {
+test('no redirect source is a real page or file it would shadow', () => {
 	const pages = diskRoutes();
 	for (const { from } of rules()) {
 		assert.ok(!pages.has(bare(from)), `${from} redirects away, but it is also a page on disk`);
+		if (/\.\w+$/.test(from))
+			assert.ok(!existsSync(join(REPO_ROOT, 'static', from)), `${from} is also a file in static/`);
 	}
 });
 
-test('every redirect source is covered with and without its trailing slash', () => {
+test('every moved page is covered with and without its trailing slash', () => {
 	const sources = new Set(rules().map((r) => r.from));
 	for (const from of sources) {
+		if (/\.\w+$/.test(from)) continue;
 		const twin = from.endsWith('/') ? bare(from) : `${from}/`;
 		assert.ok(sources.has(twin), `${from} has no ${twin} twin in _redirects`);
 	}

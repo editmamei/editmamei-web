@@ -44,7 +44,7 @@
 <PageHero
 	crumbs={[{ label: 'Editmamei Connect', href: '/connect' }, { label: 'Pricing' }]}
 	title="Start free. Pay as you go after that."
-	lede="Every account starts with free credits and gets more each month. When you want more than that, buy a pack."
+	lede="Every account starts with 150 free credits, topped back up to 50 each month if you have fewer left. When you want more than that, buy a pack."
 >
 	<a
 		href={TRY_CONNECT_HREF}
@@ -63,7 +63,8 @@
 					150 <span class="text-lead font-semibold tracking-normal">credits</span>
 				</p>
 				<p class="mt-3 text-copy text-brand/85">
-					When you sign up, plus a top-up of up to 50 more each month on your sign-up date.
+					When you sign up. If you have fewer than 50 free credits left on your monthly sign-up
+					date, we top you back up to 50.
 				</p>
 			</div>
 			{#each packs as p (p.credits)}

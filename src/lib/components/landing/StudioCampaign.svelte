@@ -9,8 +9,6 @@
 
 	// One real campaign, start to finish: the photo edit, the ads built from it,
 	// the cinema spot and its score. Each step shows the actual output.
-	let { headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' } = $props();
-
 	let split = $state(50);
 
 	let spot = $state<HTMLVideoElement>();
@@ -82,13 +80,9 @@
 		aria-hidden="true"
 	></div>
 	<div class="mx-auto max-w-[78rem]">
-		<svelte:element
-			this={headingLevel}
-			id="studio-title"
-			class="text-section font-[750] text-balance text-white"
-		>
+		<h2 id="studio-title" class="text-section font-[750] text-balance text-white">
 			One photo. A whole campaign.
-		</svelte:element>
+		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			All in one chat: the photo, the ads, the video and its music. Every piece is a file you can
 			open and change. No image, video or music model made any of it. The photo edit is free. The

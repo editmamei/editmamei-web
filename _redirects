@@ -26,3 +26,11 @@
 /desktop/tools/   /engine/tools   301
 /desktop/docs     /engine/docs    301
 /desktop/docs/    /engine/docs    301
+#
+# 2026-12: the share pictures were redrawn. Old shared links still ask for the old ones.
+/og-image.png     /og-card-2.jpg  301
+/og/connect.jpg   /og/connect-2.jpg  301
+/og/engine.jpg    /og/engine-2.jpg  301
+/og/tools.jpg     /og/tools-2.jpg  301
+/og/connect-pricing.jpg  /og/connect-pricing-2.jpg  301
+/og/desktop-pricing.jpg  /og/desktop-pricing-2.jpg  301

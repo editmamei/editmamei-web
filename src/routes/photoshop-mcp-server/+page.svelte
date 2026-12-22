@@ -140,7 +140,7 @@ tool_timeout_sec = 600`;
 <PageHero
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Photoshop MCP server' }]}
 	title="The Photoshop MCP server for your AI app"
-	lede="Editmamei connects Claude, ChatGPT, Cursor and other AI apps to Adobe Photoshop on your computer. Ask for an edit in the chat, and it happens in Photoshop with Photoshop's own tools, as layers and masks you can keep editing. Free to use."
+	lede="Editmamei connects Claude, ChatGPT, Cursor and other AI apps to Adobe Photoshop on your computer. Ask for an edit in the chat, and it happens in Photoshop with Photoshop’s own tools, as layers and masks you can keep editing. Free to use."
 >
 	<div class="max-w-xl">
 		<p class="text-copy font-semibold text-brand/85">

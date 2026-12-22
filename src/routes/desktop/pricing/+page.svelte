@@ -64,7 +64,7 @@
 		'New skies, in Photoshop',
 		'Text, shapes and layer styles',
 		'Desktop’s own chat, with any AI model you pick',
-		'The same tools in Claude Desktop, Claude Code and Cursor'
+		'The same tools in Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app'
 	];
 
 	const proAdds = [
@@ -198,8 +198,8 @@
 				<p>
 					The app calls them mindsets. A mindset is a way of editing, not a filter. Ask for
 					something open, like “make it better,” and your AI picks the one that fits the photo: how
-					the Family Photographer, the Darkroom Printer or the Street Photographer would crop it,
-					light it and color it. Or name one yourself.
+					the Family Photographer, the Darkroom Printer or the Explorer would crop it, light it and
+					color it. Or name one yourself.
 				</p>
 				<p>
 					Before it edits, it tells you which one it chose and what it plans to change. As it works,

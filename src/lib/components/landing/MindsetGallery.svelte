@@ -1,22 +1,12 @@
 <script lang="ts">
-	import { mindsetExamples, type MindsetExample } from '#lib/content/mindsets.ts';
+	import { mindsetExamples as list } from '#lib/content/mindsets.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
 
 	// Pick a mindset, see the photo it was given and what it did with it. Before
 	// and after sit side by side, each in its own shape, because a mindset may
 	// crop. Every pair is a real Photoshop edit by that mindset (see mindsets.ts).
-	let { ids, tone = 'light' }: { ids?: string[]; tone?: 'light' | 'dark' } = $props();
-
-	const list = $derived(
-		ids
-			? ids
-					.map((id) => mindsetExamples.find((m) => m.id === id))
-					.filter((m): m is MindsetExample => !!m)
-			: mindsetExamples
-	);
 	let activeId = $state<string | null>(null);
 	const active = $derived(list.find((m) => m.id === activeId) ?? list[0]);
-	const dark = $derived(tone === 'dark');
 	const img = (id: string, side: 'before' | 'after') => `/landing/mindsets/${id}-${side}.webp`;
 	const choose = (i: number) => (activeId = list[i].id);
 </script>
@@ -40,12 +30,8 @@
 				onkeydown={(e) => tabKeydown(e, choose)}
 				class="flex-none rounded-full px-4 py-2.5 text-left text-fine font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
 				active.id
-					? dark
-						? 'bg-accent text-brand-deep'
-						: 'bg-brand text-white'
-					: dark
-						? 'bg-white/6 text-[#dfe8e3] hover:bg-white/12'
-						: 'bg-white text-brand ring-1 ring-brand/12 hover:ring-brand/30'}"
+					? 'bg-brand text-white'
+					: 'bg-white text-brand ring-1 ring-brand/12 hover:ring-brand/30'}"
 			>
 				{m.name}
 			</button>
@@ -57,15 +43,11 @@
 			{#each ['before', 'after'] as const as side (side)}
 				{@const size = active[side]}
 				<figure class="m-0 min-w-0">
-					<figcaption
-						class="mb-2 text-fine font-semibold {dark ? 'text-paper/80' : 'text-brand/75'}"
-					>
+					<figcaption class="mb-2 text-fine font-semibold text-brand/75">
 						{side === 'before' ? 'Before' : 'After'}
 					</figcaption>
 					<div
-						class="flex max-h-[26rem] items-end justify-center overflow-hidden {dark
-							? 'bg-black/30'
-							: 'bg-sage/60'}"
+						class="flex max-h-[26rem] items-end justify-center overflow-hidden bg-sage/60"
 						style="aspect-ratio: {active.before.h > active.before.w ||
 						active.after.h > active.after.w
 							? '4 / 5'
@@ -88,13 +70,11 @@
 			{/each}
 		</div>
 		<div class="mt-6 max-w-[42rem]">
-			<p class="text-fine font-semibold {dark ? 'text-[#9fb5ac]' : 'text-brand/75'}">
-				What it looks at first
-			</p>
-			<p class="mt-2 text-card leading-snug font-semibold {dark ? 'text-[#f7f4ec]' : 'text-brand'}">
+			<p class="text-fine font-semibold text-brand/75">What it looks at first</p>
+			<p class="mt-2 text-card leading-snug font-semibold text-brand">
 				{active.line}
 			</p>
-			<p class="mt-3 text-fine {dark ? 'text-[#8fa59c]' : 'text-brand/75'}">
+			<p class="mt-3 text-fine text-brand/75">
 				A real Photoshop edit, not retouched afterwards. Photo by
 				<a href={active.credit.url} rel="noopener" class="underline underline-offset-2"
 					>{active.credit.by}</a

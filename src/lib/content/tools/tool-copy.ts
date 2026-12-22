@@ -422,7 +422,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	batch: {
 		task: 'Run one recipe over a folder',
 		summary:
-			'Runs one recipe over a whole folder in the editor’s own batch loop. Preview reports what would happen first.',
+			'Runs one recipe (crop, resize, rotate, export) over a whole folder. Preview reports what would happen first.',
 		keywords: ['folder', 'bulk', 'many photos']
 	},
 	execute_script: {

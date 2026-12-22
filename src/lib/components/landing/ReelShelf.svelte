@@ -6,8 +6,6 @@
 	// Our own Desktop launch reels, each made with the tools it shows: the
 	// layouts, the motion and the music. Tap one to play it with sound; only one
 	// plays at a time.
-	let { headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' } = $props();
-
 	type Reel = {
 		id: string;
 		title: string;
@@ -73,12 +71,9 @@
 	>
 		<div>
 			<div>
-				<svelte:element
-					this={headingLevel}
-					id="reels-title"
-					class="text-section font-[750] text-balance text-white"
-					>We make our own ads with it.</svelte:element
-				>
+				<h2 id="reels-title" class="text-section font-[750] text-balance text-white">
+					We make our own ads with it.
+				</h2>
 			</div>
 			<p class="mt-6 text-lead text-paper/80">
 				The photo edits, the design, the video and the music in these two were all made with the

@@ -11,7 +11,6 @@ import {
 	fetchFeed,
 	parseFeed,
 	pickFeatured,
-	tileSpan,
 	validateChapters,
 	validateEntry,
 	validateShare
@@ -194,14 +193,6 @@ test('pickFeatured: flagged first, topped up to 3, capped at 5', () => {
 	const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => mk(id, true));
 	assert.equal(pickFeatured(many).length, 5);
 	assert.deepEqual(pickFeatured([]), []);
-});
-
-test('tileSpan follows aspect ratio', () => {
-	assert.equal(tileSpan(1600, 1000, false), 'w');
-	assert.equal(tileSpan(1600, 1000, true), 'bw');
-	assert.equal(tileSpan(600, 1080, false), 't');
-	assert.equal(tileSpan(1000, 1000, false), '');
-	assert.equal(tileSpan(1000, 1000, true), 'b');
 });
 
 test('gallery sources never render with {@html}', () => {

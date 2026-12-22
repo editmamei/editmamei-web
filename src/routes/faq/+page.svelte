@@ -28,11 +28,11 @@
 	const general: Faq[] = [
 		{
 			q: 'What is Editmamei?',
-			a: 'Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop, GIMP or PhotoCraft on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it’s edited on Editmamei’s server, and there’s nothing to install.'
+			a: `Editmamei lets your AI edit your photos with real editing tools, from what you describe. It comes ${CHAT_URL ? 'four' : 'three'} ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop, GIMP or PhotoCraft on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI app, such as Claude or ChatGPT: you send a photo, it’s edited on Editmamei’s server, and there’s nothing to install.${CHAT_URL ? ' Editmamei Chat edits in your browser, on a Connect account.' : ''}`
 		},
 		{
 			q: 'Should I use Editmamei Desktop, the Engine or Editmamei Connect?',
-			a: 'Desktop if you work in Photoshop, GIMP or PhotoCraft and want an app with its own chat, with each edit as layers in your own document, on your own computer. The Engine if you would rather keep using Claude Code, Cursor or another AI app you already have. Connect if you want to edit from a chat with your AI assistant on any device, including your phone, without installing any editing software.'
+			a: 'Desktop if you work in Photoshop, GIMP or PhotoCraft and want an app with its own chat, with each edit as layers in your own document, on your own computer. The Engine if you would rather keep using Claude Code, Cursor or another AI app you already have. Connect if you want to edit from a chat with your AI on any device, including your phone, without installing any editing software.'
 		},
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
@@ -51,11 +51,13 @@
 		},
 		{
 			q: 'Is Editmamei a web app?',
-			a: 'Editmamei Desktop and Editmamei Engine aren’t: they install on your computer, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI assistant as a connector and your photos are edited on Editmamei’s server, so it works in a browser or a phone app with nothing installed.'
+			a: CHAT_URL
+				? 'Editmamei Chat is: it runs in your browser, with nothing to set up. Editmamei Connect is hosted too, and you add it to your AI app as a connector. Editmamei Desktop and Editmamei Engine install on your computer.'
+				: 'Editmamei Desktop and Editmamei Engine aren’t: they install on your computer, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI app as a connector and your photos are edited on Editmamei’s server, so it works in a browser or a phone app with nothing installed.'
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s own privacy policy covers what happens to them.'
+			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI app to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s own privacy policy covers what happens to them.'
 		},
 		{
 			q: 'Is Editmamei free?',
@@ -92,8 +94,8 @@
 			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model you run on your own computer with Ollama, or Editmamei AI, our optional hosted service.'
 		},
 		{
-			q: 'Can Editmamei Desktop set up Claude Desktop, Claude Code and Cursor?',
-			a: 'Yes. In the app, Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through it. When you remove the app, they get back the setup they had before.'
+			q: 'Can Editmamei Desktop set up my other AI apps?',
+			a: 'Yes. In the app, Settings → AI apps sets up Claude Desktop, Claude Code, Cursor, and the ChatGPT desktop app with Codex, to edit through it. When you remove the app, they get back the setup they had before.'
 		},
 		{
 			q: 'Which computers does Editmamei Desktop run on?',
@@ -114,7 +116,7 @@
 		},
 		{
 			q: 'Is there an MCP server for Photoshop?',
-			a: 'Editmamei Engine is one: a Model Context Protocol (MCP) server for Adobe Photoshop, GIMP and PhotoCraft. Your AI client connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
+			a: 'Editmamei Engine is one: a Model Context Protocol (MCP) server for Adobe Photoshop, GIMP and PhotoCraft. Your AI app connects to it, and it drives desktop Photoshop on your computer. You describe the edit, the AI plans the steps, and Photoshop carries them out.'
 		},
 		{
 			q: 'Can Claude or another AI assistant edit photos in Photoshop for me?',
@@ -152,20 +154,20 @@
 		},
 		{
 			q: 'What data does Editmamei Engine collect, and how is it used?',
-			a: 'Nothing about the content of your edits goes to Editmamei: no images, documents or file paths. Editmamei sends content-free usage data (which tools ran, whether they succeeded, how long they took) tied to a random install ID, so it is pseudonymous rather than anonymous, and, with no install ID, daily counts of which editing features and tool options were used, named only from fixed lists. It is on by default, documented field by field, and you can switch it off in your settings. Editmamei also asks the public npm registry for the latest version at startup, with no identifiers, and you can switch that off. On Pro, activation sends the license key and a hashed device ID to a third-party licensing service, a daily check sends it the key, and each Pro startup asks the Editmamei delivery service, with the key, for a newer Pro module. None of these carry images, documents or file paths. Separately, when your AI assistant needs to see an edit, a downscaled preview goes to that assistant. The privacy page has the full breakdown.',
+			a: 'Nothing about the content of your edits goes to Editmamei: no images, documents or file paths. Editmamei sends content-free usage data (which tools ran, whether they succeeded, how long they took) tied to a random install ID, so it is pseudonymous rather than anonymous, and, with no install ID, daily counts of which editing features and tool options were used, named only from fixed lists. It is on by default, documented field by field, and you can switch it off in your settings. Editmamei also asks the public npm registry for the latest version at startup, with no identifiers, and you can switch that off. On Pro, activation sends the license key and a hashed device ID to a third-party licensing service, a daily check sends it the key, and each Pro startup asks the Editmamei delivery service, with the key, for a newer Pro module. None of these carry images, documents or file paths. Separately, when your AI app needs to see an edit, a downscaled preview goes to it. The privacy page has the full breakdown.',
 			link: { href: '/privacy', label: 'Read the privacy page' }
 		},
 		{
 			q: 'Does Editmamei Engine need an internet connection?',
-			a: 'Editing doesn’t. Editmamei Engine drives the editor on your computer without a network call. Your AI assistant needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check.'
+			a: 'Editing doesn’t. Editmamei Engine drives the editor on your computer without a network call. Your AI app needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check.'
 		},
 		{
-			q: 'Which AI clients work with Editmamei Engine?',
-			a: 'Any AI client that supports the Model Context Protocol (MCP). The most common starting points today are Claude Desktop, Claude Code, and Cursor. Claude Desktop is the easiest setup if you are not sure where to begin.'
+			q: 'Which AI apps work with Editmamei Engine?',
+			a: 'Any AI app that supports the Model Context Protocol (MCP). The most common starting points today are Claude Desktop, Claude Code, and Cursor. Claude Desktop is the easiest setup if you are not sure where to begin.'
 		},
 		{
 			q: 'Does Editmamei Engine use my AI credits or tokens?',
-			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client’s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
+			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI app you connect it to, and every edit spends that app’s tokens. That might mean a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
 			link: { href: '/blog/what-an-edit-costs', label: 'Read "What an edit costs"' }
 		},
 		{
@@ -185,12 +187,12 @@
 	const connect: Faq[] = [
 		{
 			q: 'What is Editmamei Connect?',
-			a: 'A remote MCP server you add to your AI assistant as a connector. You send a photo, describe the edit, and the assistant works through Connect’s editing tools on Editmamei’s server: it picks the tools, checks each result in a preview, and hands back a download link. There’s no editing software to install, so it works on the web, on the desktop and on your phone.',
+			a: 'A remote MCP server you add to your AI app as a connector. You send a photo, describe the edit, and your AI works through Connect’s editing tools on Editmamei’s server: it picks the tools, checks its work, and hands back a download link. There’s no editing software to install, so it works on the web, on the desktop and on your phone.',
 			link: { href: '/connect', label: 'See Editmamei Connect' }
 		},
 		{
-			q: 'How do I add Editmamei Connect to my AI assistant?',
-			a: 'In Claude and ChatGPT, add it from their directories: search for Editmamei, or use the buttons on the Get started page. It then shows up in their desktop and phone apps too. In any other assistant, add https://connect.editmamei.com/mcp as a remote MCP server, which some call a custom connector. Either way, sign up with your email address when it asks you to sign in. In Claude Code, run claude mcp add --transport http editmamei-connect https://connect.editmamei.com/mcp, then run /mcp and choose it to sign in.'
+			q: 'How do I add Editmamei Connect to my AI app?',
+			a: 'In Claude and ChatGPT, add it from their directories: search for Editmamei, or use the buttons on the Get started page. It then shows up in their desktop and phone apps too. In any other AI app, add https://connect.editmamei.com/mcp as a remote MCP server, which some call a custom connector. Either way, sign up with your email address when it asks you to sign in. In Claude Code, run claude mcp add --transport http editmamei-connect https://connect.editmamei.com/mcp, then run /mcp and choose it to sign in.'
 		},
 		{
 			q: 'Can I edit photos from my phone with Editmamei Connect?',
@@ -198,11 +200,11 @@
 		},
 		{
 			q: 'Do I need Photoshop to use Editmamei Connect?',
-			a: 'No. Connect does the editing on Editmamei’s server, so you don’t need Photoshop or any other editing software on your device, only an AI assistant to connect it to.'
+			a: 'No. Connect does the editing on Editmamei’s server, so you don’t need Photoshop or any other editing software on your device, only an AI app to connect it to.'
 		},
 		{
 			q: 'How do I get photos into Editmamei Connect?',
-			a: 'Ask your assistant to edit a photo and it gives you an upload link. Open it and choose photos from your camera roll on a phone or from your files on a laptop, up to 50 at once. Connect can also open a photo from an https:// link.'
+			a: 'Ask your AI to edit a photo and it gives you an upload link. Open it and choose photos from your camera roll on a phone or from your files on a laptop, up to 50 at once. Connect can also open a photo from an https:// link.'
 		},
 		{
 			q: 'What can Editmamei Connect do?',
@@ -215,12 +217,12 @@
 		},
 		{
 			q: 'How much does Editmamei Connect cost?',
-			a: 'Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI assistant’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
+			a: 'Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI app’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
 			link: { href: '/connect/pricing', label: 'See Connect pricing' }
 		},
 		{
 			q: 'What happens to my photos on Editmamei Connect?',
-			a: 'They’re uploaded to Editmamei’s server and edited there. An upload is deleted 24 hours after you upload it, and an edited file’s download link stops working 24 hours after it is made. Connect never receives your conversation with your assistant, only the tool requests the assistant sends it. When the assistant looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. Connect has its own privacy policy, separate from Editmamei Desktop’s.',
+			a: 'They’re uploaded to Editmamei’s server and edited there. An upload is deleted 24 hours after you upload it, and an edited file’s download link stops working 24 hours after it is made. If you don’t use your account again in that time, automatic cleanup removes any copy left within about 3 days. Connect never receives your conversation with your AI, only the tool requests it sends. When your AI looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. Connect has its own privacy policy, separate from Editmamei Desktop’s.',
 			link: { href: CONNECT_PRIVACY_URL, label: 'Read Connect’s privacy policy' }
 		},
 		{
@@ -228,7 +230,7 @@
 			a: 'It doesn’t create images from a prompt, and it edits your original photo rather than making a new one. Most edits are ordinary editing tools: adjustments, masks, filters and crops. AI models do two specific jobs: finding what to select, such as the subject, the sky or an object you name, and, when you ask to remove an object, filling the space it leaves with background that matches its surroundings.'
 		},
 		{
-			q: 'Which AI assistants work with Editmamei Connect?',
+			q: 'Which AI apps work with Editmamei Connect?',
 			a: 'Claude (claude.ai, the Claude desktop and phone apps, and Claude Code), ChatGPT, Cursor, VS Code with GitHub Copilot, Codex, Gemini CLI, Goose, Google Antigravity and Muse all add Connect as a remote MCP server and sign in to it.'
 		}
 	];
@@ -257,7 +259,7 @@
 			id: 'connect',
 			title: 'Editmamei Connect',
 			intro:
-				'A connector for your AI assistant that edits photos on Editmamei’s server. Nothing to install.',
+				'A connector for your AI app that edits photos on Editmamei’s server. Nothing to install.',
 			faqs: connectAndChat
 		},
 		{

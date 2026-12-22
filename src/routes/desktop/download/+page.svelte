@@ -251,22 +251,25 @@
 								{#if s.id === 'linux'}
 									The app works with <a href={PHOTOCRAFT_RELEASES_URL} class={link}>PhotoCraft</a>,
 									or GIMP 3.2 or later:
-									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free.
+									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free. If
+									PhotoCraft is your only editor, the app’s Home screen may say it found none. The
+									chat still works.
 								{:else}
 									The app finds Photoshop, GIMP or PhotoCraft. Don’t have one? <a
 										href={PHOTOCRAFT_RELEASES_URL}
 										class={link}>PhotoCraft</a
 									>
 									and <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> are free. For product
-									photos pick PhotoCraft, which can select the subject and remove things.
+									photos pick PhotoCraft, which can select the subject and remove things. If it’s your
+									only editor, the app’s Home screen may say it found none. The chat still works.
 								{/if}
 							</p>
 							<p class="mt-3 md:pl-14">
-								Then choose your AI. Connect Claude Desktop, Claude Code or Cursor and it runs on
-								the plan you have. Or add a key from a provider such as OpenAI, Anthropic or Google
-								Gemini, which bills you for what you use. A model on your own computer is free. <a
-									href="/blog/what-an-edit-costs"
-									class={link}>See what an edit costs</a
+								Then choose your AI. Connect Claude Desktop, Claude Code, Cursor or the ChatGPT
+								desktop app and it runs on the plan you have. Or add a key from a provider such as
+								OpenAI, Anthropic or Google Gemini, which bills you for what you use. A model on
+								your own computer is free. <a href="/blog/what-an-edit-costs" class={link}
+									>See what an edit costs</a
 								>.
 							</p>
 						</li>
@@ -446,13 +449,13 @@
 							Photoshop for Linux, and most distributions ship an older GIMP.
 						</li>
 						<li>
-							About 230 MB on Windows, or 260 MB on a Mac or Linux. The app brings its own copy of
-							Node.js.
+							About 230 MB on Windows, and under 300 MB on a Mac or Linux. The app brings its own
+							copy of Node.js.
 						</li>
 						<li>
-							An AI: add a key under Settings → AI providers, or connect Claude Desktop, Claude Code
-							or Cursor under Settings → AI apps. Claude Desktop has no Linux version: there, use
-							the app’s own chat, Claude Code or Cursor.
+							An AI: add a key under Settings → AI providers, or connect Claude Desktop, Claude
+							Code, Cursor or the ChatGPT desktop app under Settings → AI apps. Claude Desktop has
+							no Linux version: there, use the app’s own chat, Claude Code or Cursor.
 						</li>
 						<li>
 							On a Windows PC with Smart App Control turned on, Windows blocks apps that aren’t

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { identifyPage, setConsent } from '../src/lib/analytics/clarity.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const snippet = [
@@ -13,10 +14,17 @@ const snippet = [
 	.map((m) => m[1])
 	.find((code) => code.includes('startClarity'));
 
-/** Runs the snippet in a page whose stored answer is `answer`, and says what it loaded. */
-function page(answer, { storage = true } = {}) {
+/**
+ * Runs the snippet in a page whose stored answer is `answer`, and says what it loaded. With `idle`, the browser is
+ * busy until settle().
+ */
+function page(answer, { storage = true, idle = false } = {}) {
 	const loaded = [];
-	const window = { requestIdleCallback: (run) => run() };
+	const waiting = [];
+	const window = {
+		location: { pathname: '/', hostname: 'localhost' },
+		requestIdleCallback: (run) => (idle ? waiting.push(run) : run())
+	};
 	const localStorage = {
 		getItem: () => {
 			if (!storage) throw new Error('blocked');
@@ -28,7 +36,7 @@ function page(answer, { storage = true } = {}) {
 		head: { appendChild: (script) => loaded.push(script.src) }
 	};
 	runInNewContext(snippet, { window, document, localStorage });
-	return { window, loaded };
+	return { window, loaded, settle: () => waiting.splice(0).forEach((run) => run()) };
 }
 
 test('nothing is asked of Clarity before a yes, after a no, or with storage blocked', () => {
@@ -53,4 +61,54 @@ test('the banner passes both answers on, and nothing else names the script', () 
 	assert.match(banner, /grant\(\);\s*setConsent\(true\)/);
 	assert.match(banner, /deny\(\);\s*setConsent\(false\)/);
 	assert.equal(read('src/app.html').split('clarity.ms/tag').length - 1, 1);
+});
+
+/** Runs `steps` with the page's window and an empty tab store in place, as clarity.ts finds them in a browser. */
+function inBrowser(p, steps) {
+	const store = new Map();
+	const sessionStorage = {
+		getItem: (k) => store.get(k) ?? null,
+		setItem: (k, v) => store.set(k, v),
+		removeItem: (k) => store.delete(k)
+	};
+	const before = [globalThis.window, globalThis.sessionStorage];
+	Object.defineProperty(globalThis, 'window', { value: p.window, configurable: true });
+	Object.defineProperty(globalThis, 'sessionStorage', {
+		value: sessionStorage,
+		configurable: true
+	});
+	try {
+		steps(store);
+	} finally {
+		Object.defineProperty(globalThis, 'window', { value: before[0], configurable: true });
+		Object.defineProperty(globalThis, 'sessionStorage', { value: before[1], configurable: true });
+	}
+}
+
+test('taking the yes back stops Clarity, clears the tab id, and a new yes starts it again', () => {
+	const p = page(null);
+	inBrowser(p, (store) => {
+		identifyPage('/');
+		assert.equal(store.size, 0, 'nothing is stored before an answer');
+		setConsent(true);
+		assert.equal(p.loaded.length, 1);
+		assert.equal(store.size, 1);
+		const calls = p.window.clarity.q;
+		setConsent(false);
+		assert.deepEqual(Array.from(calls, (c) => [...c]).slice(-2), [['consent', false], ['stop']]);
+		assert.equal(p.window.clarity, undefined);
+		assert.equal(store.size, 0);
+		setConsent(true);
+		assert.equal(p.loaded.length, 2);
+	});
+});
+
+test('a yes taken back before the page is idle loads nothing', () => {
+	const p = page(null, { idle: true });
+	inBrowser(p, () => {
+		setConsent(true);
+		setConsent(false);
+		p.settle();
+		assert.deepEqual(p.loaded, []);
+	});
 });
