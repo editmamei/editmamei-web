@@ -50,7 +50,7 @@ test('the wall puts no titles on the photos, only the maker’s name when they g
 	const tile = wall.match(/<a class="tile[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? '';
 	assert.match(
 		tile,
-		/^\s*<img [^>]*alt=\{t\.title\}[^>]*\/>\s*\{#if t\.by\}<span class="by">\{t\.by\}<\/span>\{\/if\}\s*$/
+		/^\s*<img\s[^>]*alt=\{t\.title\}[^>]*\/>\s*\{#if t\.by\}<span class="by">\{t\.by\}<\/span>\{\/if\}\s*$/
 	);
 	const server = readFileSync(
 		join(REPO_ROOT, 'src', 'routes', 'gallery', '+page.server.ts'),

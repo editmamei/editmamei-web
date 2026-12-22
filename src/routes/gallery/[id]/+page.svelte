@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { original, small, srcset } from '#lib/gallery/pictures.ts';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { CONNECT_ID, ORG_ID, ORIGIN } from '#lib/seo/schema.ts';
@@ -249,7 +250,10 @@
 							class="block overflow-hidden rounded-xl border border-brand/20 bg-white hover:border-neutral-300"
 						>
 							<img
-								src={m.after}
+								src={small(m.after, 480)}
+								srcset={srcset(m.after, [480, 800])}
+								sizes="(max-width: 639px) 46vw, 420px"
+								use:original={m.after}
 								alt=""
 								loading="lazy"
 								class="block aspect-[4/3] w-full object-cover"

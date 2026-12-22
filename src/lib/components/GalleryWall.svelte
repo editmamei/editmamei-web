@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { original, small, srcset } from '#lib/gallery/pictures.ts';
+
 	interface Tile {
 		id: string;
 		title: string;
@@ -14,7 +16,15 @@
 <div class="wall">
 	{#each tiles as t (t.id)}
 		<a class="tile" href="/gallery/{t.id}">
-			<img src={t.after} alt={t.title} loading="lazy" decoding="async" />
+			<img
+				src={small(t.after, 480)}
+				srcset={srcset(t.after, [320, 480, 800])}
+				sizes="(max-width: 767px) 46vw, min(24vw, 310px)"
+				use:original={t.after}
+				alt={t.title}
+				loading="lazy"
+				decoding="async"
+			/>
 			{#if t.by}<span class="by">{t.by}</span>{/if}
 		</a>
 	{/each}

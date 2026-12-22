@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { original, small, srcset } from '#lib/gallery/pictures.ts';
 	import { prefersReducedMotion } from '#lib/a11y/reducedMotion.svelte.ts';
 
 	interface Slide {
@@ -73,13 +74,18 @@
 			aria-hidden={i !== cur}
 		>
 			<img
-				src={s.after}
+				src={small(s.after, 160)}
+				use:original={s.after}
 				alt=""
+				loading={i === 0 ? 'eager' : 'lazy'}
 				aria-hidden="true"
 				class="absolute -inset-10 h-[calc(100%+5rem)] w-[calc(100%+5rem)] max-w-none object-cover blur-3xl brightness-50 saturate-110"
 			/>
 			<img
-				src={s.after}
+				src={small(s.after, 1200)}
+				srcset={srcset(s.after, [800, 1200, 2000])}
+				sizes="(max-width: 767px) min(92vw, 420px), min(92vw, 1248px)"
+				use:original={s.after}
 				alt={s.title}
 				loading={i === 0 ? 'eager' : 'lazy'}
 				class="photo absolute inset-0 size-full {s.width / s.height > 1.45
