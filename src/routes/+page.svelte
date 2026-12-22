@@ -282,7 +282,7 @@
 				</p>
 				<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
 				<p class="mt-1 mb-6 text-copy text-brand/85">
-					150 free credits to start, then packs from {price('connect-pack-750')}.
+					250 free credits to start, then packs from {price('connect-pack-2000')}.
 				</p>
 				<a href="/connect" data-track="home-ways-connect" class={cardLink}>See Connect</a>
 			</div>

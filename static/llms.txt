@@ -46,7 +46,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - Edits the original photo with ordinary editing tools: selections, masks, adjustments, filters, crops and retouching. AI is used to find what to select (a subject, the sky, an object you name) and to fill in where you remove something. It doesn't generate images from a prompt.
 - Exports JPEG, PNG, WebP or TIFF, or a layered PSD to keep working on. RAW files up to 100 MiB work on the larger workspace, which you turn on in your account and which uses more credits.
 - Uploads are deleted 24 hours after upload. Connect has its own Terms of Service and Privacy Policy: https://connect.editmamei.com/terms and https://connect.editmamei.com/privacy
-- Pricing: new accounts start with 150 free credits and get up to 50 more each month on their sign-up date. Credit packs (750 for $7, 2,000 for $15) don't expire while your account is open.
+- Pricing: new accounts start with 250 free credits and get up to 100 more each month on their sign-up date. Credit packs (2,000 for $10, 5,000 for $20) don't expire while your account is open.
 - Connect's own overview, with every tool: https://connect.editmamei.com/llms.txt
 
 ## Links

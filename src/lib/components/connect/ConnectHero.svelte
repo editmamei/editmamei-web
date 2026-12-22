@@ -123,7 +123,7 @@
 				>
 			</div>
 			<p class="mt-5 max-w-[34rem] text-copy text-brand/75">
-				150 free credits to start, and up to 50 more each month on your sign-up date. Works in
+				250 free credits to start, and up to 100 more each month on your sign-up date. Works in
 				Claude, ChatGPT and other AI apps that add connectors{#if CHAT_URL}. No AI app?
 					<a href={CHAT_URL} data-track="connect-hero-chat" class={textLink}
 						>Edit in your browser with Editmamei Chat</a

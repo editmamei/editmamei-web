@@ -95,8 +95,8 @@ export const connectApp: Json = {
 	publisher: { '@id': ORG_ID },
 	offers: [
 		offer('Free credits', 0, '/connect/pricing'),
-		offer('750 credits', 7, '/connect/pricing'),
-		offer('2,000 credits', 15, '/connect/pricing')
+		offer('2,000 credits', 10, '/connect/pricing'),
+		offer('5,000 credits', 20, '/connect/pricing')
 	]
 };
 

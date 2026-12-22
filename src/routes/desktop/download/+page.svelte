@@ -172,7 +172,7 @@
 				<p class="mt-4">
 					{#if CHAT_URL}Edit in your browser, or in the AI app you already use, with nothing to
 						install.{:else}Editmamei Connect works from your phone, with nothing to install.{/if} Your
-					first 150 credits are free.
+					first 250 credits are free.
 				</p>
 				<a
 					href={TRY_CONNECT_HREF}

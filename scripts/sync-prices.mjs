@@ -26,8 +26,8 @@ const API = 'https://api.polar.sh';
 const SOURCES = {
 	'pro-monthly': { link: 'polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh' },
 	'pro-annual': { link: 'polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb' },
-	'connect-pack-750': { product: '2be718cb-a1dd-4029-9b09-43a554a1eb2c' },
-	'connect-pack-2000': { product: '78c11ecc-c70d-4c27-b716-929a0cb758e0' }
+	'connect-pack-2000': { product: 'f789182d-67f4-419b-8ba5-59d4c8b9dbad' },
+	'connect-pack-5000': { product: 'cc30c7e1-bc55-4cae-8fe2-e62759061d3f' }
 };
 
 async function get(path) {

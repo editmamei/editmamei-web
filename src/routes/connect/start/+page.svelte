@@ -33,7 +33,7 @@
 
 <Seo
 	title="Start with Editmamei Connect"
-	description="Add Editmamei Connect to ChatGPT, Claude or another AI app, then send a photo and say what you want. 150 free credits to start, with nothing to install."
+	description="Add Editmamei Connect to ChatGPT, Claude or another AI app, then send a photo and say what you want. 250 free credits to start, with nothing to install."
 	path="/connect/start"
 	noindex
 />
@@ -49,7 +49,7 @@
 	<li>
 		{@render step(n, 'Create your free account')}
 		<p class="mt-1.5 pl-11">
-			Connect’s sign-in opens. Confirm your email and you have 150 free credits.
+			Connect’s sign-in opens. Confirm your email and you have 250 free credits.
 		</p>
 	</li>
 {/snippet}
@@ -110,7 +110,7 @@
 					>Open Editmamei Chat</a
 				>
 				<p class="mt-3 text-center text-fine">
-					Free to start: a new account comes with 150 credits.
+					Free to start: a new account comes with 250 credits.
 				</p>
 			</div>
 		{/if}

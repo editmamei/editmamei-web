@@ -58,6 +58,6 @@ Coming in a later update: a mindset of your own, built around the way you edit.
 
 Already using Editmamei Connect? Ask your assistant to make your next photo better and see which
 mindset it picks. New to it? Sign up at [connect.editmamei.com](https://connect.editmamei.com),
-and every account starts with 150 free credits.
+and every account starts with 250 free credits.
 
 — Alex

@@ -11,14 +11,14 @@
 	// the rest from the 10-22 product facts. A credit is never defined in public copy (owner rule):
 	// what a credit buys can change as the tools and hosting change.
 	const packs = [
-		{ credits: '750', cost: price('connect-pack-750') },
-		{ credits: '2,000', cost: price('connect-pack-2000') }
+		{ credits: '2,000', cost: price('connect-pack-2000') },
+		{ credits: '5,000', cost: price('connect-pack-5000') }
 	];
 
 	const faqs = [
 		{
 			q: 'Do I need a card to start?',
-			a: 'No. Sign up with your email and the 150 free credits are there when you confirm it.'
+			a: 'No. Sign up with your email and the 250 free credits are there when you confirm it.'
 		},
 		{
 			q: 'Is my AI app’s plan separate?',
@@ -33,8 +33,8 @@
 </script>
 
 <Seo
-	title="Editmamei Connect pricing: 150 free credits, packs from $7"
-	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. After that, credit packs start at $7."
+	title="Editmamei Connect pricing: 250 free credits, packs from $10"
+	description="Editmamei Connect starts with 250 free credits and up to 100 more each month on your sign-up date. After that, credit packs start at $10."
 	path="/connect/pricing"
 	image="/og/connect-pricing-2.jpg"
 	imageAlt="Editmamei Connect pricing: start free, pay as you go after that."
@@ -44,7 +44,7 @@
 <PageHero
 	crumbs={[{ label: 'Editmamei Connect', href: '/connect' }, { label: 'Pricing' }]}
 	title="Start free. Pay as you go after that."
-	lede="Every account starts with 150 free credits, topped back up to 50 each month if you have fewer left. When you want more than that, buy a pack."
+	lede="Every account starts with 250 free credits, topped back up to 100 each month if you have fewer left. When you want more than that, buy a pack."
 >
 	<a
 		href={TRY_CONNECT_HREF}
@@ -60,11 +60,11 @@
 			<div class={card}>
 				<h2 class="text-card font-bold">Free</h2>
 				<p class="mt-3 text-section font-[750]">
-					150 <span class="text-lead font-semibold tracking-normal">credits</span>
+					250 <span class="text-lead font-semibold tracking-normal">credits</span>
 				</p>
 				<p class="mt-3 text-copy text-brand/85">
-					When you sign up. If you have fewer than 50 free credits left on your monthly sign-up
-					date, we top you back up to 50.
+					When you sign up. If you have fewer than 100 free credits left on your monthly sign-up
+					date, we top you back up to 100.
 				</p>
 			</div>
 			{#each packs as p (p.credits)}

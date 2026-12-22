@@ -46,7 +46,7 @@
 
 <Seo
 	title="Editmamei pricing: Desktop, Engine and Connect"
-	description="Desktop and Engine are free, with one Pro license from $9 a month. Editmamei Connect starts with 150 free credits plus up to 50 a month, then packs from $7."
+	description="Desktop and Engine are free, with one Pro license from $9 a month. Editmamei Connect starts with 250 free credits plus up to 100 a month, then packs from $10."
 	path="/pricing"
 	image="/og/pricing-2.jpg"
 	imageAlt="Editmamei pricing: free to start, Pro when you need more."
@@ -103,11 +103,11 @@
 					Connect
 				</h2>
 				<p class={amount}>
-					150 <span class="text-lead font-semibold tracking-normal">free credits</span>
+					250 <span class="text-lead font-semibold tracking-normal">free credits</span>
 				</p>
 				<p class="mt-3 mb-6 text-copy text-brand/85">
-					Plus up to 50 more each month on your sign-up date. After that, packs start at {price(
-						'connect-pack-750'
+					Plus up to 100 more each month on your sign-up date. After that, packs start at {price(
+						'connect-pack-2000'
 					)} and don’t expire while your account is open.
 				</p>
 				<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">

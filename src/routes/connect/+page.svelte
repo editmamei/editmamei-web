@@ -255,7 +255,7 @@
 				<li class="border-t-2 border-brand-deep pt-4">
 					<h3 class="text-card font-bold">2. Sign up with your email</h3>
 					<p class="mt-2 text-copy">
-						Your AI app opens Connect’s sign-in. Confirm your email and you’re in, with 150 free
+						Your AI app opens Connect’s sign-in. Confirm your email and you’re in, with 250 free
 						credits to start.
 					</p>
 				</li>
@@ -304,9 +304,10 @@
 				<Sentences text="Free to start. Pay as you go after that." />
 			</h2>
 			<p class={lead}>
-				150 credits when you sign up, and a top-up of up to 50 more each month on your sign-up date.
-				Then 750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.
-				Pack credits don’t expire while your account is open.
+				250 credits when you sign up, and a top-up of up to 100 more each month on your sign-up
+				date. Then 2,000 credits for {price('connect-pack-2000')}, or 5,000 for {price(
+					'connect-pack-5000'
+				)}. Pack credits don’t expire while your account is open.
 			</p>
 			<div class="mt-7 flex flex-wrap gap-3">
 				<a
