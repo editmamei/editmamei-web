@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl, type MediaPath } from '#lib/media.ts';
 
@@ -111,7 +112,7 @@
 									e.currentTarget.currentTime / (e.currentTarget.duration || r.seconds))}
 							playsinline
 							preload="none"
-							poster="/landing/studio/reel-{r.id}-poster.webp"
+							use:lazyPoster={`/landing/studio/reel-${r.id}-poster.webp`}
 							width="720"
 							height="1280"
 							class="block aspect-[9/16] w-full"

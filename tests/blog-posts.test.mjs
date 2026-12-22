@@ -94,7 +94,7 @@ test('every post/draft has title, description, and a YYYY-MM-DD date', () => {
 });
 
 test('the [slug] route declares prerender entries from the posts loader', () => {
-	const source = readFileSync(join(BLOG_ROUTE, '[slug]', '+page.ts'), 'utf8');
+	const source = readFileSync(join(BLOG_ROUTE, '[slug]', '+page.server.ts'), 'utf8');
 	assert.match(
 		source,
 		/export const entries/,

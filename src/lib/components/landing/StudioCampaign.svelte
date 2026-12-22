@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
 	import { inView } from '#lib/actions/reveal.ts';
@@ -106,6 +107,8 @@
 				>
 					<img
 						src="/landing/studio/ride-after.webp"
+						srcset="/landing/studio/ride-after-800.webp 800w, /landing/studio/ride-after-1100.webp 1100w, /landing/studio/ride-after.webp 1400w"
+						sizes="(max-width: 1023px) 92vw, 720px"
 						alt="A cyclist on the coast road below Vesuvius, after the edit: clearer, warmer, the sea bluer"
 						width="1400"
 						height="912"
@@ -114,6 +117,8 @@
 					/>
 					<img
 						src="/landing/studio/ride-before.webp"
+						srcset="/landing/studio/ride-before-800.webp 800w, /landing/studio/ride-before-1100.webp 1100w, /landing/studio/ride-before.webp 1400w"
+						sizes="(max-width: 1023px) 92vw, 720px"
 						alt="Before the edit: the same coast road, hazy and flat"
 						width="1400"
 						height="912"
@@ -222,7 +227,7 @@
 						loop
 						playsinline
 						preload="metadata"
-						poster="/landing/studio/spot-line.webp"
+						use:lazyPoster={'/landing/studio/spot-line-800.webp'}
 						width="1280"
 						height="692"
 						class="block aspect-[1998/1080] w-full"

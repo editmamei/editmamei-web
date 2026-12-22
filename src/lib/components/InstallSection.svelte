@@ -67,7 +67,7 @@
 	// highlighted the command snippet, almost certainly to copy it. Detected via
 	// `selectionchange`. The snippet lives behind the reveal, so this only fires
 	// once the panel is open.
-	let snippetEl = $state<HTMLElement>() = $state<HTMLPreElement>();
+	let snippetEl = $state<HTMLElement>();
 
 	onMount(() => {
 		if (typeof document === 'undefined') return;

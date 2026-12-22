@@ -5,7 +5,7 @@
 	// How Desktop is wired: the editor, Editmamei and the AI app all run on your
 	// computer; only the AI app talks to the cloud model. A small preview hops
 	// out link by link, and the edit comes back.
-	const thumb = '/desktop/falls.webp';
+	const thumb = '/desktop/falls-160.webp';
 
 	let seen = $state(false);
 	let stopped = $state(false);
@@ -38,7 +38,7 @@
 
 		<div class="fl-node">
 			<img
-				src="/desktop/falls.webp"
+				src="/desktop/falls-160.webp"
 				alt="A waterfall, open in the editor"
 				class="mb-3 aspect-[3/4] w-20 rounded-md object-cover shadow-lg ring-1 ring-white/15"
 				loading="lazy"

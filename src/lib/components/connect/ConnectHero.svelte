@@ -24,7 +24,7 @@
 		{ label: 'Selected the sky with AI', frame: 7 },
 		{ label: 'Darkened the sky, like a film filter', frame: 8 }
 	];
-	const frames = Array.from({ length: 10 }, (_, i) => `/connect/lehua/${i}.webp`);
+	const frames = Array.from({ length: 10 }, (_, i) => `/connect/lehua/${i}-424.webp`);
 	const LAST = steps.length + 2; // 0 request, 1 thinking, 2.. steps, then done
 	const HOLD = 4;
 

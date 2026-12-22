@@ -220,6 +220,10 @@
 				>
 					<img
 						src={BEFORE}
+						srcset={[800, 1100]
+							.map((w) => `${BEFORE.replace('.webp', `-${w}.webp`)} ${w}w`)
+							.join(', ') + `, ${BEFORE} 1600w`}
+						sizes="(max-width: 1023px) 92vw, 720px"
 						alt="The original street, as shot"
 						loading="lazy"
 						draggable="false"
@@ -229,6 +233,10 @@
 						{#each modes as m, i (m.id)}
 							<img
 								src={m.src}
+								srcset={[800, 1100]
+									.map((w) => `${m.src.replace('.webp', `-${w}.webp`)} ${w}w`)
+									.join(', ') + `, ${m.src} 1600w`}
+								sizes="(max-width: 1023px) 92vw, 720px"
 								alt={i === current ? `The same street: ${m.tab}'s result` : ''}
 								loading="lazy"
 								draggable="false"

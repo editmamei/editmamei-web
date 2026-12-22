@@ -71,7 +71,7 @@
 					<video
 						bind:this={video}
 						class="absolute inset-0 h-full w-full object-cover"
-						poster="/desktop/hero-poster.webp"
+						poster="/desktop/hero-poster-720.webp"
 						muted
 						loop
 						playsinline

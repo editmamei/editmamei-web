@@ -6,6 +6,7 @@
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { mediaUrl } from '#lib/media.ts';
@@ -119,10 +120,12 @@
 		>
 			<figure class="m-0 max-lg:col-span-2">
 				<div class="grid grid-cols-2 gap-1">
-					{#each [{ src: '/landing/sunset/0.webp', name: 'Before', alt: 'A lake at sunset as shot, almost black' }, { src: '/landing/sunset/8.webp', name: 'After', alt: 'The same lake after the edit, with the water back and the sky glowing' }] as shot (shot.name)}
+					{#each [{ n: 0, name: 'Before', alt: 'A lake at sunset as shot, almost black' }, { n: 8, name: 'After', alt: 'The same lake after the edit, with the water back and the sky glowing' }] as shot (shot.name)}
 						<div class="relative">
 							<img
-								src={shot.src}
+								src="/landing/sunset/{shot.n}.webp"
+								srcset="/landing/sunset/{shot.n}-800.webp 800w, /landing/sunset/{shot.n}-1100.webp 1100w, /landing/sunset/{shot.n}.webp 1600w"
+								sizes="(max-width: 1023px) 340px, 620px"
 								width="1600"
 								height="1067"
 								alt={shot.alt}
@@ -147,6 +150,8 @@
 			<figure class="m-0">
 				<img
 					src="/landing/studio/ad-shelter.webp"
+					srcset="/landing/studio/ad-shelter-360.webp 360w, /landing/studio/ad-shelter-520.webp 520w, /landing/studio/ad-shelter.webp 640w"
+					sizes="(max-width: 767px) 45vw, 293px"
 					width="640"
 					height="960"
 					alt="A bus shelter poster for a cycling tour company: Ride the long way"
@@ -161,6 +166,8 @@
 			<figure class="m-0">
 				<img
 					src="/landing/studio/orbit-poster.webp"
+					srcset="/landing/studio/orbit-poster-360.webp 360w, /landing/studio/orbit-poster.webp 540w"
+					sizes="(max-width: 767px) 45vw, 248px"
 					width="540"
 					height="960"
 					alt="A still from an app ad: notification cards pile up around a red ring"
@@ -274,6 +281,8 @@
 					<div class="relative">
 						<img
 							src="/landing/studio/ride-after.webp"
+							srcset="/landing/studio/ride-after-800.webp 800w, /landing/studio/ride-after-1100.webp 1100w, /landing/studio/ride-after.webp 1400w"
+							sizes="(max-width: 1023px) 92vw, 720px"
 							width="1400"
 							height="912"
 							alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
@@ -323,6 +332,8 @@
 					<div>
 						<img
 							src="/landing/studio/ad-{billboard.id}.webp"
+							srcset="/landing/studio/ad-{billboard.id}-800.webp 800w, /landing/studio/ad-{billboard.id}-1100.webp 1100w, /landing/studio/ad-{billboard.id}.webp 1440w"
+							sizes="(max-width: 1023px) 92vw, 480px"
 							width={billboard.img[0]}
 							height={billboard.img[1]}
 							alt="A billboard for the cycling tours: Ride the long way"
@@ -341,7 +352,7 @@
 							controls
 							playsinline
 							preload="none"
-							poster="/landing/studio/spot-line.webp"
+							use:lazyPoster={'/landing/studio/spot-line-800.webp'}
 							width="1280"
 							height="692"
 							class="block h-auto w-full"

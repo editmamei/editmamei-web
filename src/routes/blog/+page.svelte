@@ -2,7 +2,7 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
-	import { formatDate } from '#lib/blog.ts';
+	import { formatDate } from '#lib/blog-format.ts';
 
 	let { data } = $props();
 </script>

@@ -116,7 +116,7 @@
 			<span class="size-2.5 rounded-full bg-white/20"></span>
 			<span class="ml-3 text-[11px] text-white/50">Editmamei Desktop</span>
 		</div>
-		<div class="grid min-h-[26rem] sm:grid-cols-[11rem_minmax(0,1fr)]">
+		<div class="grid min-h-[26rem] sm:min-h-[28.2rem] sm:grid-cols-[11rem_minmax(0,1fr)]">
 			<!-- Sidebar, left out on a phone so the chat has the width -->
 			<div class="hidden flex-col bg-brand px-2.5 py-4 text-[13px] text-white/85 sm:flex">
 				<div class="px-2">

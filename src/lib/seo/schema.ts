@@ -4,7 +4,7 @@
 // reverse. The
 // @ids let any page point at an entity without repeating it.
 
-import { snapshot } from '#lib/content/tools/index.ts';
+import { source } from '#lib/content/tools/tools.generated.json';
 import { mediaUrl } from '#lib/media.ts';
 import { CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
@@ -72,7 +72,7 @@ export const engineApp: Json = {
 	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP or PhotoCraft)',
 	softwareRequirements:
 		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft, and an AI app that supports MCP',
-	softwareVersion: snapshot.version,
+	softwareVersion: source.version,
 	isAccessibleForFree: true,
 	downloadUrl: 'https://www.npmjs.com/package/editmamei',
 	codeRepository: GITHUB_REPO_URL,

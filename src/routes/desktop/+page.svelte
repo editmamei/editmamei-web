@@ -102,7 +102,7 @@
 				Say what you need in your own words. The app does the work with the Photoshop, GIMP or
 				PhotoCraft you already have, and gives you a file you can keep changing by hand.
 			</p>
-			<div class="mt-7 flex w-full flex-wrap justify-center gap-3 md:mt-9">
+			<div class="mt-7 flex w-full flex-col items-center justify-center gap-3 md:mt-9 md:flex-row">
 				<a
 					href={INSTALL_HREF}
 					data-tracked

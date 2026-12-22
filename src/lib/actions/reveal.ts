@@ -45,3 +45,21 @@ export function inView(node: HTMLElement, onChange: (visible: boolean) => void) 
 		}
 	};
 }
+
+/** Sets a video's poster when the video comes near the screen: a poster is fetched at once otherwise, whatever `preload` says. */
+export function lazyPoster(node: HTMLVideoElement, src: string) {
+	if (typeof IntersectionObserver === 'undefined') {
+		node.poster = src;
+		return;
+	}
+	const io = new IntersectionObserver(
+		(entries) => {
+			if (!entries.some((e) => e.isIntersecting)) return;
+			node.poster = src;
+			io.disconnect();
+		},
+		{ rootMargin: '800px' }
+	);
+	io.observe(node);
+	return { destroy: () => io.disconnect() };
+}

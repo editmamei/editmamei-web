@@ -62,7 +62,9 @@
 	let touched = false;
 	let timer = 0;
 
-	const src = (i: number) => `/desktop/sail/${narrow ? 'sm-' : ''}${i}.webp`;
+	// The session's pictures after steps 1 and 6 are the same files as the ones before them.
+	const SAME: Record<number, number> = { 1: 0, 6: 5 };
+	const src = (i: number) => `/desktop/sail/${narrow ? 'sm-' : ''}${SAME[i] ?? i}.webp`;
 
 	onMount(() => {
 		narrow = matchMedia('(max-width: 767px)').matches;

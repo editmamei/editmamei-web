@@ -50,14 +50,11 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // Published posts: frontmatter eagerly (index/sitemap need it at
-// build time), components lazily (each post becomes its own chunk, loaded
-// only on its own page).
+// build time). A post's text is loaded by its own page, from blog-post.ts.
 const publishedMeta = import.meta.glob('/src/lib/content/posts/[!_]*.md', {
 	eager: true,
 	import: 'metadata'
 }) as Record<string, Record<string, unknown>>;
-
-const publishedComponents = import.meta.glob('/src/lib/content/posts/[!_]*.md') as LazyModules;
 
 // Drafts: dev-server only. In production this ternary is statically false,
 // the glob is eliminated with the dead branch, and no chunks are emitted.
@@ -133,31 +130,4 @@ export async function allSummaries(): Promise<PostSummary[]> {
 		})
 	);
 	return [...posts, ...drafts].sort(byDateDesc);
-}
-
-/** Resolve one post (published first, then dev-only drafts) or null. */
-export async function loadPost(
-	slug: string
-): Promise<{ summary: PostSummary; content: Component } | null> {
-	for (const [modules, draft] of [
-		[publishedComponents, false],
-		[draftModules, true]
-	] as const) {
-		const entry = Object.entries(modules).find(([path]) => slugOf(path) === slug);
-		if (entry) {
-			const mod = await entry[1]();
-			return { summary: toSummary(entry[0], mod.metadata ?? {}, draft), content: mod.default };
-		}
-	}
-	return null;
-}
-
-/** "2026-08-05" rendered for humans, pinned to UTC so the date never shifts. */
-export function formatDate(iso: string): string {
-	return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
-		year: 'numeric',
-		month: 'long',
-		day: 'numeric',
-		timeZone: 'UTC'
-	});
 }

@@ -19,9 +19,14 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		width: e.width,
 		height: e.height
 	});
+	// A new order each time the page is made, so nothing moves once it is on screen.
+	const wall = entries.map(pick);
+	for (let i = wall.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[wall[i], wall[j]] = [wall[j], wall[i]];
+	}
 	return {
 		featured: pickFeatured(entries).map(pick),
-		// The wall gets every entry; the client reshuffles the order.
-		wall: entries.map(pick)
+		wall
 	};
 };

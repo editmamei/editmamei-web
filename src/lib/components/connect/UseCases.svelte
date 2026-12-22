@@ -27,8 +27,8 @@
 				'Cropped so the cord runs off the top.',
 				'Sized to 2000 × 2000, Etsy’s recommended minimum, without softening the engraving.'
 			],
-			before: '/connect/case/pendant-before.webp',
-			after: '/connect/case/pendant-after.webp',
+			before: '/connect/case/pendant-before-720.webp',
+			after: '/connect/case/pendant-after-720.webp',
 			alt: 'A gold pendant',
 			gallery: '/gallery/98232766e7a89771'
 		},
@@ -41,8 +41,8 @@
 				'Removed it.',
 				'Selected the water with AI and gave it more depth, contrast and color.'
 			],
-			before: '/connect/case/stern-before.webp',
-			after: '/connect/case/stern-after.webp',
+			before: '/connect/case/stern-before-720.webp',
+			after: '/connect/case/stern-after-720.webp',
 			alt: 'A rocky cove seen from the stern of a boat',
 			gallery: '/gallery/fe24b05586125aec'
 		},
@@ -56,8 +56,8 @@
 				'Darkened and muted the background beyond a wide, soft margin, so the dog stands out without blur or a visible edge.',
 				'Brightened the shadows in the coat, lifted its color and added a soft vignette.'
 			],
-			before: '/connect/case/shepherd-before.webp',
-			after: '/connect/case/shepherd-after.webp',
+			before: '/connect/case/shepherd-before-720.webp',
+			after: '/connect/case/shepherd-after-720.webp',
 			alt: 'A young shepherd dog sitting in a field'
 		},
 		{
@@ -70,8 +70,8 @@
 				'Warmed the white roses to cream with a small nudge in the highlights.',
 				'A softer pool of light brought the cabinet top’s wood grain back.'
 			],
-			before: '/connect/case/still-before.webp',
-			after: '/connect/case/still-after.webp',
+			before: '/connect/case/still-before-720.webp',
+			after: '/connect/case/still-after-720.webp',
 			alt: 'A bouquet of roses in a vase',
 			gallery: '/gallery/f1a583c46ff88cdb'
 		}

@@ -22,7 +22,7 @@
 	position: absolute;
 	inset: 0;
 	z-index: 2;
-	background-image: url('/landing/grain.png');
+	background-image: url('/landing/grain-200.png');
 	background-size: 200px;
 	opacity: 0.06;
 	mix-blend-mode: overlay;

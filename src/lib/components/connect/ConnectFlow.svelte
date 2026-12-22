@@ -129,7 +129,7 @@
 		animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 	});
 
-	const thumb = '/connect/lehua/9.webp';
+	const thumb = '/connect/lehua/9-424.webp';
 	const line = (a: P, b: P) => `M${a.x} ${a.y} L${b.x} ${b.y}`;
 	const mid = (a: P, b: P) => `translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2})`;
 	// A dark outline behind every label, so a line passing behind never runs through text.

@@ -6,5 +6,16 @@
   Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://editmamei-subscribe.editmamei.workers.dev https://connect.editmamei.com
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# A changed font gets a new file name.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A picture replaced under the same name can stay old for a visitor for a day or more: rename it when that matters.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 # The adapter appends /_app/* (no-cache) and then /_app/immutable/* (a year, immutable). An /_app/immutable/* block
 # here would have the adapter merge its rules into this one instead, setting Cache-Control on the hashed files twice.
