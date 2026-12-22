@@ -283,7 +283,7 @@
 										d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"
 									/>{/if}</svg
 							>
-							{muted ? 'Sound on' : 'Sound off'}
+							{muted ? 'Turn sound on' : 'Mute'}
 						</button>
 					</div>
 				</div>
