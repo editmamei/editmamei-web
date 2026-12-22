@@ -131,7 +131,7 @@
 			</p>
 		</div>
 
-		<figure class="m-0" use:inView={setVisible}>
+		<figure class="m-0" use:inView={[setVisible, 0.4]}>
 			<div class="mx-auto w-[300px] max-w-full" aria-hidden="true">
 				<div
 					class="rounded-[46px] bg-[#17191a] p-2.5 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.7)]"

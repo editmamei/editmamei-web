@@ -29,15 +29,25 @@ export function reveal(node: HTMLElement, threshold = 0.2) {
 	};
 }
 
-/** Calls `onChange(true|false)` as the element enters and leaves the viewport. */
-export function inView(node: HTMLElement, onChange: (visible: boolean) => void) {
+/**
+ * Calls `onChange(true|false)` as the element enters and leaves the viewport. With `[onChange, share]`, it counts as
+ * entered once that share of it is on screen.
+ */
+export function inView(
+	node: HTMLElement,
+	options: ((visible: boolean) => void) | [(visible: boolean) => void, number]
+) {
+	const [onChange, share] = Array.isArray(options) ? options : [options, 0];
 	if (typeof IntersectionObserver === 'undefined') {
 		onChange(true);
 		return;
 	}
-	const io = new IntersectionObserver((entries) => {
-		for (const e of entries) onChange(e.isIntersecting);
-	});
+	const io = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) onChange(e.isIntersecting && e.intersectionRatio >= share);
+		},
+		{ threshold: share }
+	);
 	io.observe(node);
 	return {
 		destroy() {

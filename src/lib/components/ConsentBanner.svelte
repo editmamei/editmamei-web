@@ -7,7 +7,7 @@
 
 	// The two answers look the same, so neither is the nudge.
 	const button =
-		'min-h-11 cursor-pointer rounded-lg border border-brand/50 bg-white px-3.5 max-[359px]:px-3 text-fine font-semibold text-brand transition-colors hover:bg-sage';
+		'min-h-11 cursor-pointer rounded-lg border border-brand/50 bg-white px-3.5 max-[359px]:px-2.5 text-fine font-semibold text-brand transition-colors hover:bg-sage';
 
 	onMount(() => {
 		cookieConsent.init();
@@ -36,7 +36,7 @@
 		role="dialog"
 		aria-label="Cookie consent"
 		aria-modal="false"
-		class="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 border-t border-brand/15 bg-white px-4 py-2.5 shadow-[0_-2px_12px_0_rgba(0,0,0,0.06)] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:gap-5 sm:rounded-xl sm:border"
+		class="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 border-t border-brand/15 bg-white px-4 py-2.5 shadow-[0_-2px_12px_0_rgba(0,0,0,0.06)] max-[359px]:gap-1.5 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:gap-5 sm:rounded-xl sm:border"
 	>
 		<p class="text-fine text-brand/85">
 			<span class="max-[359px]:hidden">Allow analytics cookies?</span><span
