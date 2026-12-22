@@ -206,7 +206,8 @@
 			<div>
 				<h2 id="need-title" class={heading}>One line installs it.</h2>
 				<p class={lead}>
-					Copy it, paste it into PowerShell or Terminal, and it installs. We show you where.
+					Copy it, paste it into PowerShell or Terminal, and it installs. We show you where. The app
+					is free, and your AI is billed by its own provider.
 				</p>
 				<a
 					href={INSTALL_HREF}

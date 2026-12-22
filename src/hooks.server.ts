@@ -8,7 +8,10 @@ const SECURITY_HEADERS: Record<string, string> = {
 	'strict-transport-security': 'max-age=31536000',
 	'x-content-type-options': 'nosniff',
 	'referrer-policy': 'strict-origin-when-cross-origin',
-	'x-frame-options': 'DENY'
+	'x-frame-options': 'DENY',
+	'content-security-policy':
+		"base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://editmamei-subscribe.editmamei.workers.dev https://connect.editmamei.com",
+	'permissions-policy': 'camera=(), microphone=(), geolocation=()'
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

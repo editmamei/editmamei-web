@@ -185,7 +185,8 @@
 					>.
 				</p>
 			</div>
-			<div>
+			<!-- Connect’s own setup page links here. -->
+			<div id="prompts" class="scroll-mt-20">
 				<h2 class={heading}>Or ask for exactly what you want.</h2>
 				<ul class="mt-6 border-b border-brand/20 text-lead md:mt-8">
 					{#each prompts as p (p)}
@@ -263,7 +264,7 @@
 			</ol>
 
 			<!-- The launch film has a soundtrack, so it waits for a click instead of autoplaying. -->
-			<figure class="m-0 mt-12 md:mt-16">
+			<figure id="demo" class="m-0 mt-12 scroll-mt-20 md:mt-16">
 				<video
 					class="aspect-video w-full bg-black"
 					controls

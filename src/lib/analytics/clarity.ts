@@ -11,10 +11,9 @@
  * 2. Adblocker-safe — `window.clarity` is optional. If the snippet was
  *    blocked (Brave shields, uBlock Origin, Pi-hole, Safari ITP, etc.)
  *    the call quietly no-ops rather than throwing.
- * 3. Pre-load-safe — Clarity uses an async script; if our event fires
- *    before the script has finished evaluating, the snippet's own
- *    queue (`clarity.q = clarity.q || []`) buffers the call. We don't
- *    have to wait or guard for "loaded yet" state.
+ * 3. Consent-safe: src/app.html defines `window.clarity` only for a visitor who
+ *    accepted cookies, so until then every call here does nothing. Calls made
+ *    before its script has loaded wait in the snippet's own queue.
  *
  * Marketing infrastructure per editmamei-web/CLAUDE.md "Marketing
  * infrastructure" section — these events don't reconcile into the
@@ -26,13 +25,15 @@
  */
 
 type ClarityFn = (
-	cmd: 'event' | 'set' | 'upgrade' | 'consent' | 'identify',
+	cmd: 'event' | 'set' | 'upgrade' | 'consent' | 'identify' | 'stop',
 	...args: unknown[]
 ) => void;
 
 declare global {
 	interface Window {
 		clarity?: ClarityFn;
+		/** Set in src/app.html: loads Clarity once, for a visitor who accepted cookies. */
+		startClarity?: () => void;
 	}
 }
 
@@ -142,11 +143,8 @@ export function resetOnceGuards(): void {
 /**
  * Stable per-tab ID used to stitch page views into a single Clarity session.
  *
- * Clarity's cookieless mode (pinned in src/app.html) cannot set `_clsk`, the
- * cookie that ties page views together, so every navigation was arriving in the
- * dashboard as a fresh session belonging to a fresh user. Multi-page journeys
- * were invisible: a home → /pricing visit on 2026-08-13 recorded as two
- * separate one-page sessions a minute apart, under two different user IDs.
+ * Without it Clarity can file each page view as its own session, and a visit of
+ * several pages is not one journey in the dashboard.
  *
  * `sessionStorage`, not `localStorage`, deliberately: the ID dies with the tab,
  * so this is not a persistent identifier and it matches what /privacy already
@@ -192,18 +190,18 @@ export function identifyPage(path: string): void {
 }
 
 /**
- * Grant or deny Clarity's cookie consent at runtime.
- *
- * Call with `true` when the user accepts cookies — Clarity will switch from
- * its cookieless mode to full cookie-backed sessions. Deny is a no-op here
- * because `clarity('consent', false)` is already set as the hard default in
- * src/app.html; Clarity never upgrades to cookies without an explicit grant.
+ * The visitor's answer to the cookie banner. Yes loads Clarity and files this page under the tab's
+ * session. No stops it and has it clear its own cookies; on the next page it is not loaded at all.
  */
 export function setConsent(granted: boolean): void {
 	if (typeof window === 'undefined') return;
 	try {
 		if (granted) {
-			window.clarity?.('consent');
+			window.startClarity?.();
+			identifyPage(window.location.pathname);
+		} else {
+			window.clarity?.('consent', false);
+			window.clarity?.('stop');
 		}
 	} catch {
 		// Clarity errors must never break the page.

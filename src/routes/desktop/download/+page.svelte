@@ -14,9 +14,11 @@
 		DESKTOP_NOTICES_URL,
 		GITHUB_DESKTOP_NIX_URL,
 		GITHUB_INSTALLATION_DOCS_URL,
+		GITHUB_REPO_URL,
 		GITHUB_TROUBLESHOOTING_DOCS_URL,
 		INSTALL_SHORT_URL,
 		MCPB_DOWNLOAD_URL,
+		PHOTOCRAFT_RELEASES_URL,
 		RELEASES_URL,
 		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
@@ -164,7 +166,9 @@
 		</div>
 		<div class="bg-sage">
 			<div class="mx-auto max-w-[56.25rem] px-4 py-12 md:px-10">
-				<h2 class="text-section font-[750] text-balance text-brand">Or edit a photo right here.</h2>
+				<h2 class="text-section font-[750] text-balance text-brand">
+					{CHAT_URL ? 'Or edit a photo right here.' : 'Or edit photos on your phone.'}
+				</h2>
 				<p class="mt-4">
 					{#if CHAT_URL}Edit in your browser, or in the AI app you already use, with nothing to
 						install.{:else}Editmamei Connect works from your phone, with nothing to install.{/if} Your
@@ -173,7 +177,7 @@
 				<a
 					href={TRY_CONNECT_HREF}
 					data-track="download-phone-connect-clicked"
-					class="{outline} mt-6 w-full">{CHAT_URL ? 'Get started' : 'Try Connect'}</a
+					class="{outline} mt-6 w-full">Get started</a
 				>
 			</div>
 		</div>
@@ -245,18 +249,46 @@
 							</div>
 							<p class="mt-1.5 md:pl-14">
 								{#if s.id === 'linux'}
-									The app works with PhotoCraft, or GIMP 3.2 or later:
-									<code class={code}>flatpak install flathub org.gimp.GIMP</code>.
+									The app works with <a href={PHOTOCRAFT_RELEASES_URL} class={link}>PhotoCraft</a>,
+									or GIMP 3.2 or later:
+									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free.
 								{:else}
-									The app finds Photoshop, GIMP or PhotoCraft.
+									The app finds Photoshop, GIMP or PhotoCraft. Don’t have one? <a
+										href={PHOTOCRAFT_RELEASES_URL}
+										class={link}>PhotoCraft</a
+									>
+									and <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> are free. For product
+									photos pick PhotoCraft, which can select the subject and remove things.
 								{/if}
-								Then choose your AI: connect Claude Desktop, Claude Code or Cursor, or add a key from
-								a provider such as OpenAI, Anthropic or Google Gemini.
+							</p>
+							<p class="mt-3 md:pl-14">
+								Then choose your AI. Connect Claude Desktop, Claude Code or Cursor and it runs on
+								the plan you have. Or add a key from a provider such as OpenAI, Anthropic or Google
+								Gemini, which bills you for what you use. A model on your own computer is free. <a
+									href="/blog/what-an-edit-costs"
+									class={link}>See what an edit costs</a
+								>.
 							</p>
 						</li>
 					</ol>
+					{#if s.id === 'windows'}
+						<p class="mt-9">
+							If Smart App Control is on, Windows blocks this app for now. You can <a
+								href="/connect"
+								class={link}>edit with Connect</a
+							> instead.
+						</p>
+					{/if}
 				</div>
 			{/each}
+			<p class="mt-9">
+				Don’t want to install anything? <a href="/connect" class={link}>Connect</a> edits photos in Claude,
+				ChatGPT and other AI apps.
+			</p>
+			<p class="mt-3 text-fine">
+				Editmamei is an <a href="/about" class={link}>independent company</a> in Maryland, and the
+				Community edition’s source is public on <a href={GITHUB_REPO_URL} class={link}>GitHub</a>.
+			</p>
 		</section>
 
 		<!-- The engine's update notice links to this section, so its update steps stay here. -->

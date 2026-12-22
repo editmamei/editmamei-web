@@ -70,34 +70,30 @@
 		</script>
 
 		<script type="text/javascript">
-			(function (c, l, a, r, i) {
-				// Install the stub + queue synchronously so track()/setConsent()
-				// calls buffer until the real script evaluates, and pin cookieless
-				// mode immediately (EU-safe default).
-				c[a] =
-					c[a] ||
-					function () {
-						(c[a].q = c[a].q || []).push(arguments);
-					};
-				c[a]('consent', false);
-				// Defer the heavy session-replay script OFF the critical path. Loaded
-				// eagerly it contends with hydration + the hero animation on first
-				// paint, stuttering the opening typewriter (rAF-driven, so it's
-				// starved when the main thread is busy). Inject when the thread is
-				// idle (or after 3s at the latest); queued calls replay on load.
-				var inject = function () {
-					var t = l.createElement(r);
-					t.async = 1;
-					t.src = 'https://www.clarity.ms/tag/' + i;
-					var y = l.getElementsByTagName(r)[0];
-					y.parentNode.insertBefore(t, y);
+			// Microsoft Clarity, only for a visitor who accepted cookies: its script sets lasting
+			// cookies of its own, whatever mode it runs in. Nothing is asked of clarity.ms before that.
+			// The banner's Accept calls startClarity() (src/lib/analytics/clarity.ts).
+			window.startClarity = function () {
+				if (window.clarity) return;
+				var c = (window.clarity = function () {
+					(c.q = c.q || []).push(arguments);
+				});
+				c('consent');
+				// Off the critical path: the script loads when the page is idle, and queued calls replay.
+				var load = function () {
+					var s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.clarity.ms/tag/wzto9hvwmu';
+					document.head.appendChild(s);
 				};
-				if (c.requestIdleCallback) {
-					c.requestIdleCallback(inject, { timeout: 3000 });
-				} else {
-					c.setTimeout(inject, 2000);
-				}
-			})(window, document, 'clarity', 'script', 'wzto9hvwmu');
+				if (window.requestIdleCallback) window.requestIdleCallback(load, { timeout: 3000 });
+				else window.setTimeout(load, 2000);
+			};
+			try {
+				if (localStorage.getItem('editmamei-cookie-consent') === 'granted') window.startClarity();
+			} catch {
+				/* no storage: no answer to read, so no recording */
+			}
 		</script>
 
 		%sveltekit.head%

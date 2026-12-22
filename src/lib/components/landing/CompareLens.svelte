@@ -142,9 +142,16 @@
 					We asked {CHAT} to edit this photo like a retoucher and change nothing else. In its default
 					mode it painted a new picture: a new sky, garbled lettering, different faces, at half the size.
 				</p>
-				<p class="mt-4 text-lead text-brand/85">Editmamei edited the photo itself, in layers.</p>
+				<p class="mt-4 text-lead text-brand/85">
+					Editmamei edited the photo itself, in layers. <a
+						href="/engine#eight-layers"
+						data-track="desktop-layers-link"
+						class="font-semibold text-brand underline underline-offset-4"
+						>See one photo in eight layers</a
+					>.
+				</p>
 				<ul class="mt-7 flex flex-col gap-3 text-copy text-brand">
-					{#each ['The same photo, at full resolution', 'Every step visible and changeable', 'Nothing added unless you ask for it'] as point (point)}
+					{#each ['The same photo, at full resolution', 'Every step is a layer: change it, hide it or undo it', 'Nothing added unless you ask for it'] as point (point)}
 						<li class="flex items-center gap-3">
 							<span
 								class="grid size-7 flex-none place-items-center rounded-full bg-brand text-accent"

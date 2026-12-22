@@ -144,7 +144,7 @@ tool_timeout_sec = 600`;
 >
 	<div class="max-w-xl">
 		<p class="text-copy font-semibold text-brand/85">
-			Install it in Claude, ChatGPT, Cursor and Codex at once:
+			Install it in Claude Code, Claude Desktop, Cursor, Codex and the ChatGPT app at once:
 		</p>
 		{@render code('hero', INSTALL_CMD, 'the install command')}
 		<p class="mt-3 text-fine text-brand/85">
@@ -157,6 +157,24 @@ tool_timeout_sec = 600`;
 </PageHero>
 
 <section class="bg-paper px-4 py-16 md:px-10 md:py-28" aria-labelledby="what-title">
+	<figure class="mx-auto mb-14 max-w-[78rem] md:mb-20">
+		<a href="/engine" data-track="psmcp-film-link" class="block"
+			><img
+				src="/desktop/hero-poster.webp"
+				width="1280"
+				height="718"
+				alt="A real session: Claude Desktop on the left, Photoshop on the right with a waterfall and its layers"
+				loading="lazy"
+				class="block h-auto w-full"
+			/></a
+		>
+		<figcaption class="mt-3 text-fine text-brand/75">
+			A real session in Claude Desktop and Photoshop. <a
+				href="/engine"
+				class="font-semibold text-brand underline underline-offset-4">Watch it on the Engine page</a
+			>.
+		</figcaption>
+	</figure>
 	<div class="mx-auto grid max-w-[78rem] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
 		<div>
 			<h2 id="what-title" class="text-section font-[750] text-balance text-brand">

@@ -7,7 +7,7 @@
 
 	// The two answers look the same, so neither is the nudge.
 	const button =
-		'min-h-11 rounded-md border border-brand/40 bg-white px-3.5 text-sm font-medium text-brand transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900';
+		'min-h-11 cursor-pointer rounded-lg border border-brand/50 bg-white px-3.5 text-fine font-semibold text-brand transition-colors hover:bg-sage';
 
 	onMount(() => {
 		cookieConsent.init();
@@ -21,6 +21,7 @@
 
 	function decline() {
 		cookieConsent.deny();
+		setConsent(false);
 	}
 </script>
 

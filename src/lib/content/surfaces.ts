@@ -65,9 +65,9 @@ export const connectNav: ProductNav = {
 	overview: {
 		label: 'Editmamei Connect',
 		href: '/connect',
-		description: 'Edit from any device, with nothing to install.'
+		description: 'In ChatGPT, Claude and other AI apps, on any device.'
 	},
-	tagline: 'Edit from any device',
+	tagline: 'In ChatGPT, Claude and other AI apps',
 	links: [
 		{
 			label: 'Open Connect',
@@ -106,9 +106,9 @@ export const engineNav: ProductNav = {
 	overview: {
 		label: 'Editmamei Engine',
 		href: '/engine',
-		description: 'The MCP server on its own, for the AI apps you already use.'
+		description: 'The MCP server, for Claude Code, Cursor and others.'
 	},
-	tagline: 'For the AI apps you already use',
+	tagline: 'The MCP server, for Claude Code and Cursor',
 	links: [
 		{
 			label: 'Install',

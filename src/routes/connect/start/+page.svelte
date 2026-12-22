@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	// Where "Get started" on a phone leads: our own chat first, then Connect in the AI
 	// app the visitor already has, with steps that work on a phone. Every panel is in
 	// the page, so it reads without JavaScript. Not for search: /connect is the page that ranks.
@@ -20,6 +21,11 @@
 		{ id: 'other', label: 'Another app' }
 	];
 	let app = $state(apps[0].id);
+	// A link can open one app's steps: /connect/start#chatgpt.
+	onMount(() => {
+		const named = location.hash.slice(1);
+		if (apps.some((a) => a.id === named)) app = named;
+	});
 
 	const strong = 'font-bold text-brand';
 	const address = 'font-mono text-fine font-semibold break-all text-brand select-all';
@@ -116,7 +122,8 @@
 				<li>
 					{@render step(1, 'Add Editmamei to ChatGPT')}
 					<p class="mt-1.5 mb-4 pl-10">
-						Open its page and tap <strong class={strong}>Connect</strong>.
+						Open its page and tap <strong class={strong}>Connect</strong>. It then shows up in the
+						ChatGPT app on your phone too.
 					</p>
 					<a
 						href={CHATGPT_APP_URL}

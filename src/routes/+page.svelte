@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The Design Studio home, short on purpose. The first screen says what Editmamei is
-	// and how to get it, with no demo. Then the products, the set of tools and the experts.
+	// and how to get it, with no demo. Then what the tools make, the products and the experts.
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
@@ -93,7 +93,8 @@
 					>.{:else}.{/if}</span
 			>
 			<span class="hidden phone:inline"
-				>Photos and social posts, right on your phone.<br /><a
+				>{#if CHAT_URL}Photos and social posts, right on your phone.{:else}Photos and social posts
+					on your phone, in ChatGPT, Claude or another AI app.{/if}<br /><a
 					href="/desktop"
 					data-track="home-hero-see-desktop"
 					class="inline-flex min-h-11 items-center {textLink}"
@@ -103,10 +104,92 @@
 		</p>
 	</section>
 
+	<!-- The set of tools, and something made with each kind. -->
+	<section
+		id="work"
+		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-6 pb-12 md:px-10 md:pt-0 md:pb-20"
+		aria-labelledby="work-title"
+	>
+		<h2 id="work-title" class={heading}>What the tools can do.</h2>
+		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
+			Ask the same way, whether the work happens in Photoshop, GIMP or PhotoCraft.
+		</p>
+		<div
+			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
+		>
+			<figure class="m-0 max-lg:col-span-2">
+				<div class="grid grid-cols-2 gap-1">
+					{#each [{ src: '/landing/sunset/0.webp', name: 'Before', alt: 'A lake at sunset as shot, almost black' }, { src: '/landing/sunset/8.webp', name: 'After', alt: 'The same lake after the edit, with the water back and the sky glowing' }] as shot (shot.name)}
+						<div class="relative">
+							<img
+								src={shot.src}
+								width="1600"
+								height="1067"
+								alt={shot.alt}
+								loading="lazy"
+								class="{picture} aspect-[4/5]"
+							/>
+							<span
+								class="lp-glass absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-fine font-semibold text-white"
+								>{shot.name}</span
+							>
+						</div>
+					{/each}
+				</div>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Photos</h3>
+					<span class={tools}
+						>Fix the light and color, select, mask and develop raw files. Retouch in Photoshop and
+						PhotoCraft, and change the sky in Photoshop.</span
+					>
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/ad-shelter.webp"
+					width="640"
+					height="960"
+					alt="A bus shelter poster for a cycling tour company: Ride the long way"
+					loading="lazy"
+					class="{picture} aspect-[2/3]"
+				/>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Design {@render proTag()}</h3>
+					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/orbit-poster.webp"
+					width="540"
+					height="960"
+					alt="A still from an app ad: notification cards pile up around a red ring"
+					loading="lazy"
+					class="{picture} aspect-[2/3] object-[center_45%]"
+				/>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
+					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
+				</figcaption>
+			</figure>
+			<figure class="m-0 max-lg:col-span-2">
+				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
+					<span class={tools}>Music, jingles and effects, written note by note.</span>
+				</figcaption>
+			</figure>
+		</div>
+		<p class="mt-7 text-fine text-brand/75 md:mt-13">
+			Everything here was made with Editmamei. Lungomare and the app in the ad are made up. Photos:
+			Signature Edits, and Margo Evardson on Unsplash.
+		</p>
+	</section>
+
 	<!-- The products: where you work, what each one makes, what it costs. -->
 	<section
 		id="ways"
-		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-14 pb-10 md:px-10 md:pt-10 md:pb-20"
+		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-6 pb-16 md:px-10 md:pt-6 md:pb-32"
 		aria-labelledby="ways-title"
 	>
 		<h2 id="ways-title" class={heading}>Pick where you work.</h2>
@@ -173,78 +256,6 @@
 			>
 			for Claude Code, Cursor or another AI app? That’s the
 			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
-		</p>
-	</section>
-
-	<!-- The set of tools, and something made with each kind. -->
-	<section
-		id="work"
-		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-14 pb-16 md:px-10 md:pt-10 md:pb-32"
-		aria-labelledby="work-title"
-	>
-		<h2 id="work-title" class={heading}>What the tools can do.</h2>
-		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
-			Ask the same way, whether the work happens in Photoshop, GIMP or PhotoCraft.
-		</p>
-		<div
-			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
-		>
-			<figure class="m-0 max-lg:col-span-2">
-				<img
-					src="/landing/sunset/8.webp"
-					width="1600"
-					height="1067"
-					alt="A lake at sunset with a glowing sky, after the edit"
-					loading="lazy"
-					class="{picture} aspect-[16/10]"
-				/>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Photos</h3>
-					<span class={tools}
-						>Fix the light and color, select, mask and develop raw files. Retouch in Photoshop and
-						PhotoCraft, and change the sky in Photoshop.</span
-					>
-				</figcaption>
-			</figure>
-			<figure class="m-0">
-				<img
-					src="/landing/studio/ad-shelter.webp"
-					width="640"
-					height="960"
-					alt="A bus shelter poster for a cycling tour company: Ride the long way"
-					loading="lazy"
-					class="{picture} aspect-[2/3]"
-				/>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Design {@render proTag()}</h3>
-					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
-				</figcaption>
-			</figure>
-			<figure class="m-0">
-				<img
-					src="/landing/studio/orbit-poster.webp"
-					width="540"
-					height="960"
-					alt="A still from an app ad: notification cards pile up around a red ring"
-					loading="lazy"
-					class="{picture} aspect-[2/3] object-[center_45%]"
-				/>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
-					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
-				</figcaption>
-			</figure>
-			<figure class="m-0 max-lg:col-span-2">
-				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
-					<span class={tools}>Music, jingles and effects, written note by note.</span>
-				</figcaption>
-			</figure>
-		</div>
-		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			Everything here was made with Editmamei. Lungomare and the app in the ad are made up. Photos:
-			Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
@@ -408,7 +419,8 @@
 		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
 				>For photos you need Photoshop, or GIMP or PhotoCraft, which are both free. For the AI,
-				connect the app you already use, or pick a provider in Editmamei Desktop.</span
+				connect the app you already use, or pick a provider in Editmamei Desktop. The AI is billed
+				by them, not by us.</span
 			>
 			<span class="hidden phone:inline"
 				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On

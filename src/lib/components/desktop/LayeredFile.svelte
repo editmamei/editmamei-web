@@ -94,6 +94,7 @@
 </script>
 
 <section
+	id="eight-layers"
 	class="lp-stage lp-grain overflow-hidden px-4 py-16 md:px-10 md:py-28"
 	aria-labelledby="layers-title"
 >

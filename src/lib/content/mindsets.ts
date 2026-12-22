@@ -134,13 +134,3 @@ export const mindsetExamples: MindsetExample[] = [
 		credit: { by: 'Barbara Krysztofiak', url: 'https://unsplash.com/photos/SfkPaoE_i34' }
 	}
 ];
-
-/** The six the home page shows; /desktop shows all of them. */
-export const homeMindsetIds = [
-	'family_photographer',
-	'darkroom_printer',
-	'cinematographer',
-	'street_photographer',
-	'explorer',
-	'art_director'
-];

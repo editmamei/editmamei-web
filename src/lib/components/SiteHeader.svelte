@@ -85,7 +85,7 @@
 	const cta = $derived(
 		page.url.pathname.startsWith('/connect')
 			? { label: 'Start free', href: TRY_CONNECT_HREF, id: 'connect' }
-			: page.url.pathname.startsWith('/engine')
+			: page.url.pathname.startsWith('/engine') || page.url.pathname === '/photoshop-mcp-server'
 				? { label: 'Install', href: '/engine#install', id: 'engine' }
 				: { label: 'Install', href: '/desktop/download', id: 'desktop' }
 	);
