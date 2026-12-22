@@ -208,22 +208,24 @@ test('a button to the install page says what it gives on a phone', { skip }, () 
 	}
 });
 
-test('the chat is offered only in a build that has its address', { skip }, () => {
-	const start = readFileSync(join(BUILD_DIR, 'connect', 'start.html'), 'utf8');
+test('Get started opens on the chat alone, with the other apps folded below it', { skip }, () => {
+	const start = page('connect/start.html');
+	const main = start.slice(start.indexOf('<h1'));
 	assert.equal(start.includes('Editmamei Chat'), Boolean(CHAT));
-	const tabs = [
-		...start.matchAll(/<button[^>]*role="tab" id="start-(\w+)" aria-selected="(\w+)"/g)
-	];
-	const order = ['claude', 'chatgpt', 'other'];
-	if (CHAT) order.unshift('chat');
+	const folded = [...main.matchAll(/<details[^>]*>/g)].map((m) => m[0]);
 	assert.deepEqual(
-		tabs.map((tab) => tab[1]),
-		order
+		folded.map((tag) => tag.match(/ id="(\w+)"/)[1]),
+		['claude', 'chatgpt', 'other']
 	);
+	// Without the chat, the first app's steps are open.
 	assert.deepEqual(
-		tabs.map((tab) => tab[2]),
-		order.map((_, i) => String(i === 0))
+		folded.map((tag) => / open/.test(tag)),
+		[!CHAT, false, false]
 	);
+	if (!CHAT) return;
+	const first = anchors(main)[0];
+	assert.ok(first.includes(`href="${CHAT}"`), `the first link is ${first}`);
+	assert.ok(main.indexOf(first) < main.indexOf('<details'));
 });
 
 test('Claude and ChatGPT are added from their directory listings', { skip }, () => {
