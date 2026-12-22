@@ -108,7 +108,9 @@
 			<strong>Cloudflare</strong> hosts the service: the pages, the computers that edit your photos, and
 			the storage that holds them. Its Turnstile checks sign-ins to tell people from scripts.
 		</li>
-		<li><strong>Resend</strong> sends our emails.</li>
+		<li>
+			<strong>Resend</strong> sends our emails, and <strong>Cloudflare</strong> sends sign-in codes.
+		</li>
 		<li>
 			<strong>Polar</strong> sells the credits (see <a href="#payments">Payments</a>).
 		</li>
