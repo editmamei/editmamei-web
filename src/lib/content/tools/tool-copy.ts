@@ -156,7 +156,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 			'out of gamut',
 			'object by name',
 			'person',
-			'dog'
+			'dog',
+			'background',
+			'remove background',
+			'cut out'
 		]
 	},
 	modify_selection: {
@@ -241,7 +244,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	layer_mask: {
 		task: 'Add or edit a layer mask',
 		summary: 'Creates, inverts, applies and deletes a layer mask, or builds a gradient mask.',
-		keywords: ['gradient mask']
+		keywords: ['gradient mask', 'background', 'cut out']
 	},
 	layer_style: {
 		task: 'Add a shadow, glow or stroke',
@@ -339,7 +342,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		task: 'Add or edit text',
 		summary:
 			'Creates or changes a live text layer: words, font, size, color and alignment. Photoshop can set text over a named object.',
-		keywords: ['type', 'font', 'caption']
+		keywords: ['type', 'font', 'caption', 'watermark']
 	},
 	fill: {
 		task: 'Fill with a color or gradient',
@@ -383,7 +386,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		task: 'Make a soundtrack',
 		summary:
 			'Makes music, jingles and effects, to use alone or under a video. Works without an editor.',
-		keywords: ['audio']
+		keywords: ['audio', 'music', 'score', 'jingle', 'title card', 'social post', 'ad', 'layout']
 	},
 
 	// Mindsets and looks

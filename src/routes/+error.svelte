@@ -20,6 +20,7 @@
 	</StatusPage>
 {:else}
 	<StatusPage title="Something went wrong">
-		<p>Try <a href="/">home</a>.</p>
+		<p>{page.error?.message ?? 'Try again in a minute.'}</p>
+		<p class="mt-6"><a href="/">Home</a></p>
 	</StatusPage>
 {/if}

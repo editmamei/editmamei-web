@@ -119,3 +119,12 @@ html[data-asking] {
 html[data-asking] body {
 	padding-bottom: 5rem;
 }
+
+/* A link to a section lands below the sticky bar. */
+:where(h2, h3, section, span, div)[id] {
+	scroll-margin-top: 5.5rem;
+}
+/* A long command or setting name in an article breaks instead of widening a phone's page. */
+.prose :where(code):not(pre code) {
+	overflow-wrap: anywhere;
+}

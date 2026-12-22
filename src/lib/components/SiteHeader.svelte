@@ -69,6 +69,11 @@
 			menuOpen = false;
 	}
 
+	// The page behind the open phone menu stays where it is.
+	$effect(() => {
+		document.documentElement.style.overflow = menuOpen ? 'hidden' : '';
+	});
+
 	afterNavigate(closeAll);
 
 	const isCurrent = (href: string) => page.url.pathname === href;

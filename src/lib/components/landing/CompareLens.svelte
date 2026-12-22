@@ -242,7 +242,7 @@
 						{#each mode.pins as pin, i (mode.id + pin.label)}
 							<div
 								class="absolute flex -translate-y-1/2 items-center gap-1 transition-opacity duration-300 {pin.x >
-								60
+								75
 									? '-translate-x-[calc(100%-1.375rem)] flex-row-reverse'
 									: '-translate-x-[1.375rem]'} {pin.x > pos + 4
 									? 'opacity-100'

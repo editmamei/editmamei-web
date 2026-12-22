@@ -14,6 +14,7 @@
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
 	import DownloadSignupDialog from '#lib/components/DownloadSignupDialog.svelte';
 	import { outlineOnDark, solidOnDark } from '#lib/ui.ts';
+	import CommandLine from '#lib/components/CommandLine.svelte';
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 
 	const GITHUB_MANUAL_CONFIG_DOCS_URL = `${GITHUB_INSTALLATION_DOCS_URL}#manual-configuration`;
@@ -66,7 +67,7 @@
 	// highlighted the command snippet, almost certainly to copy it. Detected via
 	// `selectionchange`. The snippet lives behind the reveal, so this only fires
 	// once the panel is open.
-	let snippetEl = $state<HTMLPreElement>();
+	let snippetEl = $state<HTMLElement>() = $state<HTMLPreElement>();
 
 	onMount(() => {
 		if (typeof document === 'undefined') return;
@@ -184,19 +185,19 @@
 				<li>Restart Claude Desktop, then ask it “Is Photoshop connected?”</li>
 			</ol>
 			<!-- Size is the .mcpb release asset, checked against the GitHub API on
-			     2026-10-23 (v1.9.1 = 36,811,546 bytes). Windows reports about 35 for
-			     that, macOS about 37, so ~35 covers both. Re-check at a release. -->
+			     2026-12-21 (v2.1.1 = 39,559,564 bytes). Windows reports about 38 for
+			     that, macOS about 40. Re-check at a release. -->
 			<p class="mt-3 text-fine text-paper/80">Free · Windows &amp; macOS · ~38&nbsp;MB</p>
 		</div>
 
 		<div id="install-npm" hidden={openRoute !== 'npm'} class="mt-5 max-w-[47rem] bg-white/6 p-6">
 			<p class="text-copy font-semibold text-white">Run this in a terminal:</p>
-			<pre
-				bind:this={snippetEl}
-				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-fine text-white"><code
-					><span class="text-paper/70">$</span> <span class="text-accent">npx</span
-					> -y editmamei install --engine-only</code
-				></pre>
+			<div bind:this={snippetEl} class="mt-3">
+				<CommandLine
+					command="npx -y editmamei install --engine-only"
+					trackAs="install-npm-copied"
+				/>
+			</div>
 			<p class="mt-3 text-copy text-paper/80">
 				It adds Editmamei to each of these apps it finds on your computer: the ChatGPT desktop app,
 				Claude Desktop, Claude Code, Cursor and Codex. Then restart your AI app and ask “Is

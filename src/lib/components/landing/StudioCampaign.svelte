@@ -40,7 +40,11 @@
 
 	function onSpotView(visible: boolean) {
 		if (!spot) return;
-		if (visible && !reduced && !held) spot.play().catch(() => {});
+		// It never takes the sound over from a film the visitor started.
+		const busy = [...document.querySelectorAll('video')].some(
+			(v) => v !== spot && !v.paused && !v.muted
+		);
+		if (visible && !reduced && !held && !busy) spot.play().catch(() => {});
 		else if (!visible) spot.pause();
 	}
 
