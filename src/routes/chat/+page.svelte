@@ -52,17 +52,29 @@
 		}
 	];
 
-	// Both can do the same work with the same editing behind them, so they are described as equals.
+	// Both can do the same work with the same editing behind them, so they are described as equals. Time and credits are from our own
+	// runs of the same requests on both (2026-12-22). What each company keeps is its own policy: check it before changing the words.
 	const models = [
 		{
 			name: 'Inkling',
 			pick: 'Every new chat starts here.',
 			facts: [
 				{
+					label: 'Time and credits',
+					text: 'It reasons more, so it usually takes longer and uses more credits.'
+				},
+				{
+					label: 'Privacy',
+					text: 'Cloudflare runs it for us. Its policy is to keep none of your words or previews once the model has answered, and never to train AI on them.',
+					link: {
+						href: 'https://developers.cloudflare.com/workers-ai/platform/data-usage/',
+						text: 'Cloudflare’s policy'
+					}
+				},
+				{
 					label: 'When it’s busy',
 					text: 'People take turns. The page tells you, and your edit goes on by itself.'
-				},
-				{ label: 'Who runs it', text: 'Cloudflare, for us.' }
+				}
 			]
 		},
 		{
@@ -70,10 +82,18 @@
 			pick: 'Another eye on the same photo.',
 			facts: [
 				{
+					label: 'Time and credits',
+					text: 'It’s quicker, and usually uses fewer credits.'
+				},
+				{
+					label: 'Privacy',
+					text: 'Anthropic, the company that makes Claude, runs it. What it keeps, and for how long, follows Anthropic’s own policies.',
+					link: { href: 'https://privacy.claude.com', text: 'Anthropic’s privacy center' }
+				},
+				{
 					label: 'When it’s busy',
 					text: 'It has a limit of its own, so it can be free when Inkling is busy.'
-				},
-				{ label: 'Who runs it', text: 'Anthropic, the company that makes Claude.' }
+				}
 			]
 		}
 	];
@@ -222,7 +242,17 @@
 							{#each m.facts as f (f.label)}
 								<div>
 									<dt class="font-bold text-white">{f.label}</dt>
-									<dd class="mt-0.5 text-paper/80">{f.text}</dd>
+									<dd class="mt-0.5 text-paper/80">
+										{f.text}
+										{#if f.link}
+											<a
+												href={f.link.href}
+												rel="noopener noreferrer"
+												class="text-paper underline underline-offset-4 hover:text-white"
+												>{f.link.text}</a
+											>
+										{/if}
+									</dd>
 								</div>
 							{/each}
 						</dl>
@@ -230,6 +260,11 @@
 				{/each}
 			</div>
 			<p class="mt-10 max-w-[46rem] text-copy text-paper/80">
+				<strong class="text-white">Editmamei doesn’t log your conversation with either one.</strong>
+				The chat you have open is held on our server so your edit can finish, and it’s deleted 24 hours
+				after you last use it.
+			</p>
+			<p class="mt-4 max-w-[46rem] text-copy text-paper/80">
 				You pick the model under the message box. A chat stays on the model it started with, so
 				picking the other one starts a new chat.
 			</p>
