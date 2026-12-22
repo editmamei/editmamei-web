@@ -56,6 +56,11 @@
 						{#key active.id}
 							<img
 								src={img(active.id, side)}
+								srcset="{img(active.id, side).replace('.webp', '-640.webp')} 640w, {img(
+									active.id,
+									side
+								)} {size.w}w"
+								sizes="(max-width: 1023px) 45vw, 420px"
 								alt={side === 'before'
 									? `${active.subject}, the original photo`
 									: `${active.subject}, after ${active.name}’s edit`}

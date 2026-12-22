@@ -103,7 +103,7 @@
 					<img
 						src="/landing/studio/ride-after.webp"
 						srcset="/landing/studio/ride-after-800.webp 800w, /landing/studio/ride-after-1100.webp 1100w, /landing/studio/ride-after.webp 1400w"
-						sizes="(max-width: 1023px) 92vw, 720px"
+						sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 720px"
 						alt="A cyclist on the coast road below Vesuvius, after the edit: clearer, warmer, the sea bluer"
 						width="1400"
 						height="912"
@@ -113,7 +113,7 @@
 					<img
 						src="/landing/studio/ride-before.webp"
 						srcset="/landing/studio/ride-before-800.webp 800w, /landing/studio/ride-before-1100.webp 1100w, /landing/studio/ride-before.webp 1400w"
-						sizes="(max-width: 1023px) 92vw, 720px"
+						sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 720px"
 						alt="Before the edit: the same coast road, hazy and flat"
 						width="1400"
 						height="912"
@@ -173,6 +173,8 @@
 						<figure class="m-0">
 							<img
 								src="/landing/studio/ad-{ad.id}.webp"
+								srcset={ad.srcset}
+								sizes={ad.sizes}
 								alt="{ad.name} ad: Ride the long way. Cycling tours of the Bay of Naples."
 								width={ad.img[0]}
 								height={ad.img[1]}
@@ -190,6 +192,8 @@
 							<figure class="m-0">
 								<img
 									src="/landing/studio/ad-{ad.id}.webp"
+									srcset={ad.srcset}
+									sizes={ad.sizes}
 									alt="{ad.name} ad from the same photo"
 									width={ad.img[0]}
 									height={ad.img[1]}
@@ -222,7 +226,7 @@
 						bind:muted
 						loop
 						playsinline
-						preload="metadata"
+						preload="none"
 						use:lazyPoster={'/landing/studio/spot-line-800.webp'}
 						width="1280"
 						height="692"

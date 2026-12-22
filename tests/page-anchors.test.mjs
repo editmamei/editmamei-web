@@ -123,7 +123,7 @@ test(
 			const words = (file) => text(page(file).replace(/<!--[\s\S]*?-->/g, ''));
 			assert.ok(
 				words('index.html').includes(
-					'Works with Photoshop, GIMP and PhotoCraft, on Windows, Mac and Linux. Or edit in your browser.'
+					'For Windows, Mac and Linux. Works with the Photoshop, GIMP or PhotoCraft you already have. Or edit in your browser.'
 				)
 			);
 			assert.ok(words('index.html').includes('or in the AI app you already use. On a computer'));

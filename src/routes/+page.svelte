@@ -152,7 +152,7 @@
 				<img
 					src="/landing/studio/ad-shelter.webp"
 					srcset="/landing/studio/ad-shelter-360.webp 360w, /landing/studio/ad-shelter-520.webp 520w, /landing/studio/ad-shelter.webp 640w"
-					sizes="(max-width: 767px) 45vw, 293px"
+					sizes="(max-width: 480px) min(45vw, 170px), (max-width: 767px) 45vw, 293px"
 					width="640"
 					height="960"
 					alt="A bus shelter poster for a cycling tour company: Ride the long way"
@@ -283,7 +283,7 @@
 						<img
 							src="/landing/studio/ride-after.webp"
 							srcset="/landing/studio/ride-after-800.webp 800w, /landing/studio/ride-after-1100.webp 1100w, /landing/studio/ride-after.webp 1400w"
-							sizes="(max-width: 1023px) 92vw, 720px"
+							sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 720px"
 							width="1400"
 							height="912"
 							alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
@@ -334,7 +334,7 @@
 						<img
 							src="/landing/studio/ad-{billboard.id}.webp"
 							srcset="/landing/studio/ad-{billboard.id}-800.webp 800w, /landing/studio/ad-{billboard.id}-1100.webp 1100w, /landing/studio/ad-{billboard.id}.webp 1440w"
-							sizes="(max-width: 1023px) 92vw, 480px"
+							sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 480px"
 							width={billboard.img[0]}
 							height={billboard.img[1]}
 							alt="A billboard for the cycling tours: Ride the long way"

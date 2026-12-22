@@ -42,9 +42,9 @@
 			minutes: 'about 4 minutes',
 			before: '/desktop/puppy-before.webp',
 			after: [
-				{ src: '/desktop/puppy-post.webp', label: 'Post', ratio: '4 / 5' },
+				{ src: '/desktop/puppy-post-360.webp', label: 'Post', ratio: '4 / 5' },
 				{ src: '/desktop/puppy-story.webp', label: 'Story', ratio: '618 / 1100' },
-				{ src: '/desktop/puppy-print.webp', label: '8×10 print', ratio: '4 / 5' }
+				{ src: '/desktop/puppy-print-360.webp', label: '8×10 print', ratio: '4 / 5' }
 			],
 			ratio: '1 / 1',
 			alt: 'A puppy lying in autumn leaves'

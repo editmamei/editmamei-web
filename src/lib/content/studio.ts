@@ -21,13 +21,54 @@ export type StudioAd = {
 	layers: number;
 	/** The web copy's size, for width and height attributes. */
 	img: [number, number];
+	/** The smaller files of the same picture, and how wide it is shown on the Desktop page. */
+	srcset: string;
+	sizes: string;
 };
 
+/** The srcset of an ad: its smaller files and itself, by width. */
+const files = (id: string, ...widths: number[]) =>
+	widths
+		.map((w, i) => `/landing/studio/ad-${id}${i < widths.length - 1 ? `-${w}` : ''}.webp ${w}w`)
+		.join(', ');
+
 export const ads: StudioAd[] = [
-	{ id: 'billboard', name: 'Billboard', size: [2880, 960], layers: 6, img: [1440, 480] },
-	{ id: 'shelter', name: 'Bus shelter', size: [2000, 3000], layers: 7, img: [640, 960] },
-	{ id: 'story', name: 'Story', size: [1080, 1920], layers: 7, img: [540, 960] },
-	{ id: 'feed', name: 'Feed post', size: [1080, 1080], layers: 6, img: [720, 720] }
+	{
+		id: 'billboard',
+		name: 'Billboard',
+		size: [2880, 960],
+		layers: 6,
+		img: [1440, 480],
+		srcset: files('billboard', 800, 1100, 1440),
+		sizes: '(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 720px'
+	},
+	{
+		id: 'shelter',
+		name: 'Bus shelter',
+		size: [2000, 3000],
+		layers: 7,
+		img: [640, 960],
+		srcset: files('shelter', 360, 520, 640),
+		sizes: '(max-width: 767px) 28vw, 180px'
+	},
+	{
+		id: 'story',
+		name: 'Story',
+		size: [1080, 1920],
+		layers: 7,
+		img: [540, 960],
+		srcset: files('story', 300, 540),
+		sizes: '(max-width: 480px) min(23vw, 95px), (max-width: 767px) 23vw, 150px'
+	},
+	{
+		id: 'feed',
+		name: 'Feed post',
+		size: [1080, 1080],
+		layers: 6,
+		img: [720, 720],
+		srcset: files('feed', 450, 720),
+		sizes: '(max-width: 480px) min(41vw, 145px), (max-width: 767px) 41vw, 225px'
+	}
 ];
 
 /** The cinema spot: 1998x1080, 24 frames a second, 8 seconds. */

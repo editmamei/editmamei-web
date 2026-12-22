@@ -163,7 +163,7 @@ tool_timeout_sec = 600`;
 			><img
 				src="/desktop/hero-poster.webp"
 				srcset="/desktop/hero-poster-720.webp 720w, /desktop/hero-poster.webp 1280w"
-				sizes="(max-width: 767px) 92vw, 1248px"
+				sizes="(max-width: 480px) min(92vw, 240px), (max-width: 767px) 92vw, 1248px"
 				width="1280"
 				height="718"
 				alt="A real session: Claude Desktop on the left, Photoshop on the right with a waterfall and its layers"

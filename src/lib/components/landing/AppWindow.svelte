@@ -36,7 +36,7 @@
 				'Sound · Score, 8 seconds',
 				'Video · Cinema spot, 1998 × 1080'
 			],
-			img: { src: '/landing/studio/ad-billboard.webp', w: 1440, h: 480 },
+			img: { src: '/landing/studio/ad-billboard-800.webp', w: 800, h: 267 },
 			reply:
 				'Done. Four ads as layered Photoshop files, and the video with its music, in your folder.'
 		}
@@ -114,7 +114,9 @@
 			<span class="size-2.5 rounded-full bg-white/20"></span>
 			<span class="ml-3 text-[11px] text-white/50">Editmamei Desktop</span>
 		</div>
-		<div class="grid min-h-[26rem] sm:min-h-[28.2rem] sm:grid-cols-[11rem_minmax(0,1fr)]">
+		<div
+			class="grid min-h-[28.2rem] max-[380px]:min-h-[29.5rem] max-[340px]:min-h-[31.4rem] sm:grid-cols-[11rem_minmax(0,1fr)]"
+		>
 			<!-- Sidebar, left out on a phone so the chat has the width -->
 			<div class="hidden flex-col bg-brand px-2.5 py-4 text-[13px] text-white/85 sm:flex">
 				<div class="px-2">

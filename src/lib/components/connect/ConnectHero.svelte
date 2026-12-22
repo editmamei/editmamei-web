@@ -41,25 +41,19 @@
 	const frame = $derived(phase >= LAST ? 9 : step ? step.frame : 0);
 	const done = $derived(phase >= LAST);
 
-	// Warm the session's frames only after the page has loaded, so they don't
-	// compete with the first paint on a slow connection.
-	onMount(() => {
-		let warm = 0;
-		const preload = () => {
-			warm = window.setTimeout(() => {
-				for (const f of frames) new Image().src = f;
-			}, 300);
-		};
-		if (document.readyState === 'complete') preload();
-		else window.addEventListener('load', preload, { once: true });
-		return () => {
-			clearInterval(timer);
-			clearTimeout(warm);
-			window.removeEventListener('load', preload);
-		};
-	});
+	onMount(() => () => clearInterval(timer));
+
+	// The other frames are fetched when the session first plays, so a visitor who never sees it, or has motion
+	// turned off, doesn't download them.
+	let warmed = false;
+	function warm() {
+		if (warmed) return;
+		warmed = true;
+		for (const f of frames) new Image().src = f;
+	}
 
 	function play(from: number) {
+		warm();
 		clearInterval(timer);
 		playing = true;
 		phase = from;

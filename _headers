@@ -14,6 +14,15 @@
 /*.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/landing/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/posts/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/posts/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

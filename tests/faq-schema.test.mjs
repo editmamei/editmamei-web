@@ -38,15 +38,19 @@ const SCOPE = {
 
 const SECTIONS = ['general', 'desktop', 'engine', 'connect'];
 
-function section(name) {
+/** The chat's address, empty in a build without the chat: some answers differ. */
+const CHATS = ['', 'https://example.invalid/chat'];
+
+function section(name, chat = '') {
 	const source = readFileSync(FAQ_PAGE, 'utf8');
 	const block = source.match(new RegExp(`const ${name}: Faq\\[\\] = (\\[[\\s\\S]*?\\n\\t\\]);`));
 	assert.ok(block, `${name} array not found in faq/+page.svelte`);
-	return new Function(...Object.keys(SCOPE), `return ${block[1]};`)(...Object.values(SCOPE));
+	const scope = { ...SCOPE, CHAT_URL: chat };
+	return new Function(...Object.keys(scope), `return ${block[1]};`)(...Object.values(scope));
 }
 
-function faqs() {
-	return SECTIONS.flatMap(section);
+function faqs(chat = '') {
+	return SECTIONS.flatMap((name) => section(name, chat));
 }
 
 test('every section array is rendered and feeds the JSON-LD', () => {
@@ -61,15 +65,27 @@ test('every section array is rendered and feeds the JSON-LD', () => {
 });
 
 test('no answer denies that a hosted option exists', () => {
-	for (const { q, a } of faqs()) {
+	for (const { q, a } of CHATS.flatMap(faqs)) {
 		assert.ok(!/no hosted editor/i.test(a), `"${q}" says there is no hosted editor`);
 	}
 });
 
 test('no answer qualifies support with what has been tested', () => {
-	for (const { q, a } of faqs()) {
+	for (const { q, a } of CHATS.flatMap(faqs)) {
 		assert.ok(!/\btested\b/i.test(a), `"${q}" carries a tested-with disclaimer`);
 	}
+});
+
+test('a build with the chat says so, and one without never names it', () => {
+	const [without, withChat] = CHATS.map((chat) =>
+		faqs(chat)
+			.map(({ a }) => a)
+			.join(' ')
+	);
+	assert.match(withChat, /It comes four ways/);
+	assert.match(withChat, /Editmamei Chat is: it runs in your browser/);
+	assert.match(without, /It comes three ways/);
+	assert.doesNotMatch(without, /Editmamei Chat/);
 });
 
 test('every Connect question names Connect, so it reads right outside its section', () => {
@@ -84,7 +100,7 @@ test('faq questions are unique — a duplicate breaks the keyed {#each}', () => 
 });
 
 test('no faq question or answer contains a raw "<"', () => {
-	for (const { q, a } of faqs()) {
+	for (const { q, a } of CHATS.flatMap(faqs)) {
 		assert.ok(!q.includes('<') && !a.includes('<'), `"<" found in FAQ entry: ${q}`);
 	}
 });

@@ -34,7 +34,7 @@ const RESULT_PAGES = [
 	['subscribed.html', 'Check your inbox'],
 	[join('subscribed', 'confirmed.html'), 'on the list'],
 	[join('subscribed', 'expired.html'), 'expired'],
-	[join('subscribed', 'error.html'), "didn't work"]
+	[join('subscribed', 'error.html'), 'didn’t work']
 ];
 
 test('every Worker redirect target is prerendered with its content in the HTML', { skip }, () => {

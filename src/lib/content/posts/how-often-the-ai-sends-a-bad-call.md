@@ -16,7 +16,7 @@ I build Editmamei, an MCP server that lets Claude and other AI apps edit in desk
 
 Since June, Editmamei has logged 61,977 tool calls. 98.2% of them ran without an error.
 
-![61,977 real tool calls since June, 98.2% ran without an error, and 0.35% were bad calls from the AI in October: about 1 bad call in every 290.](/posts/how-often-the-ai-sends-a-bad-call-card.png)
+![61,977 real tool calls since June, 98.2% ran without an error, and 0.35% were bad calls from the AI in October: about 1 bad call in every 290.](/posts/how-often-the-ai-sends-a-bad-call-card.webp)
 
 These calls don't all come from one AI app, either. People run Editmamei from Claude Desktop, Claude Code, Cursor and other apps.
 
