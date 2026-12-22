@@ -252,7 +252,7 @@
 							<p class="mt-1.5 md:pl-12">
 								{#if s.id === 'linux'}
 									The app works with <a href={PHOTOCRAFT_RELEASES_URL} class={link}>PhotoCraft</a>,
-									or GIMP 3.2 or later:
+									or <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> 3.2 or later:
 									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free. If
 									PhotoCraft is your only editor, the app’s Home screen may say it found none. The
 									chat still works.
@@ -261,9 +261,10 @@
 										href={PHOTOCRAFT_RELEASES_URL}
 										class={link}>PhotoCraft</a
 									>
-									and <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> are free. For product
-									photos pick PhotoCraft, which can select the subject and remove things. If it’s your
-									only editor, the app’s Home screen may say it found none. The chat still works.
+									and <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> 3.2 or later are
+									free. For product photos pick PhotoCraft, which can select the subject and remove things.
+									If it’s your only editor, the app’s Home screen may say it found none. The chat still
+									works.
 								{/if}
 							</p>
 							<p class="mt-3 md:pl-12">
