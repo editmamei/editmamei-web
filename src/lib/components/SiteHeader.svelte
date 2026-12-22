@@ -51,6 +51,11 @@
 		const next = e.relatedTarget as Node | null;
 		if (open === id && next && !wraps[id]?.contains(next)) open = null;
 	}
+	// The same for the phone menu: the keyboard never goes on behind the open sheet.
+	function onSheetFocusout(e: FocusEvent) {
+		const next = e.relatedTarget as Node | null;
+		if (next && !sheetEl?.contains(next) && !menuButton?.contains(next)) menuOpen = false;
+	}
 	function onPointerdown(e: PointerEvent) {
 		const target = e.target as Node;
 		if (open && !wraps[open]?.contains(target)) open = null;
@@ -328,6 +333,7 @@
 		></div>
 		<nav
 			bind:this={sheetEl}
+			onfocusout={onSheetFocusout}
 			id="site-nav-menu"
 			aria-label="Site"
 			class="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-[22px] bg-white px-3 pt-2 pb-4 shadow-[0_18px_40px_rgba(15,41,34,0.18)] md:px-8 {home

@@ -210,7 +210,7 @@
 
 				<div
 					bind:this={box}
-					class="relative mt-4 aspect-[1600/1069] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none"
+					class="relative mt-4 aspect-[1600/1069] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-brand"
 					onpointerdown={onDown}
 					onpointermove={onMove}
 					onpointerup={onUp}
@@ -344,7 +344,7 @@
 									type="button"
 									aria-pressed={cropAt === i}
 									onclick={() => (cropAt = i)}
-									class="min-h-10 rounded-full border-2 px-4 text-fine font-semibold transition-colors {cropAt ===
+									class="min-h-11 cursor-pointer rounded-full border-2 px-4 text-fine font-semibold transition-colors {cropAt ===
 									i
 										? 'border-brand bg-brand text-white'
 										: 'border-brand/20 bg-white text-brand hover:border-brand/50'}">{c.name}</button

@@ -30,13 +30,13 @@
 <div class="flex min-h-screen flex-col bg-paper text-brand antialiased">
 	<a
 		href="#main"
-		class="sr-only rounded-md bg-white px-4 py-2 text-fine font-semibold text-neutral-950 shadow-lg ring-2 ring-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+		class="sr-only rounded-md bg-white px-4 py-2 text-fine font-semibold text-brand shadow-lg ring-2 ring-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
 		>Skip to content</a
 	>
+	<ConsentBanner />
 	<SiteHeader />
 	<main id="main" tabindex="-1" class="flex-1 focus:outline-none">
 		{@render children()}
 	</main>
 	<SiteFooter />
-	<ConsentBanner />
 </div>

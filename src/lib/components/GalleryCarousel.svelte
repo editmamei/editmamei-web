@@ -50,12 +50,12 @@
 	}
 
 	const ctrlClass =
-		'grid size-10 cursor-pointer place-items-center rounded-full bg-white/20 text-copy text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+		'grid size-11 cursor-pointer place-items-center rounded-full bg-black/55 text-copy text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section
-	class="relative h-[clamp(420px,52vw,600px)] overflow-hidden rounded-2xl bg-brand-deep"
+	class="relative h-[clamp(420px,52vw,600px)] overflow-hidden bg-brand-deep"
 	aria-roledescription="carousel"
 	aria-label="Featured edits"
 	onmouseenter={() => (hovered = true)}
@@ -114,7 +114,7 @@
 			{#each slides as s, i (s.id)}
 				<button
 					type="button"
-					class="h-4 w-8 cursor-pointer overflow-hidden bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					class="h-6 w-8 cursor-pointer overflow-hidden bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 					aria-label="Show slide {i + 1}: {s.title}"
 					aria-current={i === cur ? 'true' : undefined}
 					onclick={() => go(i)}

@@ -94,7 +94,7 @@
 
 /* A dark glass label or button that sits on a photo, on any page. Its text is white. */
 .lp-glass {
-	background: rgba(20, 34, 30, 0.55);
+	background: rgba(20, 34, 30, 0.68);
 	border: 1px solid rgba(255, 255, 255, 0.12);
 	box-shadow:
 		inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -110,4 +110,12 @@
 }
 :is(.bg-brand, .bg-brand-deep, .lp-stage) :focus-visible {
 	outline-color: var(--color-accent);
+}
+
+/* While the cookie question is up (ConsentBanner), nothing the visitor needs sits behind it. */
+html[data-asking] {
+	scroll-padding-bottom: 6rem;
+}
+html[data-asking] body {
+	padding-bottom: 5rem;
 }

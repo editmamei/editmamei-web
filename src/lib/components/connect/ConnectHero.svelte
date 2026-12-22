@@ -234,6 +234,10 @@
 			<figcaption
 				class="mx-auto mt-2 max-w-[24rem] text-center text-fine text-balance text-brand/75"
 			>
+				<span class="sr-only"
+					>The request: edit the photo with a selective color method, making the flowers pop on the
+					lava field. Ten steps later, a download link is ready.</span
+				>
 				A real Connect session, with the request as it was sent and every step it took.
 			</figcaption>
 		</figure>

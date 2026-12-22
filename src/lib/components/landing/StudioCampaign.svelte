@@ -97,7 +97,9 @@
 				<p class="mt-2 max-w-[34em] leading-relaxed text-[#b9c9c2]">
 					Five adjustment layers in Photoshop. Drag to compare.
 				</p>
-				<div class="relative mt-6 aspect-[1400/912] overflow-hidden bg-black">
+				<div
+					class="relative mt-6 aspect-[1400/912] overflow-hidden bg-black has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-accent"
+				>
 					<img
 						src="/landing/studio/ride-after.webp"
 						alt="A cyclist on the coast road below Vesuvius, after the edit: clearer, warmer, the sea bluer"
@@ -220,7 +222,7 @@
 						width="1280"
 						height="692"
 						class="block aspect-[1998/1080] w-full"
-						aria-label="The Lungomare cinema spot: the edited photo, the line Some roads are worth the long way, and the logo card"
+						aria-label="The video ad, eight seconds with music: the edited photo, the line Some roads are worth the long way, and the logo card"
 					>
 						<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 					</video>
@@ -235,7 +237,7 @@
 					<div class="absolute right-3 bottom-3 flex gap-2">
 						<button
 							type="button"
-							class="lp-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-fine font-semibold text-white"
+							class="lp-glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-fine font-semibold text-white"
 							onclick={togglePlay}
 							>{#if paused}<svg
 									viewBox="0 0 24 24"
@@ -253,8 +255,7 @@
 							type="button"
 							data-tracked
 							onclick={toggleSound}
-							aria-pressed={!muted}
-							class="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-fine font-semibold {muted
+							class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-fine font-semibold {muted
 								? 'bg-accent text-brand-deep'
 								: 'lp-glass text-white'}"
 						>

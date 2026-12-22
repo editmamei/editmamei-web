@@ -165,7 +165,7 @@
 								class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-all motion-reduce:transition-none {i <
 								shown
 									? 'opacity-100'
-									: 'opacity-40'} {shown === i + 1
+									: 'opacity-75'} {shown === i + 1
 									? 'bg-white/12 ring-1 ring-accent/60'
 									: 'hover:bg-white/5'}"
 							>

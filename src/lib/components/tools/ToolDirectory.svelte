@@ -196,7 +196,7 @@
 								class="sr-only"
 							/>
 							{opt.label}
-							<span class="ml-0.5 tabular-nums opacity-70">{countFor('editor', opt.value)}</span>
+							<span class="ml-0.5 tabular-nums">{countFor('editor', opt.value)}</span>
 						</label>
 					{/each}
 				</div>
@@ -219,7 +219,7 @@
 								class="sr-only"
 							/>
 							{opt.label}
-							<span class="ml-0.5 tabular-nums opacity-70">{countFor('edition', opt.value)}</span>
+							<span class="ml-0.5 tabular-nums">{countFor('edition', opt.value)}</span>
 						</label>
 					{/each}
 				</div>
@@ -238,7 +238,7 @@
 						c.id
 							? 'border-brand bg-brand text-white'
 							: 'border-brand/40 text-brand/85 hover:bg-sage'} {n === 0 && category !== c.id
-							? 'opacity-50'
+							? 'text-brand/75'
 							: ''}"
 					>
 						<input
@@ -250,7 +250,7 @@
 							class="sr-only"
 						/>
 						<span>{c.label}</span>
-						<span class="tabular-nums opacity-70">{n}</span>
+						<span class="tabular-nums">{n}</span>
 					</label>
 				{/each}
 			</div>

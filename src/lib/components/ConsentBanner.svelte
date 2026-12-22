@@ -14,6 +14,11 @@
 		mounted = true;
 	});
 
+	// While the question is up, the page keeps room under its last links and under what the keyboard is on.
+	$effect(() => {
+		document.documentElement.toggleAttribute('data-asking', mounted && $cookieConsent === null);
+	});
+
 	function accept() {
 		cookieConsent.grant();
 		setConsent(true);

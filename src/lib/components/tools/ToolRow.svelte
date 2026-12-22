@@ -66,10 +66,9 @@
 			type="button"
 			data-tracked
 			onclick={copyId}
-			aria-label="Copy tool name {tool.id}"
-			class="rounded border border-brand/20 px-1.5 py-0.5 text-fine text-brand/85 hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+			class="min-h-6 cursor-pointer rounded border border-brand/20 px-1.5 py-0.5 text-fine text-brand/85 hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
 		>
-			<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+			{copied ? 'Copied' : 'Copy'}<span class="sr-only"> the tool name {tool.id}</span>
 		</button>
 	</div>
 	{#if tool.media}

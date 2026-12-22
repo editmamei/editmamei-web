@@ -184,3 +184,8 @@
 		opacity: 0;
 	}
 }
+
+/* Paused, or not on screen yet. */
+.fl-paused .fl-chip {
+	animation-play-state: paused;
+}

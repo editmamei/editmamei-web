@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { inView } from '#lib/actions/reveal.ts';
 
 	// How Connect is wired, as one triangle: your phone, the AI model and
 	// Editmamei's server. The conversation (dashed orange) runs through the AI;
@@ -115,6 +116,15 @@
 	];
 
 	let animate = $state(false);
+	let seen = $state(false);
+	let stopped = $state(false);
+	let box = $state<HTMLElement>();
+	$effect(() => {
+		for (const svg of box?.querySelectorAll('svg') ?? []) {
+			if (seen && !stopped) svg.unpauseAnimations();
+			else svg.pauseAnimations();
+		}
+	});
 	onMount(() => {
 		animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 	});
@@ -318,7 +328,16 @@
 	</svg>
 {/snippet}
 
-<div class="rounded-[26px] border border-white/10 bg-white/[0.03] px-3 py-6 sm:px-6 lg:py-8">
+<div
+	bind:this={box}
+	use:inView={(v) => (seen = v)}
+	class="rounded-[26px] border border-white/10 bg-white/[0.03] px-3 py-6 sm:px-6 lg:py-8"
+>
 	{@render diagram(wide, 'hidden w-full lg:block')}
 	{@render diagram(tall, 'mx-auto block w-full max-w-[360px] lg:hidden')}
 </div>
+<button
+	type="button"
+	class="mt-3 inline-flex min-h-11 cursor-pointer items-center text-fine font-semibold text-paper/80 underline underline-offset-4 motion-reduce:hidden"
+	onclick={() => (stopped = !stopped)}>{stopped ? 'Play the drawing' : 'Pause the drawing'}</button
+>

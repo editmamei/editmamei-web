@@ -43,6 +43,5 @@
 		? solid
 		: tone === 'on-dark'
 			? solidOnDark
-			: outline} w-full cursor-pointer"
-	><span aria-live="polite">{copied ? 'Copied' : label}</span></button
->
+			: outline} w-full cursor-pointer">{copied ? 'Copied' : label}</button
+><span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>

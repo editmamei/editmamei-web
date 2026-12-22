@@ -6,23 +6,13 @@
 		afterSrc: string;
 		beforeAlt?: string;
 		afterAlt?: string;
-		initialPosition?: number;
-		showLabels?: boolean;
 	}
 
-	let {
-		beforeSrc,
-		afterSrc,
-		beforeAlt = 'Before',
-		afterAlt = 'After',
-		initialPosition = 50,
-		showLabels = true
-	}: Props = $props();
+	let { beforeSrc, afterSrc, beforeAlt = 'Before', afterAlt = 'After' }: Props = $props();
 
 	const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
-	// svelte-ignore state_referenced_locally
-	let position = $state(clamp(initialPosition));
+	let position = $state(50);
 	let dragging = $state(false);
 	let container: HTMLDivElement;
 
@@ -89,7 +79,7 @@
 
 <div
 	bind:this={container}
-	class="relative touch-none overflow-hidden rounded-xl bg-neutral-100 select-none"
+	class="relative touch-pan-y overflow-hidden rounded-xl bg-cream select-none"
 	class:cursor-ew-resize={!dragging}
 	class:cursor-grabbing={dragging}
 	role="presentation"
@@ -114,28 +104,26 @@
 		draggable="false"
 	/>
 
-	{#if showLabels}
-		<div
-			class="pointer-events-none absolute top-4 left-[25%] -translate-x-1/2 transition-opacity duration-150"
-			style="opacity: {afterOpacity}"
+	<div
+		class="pointer-events-none absolute top-4 left-[25%] -translate-x-1/2 transition-opacity duration-150"
+		style="opacity: {afterOpacity}"
+	>
+		<span
+			class="rounded-full bg-black/65 px-4 py-1.5 text-fine font-semibold text-white backdrop-blur-sm"
 		>
-			<span
-				class="rounded-full bg-black/65 px-4 py-1.5 text-sm font-semibold tracking-wide text-white backdrop-blur-sm"
-			>
-				After
-			</span>
-		</div>
-		<div
-			class="pointer-events-none absolute top-4 left-[75%] -translate-x-1/2 transition-opacity duration-150"
-			style="opacity: {beforeOpacity}"
+			After
+		</span>
+	</div>
+	<div
+		class="pointer-events-none absolute top-4 left-[75%] -translate-x-1/2 transition-opacity duration-150"
+		style="opacity: {beforeOpacity}"
+	>
+		<span
+			class="rounded-full bg-black/65 px-4 py-1.5 text-fine font-semibold text-white backdrop-blur-sm"
 		>
-			<span
-				class="rounded-full bg-black/65 px-4 py-1.5 text-sm font-semibold tracking-wide text-white backdrop-blur-sm"
-			>
-				Before
-			</span>
-		</div>
-	{/if}
+			Before
+		</span>
+	</div>
 
 	<div
 		role="slider"
@@ -144,13 +132,14 @@
 		aria-valuemin={0}
 		aria-valuemax={100}
 		aria-valuenow={Math.round(position)}
+		aria-valuetext="{Math.round(position)}% after"
 		aria-orientation="horizontal"
-		class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_6px_rgba(0,0,0,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+		class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_6px_rgba(0,0,0,0.45)]"
 		style="left: {position}%; transform: translateX(-50%)"
 		onkeydown={onKeyDown}
 	>
 		<div
-			class="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-700 shadow-lg ring-1 ring-black/5"
+			class="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand shadow-lg ring-1 ring-black/5"
 		>
 			<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 				<path

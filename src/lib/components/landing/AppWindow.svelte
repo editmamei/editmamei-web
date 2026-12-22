@@ -211,8 +211,11 @@
 	</div>
 	{#if caption}
 		<figcaption class="mt-6 text-center text-fine text-balance text-brand/75">
-			An illustration of the app. The steps and the results come from real sessions with Editmamei’s
-			tools.
+			<span class="sr-only"
+				>The drawing shows a chat: a request to bring back a dark sunset photo, eight steps done in
+				Photoshop, and the finished photo.</span
+			>
+			An illustration of the app. The steps and the results come from real sessions with Editmamei’s tools.
 		</figcaption>
 	{/if}
 </figure>

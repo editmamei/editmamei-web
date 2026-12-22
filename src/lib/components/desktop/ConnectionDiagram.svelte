@@ -1,13 +1,21 @@
 <script lang="ts">
+	import { inView } from '#lib/actions/reveal.ts';
 	import FlowLink from '#lib/components/flow/FlowLink.svelte';
 
 	// How Desktop is wired: the editor, Editmamei and the AI app all run on your
 	// computer; only the AI app talks to the cloud model. A small preview hops
 	// out link by link, and the edit comes back.
 	const thumb = '/desktop/falls.webp';
+
+	let seen = $state(false);
+	let stopped = $state(false);
 </script>
 
-<div class="flex flex-col items-stretch lg:flex-row lg:items-center">
+<div
+	class="flex flex-col items-stretch lg:flex-row lg:items-center"
+	class:fl-paused={!seen || stopped}
+	use:inView={(v) => (seen = v)}
+>
 	<!-- Your computer -->
 	<div
 		class="relative flex flex-col items-stretch rounded-[26px] border border-accent/30 bg-white/[0.03] px-5 pt-11 pb-6 lg:flex-[4] lg:flex-row lg:items-center lg:px-7 lg:pb-9"
@@ -123,3 +131,8 @@
 		</div>
 	</div>
 </div>
+<button
+	type="button"
+	class="mt-3 inline-flex min-h-11 cursor-pointer items-center text-fine font-semibold text-paper/80 underline underline-offset-4 motion-reduce:hidden"
+	onclick={() => (stopped = !stopped)}>{stopped ? 'Play the drawing' : 'Pause the drawing'}</button
+>
