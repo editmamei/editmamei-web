@@ -141,6 +141,31 @@ test(
 	}
 );
 
+test(
+	'the header names every product, the chat included where the build has it, then the rest',
+	{ skip },
+	() => {
+		for (const file of ['index.html', 'pricing.html', 'engine.html']) {
+			const header = page(file).match(/<header[\s\S]*?<\/header>/)[0];
+			const names = [...header.matchAll(/data-track="nav-bar-([\w-]+)"/g)].map((m) => m[1]);
+			assert.deepEqual(
+				names,
+				[
+					'desktop',
+					'connect',
+					...(CHAT ? ['chat'] : []),
+					'engine',
+					'pricing',
+					'blog',
+					'faq',
+					'account'
+				],
+				file
+			);
+		}
+	}
+);
+
 test('every Start free for Connect leads to Get started', { skip }, () => {
 	for (const [file, least] of [
 		['connect.html', 3],

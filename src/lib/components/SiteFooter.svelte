@@ -208,6 +208,10 @@
 						<a href="/about" class="inline-block py-1 hover:text-brand hover:underline">About</a>
 					</li>
 					<li>
+						<a href="/account" class="inline-block py-1 hover:text-brand hover:underline">Account</a
+						>
+					</li>
+					<li>
 						<a href="/contact" class="inline-block py-1 hover:text-brand hover:underline">Contact</a
 						>
 					</li>

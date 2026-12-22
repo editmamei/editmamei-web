@@ -69,6 +69,8 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGexcJ1fvBW-6tnA';
 // Terms and Privacy Policy. This site describes it and links out; it never
 // restates Connect's policies (they are separate products with separate data).
 export const CONNECT_URL = 'https://connect.editmamei.com';
+/** A Connect account's credits, purchases and settings. Asks a visitor to sign in first. */
+export const CONNECT_ACCOUNT_URL = `${CONNECT_URL}/account`;
 export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
 export const CHATGPT_APP_URL =
 	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';

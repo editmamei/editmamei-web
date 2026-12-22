@@ -1,4 +1,4 @@
-// Site navigation. The header's product menus, the mobile menu, the product
+// Site navigation. The header's menu, the product
 // pages' link cards and the footer render from these arrays, so adding a page to the menus is a data change
 // here, not a layout change.
 //
@@ -16,7 +16,7 @@ import { CHAT_URL, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
 export interface NavLink {
 	label: string;
 	href: string;
-	/** Short line under the label in a product menu. */
+	/** Short line under the label on a product page's cards. */
 	description?: string;
 	/** Opens another site (connect.editmamei.com, the web chat) rather than a page on this one. */
 	external?: boolean;
@@ -26,12 +26,10 @@ export type ProductId = 'desktop' | 'connect' | 'engine';
 
 export interface ProductNav {
 	id: ProductId;
-	/** The menu button's label. */
+	/** The short name, over its column in the footer. */
 	menu: string;
-	/** The product's page, shown first in its menu with a description. */
+	/** The product's page, shown first in its column. */
 	overview: NavLink;
-	/** A few words for the phone menu's row. */
-	tagline: string;
 	links: NavLink[];
 }
 
@@ -43,7 +41,6 @@ export const desktopNav: ProductNav = {
 		href: '/desktop',
 		description: 'The app. The full set of tools, on your computer.'
 	},
-	tagline: 'The full set of tools, on your computer',
 	links: [
 		{
 			label: 'Install',
@@ -67,7 +64,6 @@ export const connectNav: ProductNav = {
 		href: '/connect',
 		description: 'In ChatGPT, Claude and other AI apps, on any device.'
 	},
-	tagline: 'In ChatGPT, Claude and other AI apps',
 	links: [
 		{
 			label: 'Open Connect',
@@ -108,7 +104,6 @@ export const engineNav: ProductNav = {
 		href: '/engine',
 		description: 'The MCP server, for Claude Code, Cursor and others.'
 	},
-	tagline: 'The MCP server, for Claude Code and Cursor',
 	links: [
 		{
 			label: 'Install',
@@ -122,16 +117,43 @@ export const engineNav: ProductNav = {
 
 export const productNavs: ProductNav[] = [desktopNav, connectNav, engineNav];
 
-/** Top-level nav items after the product menus, in order. */
-export const primaryNav: NavLink[] = [
-	{ label: 'Pricing', href: '/pricing' },
-	{ label: 'Blog', href: '/blog' }
+export interface MenuProduct {
+	id: ProductId | 'chat';
+	name: string;
+	/** Where you use it, in a few words that fit one line on a phone. */
+	line: string;
+	href: string;
+}
+
+const inMenu = {
+	desktop: { id: 'desktop', name: 'Desktop', line: 'The app for your computer', href: '/desktop' },
+	connect: {
+		id: 'connect',
+		name: 'Connect',
+		line: 'In ChatGPT, Claude and others',
+		href: '/connect'
+	},
+	engine: { id: 'engine', name: 'Engine', line: 'Only the MCP server', href: '/engine' }
+} satisfies Record<ProductId, MenuProduct>;
+
+/** The web chat, only in a build that has its address. */
+const chat: MenuProduct[] = CHAT_URL
+	? [{ id: 'chat', name: 'Chat', line: 'On the web, nothing to install', href: CHAT_URL }]
+	: [];
+
+/** The header's products. A phone starts with what works there. */
+export const menuProducts: MenuProduct[] = [inMenu.desktop, inMenu.connect, ...chat, inMenu.engine];
+export const phoneMenuProducts: MenuProduct[] = [
+	...chat,
+	inMenu.connect,
+	inMenu.desktop,
+	inMenu.engine
 ];
 
-/** The home page's bar on a computer. Phones keep the full menu. */
-export const homeNav: NavLink[] = [
-	{ label: 'Desktop', href: '/desktop' },
-	{ label: 'Connect', href: '/connect' },
-	{ label: 'Engine', href: '/engine' },
-	{ label: 'Pricing', href: '/pricing' }
+/** The rest of the header, the same on every page and every size. Everything else is in the footer. */
+export const mainNav: NavLink[] = [
+	{ label: 'Pricing', href: '/pricing' },
+	{ label: 'Blog', href: '/blog' },
+	{ label: 'FAQ', href: '/faq' },
+	{ label: 'Account', href: '/account' }
 ];
