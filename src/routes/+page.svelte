@@ -10,7 +10,7 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { mediaUrl, startOnPicture } from '#lib/media.ts';
-	import { ads, spotScoreNote } from '#lib/content/studio.ts';
+	import { spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
 	import { heading, outline, solid, textLink } from '#lib/ui.ts';
@@ -35,9 +35,32 @@
 		'The rider holds 9% of the attention. This style wants 30%.',
 		'The wall pulls 19%. Darken it or crop past it.'
 	];
-	const billboard = ads[0]!;
-	const role = 'text-card font-bold text-white';
+	// The experts' cards share one shape: a picture of the expert's own work, the name, what they do,
+	// and a line about that picture. Every frame has the proportions of the cyclist photo, so the
+	// critic's boxes land where the critic drew them.
+	const frame = 'relative aspect-[1400/912] overflow-hidden';
+	const fill = 'absolute inset-0 h-full w-full object-cover';
+	const card = 'flex min-w-0 flex-col';
+	const role = 'mt-4 text-card font-bold text-white';
 	const does = 'mt-1.5 text-copy text-paper/80';
+	const about = 'mt-3 border-l-2 border-accent pl-3.5 text-fine text-paper';
+
+	// One photo and one request, given to two models (the runs of 2026-12-20, maint#196).
+	const request =
+		'Bring back some depth in the mountains and the fog, and make the boats and houses pop a little. Keep it natural and moody.';
+	const results = [
+		{ id: 'photo', name: 'The photo', alt: 'A harbor town under foggy mountains, as shot' },
+		{
+			id: 'haiku',
+			name: 'Claude Haiku 5.5',
+			alt: 'The harbor edited by Claude Haiku: darker mountains, brighter boats and houses'
+		},
+		{
+			id: 'deepseek',
+			name: 'DeepSeek V4.1 Flash',
+			alt: 'The harbor edited by DeepSeek: almost the same picture'
+		}
+	];
 
 	// What Connect gives every account, on a phone too. Its layout maker is not open to everyone, so no posters here.
 	const connectMakes = 'Photos, product shots, stories, collages and stickers.';
@@ -53,6 +76,25 @@
 />
 
 {#snippet proTag()}<span class={pro}>Pro</span>{/snippet}
+
+{#snippet pair(id: string, alt: string)}
+	<div class="{frame} grid grid-cols-2 gap-0.5">
+		{#each ['Before', 'After'] as name (name)}
+			<div class="relative">
+				<img
+					src="/landing/experts/{id}-{name.toLowerCase()}.webp"
+					alt="{alt}, {name.toLowerCase()}"
+					loading="lazy"
+					class={fill}
+				/>
+				<span
+					class="lp-glass absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-fine font-semibold text-white"
+					>{name}</span
+				>
+			</div>
+		{/each}
+	</div>
+{/snippet}
 
 <div class="bg-paper text-brand">
 	<!-- The first screen. The header sits over the top of it, with no bar of its own. -->
@@ -160,7 +202,7 @@
 					class="{picture} aspect-[2/3]"
 				/>
 				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Design {@render proTag()}</h3>
+					<h3 class="text-card font-bold text-brand">Design</h3>
 					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
 				</figcaption>
 			</figure>
@@ -189,8 +231,8 @@
 			</figure>
 		</div>
 		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			Everything here was made with Editmamei. Lungomare and the app in the ad are made up. Photos:
-			Signature Edits, and Margo Evardson on Unsplash.
+			Everything here was made with Editmamei, the poster with Pro. Lungomare and the app in the ad
+			are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
@@ -214,7 +256,9 @@
 				</p>
 				<p class="mt-4 text-copy"><strong>Photos, design, video and sound.</strong></p>
 				<p class="mt-1 mb-6 text-copy text-brand/85">
-					Photo editing is free. Pro adds the rest for {price('pro-monthly')} a month, with a 7-day trial.
+					Photo editing and design in your editor are free. Pro adds the rest for {price(
+						'pro-monthly'
+					)} a month, with a 7-day trial.
 				</p>
 				<a href={INSTALL_HREF} data-track="home-ways-install" class="{cardLink} phone:hidden"
 					>Install free</a
@@ -259,95 +303,133 @@
 			{/if}
 		</div>
 		<p class="mt-6 text-copy text-brand/85">
-			Want a <a href="/photoshop-mcp-server" data-track="home-ways-mcp" class={textLink}
-				>Photoshop MCP server</a
+			Want only the <a href="/photoshop-mcp-server" data-track="home-ways-mcp" class={textLink}
+				>MCP server</a
 			>
 			for Claude Code, Cursor or another AI app? That’s the
 			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
 		</p>
 	</section>
 
-	<!-- The experts: one real campaign, from the photo to its music, and who did each part. -->
+	<!-- The experts: what each one does, beside a piece of its own work. -->
 	<section class="bg-brand-deep text-paper" aria-labelledby="experts-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-32">
 			<h2 id="experts-title" class="{heading} max-w-[52rem] text-white">
 				A studio of experts, working on your project.
 			</h2>
-			<p class="mt-4 max-w-[40rem] text-lead text-paper/80 md:mt-5">
-				The tools do the work. The experts know what to do with them. Here is one campaign, and what
-				each of them does.
+			<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
+				The tools do the work. The experts know what to do with them. Here is a real piece of work
+				from each.
 			</p>
-			<div class="mt-8 grid gap-10 md:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-14">
-				<div>
-					<div class="relative">
+			<ul class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16 xl:grid-cols-4">
+				<li class={card}>
+					{@render pair('director', 'A mountain lake')}
+					<h3 class={role}>The director {@render proTag()}</h3>
+					<p class={does}>Picks the look and plans the work. Twelve styles, or teach it yours.</p>
+					<p class={about}>
+						This style is the Darkroom Printer. It starts with where the light falls.
+					</p>
+				</li>
+				<li class={card}>
+					{@render pair('retoucher', 'A headland behind a boat’s wire')}
+					<h3 class={role}>The retoucher</h3>
+					<p class={does}>Removes what shouldn’t be there, and repairs what should.</p>
+					<p class={about}>The boat’s wire took three tries. It threw out the first two.</p>
+				</li>
+				<li class={card}>
+					{@render pair('colorist', 'A cyclist on a coast road')}
+					<h3 class={role}>The colorist</h3>
+					<p class={does}>Sets the light and color, in layers you can change.</p>
+					<p class={about}>
+						Five layers: clear the haze, punch, golden hour, bluer sea, warm highlights.
+					</p>
+				</li>
+				<li class={card}>
+					<div class={frame}>
 						<img
-							src="/landing/studio/ride-after.webp"
-							srcset="/landing/studio/ride-after-800.webp 800w, /landing/studio/ride-after-1100.webp 1100w, /landing/studio/ride-after.webp 1400w"
-							sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 720px"
-							width="1400"
-							height="912"
-							alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
+							src="/landing/studio/ride-after-800.webp"
+							width="800"
+							height="521"
+							alt="The same cyclist, with two areas boxed and numbered by the critic"
 							loading="lazy"
-							class="block h-auto w-full"
+							class={fill}
 						/>
 						{#each marks as m (m.n)}
 							<div
-								class="absolute border-2 border-accent md:border-[3px]"
+								class="absolute border-2 border-accent"
 								style="left: {m.left}%; top: {m.top}%; width: {m.width}%; height: {m.height}%"
 								aria-hidden="true"
 							>
 								<span
-									class="absolute bottom-full -left-0.5 min-w-6 bg-accent px-1.5 text-center text-fine font-bold text-brand-deep md:-left-[3px]"
+									class="absolute bottom-full -left-0.5 min-w-6 bg-accent px-1.5 text-center text-fine font-bold text-brand-deep"
 									>{m.n}</span
 								>
 							</div>
 						{/each}
 					</div>
-					<div class="mt-6 grid gap-7 md:grid-cols-3 md:gap-8">
-						<div>
-							<h3 class={role}>The director {@render proTag()}</h3>
-							<p class={does}>
-								Picks the look and plans the work before anything changes. Choose from twelve
-								styles, or teach it yours.
-							</p>
-						</div>
-						<div>
-							<h3 class={role}>The colorist</h3>
-							<p class={does}>Sets the light and color, in layers you can change.</p>
-						</div>
-						<div>
-							<h3 class={role}>The critic {@render proTag()}</h3>
-							<p class={does}>Measures the result against the plan, and says what to fix.</p>
-						</div>
-					</div>
-					<ol class="mt-6 grid gap-x-8 text-fine text-paper/80 md:grid-cols-2">
+					<h3 class={role}>The critic {@render proTag()}</h3>
+					<p class={does}>Measures the result against the plan, and says what to fix.</p>
+					<ol class="{about} grid gap-1.5">
 						{#each notes as note, i (note)}
-							<li class="flex gap-2.5 border-t border-white/22 py-2.5">
+							<li class="flex gap-2">
 								<span class="flex-none font-bold text-accent">{i + 1}</span>
 								<span>{note}</span>
 							</li>
 						{/each}
 					</ol>
-				</div>
-				<div class="grid content-start gap-9">
-					<div>
+				</li>
+				<li class={card}>
+					<div class="{frame} flex items-start gap-1.5 bg-white/6 p-3">
 						<img
-							src="/landing/studio/ad-{billboard.id}.webp"
-							srcset="/landing/studio/ad-{billboard.id}-800.webp 800w, /landing/studio/ad-{billboard.id}-1100.webp 1100w, /landing/studio/ad-{billboard.id}.webp 1440w"
-							sizes="(max-width: 480px) min(92vw, 360px), (max-width: 1023px) 92vw, 480px"
-							width={billboard.img[0]}
-							height={billboard.img[1]}
-							alt="A billboard for the cycling tours: Ride the long way"
+							src="/landing/studio/ad-shelter-360.webp"
+							width="360"
+							height="540"
+							alt="A bus shelter poster for cycling tours: Ride the long way"
 							loading="lazy"
-							class="block h-auto w-full"
+							class="block h-full w-auto"
 						/>
-						<h3 class="mt-4 {role}">The designer {@render proTag()}</h3>
-						<p class={does}>
-							Turns it into posters and ads, with every piece on its own layer. This billboard crops
-							in closer on the rider.
-						</p>
+						<div class="flex h-full min-w-0 flex-1 flex-col gap-1.5">
+							<img
+								src="/landing/studio/ad-billboard-800.webp"
+								width="1440"
+								height="480"
+								alt="The same ad as a billboard"
+								loading="lazy"
+								class="block h-auto w-full"
+							/>
+							<!-- Shared out by their proportions, so both come out equally tall. -->
+							<div class="flex items-start gap-1.5">
+								<div class="min-w-0 flex-[1_1_0%]">
+									<img
+										src="/landing/studio/ad-feed-450.webp"
+										width="450"
+										height="450"
+										alt="The same ad as a feed post"
+										loading="lazy"
+										class="block h-auto w-full"
+									/>
+								</div>
+								<div class="min-w-0 flex-[0.5625_1_0%]">
+									<img
+										src="/landing/studio/ad-story-300.webp"
+										width="300"
+										height="533"
+										alt="The same ad as a story"
+										loading="lazy"
+										class="block h-auto w-full"
+									/>
+								</div>
+							</div>
+						</div>
 					</div>
-					<div>
+					<h3 class={role}>The designer</h3>
+					<p class={does}>Turns a photo into posters and ads, with every piece on its own layer.</p>
+					<p class={about}>
+						The cyclist in four sizes: billboard, bus shelter, story and feed post.
+					</p>
+				</li>
+				<li class={card}>
+					<div class="{frame} flex items-center bg-black">
 						<!-- No speech, so no captions: the line it shows is in the label. -->
 						<video
 							controls
@@ -363,44 +445,57 @@
 						>
 							<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 						</video>
-						<h3 class="mt-4 {role}">The filmmaker {@render proTag()}</h3>
-						<p class={does}>Makes the video, frame by frame, on your computer.</p>
 					</div>
-					<div class="border-t border-white/22 pt-5">
-						<h3 class={role}>The composer {@render proTag()}</h3>
-						<p class={does}>
-							Writes the music to fit it. Play the video to hear it. From its own notes:
-						</p>
-						<blockquote class="mt-3 border-l-2 border-accent pl-4 text-copy text-paper">
-							{spotScoreNote}
-						</blockquote>
+					<h3 class={role}>The filmmaker {@render proTag()}</h3>
+					<p class={does}>Makes the video, frame by frame, on your computer.</p>
+					<p class={about}>The cyclist’s ad: eight seconds, 192 frames. Press play.</p>
+				</li>
+				<li class={card}>
+					<div class="{frame} bg-white/6">
+						<div class="absolute inset-0"><ScoreLanes small /></div>
 					</div>
-				</div>
-			</div>
-			<div class="mt-10 grid gap-7 border-t border-white/22 pt-7 md:mt-14 md:grid-cols-2 md:gap-14">
-				<div>
-					<h3 class={role}>The retoucher</h3>
-					<p class={does}>Removes what shouldn’t be there, and repairs what should.</p>
-				</div>
-				<div>
+					<h3 class={role}>The composer {@render proTag()}</h3>
+					<p class={does}>Writes the music to fit the video, note by note.</p>
+					<p class={about}>“{spotScoreNote}”</p>
+				</li>
+				<li class={card}>
+					<div class="{frame} grid grid-cols-2 gap-0.5">
+						{#each ['A fjord in autumn', 'A fishing village under a rainbow', 'A red house on an island', 'Red cabins below a mountain'] as alt, i (alt)}
+							<div class="relative">
+								<img
+									src="/landing/experts/producer-{i + 1}.webp"
+									{alt}
+									loading="lazy"
+									class={fill}
+								/>
+								{#if i === 0}
+									<span
+										class="absolute top-2.5 left-2.5 rounded-full bg-accent px-2.5 py-0.5 text-fine font-bold text-brand-deep"
+										>Edited first</span
+									>
+								{/if}
+							</div>
+						{/each}
+					</div>
 					<h3 class={role}>The producer {@render proTag()}</h3>
 					<p class={does}>
 						Carries one look across a set of up to 20 photos, each with its own settings.
 					</p>
-				</div>
-			</div>
-			<p class="mt-10 text-fine text-paper/70">
+					<p class={about}>One photo was edited. The rest of the trip follows it.</p>
+				</li>
+			</ul>
+			<p class="mt-12 max-w-[60rem] text-fine text-paper/70">
 				Pro is for Editmamei on your computer. With Connect, the director, the colorist, the critic
-				and the retoucher work on your credits, with no Pro. The campaign was made with Editmamei
-				for a made-up company. The critic’s notes are its own, from the finished photo, shortened.
-				Photo: Margo Evardson on Unsplash.
+				and the retoucher work on your credits, with no Pro. The four ads were laid out with Pro.
+				The cycling company is made up. The critic’s notes are its own, shortened. Photos on
+				Unsplash: Adam Vradenburg, Margo Evardson, Joshua Kettle.
 			</p>
 		</div>
 	</section>
 
-	<!-- What stays the same -->
+	<!-- What stays the same: one photo and one request, two models. -->
 	<section class="bg-accent text-brand-deep" aria-labelledby="constant-title">
-		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-36">
+		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-32">
 			<h2 id="constant-title" class="max-w-[73.75rem] text-display font-[780] text-balance">
 				AI models change. <br /><span class="inline-block">How your photo is edited shouldn’t.</span
 				>
@@ -408,6 +503,31 @@
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
 				Pick any model you like. The tools stay the same, and the critic checks the result by
 				measuring it, with no AI model.
+			</p>
+			<p class="mt-5 max-w-[46rem] text-copy">
+				Here is one photo and one request, given to two of them: “{request}” Both worked in
+				Photoshop, in layers, with the same tools.
+			</p>
+			<div class="mt-9 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-5">
+				{#each results as r (r.id)}
+					<figure class="m-0">
+						<img
+							src="/landing/models/harbor-{r.id}-1000.webp"
+							srcset="/landing/models/harbor-{r.id}-640.webp 640w, /landing/models/harbor-{r.id}-1000.webp 1000w"
+							sizes="(max-width: 767px) min(92vw, 420px), 410px"
+							width="1000"
+							height="667"
+							alt={r.alt}
+							loading="lazy"
+							class="block h-auto w-full"
+						/>
+						<figcaption class="mt-3 text-card font-bold">{r.name}</figcaption>
+					</figure>
+				{/each}
+			</div>
+			<p class="mt-7 max-w-[46rem] text-fine">
+				One run each, not touched up. Models make their own choices, so not every photo comes out
+				this close. Photo: Joshua Kettle on Unsplash.
 			</p>
 		</div>
 	</section>
