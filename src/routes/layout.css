@@ -56,6 +56,30 @@
 	--color-prompt-border: #e8e3d4; /* warm prompt-card border */
 	--color-spark: #cc785c; /* terracotta — AI sparkle / thinking indicator */
 
+	/*
+	 * The text sizes, the only ones a page may use (tests/text-scale.test.mjs). Each grows from a phone to a
+	 * computer. The wordmark on the home page is a picture of the name, not a size.
+	 */
+	--text-display: clamp(2.4rem, 1.4rem + 4.2vw, 4.9rem); /* one statement on a page */
+	--text-display--line-height: 0.98;
+	--text-display--letter-spacing: -0.045em;
+	--text-section: clamp(
+		2.25rem,
+		1.6rem + 2.6vw,
+		3.5rem
+	); /* the page's headline and each section's */
+	--text-section--line-height: 1.04;
+	--text-section--letter-spacing: -0.035em;
+	--text-card: clamp(1.375rem, 1.3rem + 0.32vw, 1.625rem); /* a card, a plan, a person in a list */
+	--text-card--line-height: 1.2;
+	--text-card--letter-spacing: -0.02em;
+	--text-lead: clamp(1.1875rem, 1.13rem + 0.24vw, 1.375rem); /* the line under a headline */
+	--text-lead--line-height: 1.45;
+	--text-copy: clamp(1.0625rem, 1.04rem + 0.08vw, 1.125rem); /* everything read, and buttons */
+	--text-copy--line-height: 1.5;
+	--text-fine: 0.9375rem; /* captions, credits */
+	--text-fine--line-height: 1.45;
+
 	/* Section surfaces — warm neutral ladder + tonal green (use per section, not everywhere) */
 	--color-paper: #faf8f3; /* barely off-white — quiet workhorse surface */
 	--color-cream: #f7f3ea; /* clearly warm — organic/editorial surface */

@@ -1,11 +1,12 @@
 <script lang="ts">
 	// The Design Studio home, short on purpose: about 250 words and five sections.
 	// The first screen says what Editmamei is and how to get it, with no demo.
-	// The work, the critic and the prices come after it.
+	// The work, the experts and the prices come after it.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
+	import { ads, spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
 
@@ -16,13 +17,12 @@
 	const textLink = 'font-semibold text-brand underline underline-offset-4';
 
 	const button =
-		'inline-flex min-h-15 items-center justify-center rounded-2xl px-8 text-[20px] font-bold transition-colors max-md:w-full';
+		'inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-copy font-bold transition-colors md:px-6';
 	const solid = `${button} bg-brand text-white hover:bg-brand-light`;
-	const heading =
-		'text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] leading-[1.04] font-[750] tracking-[-0.035em] text-balance';
-	const caption = 'pt-3 text-[15px] leading-snug text-brand/85 md:text-[16px]';
+	const heading = 'text-section font-[750] text-balance';
+	const caption = 'pt-3 text-fine text-brand/85';
 	const pro =
-		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-[13px] leading-normal font-bold text-brand-deep';
+		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-fine font-bold text-brand-deep';
 	const picture = 'block w-full object-cover md:h-[440px] md:aspect-auto';
 
 	// The critic's own boxes, as percentages of the photo.
@@ -34,6 +34,9 @@
 		'The rider holds 9% of the attention. This style wants 30%.',
 		'The wall pulls 19%. Darken it or crop past it.'
 	];
+	const billboard = ads[0]!;
+	const role = 'text-card font-bold text-white';
+	const does = 'mt-1.5 text-copy text-paper/80';
 
 	const plans = [
 		{
@@ -51,7 +54,7 @@
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
-	description="A design studio that runs your creative apps. Say what you need and your AI makes it in Photoshop, GIMP and our own video and sound tools. Free to install."
+	description="One design studio for projects from start to finish. One way to ask your AI, with consistent results in Photoshop, GIMP or PhotoCraft. Free to install."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
@@ -71,16 +74,14 @@
 			Editmamei
 		</p>
 		<h1
-			class="mt-6 max-w-[21.25rem] text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.1] font-bold tracking-[-0.03em] text-balance md:mt-8 md:max-w-[47.5rem]"
+			class="mt-6 max-w-[21.25rem] text-section font-bold text-balance md:mt-8 md:max-w-[47.5rem]"
 		>
-			A design studio that runs your creative apps.
+			One design studio for projects from start to finish.
 		</h1>
-		<p
-			class="mt-4 max-w-[20.6rem] text-[19px] leading-normal text-balance text-brand/85 md:mt-5 md:max-w-[35rem] md:text-[22px]"
-		>
-			Say what you need. Your AI makes it in Photoshop, GIMP and our own video and sound tools.
+		<p class="mt-4 max-w-[20.6rem] text-lead text-balance text-brand/85 md:mt-5 md:max-w-[36rem]">
+			One way to ask your AI, with consistent results in Photoshop, GIMP or PhotoCraft.
 		</p>
-		<div class="mt-8 mb-5 flex w-full flex-col justify-center gap-3.5 md:mt-11 md:mb-6 md:flex-row">
+		<div class="mt-7 mb-5 flex w-full flex-wrap justify-center gap-3 md:mt-10 md:mb-6">
 			<a href={INSTALL_HREF} data-track="home-hero-install" class="{solid} phone:hidden"
 				>Install free</a
 			>
@@ -90,20 +91,22 @@
 			<a
 				href="#work"
 				data-track="home-hero-see-work"
-				class="{button} border-2 border-brand hover:bg-sage">See what it makes</a
+				class="{button} border-[1.5px] border-brand hover:bg-sage">See what it makes</a
 			>
 		</div>
-		<p class="text-[16px] leading-relaxed text-brand/75">
+		<p class="text-copy text-brand/75">
 			<span class="phone:hidden"
 				>For Windows, Mac and Linux{#if CHAT_URL}. Or
 					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
 					>.{:else}.{/if}</span
 			>
-			<a
-				href="/desktop"
-				data-track="home-hero-see-desktop"
-				class="hidden min-h-11 items-center font-semibold text-brand underline underline-offset-4 phone:inline-flex"
-				>Have a computer? See the desktop app</a
+			<span class="hidden phone:inline"
+				>Use the software already on your computer.
+				<a
+					href="/desktop"
+					data-track="home-hero-see-desktop"
+					class="inline-flex min-h-11 items-center {textLink}">Get the desktop app</a
+				></span
 			>
 		</p>
 	</section>
@@ -165,61 +168,103 @@
 				</figcaption>
 			</figure>
 		</div>
-		<p class="mt-7 text-[14px] leading-normal text-brand/75 md:mt-13">
+		<p class="mt-7 text-fine text-brand/75 md:mt-13">
 			All made with Editmamei. All but the photo edit are Pro. Lungomare and the app in the ad are
 			made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
-	<!-- The critic -->
-	<section class="bg-brand-deep text-paper" aria-labelledby="critic-title">
+	<!-- The experts: one real campaign, from the photo to its music, and who did each part. -->
+	<section class="bg-brand-deep text-paper" aria-labelledby="experts-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-32">
-			<h2 id="critic-title" class="{heading} text-white">
-				It does the work. Then it critiques it.
+			<h2 id="experts-title" class="{heading} max-w-[52rem] text-white">
+				A studio of experts, working on your project.
 			</h2>
-			<p
-				class="mt-4 max-w-[38.75rem] text-[18px] leading-normal text-paper/80 md:mt-5 md:text-[22px]"
-			>
-				When your AI plans a photo edit, a critic checks the result against that plan and fixes what
-				it can.
-				<span class={pro}>Pro</span>
+			<p class="mt-4 max-w-[40rem] text-lead text-paper/80 md:mt-5">
+				Each one knows a craft, and picks up where the last one stopped. This is one real job, from
+				the photo to the music.
 			</p>
-			<div class="mt-8 grid gap-5 md:mt-14 lg:grid-cols-[2fr_1fr] lg:items-center lg:gap-12">
-				<div class="relative">
-					<img
-						src="/landing/studio/ride-after.webp"
-						width="1400"
-						height="912"
-						alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
-						loading="lazy"
-						class="block h-auto w-full"
-					/>
-					{#each marks as m (m.n)}
-						<div
-							class="absolute border-2 border-accent md:border-[3px]"
-							style="left: {m.left}%; top: {m.top}%; width: {m.width}%; height: {m.height}%"
-							aria-hidden="true"
-						>
-							<span
-								class="absolute bottom-full -left-0.5 min-w-6 bg-accent px-1.5 py-0.5 text-center text-[14px] leading-normal font-bold text-brand-deep md:-left-[3px] md:min-w-8.5 md:px-2.5 md:text-[19px]"
-								>{m.n}</span
+			<div class="mt-8 grid gap-10 md:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-14">
+				<div>
+					<div class="relative">
+						<img
+							src="/landing/studio/ride-after.webp"
+							width="1400"
+							height="912"
+							alt="A cyclist on a coast road at golden hour, with two areas marked by the critic"
+							loading="lazy"
+							class="block h-auto w-full"
+						/>
+						{#each marks as m (m.n)}
+							<div
+								class="absolute border-2 border-accent md:border-[3px]"
+								style="left: {m.left}%; top: {m.top}%; width: {m.width}%; height: {m.height}%"
+								aria-hidden="true"
 							>
+								<span
+									class="absolute bottom-full -left-0.5 min-w-6 bg-accent px-1.5 text-center text-fine font-bold text-brand-deep md:-left-[3px]"
+									>{m.n}</span
+								>
+							</div>
+						{/each}
+					</div>
+					<div class="mt-6 grid gap-7 md:grid-cols-2 md:gap-10">
+						<div>
+							<h3 class={role}>The photographer</h3>
+							<p class={does}>Edits your photo in Photoshop or GIMP, in layers you can change.</p>
 						</div>
-					{/each}
+						<div>
+							<h3 class={role}>The critic</h3>
+							<p class={does}>Measures the result against the plan, and says what to fix.</p>
+							<ol class="mt-3 text-fine text-paper/80">
+								{#each notes as note, i (note)}
+									<li class="flex gap-2.5 border-t border-white/22 py-2">
+										<span class="flex-none font-bold text-accent">{i + 1}</span>
+										<span>{note}</span>
+									</li>
+								{/each}
+							</ol>
+						</div>
+					</div>
 				</div>
-				<ol>
-					{#each notes as note, i (note)}
-						<li
-							class="flex gap-3.5 border-t border-white/22 py-4 text-[19px] leading-snug md:py-5.5 md:text-[23px]"
-						>
-							<span class="w-5.5 flex-none font-bold text-accent">{i + 1}</span>
-							<span>{note}</span>
-						</li>
-					{/each}
-				</ol>
+				<div class="grid content-start gap-9">
+					<div>
+						<img
+							src="/landing/studio/ad-{billboard.id}.webp"
+							width={billboard.img[0]}
+							height={billboard.img[1]}
+							alt="A billboard for the cycling tours: Ride the long way"
+							loading="lazy"
+							class="block h-auto w-full"
+						/>
+						<h3 class="mt-4 {role}">The designer</h3>
+						<p class={does}>Turns it into posters and ads, with every piece on its own layer.</p>
+					</div>
+					<div>
+						<img
+							src="/landing/studio/spot-poster.webp"
+							width="1280"
+							height="692"
+							alt="A frame of the video ad: the cyclist on the coast road"
+							loading="lazy"
+							class="block h-auto w-full"
+						/>
+						<h3 class="mt-4 {role}">The filmmaker</h3>
+						<p class={does}>Makes the video, frame by frame, on your computer.</p>
+					</div>
+					<div class="border-t border-white/22 pt-5">
+						<h3 class={role}>The composer</h3>
+						<p class={does}>Writes the music to fit it. Its own note for this one:</p>
+						<blockquote class="mt-3 border-l-2 border-accent pl-4 text-copy text-paper">
+							{spotScoreNote}
+						</blockquote>
+					</div>
+				</div>
 			</div>
-			<p class="mt-8 text-[14px] leading-normal text-paper/70 md:mt-14">
-				Its real notes on one of our own edits, shortened. Photo: Margo Evardson on Unsplash.
+			<p class="mt-10 text-fine text-paper/70 md:mt-14">
+				Editing the photo is free. The other four are <span class={pro}>Pro</span>. A real campaign
+				made with Editmamei for a made-up company, with the critic’s notes shortened. Photo: Margo
+				Evardson on Unsplash.
 			</p>
 		</div>
 	</section>
@@ -227,13 +272,10 @@
 	<!-- What stays the same -->
 	<section class="bg-accent text-brand-deep" aria-labelledby="constant-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-36">
-			<h2
-				id="constant-title"
-				class="max-w-[73.75rem] text-[clamp(2.4rem,1.4rem+4.2vw,4.9rem)] leading-[0.98] font-[780] tracking-[-0.045em] text-balance"
-			>
+			<h2 id="constant-title" class="max-w-[73.75rem] text-display font-[780] text-balance">
 				AI models change.<br />How your photo is edited shouldn’t.
 			</h2>
-			<p class="mt-6 max-w-[42.5rem] text-[19px] leading-[1.45] text-pretty md:mt-9 md:text-[24px]">
+			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
 				Pick any model you like. The studio keeps one set of calls for every app and, with Pro, a
 				critic that measures with no AI model.
 			</p>
@@ -258,7 +300,7 @@
 				>Get started</a
 			>
 		</span>
-		<p class="mt-6 max-w-[30rem] text-[17px] leading-normal text-balance text-brand/75">
+		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
 				>For photos you need Photoshop or GIMP. Bring an AI key, a local model or the AI app you
 				already use.</span
@@ -270,7 +312,7 @@
 			>
 		</p>
 		{#if CHAT_URL}
-			<p class="mt-3 text-[17px] leading-normal text-brand/75 phone:hidden">
+			<p class="mt-3 text-copy text-brand/75 phone:hidden">
 				No Photoshop or GIMP? <a href={CHAT_URL} data-track="home-closing-chat" class={textLink}
 					>Edit in your browser</a
 				>.
@@ -279,14 +321,14 @@
 		<div class="mt-12 grid w-full gap-7 text-left md:mt-16 md:grid-cols-2 md:gap-10">
 			{#each plans as p (p.name)}
 				<div class="border-t-2 border-brand pt-4">
-					<h3 class="text-[22px] font-bold tracking-[-0.025em] md:text-[26px]">
+					<h3 class="text-card font-bold">
 						{p.name}, {p.cost}
 					</h3>
-					<p class="mt-2 text-[18px] leading-normal text-brand/85">{p.body}</p>
+					<p class="mt-2 text-copy text-brand/85">{p.body}</p>
 				</div>
 			{/each}
 		</div>
-		<p class="mt-8 text-[17px]">
+		<p class="mt-8 text-copy">
 			<a
 				href="/pricing"
 				data-track="home-closing-pricing"
