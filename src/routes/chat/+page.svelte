@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
-	import { CHAT_URL, CONNECT_TERMS_URL } from '#lib/links.ts';
+	import { CHAT_START_URL, CONNECT_TERMS_URL } from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { chatApp } from '#lib/seo/schema.ts';
 	import { band, column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
@@ -137,7 +137,7 @@
 				computer. Nothing to install, and no other AI app needed.
 			</p>
 			<div class="mt-7 flex flex-wrap gap-3 md:mt-9">
-				<a href={CHAT_URL} data-track="chat-hero-open" class={solid}>Open the chat</a>
+				<a href={CHAT_START_URL} data-track="chat-hero-open" class={solid}>Start free</a>
 				<a href="#models" data-track="chat-hero-models" class={outline}>Which AI model?</a>
 			</div>
 			<p class="mt-5 max-w-[34rem] text-copy text-brand/75">
@@ -304,7 +304,7 @@
 	<section class="bg-accent text-brand-deep {band}" aria-labelledby="open-title">
 		<div class={column}>
 			<h2 id="open-title" class={heading}>Try it on a photo of yours.</h2>
-			<a href={CHAT_URL} data-track="chat-closing-open" class="{solid} mt-7">Open the chat</a>
+			<a href={CHAT_START_URL} data-track="chat-closing-open" class="{solid} mt-7">Start free</a>
 			<p class="mt-8 max-w-[46rem] text-copy">
 				Already use Claude or ChatGPT?
 				<a href="/connect" data-track="chat-xlink-connect" class={textLink}>Add Editmamei Connect</a

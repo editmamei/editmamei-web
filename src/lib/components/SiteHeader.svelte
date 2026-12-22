@@ -84,17 +84,12 @@
 		menuProducts.some((p) => path === p.href || path.startsWith(`${p.href}/`))
 	);
 
-	// The home page opens with the name and its own button, so its bar has no name, no button and
-	// the page's own background.
-	const home = $derived(path === '/');
-
 	// The bar's button follows the section you're in and says where it goes: inside
 	// Connect it starts free on Get started, inside Engine its install, everywhere else Desktop's
-	// install, the front door. A page that is the button's own destination, and the
-	// home page, carry the button themselves.
-	const showCta = $derived(!home && path !== '/desktop/download' && path !== TRY_CONNECT_HREF);
+	// install, the front door. A page that is the button's own destination has no button.
+	const showCta = $derived(path !== '/desktop/download' && path !== TRY_CONNECT_HREF);
 	// A phone or tablet can't install Desktop: there the button is Get started.
-	const showGetStarted = $derived(!home && path !== TRY_CONNECT_HREF);
+	const showGetStarted = $derived(path !== TRY_CONNECT_HREF);
 	const cta = $derived(
 		path.startsWith('/connect')
 			? { label: 'Start free', href: TRY_CONNECT_HREF, id: 'connect' }
@@ -131,38 +126,22 @@
 	</li>
 {/snippet}
 
-<header
-	class={home
-		? `absolute inset-x-0 top-0 z-30 ${menuOpen ? 'bg-white' : ''}`
-		: 'sticky top-0 z-30 border-b border-brand/15 bg-paper/95 backdrop-blur'}
->
-	<div
-		class="mx-auto flex max-w-[83rem] items-center justify-between gap-4 px-4 py-3 md:px-10 {home
-			? 'md:py-5'
-			: ''}"
-	>
+<header class="sticky top-0 z-30 border-b border-brand/15 bg-paper/95 backdrop-blur">
+	<div class="mx-auto flex max-w-[83rem] items-center justify-between gap-4 px-4 py-3 md:px-10">
 		<a
 			href="/"
 			class="flex min-w-0 items-center gap-2.5 overflow-hidden font-bold tracking-tight text-brand"
 			aria-label="Editmamei Design Studio home"
 		>
-			<img
-				src="/icons/icon-64.png"
-				alt=""
-				width="40"
-				height="40"
-				class="shrink-0 {home ? 'size-10' : 'size-9'}"
-			/>
-			{#if !home}
-				<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
-				<span class="flex flex-col leading-none max-[359px]:hidden">
-					<span class="text-lg leading-tight">Editmamei</span>
-					<span
-						class="mt-0.5 text-[11px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
-						>Design Studio</span
-					>
-				</span>
-			{/if}
+			<img src="/icons/icon-64.png" alt="" width="40" height="40" class="size-9 shrink-0" />
+			<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
+			<span class="flex flex-col leading-none max-[359px]:hidden">
+				<span class="text-lg leading-tight">Editmamei</span>
+				<span
+					class="mt-0.5 text-[11px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
+					>Design Studio</span
+				>
+			</span>
 		</a>
 
 		<div class="flex shrink-0 items-center gap-2">
@@ -230,7 +209,7 @@
 				>
 					{cta.label}
 				</a>
-			{:else if !home}
+			{:else}
 				<!-- The page is the button's own destination: its room stays, so the menu doesn't move. -->
 				<span class="ml-2 hidden min-w-[6.25rem] md:block phone:hidden"></span>
 			{/if}

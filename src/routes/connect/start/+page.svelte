@@ -6,7 +6,7 @@
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import {
-		CHAT_URL as chatUrl,
+		CHAT_START_URL as chatUrl,
 		CHATGPT_APP_URL,
 		CLAUDE_CONNECTOR_URL,
 		CONNECT_MCP_URL
@@ -152,22 +152,22 @@
 			>
 				<div>
 					<h1 class="text-section font-bold text-white">Edit your first photo.</h1>
-					<p class="mt-2 text-lead">Open the chat, add a photo and say what you want.</p>
+					<p class="mt-2 text-lead">Add a photo to Editmamei Chat and say what you want.</p>
 					<a
 						href={chatUrl}
 						data-track="connect-start-chat-clicked"
 						class="{solidOnDark} mt-5 min-h-14 w-full gap-2"
-						>Open Editmamei Chat <span aria-hidden="true">→</span></a
+						>Start free <span aria-hidden="true">→</span></a
 					>
 					<p class="mt-3 text-center text-fine text-paper/80">
-						Free to start, right here in your browser.
+						You make a free account, then the chat opens right here in your browser.
 					</p>
 				</div>
 				<!-- The chat at work. People tap pictures, so these open the chat too. -->
 				<a
 					href={chatUrl}
 					data-track="connect-start-chat-picture-clicked"
-					aria-label="Open Editmamei Chat"
+					aria-label="Start free in Editmamei Chat"
 					class="block"
 				>
 					<span

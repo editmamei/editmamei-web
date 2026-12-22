@@ -4,6 +4,7 @@
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
+	import SpotMusic from '#lib/components/home/SpotMusic.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { lazyPoster } from '#lib/actions/reveal.ts';
@@ -97,9 +98,9 @@
 {/snippet}
 
 <div class="bg-paper text-brand">
-	<!-- The first screen. The header sits over the top of it, with no bar of its own. -->
+	<!-- The first screen: with the header above it, one screen high on a computer. -->
 	<section
-		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-36 pb-18 text-center md:min-h-[min(100svh,56rem)] md:px-10 md:pt-28 md:pb-24 [@media(max-height:480px)]:pt-20"
+		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-18 text-center md:min-h-[min(calc(100svh-4rem),52rem)] md:px-10 md:pt-20 md:pb-24 [@media(max-height:480px)]:pt-8"
 	>
 		<div
 			class="absolute inset-0 -z-10 [mask-image:linear-gradient(black_45%,transparent_90%)]"
@@ -151,7 +152,7 @@
 	<!-- The set of tools, and something made with each kind. -->
 	<section
 		id="work"
-		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-6 pb-12 md:px-10 md:pt-0 md:pb-20"
+		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-12 md:px-10 md:pt-0 md:pb-20"
 		aria-labelledby="work-title"
 	>
 		<h2 id="work-title" class={heading}>What the tools can do.</h2>
@@ -239,7 +240,7 @@
 	<!-- The products: where you work, what each one makes, what it costs. -->
 	<section
 		id="ways"
-		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-6 pb-16 md:px-10 md:pt-6 md:pb-32"
+		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-16 md:px-10 md:pt-6 md:pb-32"
 		aria-labelledby="ways-title"
 	>
 		<h2 id="ways-title" class={heading}>Pick where you work.</h2>
@@ -298,7 +299,7 @@
 					</p>
 					<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
 					<p class="mt-1 mb-6 text-copy text-brand/85">The same account and credits as Connect.</p>
-					<a href={CHAT_PAGE} data-track="home-ways-chat" class={cardLink}>See the chat</a>
+					<a href={CHAT_PAGE} data-track="home-ways-chat" class={cardLink}>About the chat</a>
 				</div>
 			{/if}
 		</div>
@@ -451,12 +452,10 @@
 					<p class={about}>The cyclist’s ad: eight seconds, 192 frames. Press play.</p>
 				</li>
 				<li class={card}>
-					<div class="{frame} bg-white/6">
-						<div class="absolute inset-0"><ScoreLanes small /></div>
-					</div>
+					<div class="{frame} bg-white/6"><SpotMusic /></div>
 					<h3 class={role}>The composer {@render proTag()}</h3>
 					<p class={does}>Writes the music to fit the video, note by note.</p>
-					<p class={about}>“{spotScoreNote}”</p>
+					<p class={about}>The ad’s music, as its composer planned it: “{spotScoreNote}”</p>
 				</li>
 				<li class={card}>
 					<div class="{frame} grid grid-cols-2 gap-0.5">

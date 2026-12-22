@@ -111,6 +111,13 @@ export const spotLanes: { name: string; notes: Note[] }[] = [
 	}
 ];
 
+/** How loud the spot's music is along its eight seconds, as percentages of its loudest moment, measured from the file. */
+export const spotLoudness = [
+	6, 7, 11, 13, 16, 19, 20, 49, 42, 36, 34, 34, 55, 52, 44, 37, 33, 55, 55, 42, 39, 38, 33, 33, 33,
+	36, 34, 39, 42, 47, 44, 49, 100, 89, 61, 50, 41, 38, 38, 36, 34, 35, 35, 39, 35, 34, 36, 34, 36,
+	36, 29, 24, 24, 17, 7, 6
+];
+
 /** The note the AI wrote at the top of the spot's score script, word for word. */
 export const spotScoreNote =
 	'Warm swell under the photo, a piano note on each line, a riser into the yellow wipe at 4.55, then an open major chord and a bright arpeggio for the card.';

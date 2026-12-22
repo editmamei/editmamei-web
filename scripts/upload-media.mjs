@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Uploads the site's videos to the editmamei-web-media R2 bucket and writes
+ * Uploads the site's videos and sound to the editmamei-web-media R2 bucket and writes
  * src/lib/content/media.generated.json, the map from each file under media/
  * to its public URL on media.editmamei.com.
  *
@@ -42,6 +42,7 @@ export const CACHE_CONTROL = 'public, max-age=31536000, immutable';
 
 /** The file types that live in media/ and the Content-Type each is uploaded with. */
 export const MEDIA_TYPES = {
+	'.m4a': 'audio/mp4',
 	'.mp4': 'video/mp4',
 	'.webm': 'video/webm'
 };

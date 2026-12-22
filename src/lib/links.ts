@@ -85,6 +85,8 @@ export const TRY_CONNECT_HREF = '/connect/start';
  */
 const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
 export const CHAT_URL = chatUrl?.startsWith('https://') ? chatUrl : undefined;
+/** Where every Start free for the chat leads: someone new makes an account first, someone signed in lands in the chat. */
+export const CHAT_START_URL = CHAT_URL ? new URL('?start', CHAT_URL).href : undefined;
 /** The chat's page on this site, where every mention of it leads; the page and Get started open the chat itself. */
 export const CHAT_PAGE = CHAT_URL ? '/chat' : undefined;
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;

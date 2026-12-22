@@ -96,6 +96,8 @@ test(
 const CHAT = /^https:\/\//.test(process.env.VITE_CHAT_URL ?? '')
 	? process.env.VITE_CHAT_URL
 	: undefined;
+// Where the chat's own buttons lead: someone new goes straight to making an account.
+const CHAT_START = CHAT && `${CHAT}?start`;
 const page = (file) => readFileSync(join(BUILD_DIR, file), 'utf8');
 const anchors = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
 const text = (a) =>
@@ -147,6 +149,9 @@ test(
 	() => {
 		for (const file of ['index.html', 'pricing.html', 'engine.html']) {
 			const header = page(file).match(/<header[\s\S]*?<\/header>/)[0];
+			// The same bar everywhere, Home included: the name and a button on each size of screen.
+			for (const part of ['Design Studio</span', '>Get started</a', 'Install'])
+				assert.ok(header.includes(part), `${file}: ${part}`);
 			const names = [...header.matchAll(/data-track="nav-bar-([\w-]+)"/g)].map((m) => m[1]);
 			assert.deepEqual(
 				names,
@@ -173,10 +178,10 @@ test(
 		assert.equal(existsSync(join(BUILD_DIR, 'chat.html')), Boolean(CHAT));
 		assert.equal(page('sitemap.xml').includes('editmamei.com/chat<'), Boolean(CHAT));
 		if (!CHAT) return;
-		const opens = anchors(page('chat.html')).filter((a) => text(a) === 'Open the chat');
+		const opens = anchors(page('chat.html')).filter((a) => text(a) === 'Start free');
 		assert.equal(opens.length, 2);
-		for (const a of opens) assert.ok(a.includes(`href="${CHAT}"`), a);
-		assert.ok(page('connect/start.html').includes(`href="${CHAT}"`));
+		for (const a of opens) assert.ok(a.includes(`href="${CHAT_START}"`), a);
+		assert.ok(page('connect/start.html').includes(`href="${CHAT_START}"`));
 	}
 );
 
@@ -224,7 +229,7 @@ test('Get started opens on the chat alone, with the other apps folded below it',
 	);
 	if (!CHAT) return;
 	const first = anchors(main)[0];
-	assert.ok(first.includes(`href="${CHAT}"`), `the first link is ${first}`);
+	assert.ok(first.includes(`href="${CHAT_START}"`), `the first link is ${first}`);
 	assert.ok(main.indexOf(first) < main.indexOf('<details'));
 });
 
