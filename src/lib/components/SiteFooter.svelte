@@ -180,7 +180,7 @@
 							href={GITHUB_CHANGELOG_URL}
 							data-tracked
 							onclick={() => track('footer-outbound-changelog')}
-							class="hover:text-brand hover:underline"
+							class="inline-block py-1 hover:text-brand hover:underline"
 							>Changelog&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
 								>(opens GitHub)</span
 							></a
@@ -191,7 +191,7 @@
 							href={GITHUB_REPO_URL}
 							data-tracked
 							onclick={() => track('footer-outbound-source')}
-							class="hover:text-brand hover:underline"
+							class="inline-block py-1 hover:text-brand hover:underline"
 							>Source&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
 								>(opens GitHub)</span
 							></a
@@ -216,7 +216,7 @@
 							href={GITHUB_ISSUES_URL}
 							data-tracked
 							onclick={() => track('footer-outbound-issues')}
-							class="hover:text-brand hover:underline"
+							class="inline-block py-1 hover:text-brand hover:underline"
 							>Report a bug&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
 								>(opens GitHub)</span
 							></a
@@ -228,7 +228,7 @@
 							data-tracked
 							onclick={() => track('footer-outbound-portal')}
 							rel="noopener"
-							class="hover:text-brand hover:underline"
+							class="inline-block py-1 hover:text-brand hover:underline"
 							>Manage Pro subscription&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
 								>(opens the Polar customer portal)</span
 							></a
