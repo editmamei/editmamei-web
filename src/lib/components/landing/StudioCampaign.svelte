@@ -324,7 +324,7 @@
 						{/each}
 						<div class="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
 							<span></span>
-							<div class="relative h-4 text-fine text-[#7f958c]">
+							<div class="relative h-4 text-fine text-[#9fb5ac]">
 								{#each [0, 2, 4, 6, 8] as s (s)}
 									<span
 										class="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full {s %

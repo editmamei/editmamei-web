@@ -1,4 +1,5 @@
 <script lang="ts">
+	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import Sentences from '#lib/components/Sentences.svelte';
 	import ConnectionDiagram from '#lib/components/desktop/ConnectionDiagram.svelte';
 	import DesktopHero from '#lib/components/desktop/DesktopHero.svelte';
@@ -280,7 +281,7 @@
 					href="#install"
 					data-tracked
 					onclick={() => track('desktop-install-free')}
-					class="{outline} mt-auto self-start">Install free</a
+					class="{outline} mt-auto self-start"><InstallLabel /></a
 				>
 			</div>
 			<div class="bg-brand p-7 text-white">

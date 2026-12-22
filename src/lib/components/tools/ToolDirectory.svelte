@@ -174,7 +174,7 @@
 				maxlength="100"
 				autocomplete="off"
 				placeholder="sky, crop, curves, select"
-				class="w-full max-w-xl rounded-lg border border-brand/40 px-3 py-2 text-copy focus:border-brand focus:outline-2 focus:outline-brand/30"
+				class="w-full max-w-xl rounded-lg border border-brand/40 px-3 py-2 text-copy placeholder:text-brand/75 focus:border-brand focus:outline-2 focus:outline-brand/30"
 			/>
 		</div>
 		<div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-8">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { cookieConsent } from '#lib/stores/cookieConsent.ts';
 	import { setConsent } from '#lib/analytics/clarity.ts';
 
@@ -17,6 +17,17 @@
 	// While the question is up, the page keeps room under its last links and under what the keyboard is on.
 	$effect(() => {
 		document.documentElement.toggleAttribute('data-asking', mounted && $cookieConsent === null);
+	});
+
+	// Asked again from the footer or the privacy page, the question takes the keyboard with it.
+	let first = $state<HTMLButtonElement>();
+	let answered = false;
+	$effect(() => {
+		if ($cookieConsent !== null) answered = true;
+		else if (answered) {
+			answered = false;
+			void tick().then(() => first?.focus());
+		}
 	});
 
 	function accept() {
@@ -45,7 +56,7 @@
 			<a href="/privacy#cookies" class="inline-block underline hover:text-brand">Cookie policy</a>
 		</p>
 		<div class="flex shrink-0 gap-2">
-			<button onclick={decline} class={button}>Decline</button>
+			<button bind:this={first} onclick={decline} class={button}>Decline</button>
 			<button onclick={accept} class={button}>Accept</button>
 		</div>
 	</div>

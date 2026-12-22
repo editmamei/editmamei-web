@@ -9,7 +9,7 @@
 	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
-	import { mediaUrl } from '#lib/media.ts';
+	import { mediaUrl, startOnPicture } from '#lib/media.ts';
 	import { ads, spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
@@ -358,6 +358,7 @@
 							height="692"
 							class="block h-auto w-full"
 							aria-label="The video ad, eight seconds with music: Some roads are worth the long way"
+							onclick={startOnPicture}
 							onplay={() => track('home-film-played')}
 						>
 							<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />

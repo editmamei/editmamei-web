@@ -26,16 +26,20 @@
 		identifyPage(nav.to?.url.pathname ?? '/');
 	});
 
-	// One soundtrack at a time: a video or audio that starts with sound pauses any other that has it.
+	// One soundtrack at a time: a video or audio that starts with sound, or gets it while playing, pauses any
+	// other that has it.
 	onMount(() => {
-		const onPlay = (e: Event) => {
+		const onSound = (e: Event) => {
 			const now = e.target;
-			if (!(now instanceof HTMLMediaElement) || now.muted) return;
+			if (!(now instanceof HTMLMediaElement) || now.muted || now.paused) return;
 			for (const other of document.querySelectorAll<HTMLMediaElement>('video, audio'))
 				if (other !== now && !other.muted) other.pause();
 		};
-		document.addEventListener('play', onPlay, true);
-		return () => document.removeEventListener('play', onPlay, true);
+		const events = ['play', 'volumechange'];
+		for (const name of events) document.addEventListener(name, onSound, true);
+		return () => {
+			for (const name of events) document.removeEventListener(name, onSound, true);
+		};
 	});
 </script>
 

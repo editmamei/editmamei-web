@@ -100,11 +100,16 @@
 
 		<noscript
 			><style>
-				/* Without scripts no tab can be chosen, so every one is open. */
-				[role='tabpanel'][hidden],
-				#install-mcpb[hidden],
-				#install-npm[hidden] {
-					display: block !important;
+				/*
+				 * Without scripts no tab can be chosen, so every one is open. The layer comes before the site's
+				 * own, whose rule for hidden parts is !important: between layers, the first one wins.
+				 */
+				@layer noscript {
+					[role='tabpanel'][hidden],
+					#install-mcpb[hidden],
+					#install-npm[hidden] {
+						display: block !important;
+					}
 				}
 			</style></noscript
 		>

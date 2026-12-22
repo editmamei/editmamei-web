@@ -172,9 +172,20 @@
 :focus-visible {
 	outline: 3px solid var(--color-brand);
 	outline-offset: 3px;
+	/* Going back up the page, what the keyboard is on stops below the bar, not behind it. */
+	scroll-margin-top: 5.5rem;
 }
 :is(.bg-brand, .bg-brand-deep, .lp-stage) :focus-visible {
 	outline-color: var(--color-accent);
+}
+/* On a photo, two colors, so one of them always shows. */
+:is(article figure button, #compare button[aria-expanded]):focus-visible {
+	outline-color: var(--color-accent);
+	box-shadow: 0 0 0 3px var(--color-brand);
+}
+/* These fill a frame that would cut a ring outside it. */
+#reels button:focus-visible {
+	outline-offset: -8px;
 }
 
 /* While the cookie question is up (ConsentBanner), nothing the visitor needs sits behind it. */

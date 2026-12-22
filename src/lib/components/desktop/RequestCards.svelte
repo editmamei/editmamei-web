@@ -118,7 +118,9 @@
 								? 'bg-white text-brand'
 								: 'lp-glass text-white'}"
 						>
-							{original[card.id] ? 'Show the result' : 'Show the original'}
+							{original[card.id] ? 'Show the result' : 'Show the original'}<span class="sr-only">
+								of {card.alt.toLowerCase()}</span
+							>
 						</button>
 					</div>
 					<div class="flex flex-1 flex-col p-5">

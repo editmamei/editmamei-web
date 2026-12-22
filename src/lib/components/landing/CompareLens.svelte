@@ -282,10 +282,8 @@
 									></span>
 								</button>
 								<span
-									class="lp-glass rounded-full px-3 py-1 text-fine font-semibold whitespace-nowrap text-white {openPin ===
-									i
-										? 'inline'
-										: 'hidden lg:inline'}">{pin.label}</span
+									class="lp-glass hidden rounded-full px-3 py-1 text-fine font-semibold whitespace-nowrap text-white lg:inline"
+									>{pin.label}</span
 								>
 							</div>
 						{/each}
@@ -345,6 +343,11 @@
 						class="sr-only"
 					/>
 				</div>
+
+				<!-- A dot's words don't fit on the photo of a phone, so they stand under it. -->
+				<p class="mt-3 text-fine font-semibold text-brand lg:hidden" aria-live="polite">
+					{openPin === null ? 'Tap a dot to see what to look for.' : `${mode.pins[openPin].label}.`}
+				</p>
 
 				<!-- Look closer: one full-resolution crop at a time, original against the chosen result -->
 				<div

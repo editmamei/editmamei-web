@@ -10,7 +10,7 @@
 	import { connectApp, connectFilmVideo } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { mediaUrl } from '#lib/media.ts';
+	import { mediaUrl, startOnPicture } from '#lib/media.ts';
 	import { band, column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
 	import {
 		CHATGPT_APP_URL,
@@ -278,6 +278,7 @@
 					poster="/connect/connect-launch-poster.webp"
 					width="1920"
 					height="1080"
+					onclick={startOnPicture}
 					onplay={() => track('connect-video-play')}
 					aria-label="The Editmamei Connect launch film: adding Connect to Claude, sending a photo from a phone, the edit steps, and the download link."
 				>

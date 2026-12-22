@@ -134,7 +134,7 @@ tool_timeout_sec = 600`;
 			aria-label={`Copy ${label}`}
 			class="flex-none cursor-pointer border-l border-white/15 px-4 text-fine font-semibold text-accent transition-colors hover:bg-white/10"
 			>{copied === id ? 'Copied' : 'Copy'}</button
-		>
+		><span class="sr-only" aria-live="polite">{copied === id ? 'Copied' : ''}</span>
 	</div>
 {/snippet}
 

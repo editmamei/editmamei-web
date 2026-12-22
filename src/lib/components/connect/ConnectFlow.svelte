@@ -212,7 +212,7 @@
 							keyTimes="0;0.02;0.12;0.14;1"
 							dur="8s"
 							begin="{t.at}s"
-							repeatCount="3"
+							repeatCount="indefinite"
 						/>
 						<animateMotion
 							path={line(n[t.from].at, n[t.to].at)}
@@ -221,7 +221,7 @@
 							calcMode="linear"
 							dur="8s"
 							begin="{t.at}s"
-							repeatCount="3"
+							repeatCount="indefinite"
 						/>
 					{/if}
 					{#if t.chip === 'photo'}

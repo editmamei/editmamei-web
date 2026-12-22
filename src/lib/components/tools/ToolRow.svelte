@@ -70,6 +70,7 @@
 		>
 			{copied ? 'Copied' : 'Copy'}<span class="sr-only"> the tool name {tool.id}</span>
 		</button>
+		<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
 	</div>
 	{#if tool.media}
 		<ToolMedia media={tool.media} />

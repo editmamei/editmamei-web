@@ -9,3 +9,16 @@ export type MediaPath = keyof typeof manifest;
 export function mediaUrl(path: MediaPath): string {
 	return manifest[path];
 }
+
+/**
+ * For a film with the browser's own controls and `preload="none"`: a click on its picture starts it. Some browsers
+ * ignore that click until something has loaded. It waits for the browser's own answer first, and leaves the bar of
+ * controls alone.
+ */
+export function startOnPicture(e: MouseEvent & { currentTarget: HTMLVideoElement }): void {
+	const film = e.currentTarget;
+	if (e.offsetY > film.clientHeight - 72) return;
+	setTimeout(() => {
+		if (film.paused && film.readyState === 0) film.play().catch(() => {});
+	}, 60);
+}
