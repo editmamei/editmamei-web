@@ -158,7 +158,7 @@
 		<div
 			id="install-mcpb"
 			hidden={openRoute !== 'mcpb'}
-			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6 ring-accent/20"
+			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6"
 		>
 			<p class="text-copy font-semibold text-white">
 				Downloading <code
@@ -187,13 +187,13 @@
 		<div
 			id="install-npm"
 			hidden={openRoute !== 'npm'}
-			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6 ring-accent/20"
+			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6"
 		>
 			<p class="text-copy font-semibold text-white">Run this in a terminal:</p>
 			<pre
 				bind:this={snippetEl}
 				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-fine text-white"><code
-					><span class="text-brand/75">$</span> <span class="text-accent">npx</span
+					><span class="text-paper/70">$</span> <span class="text-accent">npx</span
 					> -y editmamei install --engine-only</code
 				></pre>
 			<p class="mt-3 text-copy text-paper/80">
@@ -219,7 +219,7 @@
 		</div>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-2">
-			<div class="bg-brand-deep/60 p-6 ring-white/10">
+			<div class="bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">Requirements</h3>
 				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>
@@ -242,7 +242,7 @@
 					</li>
 				</ul>
 			</div>
-			<div class="bg-brand-deep/60 p-6 ring-white/10">
+			<div class="bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">AI apps</h3>
 				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>Claude Desktop: one click <span class="text-paper/80">(.mcpb)</span></li>

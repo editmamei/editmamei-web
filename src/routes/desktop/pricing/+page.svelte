@@ -60,7 +60,7 @@
 	const freeCovers = [
 		'Light, color, Camera Raw and raw files',
 		'Selections, masks and layers',
-		'Retouching, and removing things by name',
+		'Retouching and removing things, in Photoshop and PhotoCraft',
 		'New skies, in Photoshop',
 		'Text, shapes and layer styles',
 		'Desktop’s own chat, with any AI model you pick',
@@ -78,7 +78,7 @@
 		},
 		{
 			title: 'Design',
-			body: 'Posters, title cards, social posts and ads, built as named layers. In Photoshop, text comes in as live type wherever it can.'
+			body: 'Posters, title cards, social posts and ads, built as named layers in Photoshop or GIMP. In Photoshop, text comes in as live type wherever it can.'
 		},
 		{
 			title: 'Video',

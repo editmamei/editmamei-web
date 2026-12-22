@@ -294,7 +294,7 @@
 			<p class={lead}>
 				150 credits when you sign up, and a top-up of up to 50 more each month on your sign-up date.
 				Then 750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.
-				Pack credits never expire.
+				Pack credits don’t expire while your account is open.
 			</p>
 			<div class="mt-7 flex flex-wrap gap-3">
 				<a

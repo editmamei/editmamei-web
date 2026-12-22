@@ -105,7 +105,7 @@
 				<p class="mt-3 mb-6 text-copy text-brand/85">
 					Plus up to 50 more each month on your sign-up date. After that, packs start at {price(
 						'connect-pack-750'
-					)} and never expire.
+					)} and don’t expire while your account is open.
 				</p>
 				<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
 					<a href={TRY_CONNECT_HREF} class={outline}>Start free</a>
@@ -119,16 +119,23 @@
 			</div>
 		</div>
 		<p class="mt-8 max-w-[46rem] text-copy text-brand/85">
-			<strong class="text-brand">Your AI is separate.</strong> In Claude, ChatGPT or Desktop’s chat,
-			the model runs on your own plan or key{#if CHAT_URL}. Editmamei Chat brings its own, paid with
-				your credits.{:else}.{/if}
+			<strong class="text-brand">Your AI is separate.</strong> In Claude, ChatGPT and other AI apps,
+			the model runs on your own plan. In Desktop’s chat, you pick the provider{#if CHAT_URL}.
+				Editmamei Chat brings its own, paid with your credits.{:else}.{/if}
 		</p>
 	</section>
 
 	<section class="bg-sage {band}" aria-labelledby="compare-title">
 		<div class={column}>
 			<h2 id="compare-title" class={heading}>On your computer, or anywhere.</h2>
-			<div class="mt-8 overflow-x-auto md:mt-12">
+			<!-- On a phone the table scrolls sideways, so the keyboard can reach it. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div
+				class="mt-8 overflow-x-auto md:mt-12"
+				role="region"
+				aria-labelledby="compare-title"
+				tabindex="0"
+			>
 				<table class="w-full min-w-[38rem] text-left text-copy">
 					<thead>
 						<tr class="border-b-2 border-brand">

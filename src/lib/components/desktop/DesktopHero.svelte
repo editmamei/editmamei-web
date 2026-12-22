@@ -65,9 +65,7 @@
 		</div>
 
 		<figure class="relative m-0 mt-12 md:mt-16" use:inView={setVisible}>
-			<div
-				class="bg-[#17191a] p-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)] ring-white/10 md:p-2.5"
-			>
+			<div class="bg-[#17191a] p-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)] md:p-2.5">
 				<div class="relative aspect-[1280/718] overflow-hidden rounded-[14px] bg-black">
 					<video
 						bind:this={video}
@@ -91,7 +89,7 @@
 					<button
 						type="button"
 						onclick={toggle}
-						class="lp-glass absolute right-3 bottom-3 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-fine font-semibold text-brand"
+						class="lp-glass absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-fine font-semibold text-white"
 						aria-label={playing ? 'Pause the session' : 'Play the session'}
 					>
 						{#if playing}

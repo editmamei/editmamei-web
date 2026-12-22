@@ -13,7 +13,7 @@
 >
 	{#each spotLanes as lane (lane.name)}
 		<div class="flex flex-col gap-1.5" aria-hidden="true">
-			<span class="text-[14px] text-paper/80">{lane.name}</span>
+			<span class="text-fine text-paper/80">{lane.name}</span>
 			<div class="relative h-4 overflow-hidden rounded bg-white/9">
 				{#each lane.notes as note (note.at)}
 					<span

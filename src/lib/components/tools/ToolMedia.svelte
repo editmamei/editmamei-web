@@ -19,7 +19,7 @@
 	let userPaused = $state(false);
 
 	function chip(on: boolean): string {
-		return `rounded-full border px-2.5 py-0.5 text-xs ${on ? 'border-brand bg-brand text-white' : 'border-neutral-300 text-neutral-700'}`;
+		return `rounded-full border px-2.5 py-0.5 text-fine ${on ? 'border-brand bg-brand text-white' : 'border-neutral-300 text-neutral-700'}`;
 	}
 
 	$effect(() => {

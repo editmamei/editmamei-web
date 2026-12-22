@@ -50,7 +50,7 @@
 	}
 
 	const ctrlClass =
-		'grid size-10 cursor-pointer place-items-center rounded-full bg-white/20 text-lg text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+		'grid size-10 cursor-pointer place-items-center rounded-full bg-white/20 text-copy text-white backdrop-blur-sm transition-colors hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->

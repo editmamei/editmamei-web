@@ -256,7 +256,7 @@
 							</div>
 							<p class="mt-1.5 md:pl-14">
 								{#if s.id === 'linux'}
-									The app works with GIMP 3.2 or later:
+									The app works with PhotoCraft, or GIMP 3.2 or later:
 									<code class={code}>flatpak install flathub org.gimp.GIMP</code>.
 								{:else}
 									The app finds Photoshop, GIMP or PhotoCraft.

@@ -235,7 +235,7 @@ tool_timeout_sec = 600`;
 		</p>
 
 		<div class="mt-12 grid gap-6 lg:grid-cols-2">
-			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+			<div class="min-w-0 bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">ChatGPT desktop app, Claude Code, Codex</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					One command adds Editmamei to each of these it finds, and to Claude Desktop and Cursor:
@@ -246,7 +246,7 @@ tool_timeout_sec = 600`;
 					mode.
 				</p>
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+			<div class="min-w-0 bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">Any other MCP app</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					Windsurf, Gemini CLI, Cline, Warp, Kiro, JetBrains AI Assistant and most others take this
@@ -260,11 +260,11 @@ tool_timeout_sec = 600`;
 					>.
 				</p>
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+			<div class="min-w-0 bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">By hand: Claude Code</h3>
 				{@render code('claude-code', CLAUDE_CODE_CMD, 'the Claude Code command')}
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+			<div class="min-w-0 bg-brand-deep/60 p-6">
 				<h3 class="text-card font-bold text-white">By hand: ChatGPT desktop app and Codex</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					Add to <code class="text-accent">~/.codex/config.toml</code>. The longer timeouts give the
@@ -394,7 +394,7 @@ tool_timeout_sec = 600`;
 				href="/connect"
 				data-tracked
 				onclick={() => track('psmcp-xlink-connect')}
-				class="group bg-brand p-6 text-white transition-colors hover:bg-sage"
+				class="group bg-brand p-6 text-white transition-colors hover:bg-brand-light"
 			>
 				<span class="block text-copy font-bold">Using ChatGPT or Claude in a browser?</span>
 				<span class="mt-1 block text-copy text-white/80"

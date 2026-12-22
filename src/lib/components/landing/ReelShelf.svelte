@@ -80,8 +80,8 @@
 				>
 			</div>
 			<p class="mt-6 text-lead text-[#c9d8d1]">
-				The photos, the layouts, the motion and the music in these two all came from the tools on
-				this page. No video or music model was involved. Turn the sound on.
+				The photo edits, the layouts, the motion and the music in these two all came from the tools
+				on this page. No video or music model was involved. Turn the sound on.
 			</p>
 		</div>
 

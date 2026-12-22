@@ -22,6 +22,7 @@ const ANCHORS = {
 		'compare',
 		'layers',
 		'studio',
+		'studio-range',
 		'layouts',
 		'video',
 		'sound',
@@ -31,6 +32,9 @@ const ANCHORS = {
 		'app',
 		'install'
 	],
+	'connect.html': ['how', 'how-it-works', 'mindsets', 'start'],
+	'engine.html': ['how', 'edit-flow', 'process', 'gimp', 'photocraft', 'install', 'limits'],
+	'desktop/pricing.html': ['editions', 'mindsets', 'billing'],
 	'desktop/download.html': ['engine', 'npm', 'one-line', 'remove']
 };
 

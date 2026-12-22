@@ -41,9 +41,9 @@ export const desktopNav: ProductNav = {
 	overview: {
 		label: 'Editmamei Desktop',
 		href: '/desktop',
-		description: 'The app. Your AI, working in Photoshop or GIMP.'
+		description: 'The app. The full set of tools, on your computer.'
 	},
-	tagline: 'The app for Photoshop and GIMP',
+	tagline: 'The full set of tools, on your computer',
 	links: [
 		{
 			label: 'Install',

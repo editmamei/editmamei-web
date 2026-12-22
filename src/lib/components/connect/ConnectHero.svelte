@@ -111,7 +111,7 @@
 			</h1>
 			<p class="mt-5 max-w-[34rem] text-lead text-brand/85 md:mt-7">
 				Add Connect to the AI app you already use, once. Then send a photo from your phone and say
-				what you need. It’s edited in layers, not redrawn, with nothing to install.
+				what you need. It’s edited on our server, in layers, not redrawn. Nothing to install.
 			</p>
 			<div class="mt-7 flex flex-wrap gap-3 md:mt-9">
 				<a href={startHref} data-tracked onclick={() => track('connect-start-hero')} class={solid}

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import '#lib/components/landing/landing.css';
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
@@ -29,7 +28,7 @@
 	const free = [
 		'Light, color and Camera Raw',
 		'Selections and masks',
-		'Retouching, and removing things by name',
+		'Retouching and removing things, in Photoshop and PhotoCraft',
 		'New skies, in Photoshop',
 		'Text and layer styles',
 		'The app’s chat, with any AI model you pick'
@@ -50,7 +49,7 @@
 		},
 		{
 			title: 'Your AI',
-			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. A cloud provider sees your messages and small previews, and you can switch the previews off.'
+			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. A cloud provider sees your messages, what you attach and small previews, and you can switch the previews off. Pick Editmamei AI, and that provider is us.'
 		},
 		{
 			title: 'Your files',
@@ -130,7 +129,7 @@
 			</p>
 			<div class="mt-8 md:mt-13"><MindsetGallery /></div>
 			<p class="mt-8 text-fine text-brand/75">
-				Free to look through, with the builder. Planning and editing with them is Pro.
+				Free to look through. Making your own, and planning and editing with them, is Pro.
 			</p>
 		</div>
 	</section>

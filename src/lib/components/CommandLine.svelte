@@ -32,7 +32,7 @@
 
 <div
 	class="flex items-stretch overflow-hidden rounded-2xl {tone === 'dark'
-		? 'bg-brand-deep ring-white/10'
+		? 'bg-brand-deep ring-1 ring-white/10'
 		: 'bg-brand-deep'}"
 >
 	<code

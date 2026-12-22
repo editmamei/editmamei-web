@@ -157,7 +157,7 @@
 	}
 
 	const segment =
-		'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand';
+		'cursor-pointer rounded-full border px-3 py-1 text-fine transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand';
 </script>
 
 <div class="mx-auto max-w-[83rem] bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">

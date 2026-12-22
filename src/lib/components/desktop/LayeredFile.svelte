@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
 	import { inView } from '#lib/actions/reveal.ts';
 
@@ -160,11 +161,11 @@
 								type="button"
 								onclick={() => pick(i + 1)}
 								aria-pressed={shown === i + 1}
-								class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-all {i <
+								class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-all motion-reduce:transition-none {i <
 								shown
 									? 'opacity-100'
 									: 'opacity-40'} {shown === i + 1
-									? 'bg-white/12 ring-accent/60'
+									? 'bg-white/12 ring-1 ring-accent/60'
 									: 'hover:bg-white/5'}"
 							>
 								<span
@@ -184,7 +185,7 @@
 							aria-pressed={shown === 0}
 							class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors {shown ===
 							0
-								? 'bg-white/12 ring-accent/60'
+								? 'bg-white/12 ring-1 ring-accent/60'
 								: 'hover:bg-white/5'}"
 						>
 							<span class="size-2 flex-none rounded-full bg-white/40"></span>

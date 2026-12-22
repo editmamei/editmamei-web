@@ -21,9 +21,18 @@ const PAGES = [
 	...list('src/lib/components/landing'),
 	...list('src/lib/components/connect'),
 	...list('src/lib/components/desktop'),
-	...['PageHero', 'StatusPage', 'ProductLinks', 'InstallSection', 'EditionsTable'].map(
-		(name) => `src/lib/components/${name}.svelte`
-	)
+	...list('src/lib/components/home'),
+	...list('src/lib/components/tools'),
+	...[
+		'PageHero',
+		'StatusPage',
+		'ProductLinks',
+		'InstallSection',
+		'EditionsTable',
+		'CommandLine',
+		'CopyLinkButton',
+		'GalleryCarousel'
+	].map((name) => `src/lib/components/${name}.svelte`)
 ].filter((file) => !DRAWINGS.has(file));
 /** The wordmark on the home page: the name drawn large, not a text size. */
 const WORDMARK = 'text-[clamp(3.1rem,17.4vw,9.75rem)]';
@@ -40,5 +49,26 @@ test('pages on the scale use no other text size', () => {
 	for (const page of PAGES) {
 		const others = (read(page).match(OTHER_SIZE) ?? []).filter((size) => size !== WORDMARK);
 		assert.deepEqual(others, [], page);
+	}
+});
+
+const ALL = list('src').map((file) => [file, read(file)]);
+const classLists = (source) => [...source.matchAll(/class="([^"]*)"/g)].map((m) => m[1]);
+
+test('a section that uses the dark stage styles brings them, whatever page it is on', () => {
+	for (const [file, source] of ALL) {
+		if (!/\blp-(?:stage|grain|fade)\b/.test(source)) continue;
+		assert.ok(source.includes("import '#lib/components/landing/landing.css'"), file);
+	}
+});
+
+test('white text never lands on a pale hover color, and a ring color comes with a ring', () => {
+	for (const [file, source] of ALL) {
+		for (const list of classLists(source)) {
+			if (/(?<![\w:-])text-white(?![\w/-])/.test(list) && !list.includes('{'))
+				assert.doesNotMatch(list, /hover:bg-(?:sage|paper|white|accent)(?![\w/-])/, file);
+			if (/(?<![\w:-])ring-(?:white|accent|brand|black)\b/.test(list))
+				assert.match(list, /(?<![\w:-])ring-\d/, `${file}: ${list}`);
+		}
 	}
 });

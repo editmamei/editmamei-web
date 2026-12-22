@@ -91,3 +91,14 @@
 	--color-terracotta-ink: #a8512f; /* deeper clay — accessible terracotta TEXT (eyebrows) */
 	--color-ochre: #cda349; /* luxe gold accent — use sparingly */
 }
+
+/* A dark glass label or button that sits on a photo, on any page. Its text is white. */
+.lp-glass {
+	background: rgba(20, 34, 30, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.12),
+		0 20px 50px -20px rgba(0, 0, 0, 0.6);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+	backdrop-filter: blur(18px) saturate(140%);
+}

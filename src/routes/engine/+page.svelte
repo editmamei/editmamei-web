@@ -1,5 +1,4 @@
 <script lang="ts">
-	import '#lib/components/landing/landing.css';
 	import ConnectionDiagram from '#lib/components/desktop/ConnectionDiagram.svelte';
 	import DesktopHero from '#lib/components/desktop/DesktopHero.svelte';
 	import LayeredFile from '#lib/components/desktop/LayeredFile.svelte';
@@ -530,7 +529,7 @@
 				href="/connect"
 				data-tracked
 				onclick={() => track('desktop-xlink-connect')}
-				class="group flex items-center justify-between gap-4 bg-brand p-6 text-white transition-colors hover:bg-sage"
+				class="group flex items-center justify-between gap-4 bg-brand p-6 text-white transition-colors hover:bg-brand-light"
 			>
 				<span>
 					<span class="block text-copy font-bold">Rather edit from your phone?</span>

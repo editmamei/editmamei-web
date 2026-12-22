@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/components/landing/landing.css';
 	import { reveal } from '#lib/actions/reveal.ts';
 
 	// The street photo: the original, Editmamei's real edit, and ChatGPT's real
@@ -141,8 +142,8 @@
 			<div class="lg:sticky lg:top-28">
 				<h2 id="compare-title" class="text-section font-[750] text-brand">Edited, not redrawn.</h2>
 				<p class="mt-5 text-lead text-brand/85">
-					We asked {CHAT} to edit this photo like a retoucher and change nothing else. It painted a new
-					picture: a new sky, garbled lettering, different faces, at half the size.
+					We asked {CHAT} to edit this photo like a retoucher and change nothing else. In its default
+					mode it painted a new picture: a new sky, garbled lettering, different faces, at half the size.
 				</p>
 				<p class="mt-4 text-lead text-brand/85">Editmamei edited the photo itself, in layers.</p>
 				<ul class="mt-7 flex flex-col gap-3 text-copy text-brand">

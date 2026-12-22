@@ -27,15 +27,15 @@
 	const general: Faq[] = [
 		{
 			q: 'What is Editmamei?',
-			a: "Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop or GIMP on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it's edited on Editmamei's server, and there's nothing to install."
+			a: "Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop, GIMP or PhotoCraft on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it's edited on Editmamei's server, and there's nothing to install."
 		},
 		{
 			q: 'Should I use Editmamei Desktop, the Engine or Editmamei Connect?',
-			a: 'Desktop if you work in Photoshop or GIMP and want an app with its own chat, with each edit as layers in your own document, on your own computer. The Engine if you would rather keep using Claude Code, Cursor or another AI app you already have. Connect if you want to edit from a chat with your AI assistant on any device, including your phone, without installing any editing software.'
+			a: 'Desktop if you work in Photoshop, GIMP or PhotoCraft and want an app with its own chat, with each edit as layers in your own document, on your own computer. The Engine if you would rather keep using Claude Code, Cursor or another AI app you already have. Connect if you want to edit from a chat with your AI assistant on any device, including your phone, without installing any editing software.'
 		},
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
-			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop or GIMP on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The Desktop page shows the same street photo both ways.",
+			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop, GIMP or PhotoCraft on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The Desktop page shows the same street photo both ways.",
 			link: { href: '/desktop#compare', label: 'See the comparison' }
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop (or GIMP) on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Desktop's problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
+			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Desktop's problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
 		},
 		{
 			q: 'Is Editmamei free?',
@@ -78,7 +78,7 @@
 	const desktop: Faq[] = [
 		{
 			q: 'What is Editmamei Desktop?',
-			a: 'An app for Windows, Mac and Linux with its own chat. You ask for an edit in plain words, your AI makes it in Photoshop or GIMP on your computer, in layers you can keep editing, and the Editmamei Engine comes bundled inside it. It also sets up your other AI apps.',
+			a: 'An app for Windows, Mac and Linux with its own chat. You ask for an edit in plain words, your AI makes it in Photoshop, GIMP or PhotoCraft on your computer, in layers you can keep editing, and the Editmamei Engine comes bundled inside it. It also sets up your other AI apps.',
 			link: { href: '/desktop', label: 'See Editmamei Desktop' }
 		},
 		{
@@ -96,7 +96,7 @@
 		},
 		{
 			q: 'Which computers does Editmamei Desktop run on?',
-			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. On Linux it needs GIMP 3.2 or later, for example from Flathub. Photoshop 2026 or later, or GIMP 3.2, does the editing.'
+			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. Photoshop 2026 or later, GIMP 3.2 or PhotoCraft does the editing. There is no Photoshop for Linux, so there it is GIMP, for example from Flathub, or PhotoCraft.'
 		},
 		{
 			q: 'How do I uninstall Editmamei Desktop?',
@@ -236,7 +236,8 @@
 		{
 			id: 'desktop',
 			title: 'Editmamei Desktop',
-			intro: 'An app with its own chat that edits in Photoshop or GIMP on your computer.',
+			intro:
+				'An app with its own chat that edits in Photoshop, GIMP or PhotoCraft on your computer.',
 			faqs: desktop
 		},
 		{

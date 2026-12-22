@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
 	import { inView } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
@@ -85,7 +86,8 @@
 		</svelte:element>
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			All in one chat: the photo, the ads, the film and its music. Every piece is a file you can
-			open and change. No image or music model draws any of it.
+			open and change. No image or music model draws any of it. The photo edit is free. The ads, the
+			film and the music are Pro.
 		</p>
 
 		<!-- 01 and 02 -->
