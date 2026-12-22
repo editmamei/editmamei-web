@@ -14,7 +14,7 @@
 <PageHero
 	narrow
 	title="What Editmamei Desktop does with your data."
-	lede="This page covers three things: Editmamei Desktop, the app you install; the Editmamei engine inside it, which drives Photoshop and GIMP; and this website."
+	lede="This page covers three things: Editmamei Desktop, the app you install; the Editmamei engine inside it, which drives Photoshop, GIMP and PhotoCraft; and this website."
 >
 	<p class="max-w-[38em] text-copy text-brand/85">
 		You can also install the engine on its own, as the
@@ -50,8 +50,8 @@
 		<h2 id="the-short-version" class="text-card font-bold text-brand">The short version</h2>
 		<ul class="mt-4 space-y-2.5 text-copy text-brand/85">
 			<li>
-				Editmamei Desktop runs on your computer, and it drives Photoshop or GIMP on the same
-				computer.
+				Editmamei Desktop runs on your computer, and it drives Photoshop, GIMP or PhotoCraft on the
+				same computer.
 			</li>
 			<li>
 				The chat sends your messages, photos and files to the AI provider you choose, straight from
@@ -69,12 +69,13 @@
 		</p>
 
 		<h2 id="how-photoshop-and-gimp-are-driven" class="mt-12 text-card font-bold text-brand">
-			How Photoshop and GIMP are driven
+			How your photo editor is driven
 		</h2>
 		<p class="mt-3 text-copy text-brand/85">
-			The engine runs on your computer and talks to Photoshop or GIMP on the same computer. It does
-			not send your documents anywhere to edit them. The app's video and graphics tools draw their
-			pages with your system's own web view, on your computer. They download no browser.
+			The engine runs on your computer and talks to Photoshop, GIMP or PhotoCraft on the same
+			computer. It does not send your documents anywhere to edit them. The app's video and graphics
+			tools draw their pages with your system's own web view, on your computer. They download no
+			browser.
 		</p>
 
 		<h2 id="the-chat-and-your-ai-provider" class="mt-12 text-card font-bold text-brand">
@@ -161,10 +162,10 @@
 		<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">Let the AI see previews,</strong> in Settings, then
-				General, stops the editing tools from returning images to the model. It covers Photoshop and
-				GIMP. Photos you attach yourself still go. From a terminal:
+				General, stops the editing tools from returning images to the model. It covers Photoshop,
+				GIMP and PhotoCraft. Photos you attach yourself still go. From a terminal:
 				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-					>editmamei config set privacy.send_previews_to_llm false</code
+					>npx -y editmamei config set privacy.send_previews_to_llm false</code
 				>.
 			</li>
 			<li>
@@ -237,13 +238,13 @@
 		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">From the engine (on by default).</strong> Per edit: which
 			tool ran, whether it succeeded, an error category if it didn't, and how long it took. Per session:
-			the Editmamei version, your Photoshop version (no GIMP version is recorded), your operating system,
-			which AI app connected (the app's own chat counts as one), which install route you used (npx, a
-			global or project-local npm install, the one-click Claude Desktop extension, the Claude plugin,
-			the Desktop app, or a source checkout), and a random install ID that is not derived from anything
-			about you. On Pro installs, one extra startup signal records whether your Pro add-on loaded, so
-			a purchase that failed to install is distinguishable from one that's working. No prompts, no arguments,
-			no content.
+			the Editmamei version, your Photoshop version (no GIMP or PhotoCraft version is recorded), your
+			operating system, which AI app connected (the app's own chat counts as one), which install route
+			you used (npx, a global or project-local npm install, the one-click Claude Desktop extension, the
+			Claude plugin, the Desktop app, or a source checkout), and a random install ID that is not derived
+			from anything about you. On Pro installs, one extra startup signal records whether your Pro add-on
+			loaded, so a purchase that failed to install is distinguishable from one that's working. No prompts,
+			no arguments, no content.
 		</p>
 		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">From the Desktop app (on by default).</strong> The app
@@ -289,7 +290,7 @@
 			is sent, and an unanswered question means off. Your answer is recorded with your install ID,
 			so we know who was asked. Turn it off with
 			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-				>editmamei config set telemetry.features false</code
+				>npx -y editmamei config set telemetry.features false</code
 			>
 			or the Share feature names toggle in Claude Desktop. Switching usage statistics off stops it too.
 		</p>
@@ -311,7 +312,7 @@
 			<strong class="font-semibold text-brand">Turning it off.</strong> In the app: Settings, then
 			General, then Usage statistics and Diagnostic detail. From a terminal:
 			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-				>editmamei config set telemetry.usage false</code
+				>npx -y editmamei config set telemetry.usage false</code
 			>. In Claude Desktop: the extension's Share usage stats toggle. The app's events follow the
 			same Usage statistics setting, and turning it off deletes anything the app had not sent yet.
 			All of these settings live in
@@ -327,7 +328,7 @@
 		<p class="mt-3 text-copy text-brand/85">
 			Offline mode, in Settings, then General, or
 			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-				>editmamei config set offline true</code
+				>npx -y editmamei config set offline true</code
 			>, keeps usage statistics, feature names, diagnostic detail and the engine's update check off,
 			including the app's own events. While it is on, the app does not send problem reports: it
 			offers to save them to a file instead. Things you set up yourself still connect: your AI
@@ -349,7 +350,7 @@
 				carries no identifiers and no usage data, and it is skipped when you're offline. In the app, this
 				is Tell AI apps about new engine versions. Or run
 				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-					>editmamei config set update_check false</code
+					>npx -y editmamei config set update_check false</code
 				>, or use the Check for updates toggle in the Claude Desktop extension settings.
 			</li>
 			<li>
@@ -412,13 +413,12 @@
 				>.
 			</li>
 			<li>
-				<strong class="font-semibold text-brand">Fonts for Pro video and graphics tools.</strong>
-				These tools use fonts that come with the app. If a font file is missing from
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-					>~/.editmamei/fonts</code
-				>, the engine downloads it from Google's public font collection on GitHub and checks it
-				against a fixed checksum. Like any download, GitHub sees your IP address. Offline mode stops
-				this download.
+				<strong class="font-semibold text-brand">Fonts and recorded instruments (Pro).</strong>
+				The graphics and video tools draw with fonts from Google's public collection. A font that is not
+				yet on your computer is downloaded from GitHub the first time it is needed. The sound tool downloads
+				a recorded instrument from downloads.editmamei.com the first time it plays one. Each file is kept
+				on your computer. Nothing about you or your photos is sent, but like any download, the server
+				sees your IP address. Offline mode stops both.
 			</li>
 		</ul>
 
@@ -708,7 +708,7 @@
 					Access, rectification, erasure, and objection. Your install ID is the reference for usage
 					data; print it with
 					<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
-						>editmamei config get telemetry.install_id</code
+						>npx -y editmamei config get telemetry.install_id</code
 					>
 					and send it to us with your request. For a problem report, the report ID is enough. Two limits
 					apply: erasure removes the stored records but does not stop collection, because the same ID
@@ -750,30 +750,33 @@
 			separate system with its own, ordinary analytics.
 		</p>
 		<p class="mt-4 text-copy text-brand/85">
-			It uses <a
+			<strong class="font-semibold text-brand">Only if you accept cookies:</strong> we use
+			<a
 				href="https://clarity.microsoft.com"
 				rel="noopener noreferrer"
 				class="font-semibold text-brand underline underline-offset-4">Microsoft Clarity</a
-			> for analytics: session recordings and heatmaps that help us understand how visitors use the site.
-			Clarity operates in two modes depending on your consent:
+			>. It records how a visit goes, such as the pages, clicks, scrolling and mouse movement, and
+			makes heatmaps from them, so we can see where the site is hard to use. If you decline, or
+			don't answer, Clarity is not loaded: it sets no cookies and Microsoft gets nothing from it.
 		</p>
 		<ul class="mt-4 space-y-2 text-copy text-brand/85">
 			<li>
-				<strong class="font-semibold text-brand">No cookies (default).</strong> If you decline or haven't
-				yet made a choice, Clarity runs without setting any cookies. No cookies are persisted to your
-				device; Clarity may use session storage to correlate page views within a single tab, which is
-				cleared when the tab closes.
+				<strong class="font-semibold text-brand">On editmamei.com,</strong> Clarity sets
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clck</code>, which
+				recognizes your browser on a later visit and lasts up to a year, and the short-lived
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clsk</code>, which
+				ties together the pages of one visit.
 			</li>
 			<li>
-				<strong class="font-semibold text-brand">With cookies (if you accept).</strong>
-				Clarity sets two first-party cookies:
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clck</code>
-				(persists a user ID across sessions, expires in 1 year) and
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clsk</code>
-				(ties page views within a session, expires in 30 minutes). Both are set by
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">editmamei.com</code
-				>
-				and processed by Microsoft per their
+				<strong class="font-semibold text-brand">On Microsoft's own addresses,</strong> Microsoft
+				sets cookies too:
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">MUID</code>,
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">CLID</code>,
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">SM</code>,
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">MR</code>
+				and
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">ANONCHK</code>. The
+				longest lasts about 13 months. Microsoft handles this data under its
 				<a
 					href="https://privacy.microsoft.com/en-us/privacystatement"
 					rel="noopener noreferrer"
@@ -789,10 +792,12 @@
 			>
 				Cookie preferences
 			</button>
-			link in the site footer.
+			link in the site footer. If you take a yes back, Clarity stops and its cookies on editmamei.com
+			are removed. The ones on Microsoft's addresses can only be removed in your browser's settings.
 		</p>
 		<p class="mt-6 text-copy text-brand/85">
-			The site also uses
+			<strong class="font-semibold text-brand">For every visit, without cookies:</strong> the site
+			uses
 			<a
 				href="https://www.cloudflare.com/web-analytics/"
 				rel="noopener noreferrer"
@@ -800,12 +805,13 @@
 			>
 			to count page views and visits, see which sites send visitors here, and measure page speed. It reports
 			the page, the referring site, your browser and device type, your country, and load timings. It sets
-			no cookies, so it runs whichever choice you make above. The site also counts some actions, such
-			as clicks on install and pricing links, using Cloudflare Zaraz. Each count reports the name of the
-			action and the page it happened on. Like any request to this site, it reaches Cloudflare with your
-			IP address and browser details. It sets no cookies and stores nothing on your device, so it also
-			runs whichever choice you make. These counts aren't sent to anyone else. Cloudflare processes this
-			data under its
+			no cookies, so it runs whichever choice you make above. The site also counts clicks on its links
+			and buttons, and actions such as playing a video, using Cloudflare Zaraz. Each count reports the
+			name of the action and the page it happened on, and nothing that says who clicked. Like any request
+			to this site, it reaches Cloudflare with your IP address and browser details. It sets no cookies
+			and stores nothing on your device, so it also runs whichever choice you make. These counts aren't
+			sent to anyone else, except that Clarity records the same actions if you accepted cookies. Cloudflare
+			processes this data under its
 			<a
 				href="https://www.cloudflare.com/privacypolicy/"
 				rel="noopener noreferrer"
@@ -824,8 +830,8 @@
 		</p>
 		<p class="mt-4 text-copy text-brand/85">
 			Signing up stores your address right away, marked unconfirmed, and sends you a confirmation
-			link that expires after 48 hours. Until you click it, nothing is ever sent to that address
-			again. Addresses are held by
+			link that works for 7 days. Until you click it, nothing is ever sent to that address again.
+			Addresses are held by
 			<a
 				href="https://resend.com"
 				rel="noopener noreferrer"
