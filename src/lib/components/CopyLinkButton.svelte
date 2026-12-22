@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
+	import { outline, solid, solidOnDark } from '#lib/ui.ts';
 
 	// A full-width button that copies an address, for phones. Write the address
 	// near it too, so a browser without clipboard access loses nothing.
@@ -8,15 +9,13 @@
 		value,
 		label,
 		trackAs,
-		tone = 'outline',
-		compact = false
+		tone = 'outline'
 	}: {
 		value: string;
 		label: string;
 		/** Event name (kebab-case, ends in -copied). */
 		trackAs: string;
-		tone?: 'solid' | 'outline';
-		compact?: boolean;
+		tone?: 'solid' | 'outline' | 'on-dark';
 	} = $props();
 
 	let copied = $state(false);
@@ -40,10 +39,10 @@
 	type="button"
 	data-tracked
 	onclick={copy}
-	class="w-full border-brand px-6 transition-colors {compact
-		? 'min-h-12 rounded-xl border text-copy font-semibold'
-		: 'min-h-15 rounded-2xl border-2 text-lead font-bold'} {tone === 'solid'
-		? 'bg-brand text-white hover:bg-brand-light'
-		: 'text-brand hover:bg-paper'}"
+	class="{tone === 'solid'
+		? solid
+		: tone === 'on-dark'
+			? solidOnDark
+			: outline} w-full cursor-pointer"
 	><span aria-live="polite">{copied ? 'Copied' : label}</span></button
 >

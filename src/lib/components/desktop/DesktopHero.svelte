@@ -1,4 +1,5 @@
 <script lang="ts">
+	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
@@ -52,7 +53,7 @@
 			</p>
 			<div class="mt-7 flex flex-wrap justify-center gap-3 md:mt-9">
 				<a href="#install" data-tracked onclick={() => track('desktop-install-hero')} class={solid}
-					>Install free</a
+					><InstallLabel /></a
 				>
 				<a href="#how" data-tracked onclick={() => track('desktop-how-hero')} class={outline}
 					>See how it works</a
@@ -65,7 +66,7 @@
 		</div>
 
 		<figure class="relative m-0 mt-12 md:mt-16" use:inView={setVisible}>
-			<div class="bg-[#17191a] p-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)] md:p-2.5">
+			<div class="bg-[#17191a] p-2 shadow-[0_24px_48px_-32px_rgba(15,41,34,0.45)] md:p-2.5">
 				<div class="relative aspect-[1280/718] overflow-hidden rounded-[14px] bg-black">
 					<video
 						bind:this={video}
@@ -110,7 +111,7 @@
 					</button>
 				</div>
 			</div>
-			<figcaption class="mt-4 text-center text-fine text-balance text-brand/75">
+			<figcaption class="mt-6 text-center text-fine text-balance text-brand/75">
 				A real session in Claude Desktop and Photoshop: about 8 minutes of work, sped up. Frames
 				where Photoshop zoomed in to check the horizon are left out.
 			</figcaption>

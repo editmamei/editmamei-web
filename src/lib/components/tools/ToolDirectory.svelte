@@ -174,7 +174,7 @@
 				maxlength="100"
 				autocomplete="off"
 				placeholder="sky, crop, curves, select"
-				class="w-full max-w-xl rounded-lg border border-neutral-300 px-3 py-2 text-copy focus:border-brand focus:outline-2 focus:outline-brand/30"
+				class="w-full max-w-xl rounded-lg border border-brand/40 px-3 py-2 text-copy focus:border-brand focus:outline-2 focus:outline-brand/30"
 			/>
 		</div>
 		<div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-8">
@@ -185,7 +185,7 @@
 						<label
 							class="{segment} {editor === opt.value
 								? ''
-								: 'border-neutral-300 text-brand/85 hover:border-neutral-500'}"
+								: 'border-brand/40 text-brand/85 hover:border-neutral-500'}"
 						>
 							<input
 								type="radio"
@@ -208,7 +208,7 @@
 						<label
 							class="{segment} {edition === opt.value
 								? ''
-								: 'border-neutral-300 text-brand/85 hover:border-neutral-500'}"
+								: 'border-brand/40 text-brand/85 hover:border-neutral-500'}"
 						>
 							<input
 								type="radio"
@@ -237,8 +237,7 @@
 						class="flex cursor-pointer items-center justify-between gap-2 rounded-full border px-3 py-1 text-fine has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand md:rounded-md md:border-transparent {category ===
 						c.id
 							? 'border-brand bg-brand text-white'
-							: 'border-neutral-300 text-brand/85 hover:bg-neutral-100'} {n === 0 &&
-						category !== c.id
+							: 'border-brand/40 text-brand/85 hover:bg-sage'} {n === 0 && category !== c.id
 							? 'opacity-50'
 							: ''}"
 					>

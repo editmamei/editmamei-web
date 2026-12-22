@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { solid } from '#lib/ui.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { SUBSCRIBE_API_URL, TURNSTILE_SITE_KEY } from '#lib/links.ts';
 	import { loadTurnstile } from '#lib/turnstile.ts';
@@ -149,7 +150,7 @@
 	method="POST"
 	action={`${SUBSCRIBE_API_URL}/v1/subscribe`}
 	onsubmit={submit}
-	class={compact ? '' : 'rounded-xl border border-neutral-200 bg-cream p-6'}
+	class={compact ? '' : 'bg-white p-6 md:p-8'}
 >
 	{#if !showIntro}
 		<!-- The container supplies the heading. -->
@@ -159,12 +160,12 @@
 			New releases and new posts. Nothing else, and you can leave whenever you want.
 		</p>
 	{:else if !compact}
-		<p class="text-copy font-semibold text-brand">Get the updates</p>
-		<p class="mt-2 text-fine text-brand/85">
+		<p class="text-card font-bold text-brand">Get the updates</p>
+		<p class="mt-2 text-copy text-brand/85">
 			New releases and new posts. Nothing else, and you can leave whenever you want.
 		</p>
 	{:else}
-		<p class="text-fine font-semibold tracking-wider text-brand/75 uppercase">Updates</p>
+		<p class="text-fine font-bold text-brand">Updates</p>
 		<p class="mt-3 text-fine text-brand/85">New releases and new posts.</p>
 	{/if}
 
@@ -180,15 +181,15 @@
 			autocomplete="email"
 			placeholder="you@example.com"
 			class={dark
-				? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-accent focus:outline-none'
-				: 'min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none'}
+				? 'min-w-0 flex-1 rounded-lg border border-accent/30 bg-brand-deep px-3 py-2 text-sm text-neutral-100 placeholder:text-brand/75 focus:border-accent focus:outline-none'
+				: 'min-h-12 min-w-0 flex-1 basis-40 rounded-xl border border-brand/50 bg-white px-3.5 text-copy text-brand placeholder:text-brand/75 focus:border-brand'}
 		/>
 		<button
 			type="submit"
 			disabled={status === 'sending'}
 			class={dark
 				? 'cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-brand-deep hover:bg-accent/90 disabled:cursor-default disabled:opacity-60'
-				: 'cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-default disabled:opacity-60'}
+				: `${solid} cursor-pointer disabled:cursor-default disabled:opacity-60`}
 		>
 			{status === 'sending' ? 'Sending' : 'Subscribe'}
 		</button>
@@ -219,7 +220,7 @@
 	</div>
 
 	<p
-		class={dark ? 'mt-3 text-xs text-neutral-400' : 'mt-3 text-xs text-neutral-500'}
+		class={dark ? 'mt-3 text-fine text-brand/75' : 'mt-3 text-fine text-brand/75'}
 		role="status"
 		aria-live="polite"
 	>

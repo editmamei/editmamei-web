@@ -215,6 +215,19 @@ If you do not agree, do not activate or use the Software.
 
 For commercial licensing, redistribution rights, or other inquiries, contact:
 support@editmamei.com`;
+
+	/** The text as paragraphs and headings. Only the line breaks inside a paragraph go; every word stays. */
+	const blocks = (text: string) =>
+		text.split(/\n\s*\n/).map((part) => {
+			const heading = /^\s*#+\s+/.test(part);
+			const lines = part.replace(/^\s*#+\s+/, '').split('\n');
+			let out = '';
+			for (const line of lines) {
+				const item = /^\s*(?:[-*•]|\d+\.|\([a-z0-9]+\))\s/.test(line);
+				out += (out ? (item ? '\n' : ' ') : '') + line.trim();
+			}
+			return { heading, text: out };
+		});
 </script>
 
 <Seo
@@ -222,6 +235,18 @@ support@editmamei.com`;
 	description="Editmamei Community is source-available under the Functional Source License (FSL-1.1-MIT); Editmamei Pro is a separate commercial add-on."
 	path="/license"
 />
+
+{#snippet legal(text: string)}
+	<div class="grid gap-3.5 text-copy text-brand/85">
+		{#each blocks(text) as b, i (i)}
+			{#if b.heading}
+				<h3 class="mt-3 font-bold text-brand">{b.text}</h3>
+			{:else}
+				<p class="wrap-anywhere whitespace-pre-line">{b.text}</p>
+			{/if}
+		{/each}
+	</div>
+{/snippet}
 
 <PageHero
 	narrow
@@ -267,7 +292,7 @@ support@editmamei.com`;
 		</p>
 
 		<div class="mt-8 bg-white p-6 md:p-8">
-			<pre class="font-sans text-fine whitespace-pre-wrap text-brand/85">{FSL_LICENSE_TEXT}</pre>
+			{@render legal(FSL_LICENSE_TEXT)}
 		</div>
 
 		<h2 class="mt-16 text-card font-bold text-brand">Editmamei Pro: commercial license</h2>
@@ -278,7 +303,7 @@ support@editmamei.com`;
 		</p>
 
 		<div class="mt-8 bg-white p-6 md:p-8">
-			<pre class="font-sans text-fine whitespace-pre-wrap text-brand/85">{PRO_LICENSE_TEXT}</pre>
+			{@render legal(PRO_LICENSE_TEXT)}
 		</div>
 
 		<p class="mt-10">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { engineApp, faqPage } from '#lib/seo/schema.ts';
@@ -121,9 +122,8 @@ tool_timeout_sec = 600`;
 />
 
 {#snippet code(id: string, text: string, label: string)}
-	<div class="relative mt-3 min-w-0">
-		<pre
-			class="overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 pr-20 font-mono text-fine text-white"><code
+	<div class="mt-3 flex min-w-0 overflow-hidden rounded-xl bg-brand-deep">
+		<pre class="min-w-0 flex-1 overflow-x-auto px-4 py-3 font-mono text-fine text-white"><code
 				>{text}</code
 			></pre>
 		<button
@@ -131,7 +131,7 @@ tool_timeout_sec = 600`;
 			data-tracked
 			onclick={() => copy(id, text)}
 			aria-label={`Copy ${label}`}
-			class="absolute top-2 right-2 cursor-pointer rounded-lg bg-brand-light px-3 py-1.5 text-fine font-semibold text-accent transition-colors hover:bg-white/20"
+			class="flex-none cursor-pointer border-l border-white/15 px-4 text-fine font-semibold text-accent transition-colors hover:bg-white/10"
 			>{copied === id ? 'Copied' : 'Copy'}</button
 		>
 	</div>
@@ -189,7 +189,7 @@ tool_timeout_sec = 600`;
 
 <section
 	id="setup"
-	class="scroll-mt-16 bg-brand px-4 py-16 text-paper md:px-10 md:py-28"
+	class="scroll-mt-16 bg-brand-deep px-4 py-16 text-paper md:px-10 md:py-28"
 	aria-labelledby="setup-title"
 >
 	<div class="mx-auto max-w-[78rem]">
@@ -201,7 +201,15 @@ tool_timeout_sec = 600`;
 			connected?”
 		</p>
 
-		<div class="mt-10 flex flex-wrap gap-3">
+		<div class="mt-8 hidden max-w-[26rem] phone:block">
+			<CopyLinkButton
+				value="https://editmamei.com/photoshop-mcp-server"
+				label="Copy the link for your computer"
+				trackAs="psmcp-phone-link-copied"
+				tone="on-dark"
+			/>
+		</div>
+		<div class="mt-10 flex flex-wrap gap-3 phone:hidden">
 			<a
 				href={MCPB_DOWNLOAD_URL}
 				data-tracked
@@ -235,7 +243,7 @@ tool_timeout_sec = 600`;
 		</p>
 
 		<div class="mt-12 grid gap-6 lg:grid-cols-2">
-			<div class="min-w-0 bg-brand-deep/60 p-6">
+			<div class="min-w-0 bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">ChatGPT desktop app, Claude Code, Codex</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					One command adds Editmamei to each of these it finds, and to Claude Desktop and Cursor:
@@ -246,7 +254,7 @@ tool_timeout_sec = 600`;
 					mode.
 				</p>
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6">
+			<div class="min-w-0 bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">Any other MCP app</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					Windsurf, Gemini CLI, Cline, Warp, Kiro, JetBrains AI Assistant and most others take this
@@ -260,11 +268,11 @@ tool_timeout_sec = 600`;
 					>.
 				</p>
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6">
+			<div class="min-w-0 bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">By hand: Claude Code</h3>
 				{@render code('claude-code', CLAUDE_CODE_CMD, 'the Claude Code command')}
 			</div>
-			<div class="min-w-0 bg-brand-deep/60 p-6">
+			<div class="min-w-0 bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">By hand: ChatGPT desktop app and Codex</h3>
 				<p class="mt-2 text-copy text-paper/80">
 					Add to <code class="text-accent">~/.codex/config.toml</code>. The longer timeouts give the

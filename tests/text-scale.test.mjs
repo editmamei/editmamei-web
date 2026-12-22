@@ -34,8 +34,8 @@ const PAGES = [
 		'GalleryCarousel'
 	].map((name) => `src/lib/components/${name}.svelte`)
 ].filter((file) => !DRAWINGS.has(file));
-/** The wordmark on the home page: the name drawn large, not a text size. */
-const WORDMARK = 'text-[clamp(3.1rem,17.4vw,9.75rem)]';
+/** The wordmark on the home page: the name drawn large, not a text size. Smaller on a phone held sideways. */
+const WORDMARK = new Set(['text-[clamp(3.1rem,17.4vw,9.75rem)]', 'text-[4.5rem]']);
 const OTHER_SIZE = /\btext-(?:\[(?:\d|clamp|calc|min|max)[^\]]*\]|(?:xs|sm|base|lg|xl|[2-9]xl)\b)/g;
 
 test('the scale has six sizes', () => {
@@ -47,7 +47,7 @@ test('the scale has six sizes', () => {
 
 test('pages on the scale use no other text size', () => {
 	for (const page of PAGES) {
-		const others = (read(page).match(OTHER_SIZE) ?? []).filter((size) => size !== WORDMARK);
+		const others = (read(page).match(OTHER_SIZE) ?? []).filter((size) => !WORDMARK.has(size));
 		assert.deepEqual(others, [], page);
 	}
 });

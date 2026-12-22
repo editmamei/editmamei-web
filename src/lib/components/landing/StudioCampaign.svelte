@@ -93,14 +93,11 @@
 		<!-- 01 and 02 -->
 		<div class="mt-14 grid gap-14 lg:grid-cols-[minmax(0,11fr)_minmax(0,12fr)] lg:gap-12">
 			<div>
-				<p class="font-mono text-fine text-accent">01</p>
-				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Edit the photo</h3>
+				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Edit the photo</h3>
 				<p class="mt-2 max-w-[34em] leading-relaxed text-[#b9c9c2]">
 					Five adjustment layers in Photoshop. Drag to compare.
 				</p>
-				<div
-					class="relative mt-6 aspect-[1400/912] overflow-hidden rounded-2xl bg-black shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
-				>
+				<div class="relative mt-6 aspect-[1400/912] overflow-hidden bg-black">
 					<img
 						src="/landing/studio/ride-after.webp"
 						alt="A cyclist on the coast road below Vesuvius, after the edit: clearer, warmer, the sea bluer"
@@ -161,8 +158,7 @@
 			</div>
 
 			<div>
-				<p class="font-mono text-fine text-accent">02</p>
-				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
+				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
 				<p class="mt-2 max-w-[36em] leading-relaxed text-[#b9c9c2]">
 					Four sizes from one photo, each a Photoshop file with every piece on its own named layer.
 				</p>
@@ -175,7 +171,7 @@
 								width={ad.img[0]}
 								height={ad.img[1]}
 								loading="lazy"
-								class="w-full rounded-xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
+								class="w-full"
 							/>
 							<figcaption class="mt-2 text-fine text-[#9fb5ac]">
 								<b class="font-semibold text-[#e3ebe6]">{ad.name}</b> · {ad.size[0]} × {ad.size[1]} ·
@@ -192,7 +188,7 @@
 									width={ad.img[0]}
 									height={ad.img[1]}
 									loading="lazy"
-									class="w-full rounded-xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
+									class="w-full"
 								/>
 								<figcaption class="mt-2 text-fine leading-snug text-[#9fb5ac]">
 									<b class="block font-semibold text-[#e3ebe6]">{ad.name}</b>{ad.size[0]} × {ad
@@ -208,15 +204,11 @@
 		<!-- 03 and 04 -->
 		<div class="mt-20 grid gap-14 lg:grid-cols-[minmax(0,14fr)_minmax(0,9fr)] lg:gap-12">
 			<div>
-				<p class="font-mono text-fine text-accent">03</p>
-				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the video</h3>
+				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the video</h3>
 				<p class="mt-2 max-w-[38em] leading-relaxed text-[#b9c9c2]">
 					Eight seconds, made frame by frame on your computer, with the music mixed under it.
 				</p>
-				<div
-					class="relative mt-6 overflow-hidden rounded-2xl bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/10"
-					use:inView={onSpotView}
-				>
+				<div class="relative mt-6 overflow-hidden bg-black" use:inView={onSpotView}>
 					<video
 						bind:this={spot}
 						bind:paused
@@ -288,8 +280,7 @@
 			</div>
 
 			<div>
-				<p class="font-mono text-fine text-accent">04</p>
-				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Write the music</h3>
+				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Write the music</h3>
 				<p class="mt-2 leading-relaxed text-[#b9c9c2]">
 					The music is written as notes that follow the picture. Turn the sound on to hear it.
 				</p>

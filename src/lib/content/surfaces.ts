@@ -11,7 +11,7 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CHAT_URL, CONNECT_TOOLS_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
+import { CHAT_URL, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
@@ -130,7 +130,8 @@ export const primaryNav: NavLink[] = [
 
 /** The home page's bar on a computer. Phones keep the full menu. */
 export const homeNav: NavLink[] = [
-	{ label: 'Pricing', href: '/pricing' },
-	{ label: 'Docs', href: '/engine/docs' },
-	{ label: 'GitHub', href: GITHUB_REPO_URL }
+	{ label: 'Desktop', href: '/desktop' },
+	{ label: 'Connect', href: '/connect' },
+	{ label: 'Engine', href: '/engine' },
+	{ label: 'Pricing', href: '/pricing' }
 ];

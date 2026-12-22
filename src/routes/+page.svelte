@@ -22,7 +22,8 @@
 	const caption = 'pt-3 text-fine text-brand/85';
 	const pro =
 		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-fine font-bold text-brand-deep';
-	const picture = 'block w-full object-cover md:h-[440px] md:aspect-auto';
+	const picture =
+		'block w-full object-cover lg:h-[min(412px,calc((100vw-140px)*0.3466))] lg:aspect-auto';
 
 	// The critic's own boxes, as percentages of the photo.
 	const marks = [
@@ -55,7 +56,7 @@
 <div class="bg-paper text-brand">
 	<!-- The first screen. The header sits over the top of it, with no bar of its own. -->
 	<section
-		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-36 pb-18 text-center md:min-h-[min(100svh,56rem)] md:px-10 md:pt-28 md:pb-24"
+		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-36 pb-18 text-center md:min-h-[min(100svh,56rem)] md:px-10 md:pt-28 md:pb-24 [@media(max-height:480px)]:pt-20"
 	>
 		<div
 			class="absolute inset-0 -z-10 [mask-image:linear-gradient(black_45%,transparent_90%)]"
@@ -63,7 +64,9 @@
 		>
 			<StudioRing />
 		</div>
-		<p class="text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.02em]">
+		<p
+			class="text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.02em] [@media(max-height:480px)]:text-[4.5rem]"
+		>
 			Editmamei
 		</p>
 		<h1
@@ -83,7 +86,7 @@
 			</span>
 			<a href="#work" data-track="home-hero-see-work" class={outline}>See what it makes</a>
 		</div>
-		<p class="text-copy text-brand/75">
+		<p class="text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
 				>Works with Photoshop, GIMP and PhotoCraft, on Windows, Mac and Linux{#if CHAT_URL}. Or
 					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
@@ -186,7 +189,7 @@
 		<div
 			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
 		>
-			<figure class="m-0 max-md:col-span-2">
+			<figure class="m-0 max-lg:col-span-2">
 				<img
 					src="/landing/sunset/8.webp"
 					width="1600"
@@ -231,8 +234,8 @@
 					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
 				</figcaption>
 			</figure>
-			<figure class="m-0 max-md:col-span-2">
-				<div class="md:h-[440px]"><ScoreLanes /></div>
+			<figure class="m-0 max-lg:col-span-2">
+				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
 				<figcaption class={caption}>
 					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
 					<span class={tools}>Music, jingles and effects, written note by note.</span>

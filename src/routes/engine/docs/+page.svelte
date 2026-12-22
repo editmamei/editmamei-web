@@ -70,9 +70,9 @@
 					<a
 						href={link.href}
 						class="text-copy font-bold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-						>{link.label}{#if link.href.startsWith('https://')}<span aria-hidden="true"
-								>&nbsp;↗</span
-							><span class="sr-only"> (opens GitHub)</span>{/if}</a
+						>{link.label}{#if link.href.startsWith('https://')}<span class="sr-only">
+								(opens GitHub)</span
+							>{/if}</a
 					>
 					<p class="mt-1 text-copy text-brand/85">{link.note}</p>
 				</li>

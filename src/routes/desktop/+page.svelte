@@ -89,7 +89,7 @@
 
 <div class="bg-paper text-brand">
 	<!-- The first screen, then the app itself -->
-	<section class="{column} pt-12 pb-16 md:pt-20 md:pb-28" aria-labelledby="desktop-title">
+	<section class="{column} pt-12 pb-10 md:pt-20 md:pb-0" aria-labelledby="desktop-title">
 		<div class="flex flex-col items-center text-center">
 			<p class="text-copy font-bold text-brand/75">Editmamei Desktop</p>
 			<h1

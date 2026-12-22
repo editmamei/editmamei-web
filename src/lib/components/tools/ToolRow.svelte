@@ -29,7 +29,7 @@
 </script>
 
 <li class="border-t border-brand/20 py-4 first:border-t-0">
-	<div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
+	<div class="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
 		<div class="min-w-0">
 			<h3 id={tool.id} class="scroll-mt-24 text-copy font-semibold text-brand">
 				{tool.task}{#if tool.editors.length > 0}<span class="sr-only">
@@ -41,11 +41,11 @@
 				<p class="mt-1 text-fine text-brand/85">{tool.editorsNote}</p>
 			{/if}
 		</div>
-		<div class="flex shrink-0 flex-wrap gap-1.5 md:justify-end">
+		<div class="flex shrink-0 flex-wrap gap-1.5 lg:justify-end">
 			{#if showEditor}
 				{#each tool.editors as e (e)}
 					<span
-						class="rounded-full border border-neutral-300 px-2 py-0.5 text-fine whitespace-nowrap text-brand/85"
+						class="rounded-full border border-brand/40 px-2 py-0.5 text-fine whitespace-nowrap text-brand/85"
 					>
 						{EDITOR_LABEL[e]}
 					</span>
@@ -53,8 +53,8 @@
 			{/if}
 			<span
 				class="rounded-full border px-2 py-0.5 text-fine whitespace-nowrap {tool.edition === 'pro'
-					? 'border-neutral-400 font-medium text-neutral-800'
-					: 'border-neutral-200 text-neutral-600'}"
+					? 'border-brand/50 font-medium text-brand'
+					: 'border-brand/15 text-brand/85'}"
 			>
 				{tool.edition === 'pro' ? 'Pro' : 'Community'}
 			</span>
@@ -67,7 +67,7 @@
 			data-tracked
 			onclick={copyId}
 			aria-label="Copy tool name {tool.id}"
-			class="rounded border border-brand/20 px-1.5 py-0.5 text-fine text-brand/85 hover:border-neutral-400 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-brand"
+			class="rounded border border-brand/20 px-1.5 py-0.5 text-fine text-brand/85 hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
 		>
 			<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
 		</button>

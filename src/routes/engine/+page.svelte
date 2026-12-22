@@ -136,7 +136,7 @@
 <ProductLinks product={engineNav} />
 
 <!-- Pointer to the app, which sets the Engine up for you. -->
-<section class="bg-paper px-4 pt-3 pb-10 sm:pt-4 md:pb-14" aria-label="Editmamei Desktop">
+<section class="bg-paper px-4 pt-3 pb-10 sm:pt-4 md:px-10 md:pb-14" aria-label="Editmamei Desktop">
 	<div class="mx-auto max-w-[78rem]">
 		<a
 			href="/desktop"
@@ -149,10 +149,6 @@
 					>Editmamei Desktop sets this up for you.</span
 				>
 			</span>
-			<span
-				aria-hidden="true"
-				class="text-card text-brand transition-transform group-hover:translate-x-1">→</span
-			>
 		</a>
 	</div>
 </section>
@@ -324,6 +320,8 @@
 	</div>
 </section>
 
+<InstallSection />
+
 <!-- GIMP: everything the old /gimp page told a GIMP user, checked against docs/gimp.md. -->
 <section
 	id="gimp"
@@ -374,7 +372,7 @@
 						<span
 							>Install Editmamei with the <a
 								href="#install"
-								class="font-semibold text-brand underline underline-offset-4">steps below</a
+								class="font-semibold text-brand underline underline-offset-4">steps above</a
 							>. It’s the same install for every editor; on Linux, use npm.</span
 						>
 					</li>
@@ -469,7 +467,7 @@
 						<span
 							>Install Editmamei with the <a
 								href="#install"
-								class="font-semibold text-brand underline underline-offset-4">steps below</a
+								class="font-semibold text-brand underline underline-offset-4">steps above</a
 							>. It’s the same install for every editor.</span
 						>
 					</li>
@@ -505,8 +503,6 @@
 	</div>
 </section>
 
-<InstallSection />
-
 <section id="limits" class="scroll-mt-20 bg-paper px-4 py-16 md:px-10 md:py-28">
 	<div class="mx-auto max-w-[78rem]">
 		<h2 class="text-section font-[750] text-balance text-brand">What it doesn’t do.</h2>
@@ -536,9 +532,6 @@
 						>Editmamei Connect: nothing to install.</span
 					>
 				</span>
-				<span aria-hidden="true" class="text-card transition-transform group-hover:translate-x-1"
-					>→</span
-				>
 			</a>
 		</div>
 	</div>

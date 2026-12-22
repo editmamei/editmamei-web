@@ -84,7 +84,7 @@
 
 	function setVisible(v: boolean) {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches || userPaused) return;
-		if (v && !playing && cycles < CYCLES) play(phase >= LAST ? 0 : phase);
+		if (v && !playing && cycles < CYCLES) play(phase >= LAST ? 2 : phase);
 		else if (!v && playing) stop();
 	}
 
@@ -107,7 +107,8 @@
 		<div>
 			<p class="text-copy font-bold text-brand/75">Editmamei Connect</p>
 			<h1 id="connect-title" class="mt-3 text-display font-[780] text-balance md:mt-4">
-				Send a photo. Get it back edited.
+				<span class="inline-block">Send a photo.</span>
+				<span class="inline-block">Get it back edited.</span>
 			</h1>
 			<p class="mt-5 max-w-[34rem] text-lead text-brand/85 md:mt-7">
 				Add Connect to the AI app you already use, once. Then send a photo from your phone and say

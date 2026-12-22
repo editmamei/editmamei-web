@@ -46,7 +46,7 @@
 </PageHero>
 
 <section class="bg-paper py-14 md:py-20">
-	<div class="mx-auto max-w-[47rem] px-4">
+	<div class="mx-auto max-w-[52rem] px-4 md:px-10">
 		<h2 id="the-short-version" class="text-card font-bold text-brand">The short version</h2>
 		<ul class="mt-4 space-y-2.5 text-copy text-brand/85">
 			<li>
@@ -651,7 +651,7 @@
 </section>
 
 <section id="legal" class="border-t border-brand/20 bg-paper py-16 md:py-20">
-	<div class="mx-auto max-w-[47rem] px-4">
+	<div class="mx-auto max-w-[52rem] px-4 md:px-10">
 		<h2 class="text-card font-bold text-brand">Your rights, and the legal basis</h2>
 		<p class="mt-3 text-copy text-brand/85">
 			Who is responsible for this data, the basis for collecting each kind, how long it is kept, and
@@ -743,7 +743,7 @@
 </section>
 
 <section id="cookies" class="border-t border-brand/20 bg-cream py-16 md:py-20">
-	<div class="mx-auto max-w-[47rem] px-4">
+	<div class="mx-auto max-w-[52rem] px-4 md:px-10">
 		<h2 class="text-card font-bold text-brand">This website</h2>
 		<p class="mt-4 text-copy text-brand/85">
 			Everything above is about Editmamei Desktop and the Editmamei engine. This marketing site is a
@@ -816,7 +816,7 @@
 </section>
 
 <section id="email" class="border-t border-brand/20 bg-paper py-16 md:py-20">
-	<div class="mx-auto max-w-[47rem] px-4">
+	<div class="mx-auto max-w-[52rem] px-4 md:px-10">
 		<h2 class="text-card font-bold text-brand">The email list</h2>
 		<p class="mt-4 text-copy text-brand/85">
 			If you sign up for updates, we store the address you gave us and which page or link you signed

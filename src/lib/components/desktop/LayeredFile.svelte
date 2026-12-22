@@ -152,7 +152,7 @@
 			<div class="lp-glass rounded-2xl p-3 text-fine text-[#e9efe9]">
 				<div class="mb-2 flex flex-col px-1 text-fine text-paper/80">
 					<span class="tracking-[0.12em] uppercase">Layers</span>
-					<span>Tap one to see the photo up to it</span>
+					<span>Pick one to see the photo up to it</span>
 				</div>
 				<ol class="flex flex-col gap-1" aria-label="Layers, top first">
 					{#each topFirst as { layer, i } (layer.name)}

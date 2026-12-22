@@ -14,6 +14,7 @@
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
 	import DownloadSignupDialog from '#lib/components/DownloadSignupDialog.svelte';
 	import { outlineOnDark, solidOnDark } from '#lib/ui.ts';
+	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 
 	const GITHUB_MANUAL_CONFIG_DOCS_URL = `${GITHUB_INSTALLATION_DOCS_URL}#manual-configuration`;
 
@@ -88,7 +89,7 @@
 
 <section
 	id="install"
-	class="scroll-mt-16 bg-brand px-4 py-16 text-paper md:px-10 md:py-28"
+	class="scroll-mt-16 bg-brand-deep px-4 py-16 text-paper md:px-10 md:py-28"
 	aria-labelledby="install-title"
 >
 	<div class="mx-auto max-w-[78rem]">
@@ -102,7 +103,15 @@
 			</p>
 		</div>
 
-		<div class="mt-9 flex flex-wrap items-center gap-3">
+		<div class="mt-8 hidden max-w-[26rem] phone:block">
+			<CopyLinkButton
+				value="https://editmamei.com/engine#install"
+				label="Copy the link for your computer"
+				trackAs="engine-phone-link-copied"
+				tone="on-dark"
+			/>
+		</div>
+		<div class="mt-9 flex flex-wrap items-center gap-3 phone:hidden">
 			<a
 				href={MCPB_URL}
 				data-tracked
@@ -155,11 +164,7 @@
 			</button>
 		</div>
 
-		<div
-			id="install-mcpb"
-			hidden={openRoute !== 'mcpb'}
-			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6"
-		>
+		<div id="install-mcpb" hidden={openRoute !== 'mcpb'} class="mt-5 max-w-[47rem] bg-white/6 p-6">
 			<p class="text-copy font-semibold text-white">
 				Downloading <code
 					class="rounded bg-brand-deep px-1.5 py-0.5 font-mono text-fine text-accent"
@@ -184,11 +189,7 @@
 			<p class="mt-3 text-fine text-paper/80">Free · Windows &amp; macOS · ~38&nbsp;MB</p>
 		</div>
 
-		<div
-			id="install-npm"
-			hidden={openRoute !== 'npm'}
-			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6"
-		>
+		<div id="install-npm" hidden={openRoute !== 'npm'} class="mt-5 max-w-[47rem] bg-white/6 p-6">
 			<p class="text-copy font-semibold text-white">Run this in a terminal:</p>
 			<pre
 				bind:this={snippetEl}
@@ -219,7 +220,7 @@
 		</div>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-2">
-			<div class="bg-brand-deep/60 p-6">
+			<div class="bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">Requirements</h3>
 				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>
@@ -242,7 +243,7 @@
 					</li>
 				</ul>
 			</div>
-			<div class="bg-brand-deep/60 p-6">
+			<div class="bg-white/6 p-6">
 				<h3 class="text-card font-bold text-white">AI apps</h3>
 				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>Claude Desktop: one click <span class="text-paper/80">(.mcpb)</span></li>

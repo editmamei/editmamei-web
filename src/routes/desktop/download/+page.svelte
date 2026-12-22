@@ -21,7 +21,7 @@
 		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
-	import { outline } from '#lib/ui.ts';
+	import { outline, stepNumber, tab, tabOff, tabOn } from '#lib/ui.ts';
 
 	// One job: get the visitor the one line for their own computer. The page is
 	// prerendered with Windows open; in the browser it opens the visitor's own
@@ -130,17 +130,14 @@
 />
 
 {#snippet step(n: number, title: string)}
-	<span
-		class="grid size-10 flex-none place-items-center rounded-full bg-sage text-lead font-bold text-brand"
-		aria-hidden="true">{n}</span
-	>
-	<h2 class="pt-1 text-card font-bold text-brand">
+	<span class={stepNumber} aria-hidden="true">{n}</span>
+	<h2 class="text-card font-bold text-brand">
 		{title}
 	</h2>
 {/snippet}
 
 <div class="bg-paper text-copy text-brand/85">
-	<div class="mx-auto max-w-[56.25rem] px-5 pt-9 md:px-10 md:pt-14">
+	<div class="mx-auto max-w-[56.25rem] px-4 pt-9 md:px-10 md:pt-14">
 		<h1 class="text-section font-[750] text-brand">
 			Install Editmamei <span class="hidden phone:inline">on your computer</span>
 		</h1>
@@ -148,7 +145,7 @@
 
 	<!-- Phones and tablets -->
 	<div class="hidden phone:block">
-		<div class="mx-auto max-w-[56.25rem] px-5 pt-5 pb-12 md:px-10">
+		<div class="mx-auto max-w-[56.25rem] px-4 pt-5 pb-12 md:px-10">
 			<p>
 				Editmamei works with Photoshop, GIMP or PhotoCraft on Windows, Mac or Linux. Send yourself
 				the link and open it there.
@@ -166,7 +163,7 @@
 			</p>
 		</div>
 		<div class="bg-sage">
-			<div class="mx-auto max-w-[56.25rem] px-5 py-12 md:px-10">
+			<div class="mx-auto max-w-[56.25rem] px-4 py-12 md:px-10">
 				<h2 class="text-section font-[750] text-balance text-brand">Or edit a photo right here.</h2>
 				<p class="mt-4">
 					{#if CHAT_URL}Edit in your browser, or in the AI app you already use, with nothing to
@@ -176,13 +173,12 @@
 				<a
 					href={TRY_CONNECT_HREF}
 					data-track="download-phone-connect-clicked"
-					class="{outline} mt-6 min-h-15 w-full text-lead"
-					>{CHAT_URL ? 'Get started' : 'Try Connect'}</a
+					class="{outline} mt-6 w-full">{CHAT_URL ? 'Get started' : 'Try Connect'}</a
 				>
 			</div>
 		</div>
 		{#if !showSteps}
-			<div class="px-5 py-8 text-center">
+			<div class="px-4 py-8 text-center">
 				<button
 					type="button"
 					data-track="download-phone-steps-shown"
@@ -197,14 +193,10 @@
 	<div class="for-computer {showSteps ? '' : 'phone:hidden'}">
 		<section
 			id="one-line"
-			class="mx-auto max-w-[56.25rem] scroll-mt-20 px-5 pb-16 md:px-10 md:pb-20"
+			class="mx-auto max-w-[56.25rem] scroll-mt-20 px-4 pb-16 md:px-10 md:pb-20"
 		>
 			<p class="mt-4 text-lead">One line, and it’s free.</p>
-			<div
-				class="mt-8 flex w-fit max-w-full gap-1 rounded-2xl bg-prompt-border/70 p-1.5"
-				role="tablist"
-				aria-label="Your computer"
-			>
+			<div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Your computer">
 				{#each systems as s (s.id)}
 					<button
 						type="button"
@@ -215,10 +207,7 @@
 						tabindex={os === s.id ? 0 : -1}
 						onclick={() => (os = s.id)}
 						onkeydown={(e) => tabKeydown(e, (n) => (os = systems[n].id))}
-						class="min-h-12 rounded-xl px-4 text-copy font-bold transition-colors md:px-6.5 {os ===
-						s.id
-							? 'bg-brand text-white'
-							: 'text-brand hover:bg-paper'}">{s.label}</button
+						class="{tab} {os === s.id ? tabOn : tabOff}">{s.label}</button
 					>
 				{/each}
 			</div>
@@ -272,7 +261,7 @@
 
 		<!-- The engine's update notice links to this section, so its update steps stay here. -->
 		<section id="engine" class="scroll-mt-16 bg-sage">
-			<div class="mx-auto max-w-[56.25rem] px-5 py-14 md:px-10 md:py-16">
+			<div class="mx-auto max-w-[56.25rem] px-4 py-14 md:px-10 md:py-16">
 				<h2 class={heading}>Already use an AI app?</h2>
 				<p class="mt-3">
 					Skip the Editmamei app and add Editmamei to the one you have. The same steps update it.
@@ -288,10 +277,7 @@
 							tabindex={app === a.id ? 0 : -1}
 							onclick={() => (app = a.id)}
 							onkeydown={(e) => tabKeydown(e, (n) => (app = apps[n].id))}
-							class="min-h-12 rounded-2xl border-2 border-brand px-5 text-copy font-bold transition-colors {app ===
-							a.id
-								? 'bg-brand text-white'
-								: 'text-brand hover:bg-paper'}">{a.label}</button
+							class="{tab} {app === a.id ? tabOn : tabOff}">{a.label}</button
 						>
 					{/each}
 				</div>
@@ -371,7 +357,7 @@
 		</section>
 
 		<section
-			class="mx-auto max-w-[56.25rem] px-5 py-14 text-copy md:px-10"
+			class="mx-auto max-w-[56.25rem] px-4 py-14 text-copy md:px-10"
 			aria-label="More details"
 		>
 			<div class="divide-y divide-brand/18 border-y border-brand/18">

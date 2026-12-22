@@ -59,7 +59,7 @@
 
 <section
 	id="reels"
-	class="relative isolate overflow-hidden bg-[#070d0b] px-4 py-16 text-paper md:px-10 md:py-32"
+	class="relative isolate overflow-hidden bg-brand-deep px-4 py-16 text-paper md:px-10 md:py-32"
 	aria-labelledby="reels-title"
 >
 	<div
@@ -79,7 +79,7 @@
 					>We make our own ads with it.</svelte:element
 				>
 			</div>
-			<p class="mt-6 text-lead text-[#c9d8d1]">
+			<p class="mt-6 text-lead text-paper/80">
 				The photo edits, the design, the video and the music in these two were all made with the
 				tools on this page. No video or music model was involved. Turn the sound on.
 			</p>
@@ -92,7 +92,7 @@
 				{@const on = playing === r.id}
 				<figure class="m-0 w-[72vw] max-w-[22rem] flex-none snap-center sm:w-auto sm:max-w-none">
 					<div
-						class="relative overflow-hidden rounded-[22px] bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95)] ring-1 transition-shadow {on
+						class="relative overflow-hidden rounded-[22px] bg-black ring-1 transition-shadow {on
 							? 'ring-accent/70'
 							: 'ring-white/10'}"
 					>
@@ -127,7 +127,7 @@
 							data-tracked
 							onclick={() => toggle(r.id)}
 							aria-label={on ? `Pause ${r.title}` : `Play ${r.title} with sound`}
-							class="absolute inset-0 grid place-items-center transition-opacity {on
+							class="absolute inset-0 grid place-items-end justify-center pb-10 transition-opacity {on
 								? 'opacity-0 hover:opacity-100 focus-visible:opacity-100'
 								: 'opacity-100'}"
 						>
@@ -152,7 +152,7 @@
 							<div class="h-full bg-accent" style="width: {(progress[r.id] ?? 0) * 100}%"></div>
 						</div>
 					</div>
-					<figcaption class="mt-4">
+					<figcaption class="relative mt-4">
 						<p class="text-copy leading-tight font-bold text-[#f7f4ec]">{r.title}</p>
 						<p class="mt-1.5 text-fine leading-relaxed text-[#b9c9c2]">{r.line}</p>
 						<ul class="mt-3 flex flex-wrap gap-1.5" aria-label="What it shows">

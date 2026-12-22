@@ -131,18 +131,26 @@
 	<section class="bg-sage {band}" aria-labelledby="compare-title">
 		<div class={column}>
 			<h2 id="compare-title" class={heading}>On your computer, or anywhere.</h2>
-			<!-- On a phone the table scrolls sideways, so the keyboard can reach it. -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<div
-				class="mt-8 overflow-x-auto md:mt-12"
-				role="region"
-				aria-labelledby="compare-title"
-				tabindex="0"
-			>
-				<table class="w-full min-w-[38rem] text-left text-copy">
+			<dl class="mt-8 grid gap-6 md:hidden">
+				{#each compare as row (row.label)}
+					<div class="border-t-2 border-brand pt-3">
+						<dt class="text-card font-bold">{row.label}</dt>
+						<dd class="mt-2 text-copy text-brand/85">
+							<strong class="text-brand">Desktop and Engine:</strong>
+							{row.desktop}
+						</dd>
+						<dd class="mt-1.5 text-copy text-brand/85">
+							<strong class="text-brand">Connect:</strong>
+							{row.connect}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+			<div class="mt-12 hidden md:block">
+				<table class="w-full table-fixed text-left text-copy">
 					<thead>
 						<tr class="border-b-2 border-brand">
-							<td class="py-4 pr-5"></td>
+							<td class="w-[10rem] py-4 pr-5"></td>
 							<th scope="col" class="px-5 py-4 text-card font-bold">Desktop and Engine</th>
 							<th scope="col" class="py-4 pl-5 text-card font-bold">Connect</th>
 						</tr>
@@ -150,7 +158,9 @@
 					<tbody>
 						{#each compare as row (row.label)}
 							<tr class="border-b border-brand/20">
-								<th scope="row" class="py-4 pr-5 align-top font-bold">{row.label}</th>
+								<th scope="row" class="py-4 pr-5 align-top font-bold whitespace-nowrap"
+									>{row.label}</th
+								>
 								<td class="px-5 py-4 align-top text-brand/85">{row.desktop}</td>
 								<td class="py-4 pl-5 align-top text-brand/85">{row.connect}</td>
 							</tr>

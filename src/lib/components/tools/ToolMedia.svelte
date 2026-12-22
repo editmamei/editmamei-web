@@ -19,7 +19,7 @@
 	let userPaused = $state(false);
 
 	function chip(on: boolean): string {
-		return `rounded-full border px-2.5 py-0.5 text-fine ${on ? 'border-brand bg-brand text-white' : 'border-neutral-300 text-neutral-700'}`;
+		return `rounded-full border px-2.5 py-0.5 text-fine ${on ? 'border-brand bg-brand text-white' : 'border-brand/40 text-brand/85'}`;
 	}
 
 	$effect(() => {
@@ -59,7 +59,7 @@
 			src={clip.poster}
 			alt={clip.alt}
 			loading="lazy"
-			class="aspect-video w-full rounded-lg border border-neutral-200 bg-neutral-100 object-cover"
+			class="aspect-video w-full rounded-lg border border-brand/15 bg-sage object-cover"
 		/>
 	{:else}
 		<div class="relative">
@@ -74,7 +74,7 @@
 				preload="none"
 				onpointerenter={() => (hovered = true)}
 				onpointerleave={() => (hovered = false)}
-				class="aspect-video w-full rounded-lg border border-neutral-200 bg-neutral-100 object-cover"
+				class="aspect-video w-full rounded-lg border border-brand/15 bg-sage object-cover"
 			></video>
 			<button
 				type="button"

@@ -93,10 +93,10 @@
 		page.url.pathname === p.overview.href || page.url.pathname.startsWith(`${p.overview.href}/`);
 
 	const topLinkClass =
-		'rounded-md px-3 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950';
+		'rounded-lg px-3 py-2 text-fine font-semibold text-brand/85 transition-colors hover:bg-sage hover:text-brand';
 	const sheetRowClass = 'flex min-h-16 items-center gap-3.5 rounded-xl px-2 py-3 hover:bg-paper';
 	const sheetButtonClass =
-		'flex min-h-12 items-center justify-center rounded-xl bg-paper text-[15px] font-semibold text-brand hover:bg-cream';
+		'flex min-h-12 items-center justify-center rounded-xl bg-paper text-fine font-semibold text-brand hover:bg-cream';
 </script>
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} />
@@ -113,8 +113,8 @@
 		<ProductIcon id={p.id} class="size-5" />
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col">
-		<span class="text-[18px] leading-tight font-bold text-brand">{p.menu}</span>
-		<span class="mt-0.5 text-[14px] leading-snug text-neutral-600">{p.tagline}</span>
+		<span class="text-copy leading-tight font-bold text-brand">{p.menu}</span>
+		<span class="mt-0.5 text-fine leading-snug text-brand/85">{p.tagline}</span>
 	</span>
 	<svg class="size-[18px] flex-none text-brand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 		<path
@@ -128,7 +128,7 @@
 {/snippet}
 
 {#snippet arrow()}
-	<span aria-hidden="true" class="text-neutral-400">↗</span><span class="sr-only"
+	<span aria-hidden="true" class="text-brand/75">↗</span><span class="sr-only"
 		>(goes to another site)</span
 	>
 {/snippet}
@@ -136,7 +136,7 @@
 <header
 	class={home
 		? `absolute inset-x-0 top-0 z-30 ${menuOpen ? 'bg-white' : ''}`
-		: 'sticky top-0 z-30 border-b border-neutral-200/80 bg-white/85 backdrop-blur'}
+		: 'sticky top-0 z-30 border-b border-brand/15 bg-paper/95 backdrop-blur'}
 >
 	<div
 		class="mx-auto flex items-center justify-between gap-4 px-4 py-3 {home
@@ -145,7 +145,7 @@
 	>
 		<a
 			href="/"
-			class="flex items-center gap-2.5 font-bold tracking-tight text-neutral-900"
+			class="flex items-center gap-2.5 font-bold tracking-tight text-brand"
 			aria-label="Editmamei Design Studio home"
 		>
 			<img
@@ -153,14 +153,14 @@
 				alt=""
 				width="40"
 				height="40"
-				class="shrink-0 {home ? 'size-10' : 'size-8'}"
+				class="shrink-0 {home ? 'size-10' : 'size-9'}"
 			/>
 			{#if !home}
 				<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
 				<span class="flex flex-col leading-none max-[359px]:hidden">
 					<span class="text-lg leading-tight">Editmamei</span>
 					<span
-						class="mt-0.5 text-[10.5px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
+						class="mt-0.5 text-[11px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
 						>Design Studio</span
 					>
 				</span>
@@ -173,7 +173,7 @@
 					{#each homeNav as link (link.href)}
 						<a
 							href={link.href}
-							class="inline-flex min-h-11 items-center text-[17px] font-medium text-brand underline-offset-4 hover:underline"
+							class="inline-flex min-h-11 items-center text-copy font-semibold text-brand underline-offset-4 hover:underline"
 							>{link.label}</a
 						>
 					{/each}
@@ -186,7 +186,7 @@
 								bind:this={buttons[p.id]}
 								type="button"
 								class="{topLinkClass} inline-flex items-center gap-1 {inSection(p)
-									? 'text-neutral-950'
+									? 'text-brand'
 									: ''}"
 								aria-expanded={open === p.id}
 								aria-controls="nav-{p.id}-panel"
@@ -213,29 +213,26 @@
 
 							<div
 								id="nav-{p.id}-panel"
-								class="absolute top-full left-0 z-40 mt-2 w-[19rem] rounded-xl border border-neutral-200 bg-white p-2 shadow-lg"
+								class="absolute top-full left-0 z-40 mt-2 w-[19rem] rounded-xl border border-brand/15 bg-white p-2 shadow-lg"
 								hidden={open !== p.id}
 							>
 								<a
 									href={p.overview.href}
 									onclick={closeAll}
 									aria-current={isCurrent(p.overview.href) ? 'page' : undefined}
-									class="block rounded-lg px-3 py-2.5 hover:bg-neutral-50"
+									class="block rounded-lg px-3 py-2.5 hover:bg-paper"
 								>
-									<span class="block text-sm font-semibold text-neutral-950"
-										>{p.overview.label}</span
-									>
-									<span class="mt-0.5 block text-xs text-neutral-600">{p.overview.description}</span
-									>
+									<span class="block text-fine font-bold text-brand">{p.overview.label}</span>
+									<span class="mt-0.5 block text-fine text-brand/85">{p.overview.description}</span>
 								</a>
-								<ul class="mt-1 border-t border-neutral-100 pt-1">
+								<ul class="mt-1 border-t border-brand/15 pt-1">
 									{#each p.links as link (link.href)}
 										<li>
 											<a
 												href={link.href}
 												onclick={closeAll}
 												aria-current={isCurrent(link.href) ? 'page' : undefined}
-												class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50"
+												class="flex items-center justify-between rounded-lg px-3 py-2 text-fine font-semibold text-brand hover:bg-paper"
 												>{link.label}{#if link.external}{@render arrow()}{/if}</a
 											>
 										</li>
@@ -257,7 +254,7 @@
 						href={GITHUB_REPO_URL}
 						rel="noopener noreferrer"
 						aria-label="Editmamei on GitHub"
-						class="grid size-9 place-items-center rounded-md text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950"
+						class="grid size-9 place-items-center rounded-md text-brand/85 transition-colors hover:bg-sage hover:text-brand"
 					>
 						<svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 							<path
@@ -273,7 +270,7 @@
 					href={TRY_CONNECT_HREF}
 					data-tracked
 					onclick={() => track('nav-cta-get-started')}
-					class="hidden rounded-md bg-brand px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-brand-light phone:inline-block"
+					class="hidden rounded-lg bg-brand px-3.5 py-2 text-fine font-bold whitespace-nowrap text-white transition-colors hover:bg-brand-light phone:inline-block"
 					>Get started</a
 				>
 			{/if}
@@ -282,7 +279,7 @@
 					href={cta.href}
 					data-tracked
 					onclick={() => track(`nav-cta-${cta.id}`)}
-					class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-brand-light phone:hidden"
+					class="rounded-lg bg-brand px-3.5 py-2 text-fine font-bold whitespace-nowrap text-white transition-colors hover:bg-brand-light lg:min-w-[6.25rem] lg:text-center phone:hidden"
 				>
 					{cta.label}
 				</a>
@@ -291,7 +288,7 @@
 			<button
 				bind:this={menuButton}
 				type="button"
-				class="grid size-11 place-items-center rounded-md text-neutral-700 transition-colors hover:bg-neutral-100 {home
+				class="grid size-11 place-items-center rounded-md text-brand/85 transition-colors hover:bg-sage {home
 					? 'md:hidden'
 					: 'lg:hidden'}"
 				aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -333,7 +330,7 @@
 			bind:this={sheetEl}
 			id="site-nav-menu"
 			aria-label="Site"
-			class="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-[22px] bg-white px-3 pt-2 pb-4 shadow-[0_18px_40px_rgba(15,41,34,0.18)] {home
+			class="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-[22px] bg-white px-3 pt-2 pb-4 shadow-[0_18px_40px_rgba(15,41,34,0.18)] md:px-8 {home
 				? 'md:hidden'
 				: 'lg:hidden'}"
 		>
@@ -360,7 +357,7 @@
 					</li>
 				{/each}
 			</ul>
-			<ul class="mt-2 grid grid-cols-3 gap-1.5 border-t border-neutral-100 pt-3">
+			<ul class="mt-2 grid grid-cols-3 gap-1.5 border-t border-brand/15 pt-3">
 				{#each primaryNav as link (link.href)}
 					<li>
 						<a
@@ -373,10 +370,10 @@
 				{/each}
 				<li>
 					<a
-						href={GITHUB_REPO_URL}
-						rel="noopener noreferrer"
+						href="/faq"
 						onclick={closeAll}
-						class={sheetButtonClass}>GitHub</a
+						aria-current={isCurrent('/faq') ? 'page' : undefined}
+						class={sheetButtonClass}>FAQ</a
 					>
 				</li>
 			</ul>

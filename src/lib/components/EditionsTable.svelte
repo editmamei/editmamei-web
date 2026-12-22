@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { editionGroups } from '#lib/content/editions.ts';
+	import { editionGroups, type EditionGroup } from '#lib/content/editions.ts';
 	import { trackOnce } from '#lib/analytics/clarity.ts';
 
 	// Scroll-depth engagement: made it to the feature-comparison section.
@@ -22,10 +22,54 @@
 	});
 </script>
 
+{#snippet table(group: EditionGroup)}
+	<table class="w-full bg-white text-left text-copy">
+		<caption class="sr-only">{group.title}</caption>
+		<thead>
+			<tr class="border-b border-brand/20">
+				<th scope="col" class="px-3 py-3 text-fine font-bold md:px-5">Feature</th>
+				<th scope="col" class="w-20 px-1 py-3 text-center text-fine font-bold md:w-32">Community</th
+				>
+				<th scope="col" class="w-12 px-1 py-3 text-center text-fine font-bold md:w-32">Pro</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each group.rows as row (row.feature)}
+				<tr class="border-b border-brand/15 last:border-b-0">
+					<th scope="row" class="px-3 py-3 align-top font-normal md:px-5">
+						<span class="block font-medium text-brand">{row.feature}</span>
+						{#if row.detail}
+							<span class="mt-0.5 block text-fine text-brand/85">{row.detail}</span>
+						{/if}
+					</th>
+					<td class="px-1 py-3 text-center align-top md:px-5">
+						{#if row.community}
+							<span aria-hidden="true" class="font-bold text-brand">✓</span>
+							<span class="sr-only">Included in Community</span>
+						{:else}
+							<span aria-hidden="true" class="text-brand/75">–</span>
+							<span class="sr-only">Not in Community</span>
+						{/if}
+					</td>
+					<td class="px-1 py-3 text-center align-top md:px-5">
+						{#if row.pro}
+							<span aria-hidden="true" class="font-bold text-brand">✓</span>
+							<span class="sr-only">Included in Pro</span>
+						{:else}
+							<span aria-hidden="true" class="text-brand/75">–</span>
+							<span class="sr-only">Not in Pro</span>
+						{/if}
+					</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+{/snippet}
+
 <section
 	bind:this={sectionEl}
 	id="editions"
-	class="scroll-mt-20 bg-sage px-4 py-16 md:px-10 md:py-28"
+	class="scroll-mt-20 bg-sage px-4 pb-16 md:px-10 md:pb-28"
 	aria-labelledby="editions-title"
 >
 	<div class="mx-auto max-w-[78rem]">
@@ -43,72 +87,25 @@
 			</p>
 		</div>
 
-		<div class="overflow-hidden bg-white">
-			<table class="w-full text-left text-copy">
-				<thead>
-					<tr class="border-b border-brand/20 bg-paper">
-						<th
-							scope="col"
-							class="px-3 py-3 text-fine font-semibold tracking-wider text-brand/75 uppercase md:px-5"
+		<div class="max-w-[60rem]">
+			{#each editionGroups as group, i (group.title)}
+				{#if i === 0}
+					<h3 class="mb-3 text-card font-bold text-brand">{group.title}</h3>
+					{@render table(group)}
+				{:else}
+					<!-- What both have is a long list of ticks, so it opens on request. -->
+					<details class="group mt-3 bg-white">
+						<summary
+							class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-4 text-copy font-bold text-brand md:px-5 [&::-webkit-details-marker]:hidden"
+							>Everything in {group.title}, {group.rows.length} rows<span
+								aria-hidden="true"
+								class="text-card leading-none font-normal group-open:rotate-45">+</span
+							></summary
 						>
-							Feature
-						</th>
-						<th
-							scope="col"
-							class="w-20 px-1 py-3 text-center text-fine font-semibold tracking-normal text-brand/75 uppercase md:w-32 md:px-5 md:tracking-wider"
-						>
-							Community
-						</th>
-						<th
-							scope="col"
-							class="w-20 px-1 py-3 text-center text-fine font-semibold tracking-normal text-brand/75 uppercase md:w-32 md:px-5 md:tracking-wider"
-						>
-							Pro
-						</th>
-					</tr>
-				</thead>
-				{#each editionGroups as group (group.title)}
-					<tbody>
-						<tr class="border-b border-brand/20 bg-cream/60">
-							<th
-								scope="rowgroup"
-								colspan="3"
-								class="px-3 pt-5 pb-2 text-fine font-semibold tracking-wider text-brand uppercase md:px-5"
-							>
-								{group.title}
-							</th>
-						</tr>
-						{#each group.rows as row (row.feature)}
-							<tr class="border-b border-brand/15 last:border-b-0">
-								<th scope="row" class="px-3 py-3 align-top font-normal md:px-5">
-									<span class="block font-medium text-brand">{row.feature}</span>
-									{#if row.detail}
-										<span class="mt-0.5 block text-fine text-brand/85">{row.detail}</span>
-									{/if}
-								</th>
-								<td class="px-1 py-3 text-center align-top md:px-5">
-									{#if row.community}
-										<span aria-hidden="true" class="text-emerald-600">✓</span>
-										<span class="sr-only">Included in Community</span>
-									{:else}
-										<span aria-hidden="true" class="text-brand/75">–</span>
-										<span class="sr-only">Not in Community</span>
-									{/if}
-								</td>
-								<td class="px-1 py-3 text-center align-top md:px-5">
-									{#if row.pro}
-										<span aria-hidden="true" class="text-emerald-600">✓</span>
-										<span class="sr-only">Included in Pro</span>
-									{:else}
-										<span aria-hidden="true" class="text-brand/75">–</span>
-										<span class="sr-only">Not in Pro</span>
-									{/if}
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				{/each}
-			</table>
+						{@render table(group)}
+					</details>
+				{/if}
+			{/each}
 		</div>
 		<p class="mt-6 text-copy">
 			<a href="/engine/tools" class="font-semibold text-brand underline underline-offset-4">

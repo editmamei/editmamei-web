@@ -26,3 +26,13 @@ export const column = 'mx-auto w-full max-w-[83rem] px-4 md:px-10';
 export const reading = 'mx-auto w-full max-w-[52rem] px-4 md:px-10';
 /** The space above and below a section. */
 export const band = 'py-16 md:py-28';
+
+/** One of several to choose from: the list, and the chosen and other states to add. */
+export const tab =
+	'min-h-11 flex-none cursor-pointer rounded-full border-2 px-4 text-copy font-semibold whitespace-nowrap transition-colors sm:px-5';
+export const tabOn = 'border-brand bg-brand text-white';
+export const tabOff = 'border-brand/20 bg-white text-brand hover:border-brand/50';
+
+/** The number of a step. */
+export const stepNumber =
+	'grid size-8 flex-none place-items-center rounded-full bg-brand text-fine font-bold text-accent';

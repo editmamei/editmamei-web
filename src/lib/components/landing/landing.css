@@ -4,7 +4,7 @@
 .lp-stage {
 	position: relative;
 	isolation: isolate;
-	background-color: #08130f;
+	background-color: var(--color-brand-deep);
 	color: #f4f1e8;
 }
 .lp-stage::before {

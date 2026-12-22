@@ -17,7 +17,6 @@
 		src: string;
 		how: string;
 		line: string;
-		badge?: string;
 		pins: Pin[];
 	};
 
@@ -28,9 +27,8 @@
 			sub: 'Edited in Photoshop',
 			chip: 'Edited by Editmamei',
 			src: '/landing/street/edited.webp',
-			how: 'Desktop · edited in Photoshop, in layers',
+			how: 'Edited in Photoshop, in layers · 3000 × 2004, the full original size',
 			line: 'bg-accent shadow-[0_0_22px_5px_rgba(206,255,140,0.6)]',
-			badge: '3000 × 2004, the full original size',
 			pins: [
 				{ x: 81, y: 45, label: 'Same banner lettering', good: true },
 				{ x: 70, y: 60, label: 'Same sign, still readable', good: true },
@@ -43,11 +41,10 @@
 			sub: 'Default mode',
 			chip: `Redrawn by ${CHAT}`,
 			src: '/landing/street/chatgpt-default.webp',
-			how: 'GPT-6, default mode · image generation',
+			how: 'GPT-6, default mode, image generation · 1534 × 1025, half the size asked for',
 			line: 'bg-[#ff7a5c] shadow-[0_0_22px_5px_rgba(255,122,92,0.55)]',
-			badge: '1534 × 1025, half the size asked for',
 			pins: [
-				{ x: 48, y: 14, label: 'An invented sky and sun', good: false },
+				{ x: 48, y: 24, label: 'An invented sky and sun', good: false },
 				{ x: 81, y: 45, label: 'Banner lettering garbled', good: false },
 				{ x: 88, y: 88, label: 'Faces redrawn', good: false }
 			]
@@ -92,7 +89,7 @@
 
 	// Opens on Editmamei's edit; ChatGPT's is one tap away.
 	let current = $state(0);
-	let pos = $state(50);
+	let pos = $state(30);
 	let dragging = $state(false);
 	let box = $state<HTMLElement>();
 	let lens = $state<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -202,11 +199,11 @@
 						</button>
 					{/each}
 				</div>
-				<p class="mt-3 text-fine text-neutral-600">{mode.how}</p>
+				<p class="mt-3 text-fine text-brand/85">{mode.how}</p>
 
 				<div
 					bind:this={box}
-					class="relative mt-4 aspect-[1600/1069] cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none"
+					class="relative mt-4 aspect-[1600/1069] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none"
 					onpointerdown={onDown}
 					onpointermove={onMove}
 					onpointerup={onUp}
@@ -267,7 +264,7 @@
 									class="lp-glass rounded-full px-3 py-1 text-fine font-semibold whitespace-nowrap text-white {openPin ===
 									i
 										? 'inline'
-										: 'hidden sm:inline'}">{pin.label}</span
+										: 'hidden lg:inline'}">{pin.label}</span
 								>
 							</div>
 						{/each}
@@ -281,14 +278,10 @@
 						class="absolute top-3 right-3 rounded-full px-3.5 py-1.5 text-fine font-bold shadow-lg {mode.id ===
 						'editmamei'
 							? 'bg-accent text-brand-deep'
-							: 'bg-[#3b2a24] text-white'}">{mode.chip}</span
+							: 'bg-[#3b2a24] text-white'}"
+						><span class="max-sm:hidden">{mode.chip}</span><span class="sm:hidden">{mode.tab}</span
+						></span
 					>
-					{#if mode.badge}
-						<span
-							class="lp-glass absolute right-3 bottom-3 rounded-full px-3 py-1 text-fine font-semibold text-white"
-							>{mode.badge}</span
-						>
-					{/if}
 
 					<div
 						class="pointer-events-none absolute inset-y-0 w-[3px] {mode.line}"
@@ -333,8 +326,10 @@
 				</div>
 
 				<!-- Look closer: one full-resolution crop at a time, original against the chosen result -->
-				<div class="mt-8">
-					<div class="flex flex-wrap items-center gap-2">
+				<div
+					class="mt-8 lg:grid lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:items-end lg:gap-x-6"
+				>
+					<div class="flex flex-wrap items-center gap-2 lg:col-span-2">
 						<p id="closer-pick" class="mr-1 text-fine font-semibold text-brand">Look closer</p>
 						<div class="flex gap-2" role="group" aria-labelledby="closer-pick">
 							{#each crops as c, i (c.id)}
@@ -352,7 +347,7 @@
 					</div>
 					<figure class="m-0 mt-3 {crop.ratio < 1 ? 'sm:max-w-[30rem]' : ''}">
 						<div
-							class="grid gap-1 overflow-hidden rounded-2xl {crop.ratio > 1
+							class="grid gap-1 overflow-hidden {crop.ratio > 1
 								? 'grid-cols-1 sm:grid-cols-2'
 								: 'grid-cols-2'}"
 						>
@@ -388,28 +383,29 @@
 							{crop.note[mode.id]}
 						</figcaption>
 					</figure>
-				</div>
 
-				<div class="mt-6 grid gap-2 text-fine leading-relaxed text-neutral-700">
-					<p>
-						<span class="font-semibold text-brand">Editmamei was asked:</span> “Make this street look
-						like golden hour.”
-					</p>
-					<details class="group">
-						<summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-							<span class="font-semibold text-brand">{CHAT} was asked</span> to edit it like a
-							retoucher and keep everything the same.
-							<span class="font-semibold text-brand underline underline-offset-2 group-open:hidden"
-								>Read the full prompt</span
-							>
-						</summary>
-						<p class="mt-2 rounded-xl bg-white/70 p-3 text-fine text-neutral-700">
-							“{chatPrompt}”
+					<div class="mt-6 grid gap-2 text-fine leading-relaxed text-brand/85">
+						<p>
+							<span class="font-semibold text-brand">Editmamei was asked:</span> “Make this street look
+							like golden hour.”
 						</p>
-					</details>
-					<p class="text-fine text-neutral-500">
-						ChatGPT’s result is its first try, captured October 22, 2026. Photo: Signature Edits.
-					</p>
+						<details class="group">
+							<summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+								<span class="font-semibold text-brand">{CHAT} was asked</span> to edit it like a
+								retoucher and keep everything the same.
+								<span
+									class="font-semibold text-brand underline underline-offset-2 group-open:hidden"
+									>Read the full prompt</span
+								>
+							</summary>
+							<p class="mt-2 rounded-xl bg-white p-4 text-fine text-brand/85">
+								“{chatPrompt}”
+							</p>
+						</details>
+						<p class="text-fine text-brand/75">
+							ChatGPT’s result is its first try, captured October 22, 2026. Photo: Signature Edits.
+						</p>
+					</div>
 				</div>
 			</div>
 		</div>

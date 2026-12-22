@@ -29,6 +29,27 @@ const proOnly = (feature: string, detail?: string): EditionRow => ({
 
 export const editionGroups: EditionGroup[] = [
 	{
+		title: 'Pro adds',
+		rows: [
+			proOnly('Mindsets', 'Edits planned the way a kind of photographer works, or your own way'),
+			proOnly('A set of photos as one', 'Edit a hero photo, then fit up to 19 more to it'),
+			proOnly(
+				'Folder batch',
+				'Crop, resize, rotate and export a whole folder in one pass, from another AI app'
+			),
+			proOnly('Warp', 'Warp styles, a mesh, or a layer warped into a selection'),
+			proOnly(
+				'Graphics, videos and sound',
+				'Posters, short videos and soundtracks, from any AI app'
+			),
+			proOnly(
+				'Mark up the photo',
+				'Box an area or tap a spot to show your assistant what you mean'
+			),
+			proOnly('Scripting', 'Run a script when no tool fits, from another AI app')
+		]
+	},
+	{
 		title: 'Photoshop and PhotoCraft',
 		rows: [
 			both(
@@ -84,27 +105,6 @@ export const editionGroups: EditionGroup[] = [
 				'Multi-step runs in one call, with rollback',
 				'If a step fails, the earlier steps can be undone. From another AI app'
 			)
-		]
-	},
-	{
-		title: 'Pro adds',
-		rows: [
-			proOnly('Mindsets', 'Edits planned the way a kind of photographer works, or your own way'),
-			proOnly('A set of photos as one', 'Edit a hero photo, then fit up to 19 more to it'),
-			proOnly(
-				'Folder batch',
-				'Crop, resize, rotate and export a whole folder in one pass, from another AI app'
-			),
-			proOnly('Warp', 'Warp styles, a mesh, or a layer warped into a selection'),
-			proOnly(
-				'Graphics, videos and sound',
-				'Posters, short videos and soundtracks, from any AI app'
-			),
-			proOnly(
-				'Mark up the photo',
-				'Box an area or tap a spot to show your assistant what you mean'
-			),
-			proOnly('Scripting', 'Run a script when no tool fits, from another AI app')
 		]
 	},
 	{

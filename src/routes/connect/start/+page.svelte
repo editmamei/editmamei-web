@@ -11,7 +11,7 @@
 		CONNECT_MCP_URL
 	} from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
-	import { solid } from '#lib/ui.ts';
+	import { solid, stepNumber } from '#lib/ui.ts';
 
 	const apps = [
 		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),
@@ -34,10 +34,7 @@
 
 {#snippet step(n: number, title: string)}
 	<div class="flex items-center gap-3">
-		<span
-			class="grid size-7 flex-none place-items-center rounded-full bg-sage text-fine font-bold text-brand"
-			aria-hidden="true">{n}</span
-		>
+		<span class={stepNumber} aria-hidden="true">{n}</span>
 		<h2 class="text-copy font-semibold text-brand">{title}</h2>
 	</div>
 {/snippet}
@@ -62,7 +59,7 @@
 {/snippet}
 
 <div class="bg-paper text-copy text-brand/85">
-	<div class="mx-auto max-w-[34rem] px-5 pt-6 pb-10 md:pt-14 md:pb-24">
+	<div class="mx-auto max-w-[34rem] px-4 pt-6 pb-10 md:pt-14 md:pb-24">
 		<h1 class="text-section font-bold text-brand">Get started</h1>
 		<p class="mt-1.5 text-copy">Where do you want to edit?</p>
 
@@ -177,7 +174,6 @@
 						label="Copy the address"
 						trackAs="connect-start-other-copied"
 						tone="solid"
-						compact
 					/>
 				</li>
 				<li>

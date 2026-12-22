@@ -70,7 +70,8 @@
 	onMount(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		animated = true;
-		t = 0;
+		// Starts with the request and the first steps on screen, so nobody scrolls past an empty chat.
+		t = FIRST + STEP * 3;
 		let raf = 0;
 		let last = performance.now();
 		const tick = (now: number) => {
@@ -105,7 +106,7 @@
 		>
 	{/if}
 	<div
-		class="overflow-hidden rounded-[18px] bg-[#faf8f3] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-black/20"
+		class="overflow-hidden rounded-[18px] bg-[#faf8f3] shadow-[0_24px_48px_-32px_rgba(15,41,34,0.45)] ring-1 ring-black/20"
 		aria-hidden="true"
 	>
 		<!-- Title bar -->
@@ -209,7 +210,7 @@
 		</div>
 	</div>
 	{#if caption}
-		<figcaption class="mt-4 text-center text-fine text-balance text-brand/75">
+		<figcaption class="mt-6 text-center text-fine text-balance text-brand/75">
 			An illustration of the app. The steps and the results come from real sessions with Editmamei’s
 			tools.
 		</figcaption>

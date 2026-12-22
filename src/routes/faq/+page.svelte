@@ -321,18 +321,24 @@
 <section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
 	<div class="mx-auto max-w-[47rem]">
 		{#each sections as s, i (s.id)}
-			<section id={s.id} class="scroll-mt-24 {i > 0 ? 'mt-16 md:mt-20' : ''}">
-				<h2 class="text-section font-bold text-brand">
+			<section id={s.id} class="scroll-mt-24 {i > 0 ? 'mt-12 md:mt-14' : ''}">
+				<h2 class="text-card font-bold text-brand">
 					{s.title}
 				</h2>
 				{#if s.intro}
 					<p class="mt-2 text-copy text-brand/85">{s.intro}</p>
 				{/if}
-				<dl class="mt-8 divide-y divide-brand/20 border-y border-brand/20">
+				<div class="mt-6 divide-y divide-brand/20 border-y border-brand/20">
 					{#each s.faqs as { q, a, link, extra } (q)}
-						<div class="py-6">
-							<dt class="text-copy font-bold text-brand">{q}</dt>
-							<dd class="mt-2.5 text-copy text-brand/85">
+						<details class="group">
+							<summary
+								class="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-copy font-bold [&::-webkit-details-marker]:hidden"
+								>{q}<span
+									aria-hidden="true"
+									class="flex-none text-card leading-none font-normal group-open:rotate-45">+</span
+								></summary
+							>
+							<div class="pb-5 text-copy wrap-anywhere text-brand/85">
 								{a}
 								{#if link}
 									<a
@@ -351,10 +357,10 @@
 										>{extra.label}</a
 									>
 								{/if}
-							</dd>
-						</div>
+							</div>
+						</details>
 					{/each}
-				</dl>
+				</div>
 			</section>
 		{/each}
 

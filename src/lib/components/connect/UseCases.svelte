@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { track } from '#lib/analytics/clarity.ts';
-	import { band, column, heading, lead, textLink } from '#lib/ui.ts';
+	import { band, column, heading, lead, tab, tabOff, tabOn, textLink } from '#lib/ui.ts';
 
 	// Four real Connect sessions. Titles and steps are each session's own share
 	// story; a request is quoted only where its wording was recorded.
@@ -105,10 +105,7 @@
 					aria-pressed={at === i}
 					data-tracked
 					onclick={() => pick(i)}
-					class="min-h-11 flex-none rounded-full border-2 px-4 text-copy font-semibold transition-colors sm:px-5 {at ===
-					i
-						? 'border-brand bg-brand text-white'
-						: 'border-brand/20 bg-white text-brand hover:border-brand/50'}">{item.tab}</button
+					class="{tab} {at === i ? tabOn : tabOff}">{item.tab}</button
 				>
 			{/each}
 		</div>
@@ -124,7 +121,7 @@
 						<img
 							src={at === i && original ? c.before : c.after}
 							alt={at === i && original ? `${c.alt}, as shot` : `${c.alt}, after the edit`}
-							class="case-in block aspect-[4/5] w-full object-cover"
+							class="case-in block aspect-[4/5] w-full object-cover md:aspect-square"
 							loading="lazy"
 						/>
 					{/key}
@@ -157,7 +154,7 @@
 							</li>
 						{/each}
 					</ol>
-					<div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+					<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
 						{#if c.gallery}
 							<a
 								href={c.gallery}

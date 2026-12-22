@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
 	import { formatDate } from '#lib/blog.ts';
 	import { ORG_ID, ORIGIN, ldScript } from '#lib/seo/schema.ts';
 
@@ -76,9 +77,12 @@
 
 <div class="bg-paper px-4 py-12 md:py-16">
 	<article class="mx-auto max-w-[47rem]">
-		<div class="prose prose-lg max-w-none prose-neutral">
+		<div
+			class="prose prose-lg max-w-none [--tw-prose-body:var(--color-brand)] [--tw-prose-bold:var(--color-brand)] [--tw-prose-bullets:var(--color-celadon)] [--tw-prose-code:var(--color-brand)] [--tw-prose-headings:var(--color-brand)] [--tw-prose-links:var(--color-brand)] prose-headings:text-balance"
+		>
 			<Content />
 		</div>
+		<div class="mt-14"><SubscribeForm /></div>
 		<p class="mt-14 border-t border-brand/20 pt-6 text-copy">
 			<a href="/blog" class="font-semibold text-brand underline underline-offset-4"
 				><span aria-hidden="true">←</span> All posts</a

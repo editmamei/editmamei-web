@@ -38,7 +38,7 @@
 				tabindex={m.id === active.id ? 0 : -1}
 				onclick={() => (activeId = m.id)}
 				onkeydown={(e) => tabKeydown(e, choose)}
-				class="flex-none rounded-full px-4 py-2 text-left text-fine font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
+				class="flex-none rounded-full px-4 py-2.5 text-left text-fine font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
 				active.id
 					? dark
 						? 'bg-accent text-brand-deep'
@@ -58,18 +58,12 @@
 				{@const size = active[side]}
 				<figure class="m-0 min-w-0">
 					<figcaption
-						class="mb-2 text-fine font-bold tracking-[0.14em] uppercase {side === 'after'
-							? dark
-								? 'text-accent'
-								: 'text-terracotta-ink'
-							: dark
-								? 'text-[#9fb5ac]'
-								: 'text-brand/75'}"
+						class="mb-2 text-fine font-semibold {dark ? 'text-paper/80' : 'text-brand/75'}"
 					>
-						{side === 'before' ? 'The photo' : `Edited by ${active.name}`}
+						{side === 'before' ? 'Before' : 'After'}
 					</figcaption>
 					<div
-						class="flex max-h-[26rem] items-end justify-center overflow-hidden rounded-2xl {dark
+						class="flex max-h-[26rem] items-end justify-center overflow-hidden {dark
 							? 'bg-black/30'
 							: 'bg-sage/60'}"
 						style="aspect-ratio: {active.before.h > active.before.w ||
@@ -94,11 +88,7 @@
 			{/each}
 		</div>
 		<div class="mt-6 max-w-[42rem]">
-			<p
-				class="text-fine font-bold tracking-[0.14em] uppercase {dark
-					? 'text-[#9fb5ac]'
-					: 'text-brand/75'}"
-			>
+			<p class="text-fine font-semibold {dark ? 'text-[#9fb5ac]' : 'text-brand/75'}">
 				What it looks at first
 			</p>
 			<p class="mt-2 text-card leading-snug font-semibold {dark ? 'text-[#f7f4ec]' : 'text-brand'}">

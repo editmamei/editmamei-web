@@ -37,9 +37,7 @@
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>.
 				</dd>
 				<dd class="mt-4">
-					<a href={GITHUB_ISSUES_URL} class={solid}
-						>Open an issue on GitHub <span aria-hidden="true" class="ml-1.5">↗</span></a
-					>
+					<a href={GITHUB_ISSUES_URL} class={solid}>Open an issue on GitHub</a>
 				</dd>
 			</div>
 

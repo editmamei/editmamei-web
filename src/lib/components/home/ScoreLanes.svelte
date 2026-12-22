@@ -9,7 +9,7 @@
 <div
 	role="img"
 	aria-label="The notes of an eight-second score, in {spotLanes.length} lanes"
-	class="flex h-full flex-col justify-between gap-3.5 bg-brand-deep px-5 py-6 md:px-6 md:py-7"
+	class="flex h-full flex-col justify-between gap-3.5 bg-brand-deep px-5 py-6 md:px-6 lg:max-xl:gap-1 lg:max-xl:py-4"
 >
 	{#each spotLanes as lane (lane.name)}
 		<div class="flex flex-col gap-1.5" aria-hidden="true">

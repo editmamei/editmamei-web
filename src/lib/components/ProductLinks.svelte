@@ -24,24 +24,17 @@
 						href={link.href}
 						rel={link.external ? 'noopener' : undefined}
 						data-track="{product.id}-page-{slug(link.label)}-clicked"
-						class="group flex h-full items-center justify-between gap-4 px-5 py-4 transition-colors sm:p-6 {i ===
-						0
+						class="block h-full px-5 py-4 transition-colors sm:p-6 {i === 0
 							? 'bg-brand text-white hover:bg-brand-light'
 							: 'bg-white text-brand hover:bg-sage'}"
 					>
-						<span>
-							<span class="block text-card font-bold">{link.label}</span>
-							{#if link.description}
-								<span class="mt-1 block text-copy {i === 0 ? 'text-white/85' : 'text-brand/85'}"
-									>{link.description}</span
-								>
-							{/if}
-						</span>
-						<span
-							aria-hidden="true"
-							class="text-card transition-transform group-hover:translate-x-1"
-							>{link.external ? '↗' : '→'}</span
-						>
+						<span class="block text-card font-bold">{link.label}</span>
+						{#if link.description}
+							<span class="mt-1 block text-copy {i === 0 ? 'text-white/85' : 'text-brand/85'}"
+								>{link.description}</span
+							>
+						{/if}
+
 						{#if link.external}<span class="sr-only">(goes to another site)</span>{/if}
 					</a>
 				</li>

@@ -133,7 +133,7 @@
 		<div class="grid gap-3.5 sm:grid-cols-2">
 			{#each [{ src: share.before, name: 'Before', alt: `${share.title}, before the edit` }, { src: share.after, name: 'After', alt: `${share.title}, after the edit` }] as p (p.name)}
 				<figure
-					class="relative m-0 grid h-[min(70vh,620px)] place-items-center overflow-hidden rounded-xl border border-brand/20 bg-cream max-sm:h-auto"
+					class="relative m-0 grid h-[min(70vh,620px)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-xl border border-brand/20 bg-cream max-sm:h-auto"
 				>
 					<img
 						src={p.src}

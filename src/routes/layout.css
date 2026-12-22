@@ -102,3 +102,12 @@
 	-webkit-backdrop-filter: blur(18px) saturate(140%);
 	backdrop-filter: blur(18px) saturate(140%);
 }
+
+/* Keyboard focus: one ring that shows on every background. */
+:focus-visible {
+	outline: 3px solid var(--color-brand);
+	outline-offset: 3px;
+}
+:is(.bg-brand, .bg-brand-deep, .lp-stage) :focus-visible {
+	outline-color: var(--color-accent);
+}
