@@ -4,8 +4,15 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-/** The pages on the scale. Add each one as it moves; none comes off. */
-const PAGES = ['src/routes/+page.svelte'];
+/** The pages on the scale, and the sections they are made of. Add each one as it moves; none comes off. */
+const PAGES = [
+	'src/routes/+page.svelte',
+	'src/routes/desktop/+page.svelte',
+	'src/lib/components/landing/CompareLens.svelte',
+	'src/lib/components/landing/StudioCampaign.svelte',
+	'src/lib/components/landing/ReelShelf.svelte',
+	'src/lib/components/landing/MindsetGallery.svelte'
+];
 /** The wordmark on the home page: the name drawn large, not a text size. */
 const WORDMARK = 'text-[clamp(3.1rem,17.4vw,9.75rem)]';
 const OTHER_SIZE = /\btext-(?:\[(?:\d|clamp|calc|min|max)[^\]]*\]|(?:xs|sm|base|lg|xl|[2-9]xl)\b)/g;

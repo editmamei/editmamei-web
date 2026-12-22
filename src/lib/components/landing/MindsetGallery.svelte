@@ -38,7 +38,7 @@
 				tabindex={m.id === active.id ? 0 : -1}
 				onclick={() => (activeId = m.id)}
 				onkeydown={(e) => tabKeydown(e, choose)}
-				class="flex-none rounded-full px-4 py-2 text-left text-[15px] font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
+				class="flex-none rounded-full px-4 py-2 text-left text-fine font-semibold whitespace-nowrap transition-colors lg:rounded-xl lg:px-4 lg:py-3 {m.id ===
 				active.id
 					? dark
 						? 'bg-accent text-brand-deep'
@@ -58,7 +58,7 @@
 				{@const size = active[side]}
 				<figure class="m-0 min-w-0">
 					<figcaption
-						class="mb-2 text-[12px] font-bold tracking-[0.14em] uppercase {side === 'after'
+						class="mb-2 text-fine font-bold tracking-[0.14em] uppercase {side === 'after'
 							? dark
 								? 'text-accent'
 								: 'text-terracotta-ink'
@@ -95,16 +95,16 @@
 		</div>
 		<div class="mt-6 max-w-[42rem]">
 			<p
-				class="text-[12px] font-bold tracking-[0.14em] uppercase {dark
+				class="text-fine font-bold tracking-[0.14em] uppercase {dark
 					? 'text-[#9fb5ac]'
 					: 'text-neutral-500'}"
 			>
 				What it looks at first
 			</p>
-			<p class="mt-2 text-xl leading-snug font-semibold {dark ? 'text-[#f7f4ec]' : 'text-brand'}">
+			<p class="mt-2 text-card leading-snug font-semibold {dark ? 'text-[#f7f4ec]' : 'text-brand'}">
 				{active.line}
 			</p>
-			<p class="mt-3 text-[13px] {dark ? 'text-[#8fa59c]' : 'text-neutral-500'}">
+			<p class="mt-3 text-fine {dark ? 'text-[#8fa59c]' : 'text-neutral-500'}">
 				A real Photoshop edit, not retouched afterwards. Photo by
 				<a href={active.credit.url} rel="noopener" class="underline underline-offset-2"
 					>{active.credit.by}</a

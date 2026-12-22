@@ -2,23 +2,18 @@
 	import { onMount } from 'svelte';
 	import '#lib/components/landing/landing.css';
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
-	import BatchWall from '#lib/components/landing/BatchWall.svelte';
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import InstallLabel from '#lib/components/InstallLabel.svelte';
-	import ProductIcon from '#lib/components/ProductIcon.svelte';
-	import ProductLinks from '#lib/components/ProductLinks.svelte';
-	import { desktopNav } from '#lib/content/surfaces.ts';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
-	import LayerScrubber from '#lib/components/landing/LayerScrubber.svelte';
 	import ReelShelf from '#lib/components/landing/ReelShelf.svelte';
-	import StudioRange from '#lib/components/landing/StudioRange.svelte';
 	import { desktopApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
-	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 
+	// The app's page, in the home page's format: what it is, that it edits and does not
+	// redraw, what it makes, the directors, what is free and what is Pro, then the install.
 	const INSTALL_HREF = '/desktop/download';
 
 	// Until Desktop 1.0 this address was the engine's page, and links to its
@@ -30,70 +25,48 @@
 		if (ENGINE_SECTIONS.has(id) && !document.getElementById(id)) location.replace(`/engine#${id}`);
 	});
 
-	// What the app does, one card per part of it, in the order of its sidebar.
-	const parts = [
-		{
-			title: 'Chat',
-			body: 'Ask for an edit in plain words. Attach a photo, or name one in your working folder. Plan talks it through first; Edit just does it.'
-		},
-		{
-			title: 'Your AI, your choice',
-			body: 'Add a key from Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or run a model on your own computer with Ollama. Switch models mid-chat.'
-		},
-		{
-			title: 'Your other AI apps',
-			body: 'Settings → AI apps sets up Claude Desktop, Claude Code and Cursor to edit through the app in one click. Stop using Editmamei Desktop there, or uninstall it on Windows, and they get back the setup they had.'
-		},
-		{
-			title: 'A working folder',
-			body: 'Pick the folder your photos live in. Inside it, the AI reads files without asking; anything outside it always asks you first.'
-		},
-		{
-			title: 'Editmamei Connect',
-			body: 'Link your Connect account, and the photos you edited from your phone open in your editor, layers and all.'
-		},
-		{
-			title: 'Updates and help, inside',
-			body: 'Check for updates installs new versions of the app and the Editmamei engine inside it. Report a problem sends us what went wrong, from inside the app.'
-		}
-	];
+	const button =
+		'inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-copy font-bold transition-colors md:px-6';
+	const solid = `${button} bg-brand text-white hover:bg-brand-light`;
+	const outline = `${button} border-[1.5px] border-brand hover:bg-sage`;
+	const heading = 'text-section font-[750] text-balance';
+	const lead = 'mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5';
+	const textLink = 'font-semibold text-brand underline underline-offset-4';
+	const column = 'mx-auto max-w-[83rem] px-4 md:px-10';
 
+	const free = [
+		'Light, color and Camera Raw',
+		'Selections and masks',
+		'Retouching, and removing things by name',
+		'New skies, in Photoshop',
+		'Text and layer styles',
+		'The app’s chat, with any AI model you pick'
+	];
 	const pro = [
-		{
-			title: 'Mindsets',
-			body: 'Twelve built in, and a builder for your own. Your AI plans each edit the way that kind of photographer would.'
-		},
-		{
-			title: 'Photo sets and batches',
-			body: 'Edit one hero photo and the rest of the trip follows it, or run the same crop, resize and export across a folder.'
-		},
-		{
-			title: 'Layouts and graphics',
-			body: 'Posters, title cards, social posts and ads in every size, built in Photoshop or GIMP as named layers. In Photoshop, text comes in as live type wherever it can.'
-		},
-		{
-			title: 'Video',
-			body: 'Any video you can describe: an ad, a launch reel, a title sequence, a photo story. Reels up to 45 seconds, wide video up to 90, up to 4K, rendered on your computer.'
-		},
-		{
-			title: 'Music and sound',
-			body: 'Music beds, jingles and sound effects up to 3 minutes, written note by note and played on recorded instruments or synthesizers, then evened out for loudness. Mix up to eight tracks under a video.'
-		}
+		['The directors', 'Twelve styles, and a builder for your own. The critic checks the result.'],
+		['Whole shoots', 'Edit one photo and the rest of the set follows, or run one job on a folder.'],
+		['Design', 'Posters, title cards, social posts and ads in every size, in layers.'],
+		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
+		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.']
 	];
 
 	// Checked against /privacy (the Editmamei Desktop section).
-	const facts = [
+	const yours = [
 		{
-			title: 'The edit happens on your computer.',
-			body: 'Photoshop or GIMP does every step on the full-size photo, with its own tools. Nothing is redrawn.'
+			title: 'Your computer',
+			body: 'The work happens there, on the full-size photo. Your photo isn’t uploaded to be edited.'
 		},
 		{
-			title: 'Your AI model sees what you send it.',
-			body: 'With a cloud provider, your messages and small previews go to that provider. With Ollama, the chat stays on your computer. You can switch previews off.'
+			title: 'Your AI',
+			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. A cloud provider sees your messages and small previews, and you can switch the previews off.'
 		},
 		{
-			title: 'Your photos stay with you.',
-			body: 'Editmamei receives your photos or previews only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report. The app sends content-free usage data you can turn off, checks for updates when you ask, and with Pro checks its license.'
+			title: 'Your files',
+			body: 'Pick the folder you work in. The AI reads files there without asking, and asks you before it opens anything else.'
+		},
+		{
+			title: 'Your other AI apps',
+			body: 'Set up Claude Desktop, Claude Code or Cursor in one click, and they get the same tools.'
 		}
 	];
 
@@ -101,7 +74,10 @@
 		['Windows', '10 or 11, 64-bit'],
 		['Mac', 'Apple Silicon or Intel, macOS 13.5 or later'],
 		['Linux', 'Ubuntu 22.04+, Debian 12+, recent Fedora or NixOS; x86-64 or ARM64'],
-		['Editor', 'Photoshop 2026 or later, or GIMP 3.2 (free). On Linux, GIMP 3.2 or later.']
+		[
+			'For photos',
+			'Photoshop 2026 or later, GIMP 3.2 (free) or PhotoCraft. On Linux, GIMP or PhotoCraft.'
+		]
 	];
 </script>
 
@@ -112,269 +88,148 @@
 	schema={[desktopApp]}
 />
 
-<!-- Hero -->
-<section class="lp-stage lp-grain overflow-hidden" aria-labelledby="desktop-title">
-	<div
-		class="pointer-events-none absolute inset-0 -z-[1]"
-		style="background: radial-gradient(45% 55% at 72% 45%, rgba(206,255,140,0.12), transparent 70%);"
-		aria-hidden="true"
-	></div>
-	<div
-		class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 md:pt-16 md:pb-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,13fr)] lg:pt-20 lg:pb-24"
-	>
-		<div>
-			<p class="lp-eyebrow flex items-center gap-2 text-accent">
-				<ProductIcon id="desktop" class="size-4" /> Editmamei Desktop
-			</p>
+<div class="bg-paper text-brand">
+	<!-- The first screen, then the app itself -->
+	<section class="{column} pt-12 pb-16 md:pt-20 md:pb-28" aria-labelledby="desktop-title">
+		<div class="flex flex-col items-center text-center">
+			<p class="text-copy font-bold text-brand/75">Editmamei Desktop</p>
 			<h1
 				id="desktop-title"
-				class="mt-4 text-[clamp(2.6rem,5vw,4.3rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
+				class="mt-3 max-w-[58rem] text-display font-[780] text-balance md:mt-4"
 			>
-				Your AI, working in your Photoshop<span class="text-accent">.</span>
+				The full set of AI tools, on your computer.
 			</h1>
-			<p class="mt-6 max-w-[31em] text-lg leading-relaxed text-[#c3d2cb] md:text-xl">
-				An app for Windows, Mac and Linux. Tell it what you want and your AI does it in Photoshop or
-				GIMP, step by step, in layers you can keep editing by hand. With Pro it makes the rest too:
-				the ads, the video and the music under it.
+			<p class="mt-5 max-w-[42rem] text-lead text-balance text-brand/85 md:mt-7">
+				Say what you need in your own words. The app does the work in the Photoshop, GIMP or
+				PhotoCraft you already have, in layers you can change by hand.
 			</p>
-			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
+			<div class="mt-7 flex w-full flex-wrap justify-center gap-3 md:mt-9">
 				<a
 					href={INSTALL_HREF}
 					data-tracked
 					onclick={() => track('desktop-hero-download')}
-					class="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					><InstallLabel /> <span aria-hidden="true">→</span></a
+					class={solid}><InstallLabel /></a
 				>
-				<a
-					href="#pro"
-					class="inline-flex min-h-13 items-center justify-center rounded-2xl border-[1.5px] border-accent/40 px-7 text-[17px] font-bold text-white transition-colors hover:bg-brand-light"
-					>What Pro adds</a
-				>
+				<a href="#pro" class={outline}>What Pro adds</a>
 			</div>
-			<p class="mt-5 text-[14px] text-[#a9bcb4]">
-				Free. Pro from {price('pro-monthly')} a month, with a 7-day trial.
+			<p class="mt-5 text-copy text-balance text-brand/75">
+				For Windows, Mac and Linux. Free, and Pro is {price('pro-monthly')} a month with a 7-day trial.
 			</p>
 		</div>
-		<AppWindow />
-	</div>
-</section>
+		<div class="mx-auto mt-12 max-w-[60rem] md:mt-16"><AppWindow /></div>
+	</section>
 
-<ProductLinks product={desktopNav} class="pb-10 md:pb-14" />
+	<!-- Folded sections keep their ids here, so older links land on the part that covers them. -->
+	<span id="layers"></span>
+	<CompareLens />
 
-<CompareLens />
+	<span id="studio-range"></span><span id="layouts"></span><span id="video"></span><span id="sound"
+	></span>
+	<StudioCampaign />
 
-<!-- The parts of the app -->
-<section id="app" class="bg-cream px-4 py-24 md:py-28" aria-labelledby="parts-title">
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-terracotta-ink">In the app</p>
-			<h2 id="parts-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-				<span><span>Everything between</span></span>
-				<span><span>you and the edit.</span></span>
-			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-				The app brings the Editmamei engine with it, finds your editor and keeps both up to date.
-				You talk; it handles the wiring.
+	<!-- The directors: the app calls them mindsets -->
+	<section id="mindsets" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="mindsets-title">
+		<div class={column}>
+			<h2 id="mindsets-title" class={heading}>Pick a director, or make your own.</h2>
+			<p class={lead}>
+				The app calls them mindsets. Each one knows what to look at first, where the light should go
+				and what to leave alone. It plans the edit, and the critic checks the result against that
+				plan.
+			</p>
+			<div class="mt-8 md:mt-13"><MindsetGallery /></div>
+			<p class="mt-8 text-fine text-brand/75">
+				Free to look through, with the builder. Planning and editing with them is Pro.
 			</p>
 		</div>
-		<div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{#each parts as p (p.title)}
-				<div class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10">
-					<p class="text-lg font-bold text-brand">{p.title}</p>
-					<p class="mt-2 leading-relaxed text-neutral-700">{p.body}</p>
+	</section>
+
+	<ReelShelf />
+
+	<!-- What is free, and what Pro adds -->
+	<section id="pro" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="pro-title">
+		<div class={column}>
+			<h2 id="pro-title" class={heading}>Editing is free. Pro makes the rest.</h2>
+			<div class="mt-8 grid gap-10 md:mt-13 lg:grid-cols-[2fr_3fr] lg:gap-16">
+				<div class="border-t-2 border-brand pt-5">
+					<h3 class="text-card font-bold">Free</h3>
+					<ul class="mt-4 grid gap-2.5 text-copy text-brand/85">
+						{#each free as item (item)}<li>{item}</li>{/each}
+					</ul>
 				</div>
-			{/each}
-		</div>
-	</div>
-</section>
-
-<StudioCampaign />
-
-<StudioRange />
-
-<ReelShelf />
-
-<LayerScrubber />
-
-<!-- Mindsets -->
-<section
-	id="mindsets"
-	class="scroll-mt-16 bg-brand-deep px-4 py-24 text-paper md:py-32"
-	aria-labelledby="mindsets-title"
->
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[44rem]">
-			<p class="lp-eyebrow flex items-center gap-2.5 text-accent">
-				Mindsets
-				<span class="rounded-full bg-accent px-2 py-0.5 text-[11px] tracking-normal text-brand-deep"
-					>PRO</span
-				>
-			</p>
-			<h2 id="mindsets-title" class="lp-h2 lp-rise mt-4" use:reveal>
-				<span><span>Twelve ways of seeing.</span></span>
-				<span><span>Then yours.</span></span>
-			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1]">
-				Each mindset knows what it looks at first, where the light should go and what to leave
-				alone. Your AI plans the edit with it, does it, then checks the result against it. Answer a
-				few questions in the builder and the app makes one that edits the way you do.
-			</p>
-		</div>
-		<div class="mt-14"><MindsetGallery tone="dark" /></div>
-		<p class="mt-10 text-[15px] text-[#a9bcb4]">
-			On the free plan you can look through every mindset and try the builder; planning and editing
-			with them is Pro.
-		</p>
-	</div>
-</section>
-
-<!-- Pro -->
-<section id="pro" class="scroll-mt-16 bg-cream px-4 py-24 md:py-28" aria-labelledby="pro-title">
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-			<div>
-				<p class="lp-eyebrow text-terracotta-ink">Editmamei Pro</p>
-				<h2 id="pro-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-					<span><span>More than</span></span>
-					<span><span>one photo.</span></span>
-				</h2>
-				<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-					Free covers the editing itself, Camera Raw included. Pro is for whole shoots, your own way
-					of editing, and everything you make beyond the photo: layouts, video and sound.
-				</p>
-				<p class="mt-6 text-[17px] text-brand">
-					<strong class="text-2xl">{price('pro-monthly')}</strong> a month (early-adopter rate) or
-					{price('pro-annual')} a year. One subscription covers Desktop and the Engine.
-				</p>
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a
-						href="/desktop/pricing"
-						class="inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
-						>See pricing</a
-					>
-					<a
-						href="/desktop/activate"
-						class="inline-flex min-h-12 items-center rounded-2xl px-4 text-[16px] font-semibold text-brand underline underline-offset-4"
-						>Have a key? Activate Pro</a
-					>
+				<div class="border-t-2 border-brand pt-5">
+					<h3 class="text-card font-bold">Pro, {price('pro-monthly')} a month</h3>
+					<dl class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+						{#each pro as [name, what] (name)}
+							<div>
+								<dt class="text-copy font-bold">{name}</dt>
+								<dd class="mt-1 text-copy text-brand/85">{what}</dd>
+							</div>
+						{/each}
+					</dl>
+					<p class="mt-6 text-copy text-brand/85">
+						Everything in Free, with a 7-day trial. Or {price('pro-annual')} a year.
+					</p>
 				</div>
 			</div>
-			<div class="grid gap-4 sm:grid-cols-2">
-				{#each pro as p, i (p.title)}
-					<div
-						class="rounded-[20px] bg-white p-6 ring-1 ring-brand/10 {i === pro.length - 1 &&
-						pro.length % 2
-							? 'sm:col-span-2'
-							: ''}"
-					>
-						<p class="flex items-center gap-2 text-lg font-bold text-brand">
-							{p.title}
-							<span
-								class="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-brand-deep"
-								>PRO</span
-							>
-						</p>
-						<p class="mt-2 leading-relaxed text-neutral-700">{p.body}</p>
+			<p class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-copy">
+				<a href="/desktop/pricing" class={outline}>See pricing</a>
+				<a href="/desktop/activate" class="inline-flex min-h-11 items-center {textLink}"
+					>Have a key? Activate Pro</a
+				>
+			</p>
+		</div>
+	</section>
+
+	<!-- What stays yours -->
+	<section id="app" class="scroll-mt-16 bg-accent text-brand-deep" aria-labelledby="yours-title">
+		<div class="{column} py-16 md:py-32">
+			<h2 id="yours-title" class="max-w-[60rem] text-display font-[780] text-balance">
+				Your computer. Your AI. Your files.
+			</h2>
+			<div class="mt-9 grid gap-x-10 gap-y-7 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+				{#each yours as y (y.title)}
+					<div class="border-t-2 border-brand-deep pt-4">
+						<h3 class="text-card font-bold">{y.title}</h3>
+						<p class="mt-2 text-copy">{y.body}</p>
 					</div>
 				{/each}
 			</div>
+			<p class="mt-8 text-copy">
+				What the app sends, and how to turn it off, is on the
+				<a href="/privacy" class="font-semibold underline underline-offset-4">privacy page</a>.
+			</p>
 		</div>
-	</div>
-</section>
+	</section>
 
-<BatchWall />
-
-<!-- Privacy, in three lines -->
-<section class="bg-paper px-4 py-24 md:py-28" aria-labelledby="facts-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Where things go</p>
-		<h2 id="facts-title" class="lp-h2 lp-rise mt-4 max-w-[18ch] text-brand" use:reveal>
-			<span><span>Your photo stays</span></span>
-			<span><span>on your computer.</span></span>
-		</h2>
-		<div class="mt-12 grid gap-8 md:grid-cols-3">
-			{#each facts as f (f.title)}
-				<div class="border-t-2 border-brand/15 pt-5">
-					<p class="text-lg font-bold text-brand">{f.title}</p>
-					<p class="mt-2 leading-relaxed text-neutral-700">{f.body}</p>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-8 text-[15px] text-neutral-600">
-			The details are on the <a
-				href="/privacy"
-				class="font-semibold text-brand underline underline-offset-2">privacy page</a
-			>.
-		</p>
-	</div>
-</section>
-
-<!-- What you need, then the install line -->
-<section
-	id="install"
-	class="scroll-mt-16 bg-brand-deep px-4 py-24 text-paper md:py-28"
-	aria-labelledby="need-title"
->
-	<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
-		<div>
-			<p class="lp-eyebrow text-accent">What you need</p>
-			<h2 id="need-title" class="lp-h2 mt-4">A computer and an editor.</h2>
-			<dl class="mt-10 grid grid-cols-[84px_1fr] gap-x-5 gap-y-4 text-[16px] leading-snug">
+	<!-- Install -->
+	<section id="install" class="{column} scroll-mt-16 py-16 md:py-32" aria-labelledby="need-title">
+		<div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+			<div>
+				<h2 id="need-title" class={heading}>One line installs it.</h2>
+				<p class={lead}>
+					Copy it, paste it into PowerShell or Terminal, and the app opens. We show you where.
+				</p>
+				<a
+					href={INSTALL_HREF}
+					data-tracked
+					onclick={() => track('desktop-install-download')}
+					class="{solid} mt-7"><InstallLabel /></a
+				>
+			</div>
+			<dl class="grid content-start gap-y-4 text-copy">
 				{#each systems as [k, v] (k)}
-					<dt class="text-[#9fb5ac]">{k}</dt>
-					<dd>{v}</dd>
+					<div class="grid gap-x-5 border-t border-brand/20 pt-4 sm:grid-cols-[8rem_1fr]">
+						<dt class="font-bold">{k}</dt>
+						<dd class="text-brand/85">{v}</dd>
+					</div>
 				{/each}
 			</dl>
 		</div>
-		<div class="rounded-[24px] bg-[#163d35] p-8 ring-2 ring-accent/60 md:p-10">
-			<p class="text-2xl font-bold tracking-[-0.02em]">One line installs it.</p>
-			<p class="mt-3 leading-relaxed text-[#c9d8d1]">
-				Paste it into PowerShell or Terminal. It downloads the app, checks its fingerprint and opens
-				it, with no download warning to click through. npm works too.
-			</p>
-			<a
-				href={INSTALL_HREF}
-				data-tracked
-				onclick={() => track('desktop-install-download')}
-				class="mt-7 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-				><InstallLabel /> <span aria-hidden="true">→</span></a
-			>
-		</div>
-	</div>
-</section>
-
-<!-- The other two ways in -->
-<section class="bg-paper px-4 py-20" aria-label="Other ways to use Editmamei">
-	<div class="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
-		<a
-			href="/connect"
-			class="group flex items-start gap-4 rounded-[20px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:ring-brand/30"
-		>
-			<span class="grid size-11 flex-none place-items-center rounded-xl bg-brand text-accent"
-				><ProductIcon id="connect" class="size-6" /></span
-			>
-			<span>
-				<span class="block text-lg font-bold text-brand">No editor, or on your phone?</span>
-				<span class="mt-1 block leading-relaxed text-neutral-700"
-					>Editmamei Connect edits on our server, from Claude, ChatGPT and other apps.</span
-				>
-			</span>
-		</a>
-		<a
-			href="/engine"
-			class="group flex items-start gap-4 rounded-[20px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:ring-brand/30"
-		>
-			<span
-				class="grid size-11 flex-none place-items-center rounded-xl bg-cream text-brand ring-1 ring-brand/15"
-				><ProductIcon id="engine" class="size-6" /></span
-			>
-			<span>
-				<span class="block text-lg font-bold text-brand">Only want the MCP server?</span>
-				<span class="mt-1 block leading-relaxed text-neutral-700"
-					>Editmamei Engine adds the same editing tools to Claude Code, Cursor and other MCP apps,
-					with no app around them.</span
-				>
-			</span>
-		</a>
-	</div>
-</section>
+		<p class="mt-12 max-w-[46rem] text-copy text-brand/85 md:mt-16">
+			On your phone, or without an editor?
+			<a href="/connect" class={textLink}>Editmamei Connect</a> edits photos in the AI app you
+			already use. Only want the MCP server? That’s the
+			<a href="/engine" class={textLink}>Editmamei Engine</a>.
+		</p>
+	</section>
+</div>

@@ -115,11 +115,9 @@
 			<span class="size-2.5 rounded-full bg-white/20"></span>
 			<span class="ml-3 text-[11px] text-white/50">Editmamei Desktop</span>
 		</div>
-		<div
-			class="grid min-h-[26rem] grid-cols-[8.5rem_minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)]"
-		>
-			<!-- Sidebar -->
-			<div class="flex flex-col bg-brand px-2.5 py-4 text-[13px] text-white/85">
+		<div class="grid min-h-[26rem] sm:grid-cols-[11rem_minmax(0,1fr)]">
+			<!-- Sidebar, left out on a phone so the chat has the width -->
+			<div class="hidden flex-col bg-brand px-2.5 py-4 text-[13px] text-white/85 sm:flex">
 				<div class="px-2">
 					<div class="text-[15px] leading-tight font-bold text-accent">Editmamei</div>
 					<div class="text-[11px] text-white/55">Desktop</div>
@@ -211,7 +209,7 @@
 		</div>
 	</div>
 	{#if caption}
-		<figcaption class="mt-3 text-[12px] text-[#8fa59c]">
+		<figcaption class="mt-4 text-center text-fine text-balance text-brand/75">
 			An illustration of the app. The requests, the steps and the results come from real sessions
 			with Editmamei’s tools.
 		</figcaption>

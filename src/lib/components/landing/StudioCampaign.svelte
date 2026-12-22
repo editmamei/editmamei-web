@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { inView, reveal } from '#lib/actions/reveal.ts';
+	import { inView } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl } from '#lib/media.ts';
 	import { ads, rideLayers, SPOT_SECONDS, spotLanes, spotScoreNote } from '#lib/content/studio.ts';
@@ -63,12 +63,11 @@
 	const playing = (at: number, len: number) => !paused && time >= at && time < at + len;
 	const pct = (s: number) => `${(s / SPOT_SECONDS) * 100}%`;
 	const SPOT_FRAMES = SPOT_SECONDS * 24;
-	const steps = ['Edit the photo', 'Lay out the ads', 'Make the spot', 'Score it'];
 </script>
 
 <section
 	id="studio"
-	class="lp-stage lp-grain relative overflow-hidden px-4 py-24 md:py-32"
+	class="lp-stage lp-grain relative overflow-hidden px-4 py-16 md:px-10 md:py-32"
 	aria-labelledby="studio-title"
 >
 	<div
@@ -76,56 +75,26 @@
 		style="background: radial-gradient(40% 35% at 85% 8%, rgba(255,205,64,0.10), transparent 70%), radial-gradient(45% 40% at 5% 60%, rgba(206,255,140,0.08), transparent 70%);"
 		aria-hidden="true"
 	></div>
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:items-end lg:gap-16">
-			<div>
-				<p class="lp-eyebrow flex items-center gap-2.5 text-accent">
-					Design Studio
-					<span
-						class="rounded-full bg-accent px-2 py-0.5 text-[11px] tracking-normal text-brand-deep"
-						>PRO</span
-					>
-				</p>
-				<svelte:element
-					this={headingLevel}
-					id="studio-title"
-					class="lp-h2 lp-rise mt-4 text-[#f7f4ec]"
-					use:reveal
-				>
-					<span><span>One photo.</span></span>
-					<span><span class="text-accent">A whole campaign.</span></span>
-				</svelte:element>
-			</div>
-			<div>
-				<p class="text-lg leading-relaxed text-[#c9d8d1] md:text-xl">
-					Editing the photo is where it starts. In the same chat, your AI lays out the ads, makes
-					the video and writes its music, and every piece is a file you can open and change.
-				</p>
-				<p class="mt-4 text-[15px] leading-relaxed text-[#9fb5ac]">
-					No image or music model draws any of it. Your AI writes the layout, the scene and the
-					notes; Editmamei builds them in your editor and on your computer.
-				</p>
-			</div>
-		</div>
-
-		<ol
-			class="mt-14 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-white/10 py-4 text-[14px] text-[#b9c9c2] md:grid-cols-4"
-			aria-label="The four steps"
+	<div class="mx-auto max-w-[78rem]">
+		<svelte:element
+			this={headingLevel}
+			id="studio-title"
+			class="text-section font-[750] text-balance text-white"
 		>
-			{#each steps as s, i (s)}
-				<li class="flex items-center gap-2.5">
-					<span class="font-mono text-accent">0{i + 1}</span>{s}
-				</li>
-			{/each}
-		</ol>
+			One photo. A whole campaign.
+		</svelte:element>
+		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
+			All in one chat: the photo, the ads, the film and its music. Every piece is a file you can
+			open and change. No image or music model draws any of it.
+		</p>
 
 		<!-- 01 and 02 -->
 		<div class="mt-14 grid gap-14 lg:grid-cols-[minmax(0,11fr)_minmax(0,12fr)] lg:gap-12">
 			<div>
-				<p class="font-mono text-sm text-accent">01</p>
-				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Edit the photo</h3>
+				<p class="font-mono text-fine text-accent">01</p>
+				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Edit the photo</h3>
 				<p class="mt-2 max-w-[34em] leading-relaxed text-[#b9c9c2]">
-					Five named adjustment layers in Photoshop. Drag to compare.
+					Five adjustment layers in Photoshop. Drag to compare.
 				</p>
 				<div
 					class="relative mt-6 aspect-[1400/912] overflow-hidden rounded-2xl bg-black shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
@@ -153,16 +122,16 @@
 						aria-hidden="true"
 					>
 						<span
-							class="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-[13px] font-bold text-brand-deep"
+							class="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-fine font-bold text-brand-deep"
 							>⇆</span
 						>
 					</div>
 					<span
-						class="lp-glass pointer-events-none absolute top-3 left-3 rounded-md px-2 py-0.5 text-[11px] tracking-[0.1em] text-white uppercase"
+						class="lp-glass pointer-events-none absolute top-3 left-3 rounded-md px-2 py-0.5 text-fine tracking-[0.1em] text-white uppercase"
 						>Before</span
 					>
 					<span
-						class="pointer-events-none absolute top-3 right-3 rounded-md bg-accent px-2 py-0.5 text-[11px] font-bold tracking-[0.1em] text-brand-deep uppercase"
+						class="pointer-events-none absolute top-3 right-3 rounded-md bg-accent px-2 py-0.5 text-fine font-bold tracking-[0.1em] text-brand-deep uppercase"
 						>After</span
 					>
 					<input
@@ -175,7 +144,7 @@
 						class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
 					/>
 				</div>
-				<ol class="mt-4 flex flex-col gap-1.5 text-[13.5px]" aria-label="Layers, top first">
+				<ol class="mt-4 flex flex-col gap-1.5 text-fine" aria-label="Layers, top first">
 					{#each [...rideLayers].reverse() as l (l.name)}
 						<li
 							class="flex items-center justify-between rounded-lg bg-white/[0.05] px-3 py-1.5 ring-1 ring-white/8"
@@ -183,19 +152,17 @@
 							<span class="flex items-center gap-2 text-[#eef3ef]"
 								><span class="size-1.5 rounded-full bg-accent"></span>{l.name}</span
 							>
-							<span class="text-[12px] text-[#8fa59c]">{l.kind}</span>
+							<span class="text-fine text-[#8fa59c]">{l.kind}</span>
 						</li>
 					{/each}
 				</ol>
 			</div>
 
 			<div>
-				<p class="font-mono text-sm text-accent">02</p>
-				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
+				<p class="font-mono text-fine text-accent">02</p>
+				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
 				<p class="mt-2 max-w-[36em] leading-relaxed text-[#b9c9c2]">
-					Four sizes from the one edited photo, each a new Photoshop document with every piece on
-					its own named layer and the photo as a smart object, so you can still move or swap any of
-					it.
+					Four sizes from one photo, each a Photoshop file with every piece on its own named layer.
 				</p>
 				<div class="mt-6 grid gap-4">
 					{#each ads.slice(0, 1) as ad (ad.id)}
@@ -208,7 +175,7 @@
 								loading="lazy"
 								class="w-full rounded-xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
 							/>
-							<figcaption class="mt-2 text-[12.5px] text-[#9fb5ac]">
+							<figcaption class="mt-2 text-fine text-[#9fb5ac]">
 								<b class="font-semibold text-[#e3ebe6]">{ad.name}</b> · {ad.size[0]} × {ad.size[1]} ·
 								{ad.layers} layers
 							</figcaption>
@@ -225,7 +192,7 @@
 									loading="lazy"
 									class="w-full rounded-xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
 								/>
-								<figcaption class="mt-2 text-[12px] leading-snug text-[#9fb5ac]">
+								<figcaption class="mt-2 text-fine leading-snug text-[#9fb5ac]">
 									<b class="block font-semibold text-[#e3ebe6]">{ad.name}</b>{ad.size[0]} × {ad
 										.size[1]} · {ad.layers} layers
 								</figcaption>
@@ -239,11 +206,10 @@
 		<!-- 03 and 04 -->
 		<div class="mt-20 grid gap-14 lg:grid-cols-[minmax(0,14fr)_minmax(0,9fr)] lg:gap-12">
 			<div>
-				<p class="font-mono text-sm text-accent">03</p>
-				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the spot</h3>
+				<p class="font-mono text-fine text-accent">03</p>
+				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the film</h3>
 				<p class="mt-2 max-w-[38em] leading-relaxed text-[#b9c9c2]">
-					An 8-second cinema spot, 1998 × 1080 at 24 frames a second. Your AI writes the scene; the
-					app renders it frame by frame on your computer and mixes the score under it.
+					Eight seconds, made frame by frame on your computer, with the music mixed under it.
 				</p>
 				<div
 					class="relative mt-6 overflow-hidden rounded-2xl bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/10"
@@ -256,7 +222,7 @@
 						loop
 						playsinline
 						preload="metadata"
-						poster="/landing/studio/spot-poster.webp"
+						poster="/landing/studio/spot-line.webp"
 						width="1280"
 						height="692"
 						class="block aspect-[1998/1080] w-full"
@@ -265,7 +231,7 @@
 						<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 					</video>
 					<span
-						class="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded bg-black/45 px-2 py-1 font-mono text-[11px] text-white/85"
+						class="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded bg-black/45 px-2 py-1 font-mono text-fine text-white/85"
 						aria-hidden="true"
 						><span class="size-1.5 rounded-full {paused ? 'bg-white/40' : 'bg-[#ff4d3d]'}"></span>
 						frame {String(Math.min(SPOT_FRAMES, Math.floor(time * 24) + 1)).padStart(4, '0')} / {String(
@@ -275,7 +241,7 @@
 					<div class="absolute right-3 bottom-3 flex gap-2">
 						<button
 							type="button"
-							class="lp-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white"
+							class="lp-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-fine font-semibold text-white"
 							onclick={togglePlay}
 							>{#if paused}<svg
 									viewBox="0 0 24 24"
@@ -294,7 +260,7 @@
 							data-tracked
 							onclick={toggleSound}
 							aria-pressed={!muted}
-							class="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold {muted
+							class="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-fine font-semibold {muted
 								? 'bg-accent text-brand-deep'
 								: 'lp-glass text-white'}"
 						>
@@ -320,12 +286,10 @@
 			</div>
 
 			<div>
-				<p class="font-mono text-sm text-accent">04</p>
-				<h3 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#f7f4ec]">Score it</h3>
+				<p class="font-mono text-fine text-accent">04</p>
+				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Write the music</h3>
 				<p class="mt-2 leading-relaxed text-[#b9c9c2]">
-					The music is written as notes. Your AI writes the track as code, and the app plays it on
-					recorded instruments or synthesizers and evens out the loudness. This spot's score is
-					synthesizers only; these are its notes, following the picture.
+					The music is written as notes that follow the picture. Turn the sound on to hear it.
 				</p>
 				<div class="mt-6 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10" aria-hidden="true">
 					<div class="relative grid gap-2">
@@ -339,7 +303,7 @@
 						{/if}
 						{#each spotLanes as lane (lane.name)}
 							<div class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
-								<span class="truncate text-[12px] text-[#9fb5ac]">{lane.name}</span>
+								<span class="truncate text-fine text-[#9fb5ac]">{lane.name}</span>
 								<div class="relative h-5 rounded bg-white/[0.04]">
 									{#each lane.notes as n (n.at)}
 										<span
@@ -357,7 +321,7 @@
 						{/each}
 						<div class="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
 							<span></span>
-							<div class="relative h-4 text-[10.5px] text-[#7f958c]">
+							<div class="relative h-4 text-fine text-[#7f958c]">
 								{#each [0, 2, 4, 6, 8] as s (s)}
 									<span
 										class="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full"
@@ -369,17 +333,17 @@
 					</div>
 				</div>
 				<blockquote
-					class="mt-5 border-l-2 border-accent/60 pl-4 text-[14.5px] leading-relaxed text-[#c9d8d1]"
+					class="mt-5 border-l-2 border-accent/60 pl-4 text-fine leading-relaxed text-[#c9d8d1]"
 				>
 					“{spotScoreNote}”
-					<footer class="mt-1.5 text-[12.5px] text-[#8fa59c]">
+					<footer class="mt-1.5 text-fine text-[#8fa59c]">
 						The AI’s own note at the top of the score.
 					</footer>
 				</blockquote>
 			</div>
 		</div>
 
-		<p class="mt-14 text-[12.5px] leading-relaxed text-[#8fa59c]">
+		<p class="mt-14 text-fine leading-relaxed text-[#8fa59c]">
 			Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash. Every piece was
 			made with Editmamei’s Pro tools: the edit and the ads in Photoshop, the spot and its score
 			with Editmamei’s video and sound tools.

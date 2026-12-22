@@ -133,26 +133,19 @@
 
 <section
 	id="compare"
-	class="relative scroll-mt-16 bg-paper px-4 py-20 md:py-28"
+	class="relative scroll-mt-16 bg-paper px-4 py-16 md:px-10 md:py-32"
 	aria-labelledby="compare-title"
 >
-	<div class="mx-auto max-w-6xl">
+	<div class="mx-auto max-w-[78rem]">
 		<div class="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start lg:gap-14">
 			<div class="lg:sticky lg:top-28">
-				<p class="lp-eyebrow text-terracotta-ink">The difference</p>
-				<h2 id="compare-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-					<span><span>Your photo, edited.</span></span>
-					<span><span>Not redrawn.</span></span>
-				</h2>
-				<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-					We gave {CHAT} this photo with a detailed request to edit it like a retoucher and change nothing
-					else. In its default mode it painted a new picture: a new sky, garbled lettering, different
-					faces, at half the size.
+				<h2 id="compare-title" class="text-section font-[750] text-brand">Edited, not redrawn.</h2>
+				<p class="mt-5 text-lead text-brand/85">
+					We asked {CHAT} to edit this photo like a retoucher and change nothing else. It painted a new
+					picture: a new sky, garbled lettering, different faces, at half the size.
 				</p>
-				<p class="mt-4 text-lg leading-relaxed text-neutral-700">
-					Editmamei did the edit in Photoshop, in layers you can keep working on.
-				</p>
-				<ul class="mt-7 flex flex-col gap-3 text-[17px] text-brand">
+				<p class="mt-4 text-lead text-brand/85">Editmamei edited the photo itself, in layers.</p>
+				<ul class="mt-7 flex flex-col gap-3 text-copy text-brand">
 					{#each ['The same photo, at full resolution', 'Every step visible and changeable', 'Nothing added unless you ask for it'] as point (point)}
 						<li class="flex items-center gap-3">
 							<span
@@ -177,7 +170,7 @@
 
 			<div class="lp-fade min-w-0" use:reveal>
 				<!-- Which result to compare against the original -->
-				<p id="compare-pick" class="text-sm font-semibold text-brand">Compare your photo with</p>
+				<p id="compare-pick" class="text-fine font-semibold text-brand">Compare your photo with</p>
 				<div
 					class="mt-2 grid max-w-[30rem] grid-cols-2 gap-2"
 					role="group"
@@ -202,13 +195,13 @@
 								aria-hidden="true"
 							></span>
 							<span class="flex min-w-0 flex-col">
-								<span class="text-base leading-tight font-bold">{m.tab}</span>
-								<span class="text-[12.5px] leading-tight opacity-75">{m.sub}</span>
+								<span class="text-copy leading-tight font-bold">{m.tab}</span>
+								<span class="text-fine leading-tight opacity-75">{m.sub}</span>
 							</span>
 						</button>
 					{/each}
 				</div>
-				<p class="mt-3 text-sm text-neutral-600">{mode.how}</p>
+				<p class="mt-3 text-fine text-neutral-600">{mode.how}</p>
 
 				<div
 					bind:this={box}
@@ -270,7 +263,7 @@
 									></span>
 								</button>
 								<span
-									class="lp-glass rounded-full px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap text-white {openPin ===
+									class="lp-glass rounded-full px-3 py-1 text-fine font-semibold whitespace-nowrap text-white {openPin ===
 									i
 										? 'inline'
 										: 'hidden sm:inline'}">{pin.label}</span
@@ -280,18 +273,18 @@
 					</div>
 
 					<span
-						class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold text-white"
+						class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-fine font-semibold text-white"
 						>Your photo</span
 					>
 					<span
-						class="absolute top-3 right-3 rounded-full px-3.5 py-1.5 text-[13px] font-bold shadow-lg sm:text-sm {mode.id ===
+						class="absolute top-3 right-3 rounded-full px-3.5 py-1.5 text-fine font-bold shadow-lg {mode.id ===
 						'editmamei'
 							? 'bg-accent text-brand-deep'
 							: 'bg-[#3b2a24] text-white'}">{mode.chip}</span
 					>
 					{#if mode.badge}
 						<span
-							class="lp-glass absolute right-3 bottom-3 rounded-full px-3 py-1 text-[11.5px] font-semibold text-white"
+							class="lp-glass absolute right-3 bottom-3 rounded-full px-3 py-1 text-fine font-semibold text-white"
 							>{mode.badge}</span
 						>
 					{/if}
@@ -341,14 +334,14 @@
 				<!-- Look closer: one full-resolution crop at a time, original against the chosen result -->
 				<div class="mt-8">
 					<div class="flex flex-wrap items-center gap-2">
-						<p id="closer-pick" class="mr-1 text-sm font-semibold text-brand">Look closer</p>
+						<p id="closer-pick" class="mr-1 text-fine font-semibold text-brand">Look closer</p>
 						<div class="flex gap-2" role="group" aria-labelledby="closer-pick">
 							{#each crops as c, i (c.id)}
 								<button
 									type="button"
 									aria-pressed={cropAt === i}
 									onclick={() => (cropAt = i)}
-									class="min-h-10 rounded-full border-2 px-4 text-sm font-semibold transition-colors {cropAt ===
+									class="min-h-10 rounded-full border-2 px-4 text-fine font-semibold transition-colors {cropAt ===
 									i
 										? 'border-brand bg-brand text-white'
 										: 'border-brand/20 bg-white text-brand hover:border-brand/50'}">{c.name}</button
@@ -372,7 +365,7 @@
 										class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
 									/>
 									<span
-										class="absolute top-2 left-2 rounded-full px-2.5 py-1 text-xs font-bold {half.key ===
+										class="absolute top-2 left-2 rounded-full px-2.5 py-1 text-fine font-bold {half.key ===
 										'before'
 											? 'lp-glass text-white'
 											: mode.id === 'editmamei'
@@ -382,7 +375,7 @@
 								</div>
 							{/each}
 						</div>
-						<figcaption class="mt-2.5 flex items-start gap-2 text-[15px] font-semibold text-brand">
+						<figcaption class="mt-2.5 flex items-start gap-2 text-fine font-semibold text-brand">
 							<span
 								class="mt-1.5 size-2.5 flex-none rounded-full {mode.id === 'editmamei'
 									? 'bg-accent'
@@ -394,7 +387,7 @@
 					</figure>
 				</div>
 
-				<div class="mt-6 grid gap-2 text-[13.5px] leading-relaxed text-neutral-700">
+				<div class="mt-6 grid gap-2 text-fine leading-relaxed text-neutral-700">
 					<p>
 						<span class="font-semibold text-brand">Editmamei was asked:</span> “Make this street look
 						like golden hour.”
@@ -407,11 +400,11 @@
 								>Read the full prompt</span
 							>
 						</summary>
-						<p class="mt-2 rounded-xl bg-white/70 p-3 text-[13px] text-neutral-700">
+						<p class="mt-2 rounded-xl bg-white/70 p-3 text-fine text-neutral-700">
 							“{chatPrompt}”
 						</p>
 					</details>
-					<p class="text-[12.5px] text-neutral-500">
+					<p class="text-fine text-neutral-500">
 						ChatGPT's result is its first try, captured October 22, 2026. Photo: Signature Edits.
 					</p>
 				</div>

@@ -18,6 +18,19 @@ const skip = existsSync(join(BUILD_DIR, 'index.html'))
 
 const ANCHORS = {
 	'index.html': ['install', 'fork', 'ways', 'work'],
+	'desktop.html': [
+		'compare',
+		'layers',
+		'studio',
+		'layouts',
+		'video',
+		'sound',
+		'mindsets',
+		'reels',
+		'pro',
+		'app',
+		'install'
+	],
 	'desktop/download.html': ['engine', 'npm', 'one-line', 'remove']
 };
 

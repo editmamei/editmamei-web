@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl, type MediaPath } from '#lib/media.ts';
 
@@ -60,7 +59,7 @@
 
 <section
 	id="reels"
-	class="relative isolate overflow-hidden bg-[#070d0b] px-4 py-24 text-paper md:py-32"
+	class="relative isolate overflow-hidden bg-[#070d0b] px-4 py-16 text-paper md:px-10 md:py-32"
 	aria-labelledby="reels-title"
 >
 	<div
@@ -69,25 +68,20 @@
 		aria-hidden="true"
 	></div>
 	<div
-		class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,14fr)] lg:items-center lg:gap-16"
+		class="mx-auto grid max-w-[78rem] gap-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,14fr)] lg:items-center lg:gap-16"
 	>
 		<div>
 			<div>
-				<p class="lp-eyebrow text-accent">Made with Editmamei</p>
 				<svelte:element
 					this={headingLevel}
 					id="reels-title"
-					class="lp-h2 lp-rise mt-4 text-[#f7f4ec]"
-					use:reveal
+					class="text-section font-[750] text-balance text-white"
+					>We make our own ads with it.</svelte:element
 				>
-					<span><span>Every frame.</span></span>
-					<span><span class="text-accent">Every note.</span></span>
-				</svelte:element>
 			</div>
-			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1] md:text-xl">
-				We made our own launch reels with the tools on this page. The photos were edited in
-				Photoshop; the layouts, the motion and the music came out of Editmamei’s video and sound
-				tools. No video or music model was involved. Sound on.
+			<p class="mt-6 text-lead text-[#c9d8d1]">
+				The photos, the layouts, the motion and the music in these two all came from the tools on
+				this page. No video or music model was involved. Turn the sound on.
 			</p>
 		</div>
 
@@ -156,18 +150,18 @@
 						</div>
 					</div>
 					<figcaption class="mt-4">
-						<p class="text-lg leading-tight font-bold text-[#f7f4ec]">{r.title}</p>
-						<p class="mt-1.5 text-[14.5px] leading-relaxed text-[#b9c9c2]">{r.line}</p>
+						<p class="text-copy leading-tight font-bold text-[#f7f4ec]">{r.title}</p>
+						<p class="mt-1.5 text-fine leading-relaxed text-[#b9c9c2]">{r.line}</p>
 						<ul class="mt-3 flex flex-wrap gap-1.5" aria-label="What it shows">
 							{#each r.shows as s (s)}
 								<li
-									class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[12px] text-[#dfe8e3] ring-1 ring-white/10"
+									class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-fine text-[#dfe8e3] ring-1 ring-white/10"
 								>
 									{s}
 								</li>
 							{/each}
 						</ul>
-						<p class="mt-3 text-[12px] leading-snug text-[#7f958c]">{r.credits}</p>
+						<p class="mt-3 text-fine leading-snug text-[#7f958c]">{r.credits}</p>
 					</figcaption>
 				</figure>
 			{/each}
