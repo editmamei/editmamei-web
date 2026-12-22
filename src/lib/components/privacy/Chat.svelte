@@ -18,18 +18,23 @@
 	</p>
 	<ul>
 		<li>
-			<strong>Claude Haiku</strong> is run by Anthropic. Under its commercial terms, Anthropic does not
-			use the conversation to train its models, and it deletes it within 30 days. If its safety systems
-			flag something, it can keep that for up to two years.
+			<strong>Claude Haiku</strong> is run by Anthropic. See
+			<a href="https://privacy.claude.com" rel="noopener noreferrer">Anthropic's privacy center</a>.
 		</li>
 		<li>
-			<strong>Inkling</strong> is run by Cloudflare for us. When it is busy, another open model that Cloudflare
-			runs may answer instead. Cloudflare does not train models on the conversation, does not share it
-			with other customers, and does not keep it once the answer is given. To answer the next message
-			faster, it may hold a processed form of the conversation's opening for a while.
+			<strong>Inkling</strong> is run by Cloudflare for us. When it is busy, another open model that
+			Cloudflare runs may answer instead. See
+			<a
+				href="https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+				rel="noopener noreferrer">how Cloudflare handles data for its AI</a
+			>.
 		</li>
 	</ul>
-	<p>The full photo is never sent to the model, only previews of it.</p>
+	<p>
+		What those companies do with the conversation, and how long they keep it, is up to their own
+		policies, not this one. We send it to them only to get your answer. The full photo is never sent
+		to the model, only previews of it.
+	</p>
 
 	<h3 id="chat-keep">What we keep, and for how long</h3>
 	<ul>

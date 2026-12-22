@@ -409,12 +409,15 @@
 	The Editmamei team reads reports. To help look into a report, we may also use Anthropic's Claude,
 	an AI service acting as our processor. It reads what you wrote and the diagnostics, with your
 	email address, your install ID and the names of folders in your home folder taken out first. It
-	never gets your picture. Under Anthropic's commercial terms it does not use the report to train
-	its models, and it keeps the data for up to 30 days, or longer only if its safety systems flag it.
-	What we keep from that work is a short technical note about our own code, with none of your words,
-	your email, your install ID or your picture, so it is kept after the report itself is deleted.
-	Each one is deleted 90 days after it arrives, with its picture and email address. After you send a
-	report, the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
+	never gets your picture. How Anthropic handles it is in
+	<a
+		href="https://privacy.claude.com"
+		rel="noopener noreferrer"
+		class="font-semibold text-brand underline underline-offset-4">Anthropic's privacy center</a
+	>. What we keep from that work is a short technical note about our own code, with none of your
+	words, your email, your install ID or your picture, so it is kept after the report itself is
+	deleted. Each one is deleted 90 days after it arrives, with its picture and email address. After
+	you send a report, the app shows its ID (like R-7F3K2Q). To have it deleted sooner, email
 	<a
 		href="mailto:support@editmamei.com"
 		class="font-semibold text-brand underline underline-offset-4">support@editmamei.com</a

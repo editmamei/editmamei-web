@@ -24,8 +24,8 @@
 		you choose it for a chat, each request carries the conversation so far: your messages, the
 		replies and the thinking behind them, the tools the AI can use and what they returned, which can
 		include file paths, layer names, measurements and document details. When previews are on, the
-		newest preview of your photo goes too. The model is run by Cloudflare for us, under the same
-		terms as Inkling above.
+		newest preview of your photo goes too. The model is run by Cloudflare for us, under Cloudflare's
+		own policy (linked above, beside Inkling).
 	</p>
 	<p>We keep:</p>
 	<ul>
