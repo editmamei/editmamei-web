@@ -5,14 +5,14 @@
 	// a phone screen as well as a wide one. A short window lifts the wide one with the name.
 	const drawings = [
 		{
-			at: 'top-[41px] size-[900px] md:hidden',
+			at: 'top-[-23px] size-[900px] min-[500px]:top-[calc(8px-10.45vw)] min-[500px]:size-[209vw] md:hidden',
 			gap: [123.3, 13.1],
 			spark: [131.6, 16],
 			r: 5,
 			w: 0.5
 		},
 		{
-			at: 'top-[-10px] hidden size-[1900px] md:block md:max-xl:top-[40px] md:max-lg:size-[169vw] lg:max-xl:size-[1500px] [@media(max-height:860px)]:top-[-70px]',
+			at: 'top-[-58px] hidden size-[1900px] md:block md:max-xl:top-[-28px] md:max-lg:size-[169vw] lg:max-xl:size-[1500px] [@media(max-height:860px)]:top-[-70px]',
 			gap: [148, 23.5],
 			spark: [154, 29.5],
 			r: 4.6,

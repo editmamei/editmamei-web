@@ -100,7 +100,7 @@
 <div class="bg-paper text-brand">
 	<!-- The first screen: with the header above it, one screen high on a computer. -->
 	<section
-		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-18 text-center md:min-h-[min(calc(100svh-4rem),52rem)] md:px-10 md:pt-20 md:pb-24 [@media(max-height:480px)]:pt-8"
+		class="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-18 text-center md:min-h-[min(calc(100svh-4rem),52rem)] md:px-10 md:pt-24 md:pb-24 [@media(max-height:480px)]:pt-8"
 	>
 		<div
 			class="absolute inset-0 -z-10 [mask-image:linear-gradient(black_45%,transparent_90%)]"
