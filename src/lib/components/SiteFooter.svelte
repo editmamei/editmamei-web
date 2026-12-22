@@ -245,7 +245,7 @@
 				<img src="/icons/favicon-32.png" alt="" width="20" height="20" class="size-5 rounded-md" />
 				<span>© {year} Editmamei</span>
 			</p>
-			<p class="flex items-center gap-4">
+			<p class="flex flex-wrap items-center gap-x-4 gap-y-1">
 				<a href="/privacy" class="hover:text-brand hover:underline">Privacy</a>
 				<button
 					onclick={() => cookieConsent.reopen()}

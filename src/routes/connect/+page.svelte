@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import { onDestroy } from 'svelte';
 	import ConnectFlow from '#lib/components/connect/ConnectFlow.svelte';
 	import ConnectHero from '#lib/components/connect/ConnectHero.svelte';
@@ -212,7 +213,9 @@
 		aria-labelledby="setup-title"
 	>
 		<div class={column}>
-			<h2 id="setup-title" class={heading}>Set it up once. Then it’s on your phone.</h2>
+			<h2 id="setup-title" class={heading}>
+				<Sentences text="Set it up once. Then it’s on your phone." />
+			</h2>
 			<ol class="mt-8 grid gap-9 md:mt-12 lg:grid-cols-3 lg:gap-10">
 				<li class="min-w-0 border-t-2 border-brand-deep pt-4">
 					<h3 class="text-card font-bold">1. Add Connect</h3>
@@ -294,7 +297,9 @@
 	<!-- Credits, and good to know -->
 	<section class={band} aria-labelledby="credits-title">
 		<div class={column}>
-			<h2 id="credits-title" class={heading}>Free to start. Pay as you go after that.</h2>
+			<h2 id="credits-title" class={heading}>
+				<Sentences text="Free to start. Pay as you go after that." />
+			</h2>
 			<p class={lead}>
 				150 credits when you sign up, and a top-up of up to 50 more each month on your sign-up date.
 				Then 750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.

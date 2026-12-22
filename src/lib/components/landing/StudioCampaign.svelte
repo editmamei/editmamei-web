@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
@@ -81,7 +82,7 @@
 	></div>
 	<div class="mx-auto max-w-[78rem]">
 		<h2 id="studio-title" class="text-section font-[750] text-balance text-white">
-			One photo. A whole campaign.
+			<Sentences text="One photo. A whole campaign." />
 		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			All in one chat: the photo, the ads, the video and its music. Every piece is a file you can
@@ -322,7 +323,10 @@
 							<div class="relative h-4 text-fine text-[#7f958c]">
 								{#each [0, 2, 4, 6, 8] as s (s)}
 									<span
-										class="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full"
+										class="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full {s %
+										4
+											? 'max-[359px]:hidden'
+											: ''}"
 										style="left: {pct(s)}">{s} s</span
 									>
 								{/each}

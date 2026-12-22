@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
 	import { inView } from '#lib/actions/reveal.ts';
@@ -103,7 +104,7 @@
 	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[40rem]">
 			<h2 id="layers-title" class="text-section font-[750] text-balance text-white">
-				One photo, eight layers. Every one still editable.
+				<Sentences text="One photo, eight layers. Every one still editable." />
 			</h2>
 			<p class="mt-4 text-lead text-paper/80 md:mt-5">
 				Your AI builds the edit the way a retoucher would: adjustment layers and masks, stacked on

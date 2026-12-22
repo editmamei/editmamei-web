@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -180,7 +181,7 @@ tool_timeout_sec = 600`;
 	<div class="mx-auto grid max-w-[78rem] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
 		<div>
 			<h2 id="what-title" class="text-section font-[750] text-balance text-brand">
-				Your AI decides. Photoshop edits.
+				<Sentences text="Your AI decides. Photoshop edits." />
 			</h2>
 		</div>
 		<div class="space-y-5 text-copy text-brand/85">
@@ -307,7 +308,7 @@ tool_timeout_sec = 600`;
 			<p class="mt-2 text-copy text-paper/80">
 				Editmamei also drives GIMP and PhotoCraft. If your app caps how many MCP tools it loads,
 				this package starts the same server for Photoshop only. In any config above, put this
-				package after <code class="text-accent">npx -y</code>
+				package after <code class="whitespace-nowrap text-accent">npx -y</code>
 				instead of <code class="text-accent">editmamei</code>:
 			</p>
 			{@render code('ps-only', PS_ONLY_CMD, 'the Photoshop-only command')}

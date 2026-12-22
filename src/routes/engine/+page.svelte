@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import ConnectionDiagram from '#lib/components/desktop/ConnectionDiagram.svelte';
 	import DesktopHero from '#lib/components/desktop/DesktopHero.svelte';
 	import LayeredFile from '#lib/components/desktop/LayeredFile.svelte';
@@ -262,7 +263,7 @@
 <section class="bg-white px-4 py-16 md:px-10 md:py-28" aria-labelledby="pro-title">
 	<div class="mx-auto max-w-[78rem]">
 		<h2 id="pro-title" class="text-section font-[750] text-balance text-brand">
-			Free for the edit. Pro for the whole shoot.
+			<Sentences text="Free for the edit. Pro for the whole shoot." />
 		</h2>
 		<div class="mt-12 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 			<div class="flex flex-col bg-paper p-7">

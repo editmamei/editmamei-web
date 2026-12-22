@@ -102,7 +102,7 @@
 
 <section class="bg-paper text-brand" aria-labelledby="connect-title">
 	<div
-		class="{column} grid items-center gap-12 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,13fr)_minmax(0,9fr)] lg:gap-16"
+		class="{column} grid grid-cols-[minmax(0,1fr)] items-center gap-12 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,13fr)_minmax(0,9fr)] lg:gap-16"
 	>
 		<div>
 			<p class="text-copy font-bold text-brand/75">Editmamei Connect</p>

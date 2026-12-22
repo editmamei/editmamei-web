@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import '#lib/components/landing/landing.css';
 	import { reveal } from '#lib/actions/reveal.ts';
 
@@ -95,6 +96,11 @@
 	let lens = $state<{ x: number; y: number; w: number; h: number } | null>(null);
 	let openPin = $state<number | null>(null);
 	let cropAt = $state(0);
+
+	// On a phone the line would run through the label on the original.
+	onMount(() => {
+		if (matchMedia('(max-width: 639px)').matches) pos = 44;
+	});
 
 	const mode = $derived(modes[current]);
 	const crop = $derived(crops[cropAt]);

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	// Real requests from the "Prompting Photoshop" sessions (Claude Desktop,
 	// medium effort, a fresh chat each). Prompts are verbatim; minutes are from
 	// each take's run record.
@@ -57,7 +58,7 @@
 	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[40rem]">
 			<h2 id="ask-title" class="text-section font-[750] text-balance text-brand">
-				Say what you want. Say where it’s going.
+				<Sentences text="Say what you want. Say where it’s going." />
 			</h2>
 			<p class="mt-4 text-lead text-brand/85 md:mt-5">
 				Three real requests, each in a fresh chat, each with the result it got. You describe the
@@ -65,7 +66,7 @@
 			</p>
 		</div>
 
-		<div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-12 grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-8">
 			{#each cards as card (card.id)}
 				<article
 					class="flex min-w-0 flex-col overflow-hidden bg-white shadow-[0_30px_60px_-40px_rgba(20,55,49,0.55)]"

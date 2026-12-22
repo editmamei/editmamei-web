@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sentences from '#lib/components/Sentences.svelte';
 	import { onMount } from 'svelte';
 	import AppWindow from '#lib/components/landing/AppWindow.svelte';
 	import CompareLens from '#lib/components/landing/CompareLens.svelte';
@@ -147,7 +148,9 @@
 	<!-- What is free, and what Pro adds -->
 	<section id="pro" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="pro-title">
 		<div class={column}>
-			<h2 id="pro-title" class={heading}>Editing is free. Pro makes the rest.</h2>
+			<h2 id="pro-title" class={heading}>
+				<Sentences text="Editing is free. Pro makes the rest." />
+			</h2>
 			<div class="mt-8 grid gap-10 md:mt-13 lg:grid-cols-[2fr_3fr] lg:gap-16">
 				<div class="border-t-2 border-brand pt-5">
 					<h3 class="text-card font-bold">Free</h3>
@@ -183,7 +186,7 @@
 	<section id="app" class="scroll-mt-16 bg-accent text-brand-deep" aria-labelledby="yours-title">
 		<div class="{column} py-16 md:py-32">
 			<h2 id="yours-title" class="max-w-[60rem] text-display font-[780] text-balance">
-				Your computer. Your AI. Your files.
+				<Sentences text="Your computer. Your AI. Your files." />
 			</h2>
 			<div class="mt-9 grid gap-x-10 gap-y-7 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
 				{#each yours as y (y.title)}

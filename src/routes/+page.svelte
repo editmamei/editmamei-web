@@ -126,7 +126,7 @@
 							<img
 								src="/landing/sunset/{shot.n}.webp"
 								srcset="/landing/sunset/{shot.n}-800.webp 800w, /landing/sunset/{shot.n}-1100.webp 1100w, /landing/sunset/{shot.n}.webp 1600w"
-								sizes="(max-width: 1023px) 340px, 620px"
+								sizes="(max-width: 1023px) 85vw, 660px"
 								width="1600"
 								height="1067"
 								alt={shot.alt}
@@ -401,7 +401,8 @@
 	<section class="bg-accent text-brand-deep" aria-labelledby="constant-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-36">
 			<h2 id="constant-title" class="max-w-[73.75rem] text-display font-[780] text-balance">
-				AI models change. <br />How your photo is edited shouldn’t.
+				AI models change. <br /><span class="inline-block">How your photo is edited shouldn’t.</span
+				>
 			</h2>
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
 				Pick any model you like. The tools stay the same, and the critic checks the result by

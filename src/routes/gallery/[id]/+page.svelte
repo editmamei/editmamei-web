@@ -130,15 +130,15 @@
 		<p class="mt-2 text-center text-fine text-brand/75">Drag to compare</p>
 	{:else}
 		<!-- The edit changed the photo's shape, so the two sit side by side. -->
-		<div class="grid gap-3.5 sm:grid-cols-2">
+		<div class="grid gap-3.5 max-lg:items-start sm:grid-cols-2">
 			{#each [{ src: share.before, name: 'Before', alt: `${share.title}, before the edit` }, { src: share.after, name: 'After', alt: `${share.title}, after the edit` }] as p (p.name)}
 				<figure
-					class="relative m-0 grid h-[min(70vh,620px)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-xl border border-brand/20 bg-cream max-sm:h-auto"
+					class="relative m-0 grid h-[min(70vh,620px)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-xl border border-brand/20 bg-cream max-lg:h-auto"
 				>
 					<img
 						src={p.src}
 						alt={p.alt}
-						class="block max-h-full w-auto max-w-full object-contain max-sm:h-auto max-sm:w-full"
+						class="block max-h-full w-auto max-w-full object-contain max-lg:h-auto max-lg:max-h-none max-lg:w-full"
 					/>
 					<figcaption
 						class="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-fine font-semibold tracking-wide text-white"

@@ -160,7 +160,7 @@
 	>
 		<a
 			href="/"
-			class="flex items-center gap-2.5 font-bold tracking-tight text-brand"
+			class="flex min-w-0 items-center gap-2.5 overflow-hidden font-bold tracking-tight text-brand"
 			aria-label="Editmamei Design Studio home"
 		>
 			<img
@@ -182,7 +182,7 @@
 			{/if}
 		</a>
 
-		<div class="flex items-center gap-2">
+		<div class="flex shrink-0 items-center gap-2">
 			{#if home}
 				<nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
 					{#each homeNav as link (link.href)}

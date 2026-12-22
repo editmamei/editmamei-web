@@ -12,7 +12,7 @@
 			w: 0.5
 		},
 		{
-			at: 'top-[-10px] hidden size-[1900px] md:block md:max-xl:top-[40px] md:max-xl:size-[1500px] [@media(max-height:860px)]:top-[-70px]',
+			at: 'top-[-10px] hidden size-[1900px] md:block md:max-xl:top-[40px] md:max-lg:size-[169vw] lg:max-xl:size-[1500px] [@media(max-height:860px)]:top-[-70px]',
 			gap: [148, 23.5],
 			spark: [154, 29.5],
 			r: 4.6,

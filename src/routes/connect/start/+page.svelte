@@ -70,7 +70,11 @@
 		<p class="mt-1.5 text-copy">Where do you want to edit?</p>
 
 		<!-- One row on every phone: the padding gives way first, then the type at 320 px. -->
-		<div class="mt-4 flex rounded-xl bg-sage p-1" role="tablist" aria-label="Where to edit">
+		<div
+			class="mt-4 flex flex-wrap rounded-xl bg-sage p-1"
+			role="tablist"
+			aria-label="Where to edit"
+		>
 			{#each apps as a (a.id)}
 				<button
 					type="button"

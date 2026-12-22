@@ -36,7 +36,7 @@
 								>
 							{/if}
 						</p>
-						<h2 class="mt-1 text-card font-semibold text-brand">
+						<h2 class="mt-1 text-card font-semibold text-balance text-brand">
 							<a href={`/blog/${post.slug}`} class="hover:underline">{post.title}</a>
 						</h2>
 						<p class="mt-2 text-brand/85">{post.description}</p>

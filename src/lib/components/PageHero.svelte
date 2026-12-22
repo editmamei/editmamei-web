@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
+	import Sentences from '#lib/components/Sentences.svelte';
 	import { ORIGIN, ldScript } from '#lib/seo/schema.ts';
 	import { column, reading } from '#lib/ui.ts';
 
@@ -66,9 +67,7 @@
 			</nav>
 		{/if}
 		<h1 class="max-w-[56rem] text-section font-[780] text-balance">
-			{#each title.split(/(?<=\.) /) as sentence, i (i)}{i > 0 ? ' ' : ''}<span class="inline-block"
-					>{sentence}</span
-				>{/each}
+			<Sentences text={title} />
 		</h1>
 		{#if lede}
 			<p class="mt-4 max-w-[44rem] text-lead text-pretty text-brand/85 md:mt-5">{lede}</p>
