@@ -148,10 +148,7 @@
 							<li>
 								<a
 									href={CONNECT_PRIVACY_URL}
-									class="inline-block py-1 hover:text-brand hover:underline"
-									>Connect privacy&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
-										>(opens connect.editmamei.com)</span
-									></a
+									class="inline-block py-1 hover:text-brand hover:underline">Connect privacy</a
 								>
 							</li>
 						{/if}

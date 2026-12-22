@@ -45,7 +45,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - Makes photo edits, product shots, stories, carousels, collages, memes and stickers. Ask for something open, like "make it better", and it edits with a mindset, the way a kind of photographer would, and can review the result.
 - Edits the original photo with ordinary editing tools: selections, masks, adjustments, filters, crops and retouching. AI is used to find what to select (a subject, the sky, an object you name) and to fill in where you remove something. It doesn't generate images from a prompt.
 - Exports JPEG, PNG, WebP or TIFF, or a layered PSD to keep working on. RAW files up to 100 MiB work on the larger workspace, which you turn on in your account and which uses more credits.
-- Uploads are deleted 24 hours after upload. Connect has its own Terms of Service and Privacy Policy: https://connect.editmamei.com/terms and https://connect.editmamei.com/privacy
+- Uploads are deleted 24 hours after upload. Connect has its own Terms of Service, https://connect.editmamei.com/terms, and its own chapter in the privacy policy: https://editmamei.com/privacy#connect
 - Pricing: new accounts start with 250 free credits and get up to 100 more each month on their sign-up date. Credit packs (2,000 for $10, 5,000 for $20) don't expire while your account is open.
 - Connect's own overview, with every tool: https://connect.editmamei.com/llms.txt
 
@@ -67,7 +67,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - [FAQ](https://editmamei.com/faq)
 - [Blog](https://editmamei.com/blog): release notes and write-ups
 - [About](https://editmamei.com/about): the company behind it
-- [Privacy (Desktop, Engine and this site)](https://editmamei.com/privacy)
+- [Privacy policy](https://editmamei.com/privacy): one policy, with a chapter for each product
 - [License](https://editmamei.com/license)
 - [Contact](https://editmamei.com/contact)
 - [npm package](https://www.npmjs.com/package/editmamei)

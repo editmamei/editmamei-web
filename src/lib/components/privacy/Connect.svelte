@@ -1,0 +1,207 @@
+<script lang="ts">
+	import Prose from './Prose.svelte';
+</script>
+
+<!-- The facts are Connect's own (editmamei-remote, docs/cloud.md). A material change to this chapter, Chat's or AI's means people
+     accept again at sign-in: raise the date in its docs/legal/connect-privacy.md. tests/privacy-chapters.test.mjs fails as a reminder. -->
+<Prose>
+	<p>
+		This chapter covers Editmamei Connect, the photo editing service at connect.editmamei.com, and
+		the Editmamei account you use with it. Unlike Desktop, Connect edits on our servers: the photos
+		you send it are uploaded.
+	</p>
+
+	<h3 id="connect-collect">What we collect</h3>
+	<p>
+		<strong>Your account.</strong> Your email address; the ways you sign in (for a passkey, only its public
+		key); your account's status, access level and credits; when you accepted our terms and this policy;
+		and the AI apps you connect: the name each one gives, and when it was last used.
+	</p>
+	<p>
+		<strong>Referrals.</strong> If you sign up through someone's invite link, we keep who invited you,
+		to give them their credits.
+	</p>
+	<p>
+		<strong>Your photos and edits.</strong> The photos you upload, the files made from them, and editing
+		work saved while a session is paused. If you save a look, we keep its name and its filter settings
+		(numbers, never a photo). If you make your own mindset, we keep its name, the choices you picked and
+		anything you wrote for it. If you share an edit, we also keep what you shared: the before and after
+		photos, the frames in between, the list of editing steps, the title, and the name and link you enter.
+	</p>
+	<p>
+		<strong>Reports about shared edits.</strong> The reason and the time, with the share. Not the IP address
+		of the person who reported it.
+	</p>
+	<p>
+		<strong>Session records.</strong> For each sign-in: when, and how. For each editing session: when
+		it ran and how it ended; which tools the AI called, how long each took and whether it worked; the
+		settings it passed to each tool (a color, say, or a word naming what to select) and the first part
+		of each tool's reply; how many photos were uploaded, opened and saved, and their total size; the processing
+		time, memory and data used; how often your download links were used; and the name and version the
+		AI app reports.
+	</p>
+	<p>
+		<strong>Your credits.</strong> Each time credits are added or used: when, how many, and what for.
+		For answers in Editmamei Chat, that is the AI model's name; after two days, one line a day says how
+		many answers there were and what they took.
+	</p>
+	<p>
+		<strong>Technical information.</strong> Your IP address, and the country and region it points to,
+		for security, limits, sign-in alerts, and to block places where US law does not let us offer the service.
+		The country seen when you sign up is kept with your account, and we may use it when we look into misuse.
+	</p>
+	<p>
+		<strong>Visits to Connect's public pages.</strong> Cloudflare Web Analytics counts them, without cookies
+		and without fingerprinting you: the page, the site you came from, your browser, operating system and
+		device type, your country, and how long the page took to load. The sign-in and account pages don't
+		use it.
+	</p>
+	<p>
+		<strong>Emails you choose.</strong> Product updates, news and offers are off unless you turn them
+		on. You can turn them off in Settings or from any of those emails. We keep your choices, and when
+		you made them, until you change them or delete your account.
+	</p>
+	<p>
+		<strong>Survey answers.</strong> If you take the survey, we keep your answers with your account, and
+		when you started and finished. We use them only to improve Editmamei. If you ask not to be contacted,
+		we never use them to contact you.
+	</p>
+
+	<h3 id="connect-not">What we don't collect</h3>
+	<p>
+		When you use Connect from another AI app, such as Claude or ChatGPT, we never receive your
+		conversation, only the tool requests the app sends. When you use it from Editmamei Chat, the
+		conversation is ours to handle, and <a href="#chat">the next chapter</a> says how. We never receive
+		your card details. There are no advertising or tracking cookies: the account pages set one cookie
+		that keeps you signed in, and an invite link sets one that remembers its code, and whether it was
+		on a shared edit's page, for 30 days. It is used only if you then sign up: to give the person who
+		invited you their credits, and to count how many sign-ups come from shared edits.
+	</p>
+
+	<h3 id="connect-use">What we use it for</h3>
+	<ul>
+		<li>
+			To run the service: edit your photos, return the results, and keep your account and credits.
+		</li>
+		<li>
+			To publish what you choose to share, and, if you submit it to the gallery and we approve it,
+			to show it there and on our social media, with credit to you.
+		</li>
+		<li>To handle purchases, prevent fraud and abuse, and keep your account secure.</li>
+		<li>
+			To send service emails: sign-in codes, account approval, a notice when your credits run low or
+			out, and important notices.
+		</li>
+		<li>
+			To answer you, fix problems, and understand reliability and cost. We look into single accounts
+			and sessions only when that takes it.
+		</li>
+	</ul>
+	<p>
+		We don't sell or rent personal information, we don't share it for advertising, and we don't use
+		your photos to train AI models.
+	</p>
+
+	<h3 id="connect-who">Who else handles it</h3>
+	<ul>
+		<li>
+			<strong>Cloudflare</strong> hosts the service: the pages, the computers that edit your photos, and
+			the storage that holds them. Its Turnstile checks sign-ins to tell people from scripts.
+		</li>
+		<li><strong>Resend</strong> sends our emails.</li>
+		<li>
+			<strong>Polar</strong> sells the credits (see <a href="#payments">Payments</a>).
+		</li>
+		<li>
+			<strong>AI selection and object removal</strong> run on servers we operate. A selection tool sends
+			them a smaller copy of the photo, at most 2048 pixels on its long side. Removing an object sends
+			the area around it, at most 4000 by 4000 pixels. They are not designed to keep a copy. The selection
+			service holds a numeric summary of recent photos in memory for a few minutes, to go faster.
+		</li>
+		<li>
+			<strong>Anthropic</strong> provides AI tools we use to help run and fix the service, and may process
+			what this chapter describes when we do.
+		</li>
+		<li>
+			<strong>The AI app you connect</strong> gets the previews and results the service returns to it,
+			under that company's own terms.
+		</li>
+	</ul>
+
+	<h3 id="connect-keep">How long we keep it</h3>
+
+	<table>
+		<thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
+		<tbody>
+			<tr
+				><td>Photos you upload</td><td
+					>Deleted 24 hours after upload. If you don't use your account again in that time,
+					automatic cleanup removes any copy left within about 3 days of upload.</td
+				></tr
+			>
+			<tr
+				><td>Edited files</td><td
+					>The download link stops working after 24 hours. Automatic cleanup removes the file within
+					about 3 days.</td
+				></tr
+			>
+			<tr
+				><td>Paused editing work</td><td>Until the conversation ends, or at most about 2 days</td
+				></tr
+			>
+			<tr><td>A share you start but never confirm</td><td>7 days</td></tr>
+			<tr
+				><td>A confirmed share that is not in the gallery</td><td
+					>Until you delete it, or 30 days after you confirm it</td
+				></tr
+			>
+			<tr
+				><td>A share in the gallery</td><td
+					>Until you delete it, we remove it, or your account is deleted</td
+				></tr
+			>
+			<tr
+				><td>Reports about a shared edit</td><td
+					>Until we have reviewed the report, then as long as the share exists</td
+				></tr
+			>
+			<tr><td>Session records</td><td>30 days</td></tr>
+			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
+			<tr
+				><td>Saved looks and your own mindsets</td><td
+					>Until you delete them or your account is deleted</td
+				></tr
+			>
+			<tr
+				><td>Account details, credit history, invites and survey answers</td><td
+					>While your account exists. An account that is not approved is deleted 30 days after
+					sign-up.</td
+				></tr
+			>
+			<tr
+				><td>Purchase records: order number, date, amount, credits added or removed</td><td
+					>18 months after the purchase, even if your account is deleted, for accounting and payment
+					disputes. After that deletion they don't include your email address.</td
+				></tr
+			>
+			<tr
+				><td>A fingerprint of a deleted account's email address</td><td
+					>30 days. It is a one-way hash, kept only so that a new account on the same address does
+					not get the sign-up credits again. We can't read the address from it.</td
+				></tr
+			>
+		</tbody>
+	</table>
+	<p>
+		We can see your account and session records on an administration page. It shows no photos,
+		except the ones you submit to the gallery, which we review there. On the Sessions page of your
+		account you can see each of your sessions yourself: when it ran, each step with its settings and
+		result, and the files it made.
+	</p>
+	<p>
+		Connect protects what it holds with encrypted connections, a separate workspace for each account
+		while it edits, and sign-in tokens kept only as one-way hashes. No system is completely secure.
+		Report a security concern to
+		<a href="mailto:security@editmamei.com">security@editmamei.com</a>.
+	</p>
+</Prose>

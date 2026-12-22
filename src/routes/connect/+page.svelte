@@ -151,9 +151,9 @@
 			{/each}
 		</div>
 		<p class="mt-8 text-copy text-paper/80">
-			The details are in Connect’s
+			The details are in
 			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-accent underline underline-offset-4"
-				>Privacy Policy</a
+				>Connect’s chapter of the privacy policy</a
 			>.
 		</p>
 	</div>
@@ -343,10 +343,10 @@
 				<a href={CONNECT_TERMS_URL} class="font-semibold text-brand underline underline-offset-2"
 					>Terms of Service</a
 				>
-				and
+				and its own
 				<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-2"
-					>Privacy Policy</a
-				>, separate from this site’s.
+					>chapter in our privacy policy</a
+				>.
 			</p>
 		</div>
 	</section>

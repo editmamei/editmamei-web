@@ -222,8 +222,8 @@
 		},
 		{
 			q: 'What happens to my photos on Editmamei Connect?',
-			a: 'They’re uploaded to Editmamei’s server and edited there. An upload is deleted 24 hours after you upload it, and an edited file’s download link stops working 24 hours after it is made. If you don’t use your account again in that time, automatic cleanup removes any copy left within about 3 days. Connect never receives your conversation with your AI, only the tool requests it sends. When your AI looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. Connect has its own privacy policy, separate from Editmamei Desktop’s.',
-			link: { href: CONNECT_PRIVACY_URL, label: 'Read Connect’s privacy policy' }
+			a: 'They’re uploaded to Editmamei’s server and edited there. An upload is deleted 24 hours after you upload it, and an edited file’s download link stops working 24 hours after it is made. If you don’t use your account again in that time, automatic cleanup removes any copy left within about 3 days. Connect never receives your conversation with your AI, only the tool requests it sends. When your AI looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. The privacy policy has a chapter for Connect.',
+			link: { href: CONNECT_PRIVACY_URL, label: 'Read Connect’s chapter' }
 		},
 		{
 			q: 'Does Editmamei Connect use generative AI?',

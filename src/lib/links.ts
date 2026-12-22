@@ -86,8 +86,8 @@ export const TRY_CONNECT_HREF = '/connect/start';
 const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
 export const CHAT_URL = chatUrl?.startsWith('https://') ? chatUrl : undefined;
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
-export const CONNECT_PRIVACY_URL = `${CONNECT_URL}/privacy`;
-export const EDITMAMEI_AI_PRIVACY_URL = 'https://ai.editmamei.com/privacy';
+/** One policy for every product, a chapter each. Connect's and Editmamei AI's old addresses lead here too. */
+export const CONNECT_PRIVACY_URL = '/privacy#connect';
 export const CONNECT_TERMS_URL = `${CONNECT_URL}/terms`;
 
 // Public source repository (Editmamei CE, source-available under FSL-1.1-MIT).
