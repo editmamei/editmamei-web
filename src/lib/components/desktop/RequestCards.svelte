@@ -16,7 +16,7 @@
 		{
 			id: 'beach',
 			prompt:
-				"Give this beach photo a bright, airy summer-afternoon look. Lift the shadows on the sand so it reads clean and white, deepen the blue in the sky while keeping the clouds bright, and let the umbrella's colors pop without looking fake.",
+				'Give this beach photo a bright, airy summer-afternoon look. Lift the shadows on the sand so it reads clean and white, deepen the blue in the sky while keeping the clouds bright, and let the umbrella’s colors pop without looking fake.',
 			minutes: 'about 6 minutes',
 			before: '/desktop/beach-before.webp',
 			after: [{ src: '/desktop/beach-after.webp', ratio: '4 / 3' }],
@@ -26,7 +26,7 @@
 		{
 			id: 'falls',
 			prompt:
-				"Replace the sky with one of Photoshop's sunset skies. Keep the waterfall, the cliffs and the spray exactly as they are, warm the foreground a little so the light matches the new sky, then check the horizon at full size for halos or leftover patches of the old sky and fix them before you call it done.",
+				'Replace the sky with one of Photoshop’s sunset skies. Keep the waterfall, the cliffs and the spray exactly as they are, warm the foreground a little so the light matches the new sky, then check the horizon at full size for halos or leftover patches of the old sky and fix them before you call it done.',
 			minutes: 'about 8 minutes',
 			before: '/desktop/falls-before.webp',
 			after: [{ src: '/desktop/falls-after.webp', ratio: '3 / 4' }],
@@ -37,7 +37,7 @@
 		{
 			id: 'puppy',
 			prompt:
-				"Get this ready for three places: an Instagram post, an Instagram story with room at the top and bottom for text, and an 8x10 print for a frame. Keep the puppy's face and both ears in frame in all three.",
+				'Get this ready for three places: an Instagram post, an Instagram story with room at the top and bottom for text, and an 8x10 print for a frame. Keep the puppy’s face and both ears in frame in all three.',
 			minutes: 'about 4 minutes',
 			before: '/desktop/puppy-before.webp',
 			after: [
@@ -57,7 +57,7 @@
 	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[40rem]">
 			<h2 id="ask-title" class="text-section font-[750] text-balance text-brand">
-				Say what you want. Say where it's going.
+				Say what you want. Say where it’s going.
 			</h2>
 			<p class="mt-4 text-lead text-brand/85 md:mt-5">
 				Three real requests, each in a fresh chat, each with the result it got. You describe the

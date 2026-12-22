@@ -35,7 +35,8 @@
 		},
 		{
 			label: 'Your photo',
-			desktop: 'Edited on your computer. Your AI provider sees small previews',
+			desktop:
+				'Edited on your computer. Your AI provider sees previews and details about the photo',
 			connect: 'Uploaded, edited, and deleted after 24 hours'
 		}
 	];

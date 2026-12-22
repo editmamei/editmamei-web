@@ -25,7 +25,7 @@
 			steps: [
 				'Cut the pendant out and set it on a charcoal gradient, keeping the gold its true color.',
 				'Cropped so the cord runs off the top.',
-				"Sized to 2000 × 2000, Etsy's recommended minimum, without softening the engraving."
+				'Sized to 2000 × 2000, Etsy’s recommended minimum, without softening the engraving.'
 			],
 			before: '/connect/case/pendant-before.webp',
 			after: '/connect/case/pendant-after.webp',
@@ -35,7 +35,7 @@
 		{
 			id: 'cleanup',
 			tab: 'Cleanup',
-			title: 'The stern line out, the water turquoise',
+			title: 'The rope gone, the water turquoise',
 			steps: [
 				'Selected the rope with AI: 0.3% of the photo.',
 				'Removed it.',
@@ -52,9 +52,9 @@
 			title: 'Late light, and no fake blur',
 			steps: [
 				'Framed to a 4:5 portrait and selected the dog with AI.',
-				"Rolled off the sky's clipped blue and warmed the light toward golden hour.",
+				'Softened the harsh blue of the sky and warmed the light toward golden hour.',
 				'Darkened and muted the background beyond a wide, soft margin, so the dog stands out without blur or a visible edge.',
-				"Opened the coat's shadows, lifted its color and added a soft vignette."
+				'Brightened the shadows in the coat, lifted its color and added a soft vignette.'
 			],
 			before: '/connect/case/shepherd-before.webp',
 			after: '/connect/case/shepherd-after.webp',
@@ -68,7 +68,7 @@
 				'Selected the bouquet and vase with AI, then cropped to a 4:5 portrait.',
 				'Darkened everything but the flowers, fixed the yellow indoor cast on the flowers only, and added an off-center vignette like window light.',
 				'Warmed the white roses to cream with a small nudge in the highlights.',
-				"A softer pool of light brought the cabinet top's wood grain back."
+				'A softer pool of light brought the cabinet top’s wood grain back.'
 			],
 			before: '/connect/case/still-before.webp',
 			after: '/connect/case/still-after.webp',

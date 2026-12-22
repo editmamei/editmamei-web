@@ -128,7 +128,7 @@
 							src={src(shown)}
 							alt={shown === 0
 								? 'The original sailing photo, flat and hazy'
-								: `The sailing photo with ${shown} of ${N} layers on`}
+								: `A person at the bow of a sailboat, with ${shown} of ${N} layers on`}
 							class="sail-in absolute inset-0 h-full w-full object-cover"
 							loading="lazy"
 						/>

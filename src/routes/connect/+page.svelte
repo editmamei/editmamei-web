@@ -86,22 +86,22 @@
 		},
 		{
 			title: 'Up to 50 photos at a time',
-			body: 'Send up to 50 photos on one upload link, and run the same edit across up to ten at once. A photo too big for your workspace opens scaled down to fit.'
+			body: 'Send up to 50 photos on one upload link, and run the same edit across up to ten at once. Very large photos open scaled down to fit.'
 		},
 		{
-			title: 'RAW files',
-			body: 'RAW photos work on the larger workspace, which you can switch to in your Connect account. It uses more credits.'
+			title: 'Raw files',
+			body: 'Raw photos need the larger workspace. You can switch to it in your Connect account, and it uses more credits.'
 		},
 		{
 			title: 'Which AI apps',
-			body: 'Claude on the web, desktop and phone, ChatGPT, and other AI apps that add remote MCP servers as connectors, such as Cursor, VS Code and Muse.'
+			body: 'Connect is a hosted MCP server, a connector your AI app signs in to. Edit photos with Claude, ChatGPT, Cursor, VS Code, Muse and others that add connectors.'
 		}
 	];
 </script>
 
 <Seo
-	title="Editmamei Connect: AI photo editing from your phone"
-	description="Add Connect to Claude, ChatGPT or another AI app. Send a photo from your phone, say what you want, and get it back edited with real tools, not redrawn."
+	title="Edit photos with ChatGPT or Claude: Editmamei Connect"
+	description="Edit your photos in ChatGPT, Claude or another AI app. Send one from your phone, say what you want, and get it back edited with real tools, not redrawn."
 	path="/connect"
 	image="/og/connect-2.jpg"
 	imageAlt="Editmamei Connect: send a photo, get it back edited. Beside it, red flowers on a lava field before and after, everything else in black and white."
@@ -118,7 +118,9 @@
 <section id="how" class="scroll-mt-16 bg-brand-deep text-paper {band}" aria-labelledby="how-title">
 	<span id="how-it-works" class="block"></span>
 	<div class={column}>
-		<h2 id="how-title" class="{heading} text-white">To our server, and back edited.</h2>
+		<h2 id="how-title" class="{heading} text-white">
+			Edited on our server, sent back as a download.
+		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			Your AI plans the edit in the chat. Editmamei’s server does each step on your photo and shows
 			your AI a small preview, so it can check its work. The finished photo comes back as a
@@ -165,9 +167,9 @@
 					Say “make it better,” and a director takes it on.
 				</h2>
 				<p class={lead}>
-					Your AI picks the one that fits the photo: how that photographer would crop it, light it
-					and color it. It tells you which one it chose and what it plans to change, then waits for
-					your go.
+					Your AI picks the one that fits the photo: how that kind of photographer would crop it,
+					light it and color it. It tells you which one it chose and what it plans to change, then
+					waits for your go.
 				</p>
 				<ul class="mt-6 grid gap-x-8 gap-y-2 text-copy font-bold sm:grid-cols-2">
 					{#each mindsets as m (m)}<li>The {m}</li>{/each}
@@ -334,7 +336,7 @@
 				and
 				<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-2"
 					>Privacy Policy</a
-				>, separate from this site's.
+				>, separate from this site’s.
 			</p>
 		</div>
 	</section>

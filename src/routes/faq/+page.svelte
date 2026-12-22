@@ -28,7 +28,7 @@
 	const general: Faq[] = [
 		{
 			q: 'What is Editmamei?',
-			a: "Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop, GIMP or PhotoCraft on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it's edited on Editmamei's server, and there's nothing to install."
+			a: 'Editmamei lets an AI assistant edit your photos with real editing tools, from what you describe. It comes three ways. Editmamei Desktop is an app for Windows, Mac and Linux, with its own chat, that edits in Photoshop, GIMP or PhotoCraft on your computer. Editmamei Engine is the same editing as an MCP server for the AI app you already use. Editmamei Connect is a connector you add to your AI assistant, such as Claude or ChatGPT: you send a photo, it’s edited on Editmamei’s server, and there’s nothing to install.'
 		},
 		{
 			q: 'Should I use Editmamei Desktop, the Engine or Editmamei Connect?',
@@ -36,12 +36,12 @@
 		},
 		{
 			q: 'How is Editmamei different from asking ChatGPT to edit a photo?',
-			a: "Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop, GIMP or PhotoCraft on your computer, or Connect's editor on Editmamei's server), so everything you didn't ask to change stays as it was. The Desktop page shows the same street photo both ways.",
+			a: 'Ask a typical AI app to edit your photo and it redraws it: it generates a new picture from yours, so faces, lettering and small details can change, and the size can shrink. With Editmamei, your AI edits the original photo with real editing tools (Photoshop, GIMP or PhotoCraft on your computer, or Connect’s editor on Editmamei’s server), so everything you didn’t ask to change stays as it was. The Desktop page shows the same street photo both ways.',
 			link: { href: '/desktop#compare', label: 'See the comparison' }
 		},
 		{
 			q: 'Can I edit a photo in ChatGPT without it being redrawn?',
-			a: "Yes. Add Editmamei Connect to ChatGPT as a connector and ask for the edit with Editmamei. ChatGPT then works Connect's editing tools on your original photo instead of generating a new image, and hands back a download link. Editmamei Connect is also listed as an app in ChatGPT.",
+			a: 'Yes. Add Editmamei Connect to ChatGPT as a connector and ask for the edit with Editmamei. ChatGPT then works Connect’s editing tools on your original photo instead of generating a new image, and hands back a download link. Editmamei Connect is also listed as an app in ChatGPT.',
 			link: { href: '/connect', label: 'See Editmamei Connect' },
 			extra: {
 				href: 'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9',
@@ -51,15 +51,15 @@
 		},
 		{
 			q: 'Is Editmamei a web app?',
-			a: "Editmamei Desktop and Editmamei Engine aren't: they install on your computer, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI assistant as a connector and your photos are edited on Editmamei's server, so it works in a browser or a phone app with nothing installed."
+			a: 'Editmamei Desktop and Editmamei Engine aren’t: they install on your computer, and nothing runs in a browser. Editmamei Connect is the hosted option. You add it to your AI assistant as a connector and your photos are edited on Editmamei’s server, so it works in a browser or a phone app with nothing installed.'
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: "Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you'd dropped the file into a chat with it. That's a property of which AI provider you choose; if you pick Editmamei AI in Desktop's chat, Editmamei is that provider. Desktop's problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they're edited on Editmamei's server, and Connect's own privacy policy covers what happens to them."
+			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI assistant to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s own privacy policy covers what happens to them.'
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop and Engine's Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
+			a: `Editmamei Desktop and Engine’s Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 150 free credits and get up to 50 free credits each month.`
 		},
 		{
 			q: 'Is there a free trial?',
@@ -67,7 +67,7 @@
 		},
 		{
 			q: 'Is Editmamei open source?',
-			a: "No. It is fair source. Editmamei Community's source is public on GitHub under the Functional Source License (FSL-1.1-MIT), which is not an OSI-approved open-source license. You can read, run, modify and redistribute the code for almost anything, including commercial photo-editing work. For two years per release, the license holds back one thing: offering the code in a commercial product or service that competes with Editmamei Community or Pro. After those two years, each version converts to the plain MIT license. Editmamei Pro is a separate, commercially licensed module, and its source is not published. Editmamei Connect is a hosted service, and its source is not published either.",
+			a: 'No. It is fair source. Editmamei Community’s source is public on GitHub under the Functional Source License (FSL-1.1-MIT), which is not an OSI-approved open-source license. You can read, run, modify and redistribute the code for almost anything, including commercial photo-editing work. For two years per release, the license holds back one thing: offering the code in a commercial product or service that competes with Editmamei Community or Pro. After those two years, each version converts to the plain MIT license. Editmamei Pro is a separate, commercially licensed module, and its source is not published. Editmamei Connect is a hosted service, and its source is not published either.',
 			link: { href: '/license', label: 'Read the license summary' }
 		},
 		{
@@ -84,7 +84,7 @@
 		},
 		{
 			q: 'How do I install Editmamei Desktop?',
-			a: `With one line in a terminal, which is not a browser download, so there is no download warning. On Windows, paste ${DESKTOP_INSTALL_WINDOWS} into PowerShell. On Mac and Linux, run ${DESKTOP_INSTALL_UNIX}. You can also run npx -y editmamei install.`,
+			a: `Paste one line into PowerShell or Terminal. On Windows, paste ${DESKTOP_INSTALL_WINDOWS} into PowerShell. On Mac and Linux, run ${DESKTOP_INSTALL_UNIX}. You can also run npx -y editmamei install.`,
 			link: { href: '/desktop/download', label: 'See the install page' }
 		},
 		{
@@ -97,7 +97,7 @@
 		},
 		{
 			q: 'Which computers does Editmamei Desktop run on?',
-			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. Photoshop 2026 or later, GIMP 3.2 or PhotoCraft does the editing. There is no Photoshop for Linux, so there it is GIMP, for example from Flathub, or PhotoCraft.'
+			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. Photoshop 2026 or later, GIMP 3.2 or PhotoCraft does the editing. On Linux, use GIMP (Flathub has it) or PhotoCraft, since there is no Photoshop for Linux.'
 		},
 		{
 			q: 'How do I uninstall Editmamei Desktop?',
@@ -118,11 +118,11 @@
 		},
 		{
 			q: 'Can Claude or another AI assistant edit photos in Photoshop for me?',
-			a: 'Yes: connect Claude Desktop, Claude Code or Cursor to Editmamei Engine, the Photoshop MCP server described above, and it works the Photoshop tools on your computer, layer by layer, from what you say the photo needs.'
+			a: 'Yes: connect Claude Desktop, Claude Code or Cursor to Editmamei Engine, a Photoshop MCP server, and it works the Photoshop tools on your computer, layer by layer, from what you say the photo needs.'
 		},
 		{
 			q: 'Is Editmamei a Photoshop plugin?',
-			a: "No. It is not installed through Adobe's marketplace and does not run inside Photoshop. It runs alongside Photoshop as a separate local program that sends editing instructions to it."
+			a: 'No. It is not installed through Adobe’s marketplace and does not run inside Photoshop. It runs alongside Photoshop as a separate local program that sends editing instructions to it.'
 		},
 		{
 			q: 'Do I need Photoshop to use Editmamei Engine?',
@@ -130,12 +130,12 @@
 		},
 		{
 			q: 'Does Editmamei work with GIMP?',
-			a: "Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can't heal, clone, or select a subject or sky yet. The Engine page has a GIMP section on what it does and how to set it up.",
+			a: 'Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can’t heal, clone, or select a subject or sky yet. The Engine page has a GIMP section on what it does and how to set it up.',
 			link: { href: '/engine#gimp', label: 'Using GIMP, on the Engine page' }
 		},
 		{
 			q: 'Does Editmamei work with PhotoCraft?',
-			a: "Yes, free, with PhotoCraft on Windows, macOS or Linux. PhotoCraft is an open-source photo editor. It runs in the PhotoCraft window, where you watch every edit happen, or headless with previews in chat. Adjustments stay adjustment layers, effects stay Smart Filters and masks stay real layer masks you can change by hand. It can also paint brush strokes and heal, clone and spot heal, which run only in PhotoCraft. Generative Remove and sky replacement stay in Photoshop. Pro's mindsets, photo sets, batches, warps and scripts work in PhotoCraft too. The Engine page has a PhotoCraft section on how to set it up.",
+			a: 'Yes, free, with PhotoCraft on Windows, macOS or Linux. PhotoCraft is an open-source photo editor. It runs in the PhotoCraft window, where you watch every edit happen, or headless with previews in chat. Adjustments stay adjustment layers, effects stay Smart Filters and masks stay real layer masks you can change by hand. It can also paint brush strokes and heal, clone and spot heal, which run only in PhotoCraft. Generative Remove and sky replacement stay in Photoshop. Pro’s mindsets, photo sets, batches, warps and scripts work in PhotoCraft too. The Engine page has a PhotoCraft section on how to set it up.',
 			link: { href: '/engine#photocraft', label: 'Using PhotoCraft, on the Engine page' }
 		},
 		{
@@ -148,16 +148,16 @@
 		},
 		{
 			q: 'Does Editmamei work with Lightroom or Photoshop Elements?',
-			a: "No. Editmamei works in Photoshop, GIMP and PhotoCraft. Photoshop Elements doesn't expose the scripting interface that full Photoshop does, and Lightroom isn't supported either."
+			a: 'No. Editmamei works in Photoshop, GIMP and PhotoCraft. Photoshop Elements doesn’t expose the scripting interface that full Photoshop does, and Lightroom isn’t supported either.'
 		},
 		{
 			q: 'What data does Editmamei Engine collect, and how is it used?',
-			a: 'Nothing about the content of your edits goes to Editmamei: no images, documents or file paths. Editmamei sends content-free usage data (which tools ran, whether they succeeded, how long they took) tied to a random install ID, so it is pseudonymous rather than anonymous, and, with no install ID, daily counts of which editing features and tool options were used, named only from fixed lists. It is on by default, documented field by field, and you can switch it off in your settings. Editmamei also asks the public npm registry for the latest version at startup, with no identifiers, and you can switch that off. On Pro, activation sends the license key and a hashed device ID to a third-party licensing service, a daily check sends it the key, and each Pro startup asks the Editmamei delivery service, with the key, for a newer Pro module. None of these carry images, documents or file paths. Separately, when your AI assistant needs to see an edit, a downscaled preview goes to that assistant, as described above. The privacy page has the full breakdown.',
+			a: 'Nothing about the content of your edits goes to Editmamei: no images, documents or file paths. Editmamei sends content-free usage data (which tools ran, whether they succeeded, how long they took) tied to a random install ID, so it is pseudonymous rather than anonymous, and, with no install ID, daily counts of which editing features and tool options were used, named only from fixed lists. It is on by default, documented field by field, and you can switch it off in your settings. Editmamei also asks the public npm registry for the latest version at startup, with no identifiers, and you can switch that off. On Pro, activation sends the license key and a hashed device ID to a third-party licensing service, a daily check sends it the key, and each Pro startup asks the Editmamei delivery service, with the key, for a newer Pro module. None of these carry images, documents or file paths. Separately, when your AI assistant needs to see an edit, a downscaled preview goes to that assistant. The privacy page has the full breakdown.',
 			link: { href: '/privacy', label: 'Read the privacy page' }
 		},
 		{
 			q: 'Does Editmamei Engine need an internet connection?',
-			a: "Editing doesn't. Editmamei Engine drives the editor on your computer without a network call. Your AI assistant needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check."
+			a: 'Editing doesn’t. Editmamei Engine drives the editor on your computer without a network call. Your AI assistant needs one, unless it is a model you run yourself. The requests Editmamei makes (usage data, the update check, and on Pro the license check and the module update) are best-effort and never block an edit, and Pro keeps working offline for up to seven days after its last license check.'
 		},
 		{
 			q: 'Which AI clients work with Editmamei Engine?',
@@ -165,7 +165,7 @@
 		},
 		{
 			q: 'Does Editmamei Engine use my AI credits or tokens?',
-			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client\'s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
+			a: 'Tokens, yes. Editmamei Engine has no credit system of its own and never charges per image, but it runs on whatever AI client you connect it to, and every edit spends that client’s tokens. That client might be a subscription, an API key, or a model you run yourself. A first edit is a long session, because the AI is working out the look as it goes. The blog post "What an edit costs" has the measurements.',
 			link: { href: '/blog/what-an-edit-costs', label: 'Read "What an edit costs"' }
 		},
 		{
@@ -178,14 +178,14 @@
 		},
 		{
 			q: 'Does Editmamei Engine use generative AI to create or alter pixels?',
-			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's, GIMP's or PhotoCraft's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The exceptions are two of Photoshop's own generative features: Generative Remove, and Relight in Photoshop 2027 and later. They run only when you ask, ask you first every time, and spend Adobe Firefly credits from your Adobe account."
+			a: 'Not unless you ask. Editmamei Engine edits with the editor’s own tools (Photoshop’s, GIMP’s or PhotoCraft’s): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop’s content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The exceptions are two of Photoshop’s own generative features: Generative Remove, and Relight in Photoshop 2027 and later. They run only when you ask, ask you first every time, and spend Adobe Firefly credits from your Adobe account.'
 		}
 	];
 
 	const connect: Faq[] = [
 		{
 			q: 'What is Editmamei Connect?',
-			a: "A remote MCP server you add to your AI assistant as a connector. You send a photo, describe the edit, and the assistant works through Connect's editing tools on Editmamei's server: it picks the tools, checks each result in a preview, and hands back a download link. There's no editing software to install, so it works on the web, on the desktop and on your phone.",
+			a: 'A remote MCP server you add to your AI assistant as a connector. You send a photo, describe the edit, and the assistant works through Connect’s editing tools on Editmamei’s server: it picks the tools, checks each result in a preview, and hands back a download link. There’s no editing software to install, so it works on the web, on the desktop and on your phone.',
 			link: { href: '/connect', label: 'See Editmamei Connect' }
 		},
 		{
@@ -194,11 +194,11 @@
 		},
 		{
 			q: 'Can I edit photos from my phone with Editmamei Connect?',
-			a: "Yes. Add Connect to your AI app once, such as Claude or ChatGPT, then send a photo from the app on your phone and say what you want. The edit happens on Editmamei's server, and you get a download link back in the chat."
+			a: 'Yes. Add Connect to your AI app once, such as Claude or ChatGPT, then send a photo from the app on your phone and say what you want. The edit happens on Editmamei’s server, and you get a download link back in the chat.'
 		},
 		{
 			q: 'Do I need Photoshop to use Editmamei Connect?',
-			a: "No. Connect does the editing on Editmamei's server, so you don't need Photoshop or any other editing software on your device, only an AI assistant to connect it to."
+			a: 'No. Connect does the editing on Editmamei’s server, so you don’t need Photoshop or any other editing software on your device, only an AI assistant to connect it to.'
 		},
 		{
 			q: 'How do I get photos into Editmamei Connect?',
@@ -215,17 +215,17 @@
 		},
 		{
 			q: 'How much does Editmamei Connect cost?',
-			a: "Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI assistant's own usage counts against your plan with it as usual, separately from Connect's credits.",
+			a: 'Connect uses credits. New accounts start with 150 free credits and get up to 50 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI assistant’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
 			link: { href: '/connect/pricing', label: 'See Connect pricing' }
 		},
 		{
 			q: 'What happens to my photos on Editmamei Connect?',
-			a: "They're uploaded to Editmamei's server and edited there. An upload is deleted 24 hours after you upload it, and an edited file's download link stops working 24 hours after it is made. Connect never receives your conversation with your assistant, only the tool requests the assistant sends it. When the assistant looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. Connect has its own privacy policy, separate from Editmamei Desktop's.",
-			link: { href: CONNECT_PRIVACY_URL, label: "Read Connect's privacy policy" }
+			a: 'They’re uploaded to Editmamei’s server and edited there. An upload is deleted 24 hours after you upload it, and an edited file’s download link stops working 24 hours after it is made. Connect never receives your conversation with your assistant, only the tool requests the assistant sends it. When the assistant looks at a preview, a downscaled copy goes to it, the same as any photo you put in a chat. Connect has its own privacy policy, separate from Editmamei Desktop’s.',
+			link: { href: CONNECT_PRIVACY_URL, label: 'Read Connect’s privacy policy' }
 		},
 		{
 			q: 'Does Editmamei Connect use generative AI?',
-			a: "It doesn't create images from a prompt, and it edits your original photo rather than making a new one. Most edits are ordinary editing tools: adjustments, masks, filters and crops. AI models do two specific jobs: finding what to select, such as the subject, the sky or an object you name, and, when you ask to remove an object, filling the space it leaves with background that matches its surroundings."
+			a: 'It doesn’t create images from a prompt, and it edits your original photo rather than making a new one. Most edits are ordinary editing tools: adjustments, masks, filters and crops. AI models do two specific jobs: finding what to select, such as the subject, the sky or an object you name, and, when you ask to remove an object, filling the space it leaves with background that matches its surroundings.'
 		},
 		{
 			q: 'Which AI assistants work with Editmamei Connect?',
@@ -257,7 +257,7 @@
 			id: 'connect',
 			title: 'Editmamei Connect',
 			intro:
-				"A connector for your AI assistant that edits photos on Editmamei's server. Nothing to install.",
+				'A connector for your AI assistant that edits photos on Editmamei’s server. Nothing to install.',
 			faqs: connectAndChat
 		},
 		{
@@ -293,7 +293,7 @@
 
 <Seo
 	title="Editmamei FAQ: Desktop, Connect, Engine and pricing"
-	description="Answers about Editmamei Desktop, the app, Editmamei Engine, the MCP server, and Editmamei Connect, the hosted connector: setup, AI apps, privacy and cost."
+	description="Answers about Editmamei Desktop (the app), Connect (for your phone and other AI apps) and Engine (the MCP server): setup, privacy and cost."
 	path="/faq"
 />
 
@@ -373,7 +373,7 @@
 				Using GIMP? The <a
 					href={GITHUB_GIMP_DOCS_URL}
 					class="font-semibold text-brand underline underline-offset-4">GIMP guide</a
-				> covers requirements, detection, and what it can and can't do yet.
+				> covers requirements, detection, and what it can and can’t do yet.
 			</p>
 			<p>
 				Something not working? The <a

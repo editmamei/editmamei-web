@@ -74,7 +74,7 @@
 		},
 		{
 			title: 'Whole shoots',
-			body: 'Edit one photo and the rest of the set follows, or run the same crop, resize and export on a folder.'
+			body: 'Edit one photo, and up to 19 more follow its look. From another AI app, such as Claude Code or Cursor, run the same crop, resize and export on a whole folder.'
 		},
 		{
 			title: 'Design',
@@ -82,7 +82,7 @@
 		},
 		{
 			title: 'Video',
-			body: 'Any video you can describe, from an ad to a launch reel, made on your computer.'
+			body: 'Ads, reels and title sequences, up to 45 seconds tall or 90 seconds wide, made on your computer.'
 		},
 		{
 			title: 'Sound',
@@ -90,7 +90,7 @@
 		},
 		{
 			title: 'Finer control',
-			body: 'Point at the part of the photo you mean, in AI apps that show panels. Bend a layer to fit a surface, and run scripts when no tool fits.'
+			body: 'Point at the part of the photo you mean, in AI apps that show panels. Bend a layer to fit a surface, and, from another AI app, run scripts when no tool fits.'
 		}
 	];
 
@@ -112,7 +112,7 @@
 
 <Seo
 	title="Editmamei Pro pricing: free, or Pro from $9 a month"
-	description="Free in Photoshop and GIMP, Camera Raw included. One Pro subscription unlocks Desktop and Engine: $9 a month (7-day trial) or $79 a year."
+	description="Free in Photoshop, GIMP and PhotoCraft, Camera Raw included. One Pro subscription covers Desktop and Engine: $9 a month (7-day trial) or $79 a year."
 	path="/desktop/pricing"
 	image="/og/desktop-pricing-2.jpg"
 	imageAlt="Editmamei Pro: editing is free, Pro makes the rest. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
@@ -152,7 +152,8 @@
 		</div>
 		<p class="mt-6 max-w-[46rem] text-copy text-brand/85">
 			<strong class="text-brand">Early-adopter pricing.</strong> A monthly or yearly subscription keeps
-			the rate it started at for as long as it stays active.
+			the rate it started at for as long as it stays active. Your AI is separate: your own plan or key,
+			or a free model on your own computer.
 		</p>
 	</section>
 

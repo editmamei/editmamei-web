@@ -18,8 +18,8 @@
 
 <StatusPage title="Check your inbox">
 	<p>
-		There's a confirmation link waiting. It works for 48 hours, and you are not on the list until
-		you confirm.
+		There’s a confirmation link waiting. It works for 7 days, and you are not on the list until you
+		confirm.
 	</p>
 	<p class="mt-6"><a href="/blog">Back to the blog</a></p>
 </StatusPage>

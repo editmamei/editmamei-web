@@ -210,7 +210,7 @@
 				That command also saves a skill file,
 				<code class="rounded bg-brand-deep px-1 py-0.5 text-accent">editmamei-skill.zip</code>, to
 				your Downloads folder. Upload it at claude.ai under Settings, then Skills (Add, then Upload
-				skill), and Claude gets Editmamei's editing workflow.
+				skill), and Claude gets Editmamei’s editing workflow.
 			</p>
 
 			<div class="mt-5 border-t border-accent/15 pt-4">
@@ -235,7 +235,7 @@
 					</li>
 					<li>
 						An AI app that supports MCP. Editmamei has no AI of its own, so edits count against that
-						app's plan (see <a
+						app’s plan (see <a
 							href="/blog/what-an-edit-costs"
 							class="font-semibold text-accent underline underline-offset-4">what an edit costs</a
 						>)

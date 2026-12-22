@@ -261,7 +261,8 @@
 								{:else}
 									The app finds Photoshop, GIMP or PhotoCraft.
 								{/if}
-								Add an AI key, or connect an AI app you already use.
+								Then choose your AI: connect Claude Desktop, Claude Code or Cursor, or add a key from
+								a provider such as OpenAI, Anthropic or Google Gemini.
 							</p>
 						</li>
 					</ol>
@@ -383,23 +384,35 @@
 						<CommandLine command="npx -y editmamei install" trackAs="download-npm-copied" />
 					</div>
 					<p class="mt-4">
-						Already have the Editmamei engine? The question keeps it unless you pick Desktop, or run
+						Already have Editmamei Engine? The question keeps it unless you pick Desktop, or run
 						<code class={code}>npx -y editmamei install --desktop</code>.
 					</p>
 				</details>
 				<details class="py-5">
 					<summary class={summary}>What does this line do?</summary>
 					<p class="mt-3">
-						It downloads Editmamei, checks it against our signing key, and installs it. You can read
-						the script first:
+						It downloads Editmamei, checks that the file matches the fingerprint in the script, and
+						installs it. You can read the script first:
 						<a href={DESKTOP_INSTALL_PS1_URL} class={link}>install.ps1</a> for Windows,
 						<a href={DESKTOP_INSTALL_SH_URL} class={link}>install.sh</a> for Mac and Linux. Only paste
-						commands you got from this page. The npm install is checked the same way.
+						commands you got from this page. The npm install checks our signature instead.
 					</p>
 					<p class="mt-3">
-						Set <code class={code}>EDITMAMEI_OFFLINE=1</code> before the line to start the app with
-						usage statistics, diagnostics and update checks off. You can change that later in
-						Settings → General. What the app sends, and to whom, is on the
+						To start with usage statistics, diagnostics and update checks off, use one of these
+						lines instead. The first is for Windows, the second for Mac and Linux.
+					</p>
+					<div class="mt-3 grid gap-3">
+						<CommandLine
+							command={`$env:EDITMAMEI_OFFLINE=1; ${DESKTOP_INSTALL_WINDOWS}`}
+							trackAs="download-windows-offline-copied"
+						/><CommandLine
+							command={DESKTOP_INSTALL_UNIX.replace('| sh', '| EDITMAMEI_OFFLINE=1 sh')}
+							trackAs="download-unix-offline-copied"
+						/>
+					</div>
+					<p class="mt-3">
+						You can change that later in Settings → General. What the app sends, and to whom, is on
+						the
 						<a href="/privacy" class={link}>privacy page</a>.
 					</p>
 				</details>
@@ -415,7 +428,7 @@
 							Photoshop for Linux, and most distributions ship an older GIMP.
 						</li>
 						<li>
-							About 200 MB on Windows, or 260 MB on a Mac or Linux. The app brings its own copy of
+							About 230 MB on Windows, or 260 MB on a Mac or Linux. The app brings its own copy of
 							Node.js.
 						</li>
 						<li>
@@ -424,8 +437,8 @@
 							the app’s own chat, Claude Code or Cursor.
 						</li>
 						<li>
-							On a Windows PC with Smart App Control turned on, Windows blocks apps that aren't
-							signed, so Editmamei Desktop can't run there yet.
+							On a Windows PC with Smart App Control turned on, Windows blocks apps that aren’t
+							signed, so Editmamei Desktop can’t run there yet.
 						</li>
 						<li>
 							On NixOS, the app comes as a Nix package with GIMP from nixpkgs. The

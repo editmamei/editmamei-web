@@ -10,7 +10,7 @@
 
 {#if page.status === 404}
 	<StatusPage title="Page not found">
-		<p>That page doesn't exist. These are good places to start:</p>
+		<p>That page doesn’t exist. These are good places to start:</p>
 		<p class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
 			<a href="/">Home</a>
 			<a href="/desktop">Editmamei Desktop</a>

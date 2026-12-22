@@ -73,7 +73,7 @@ export const connectNav: ProductNav = {
 			label: 'Open Connect',
 			href: CONNECT_URL,
 			external: true,
-			description: 'Sign in and start editing.'
+			description: 'Your account, credits and settings.'
 		},
 		{
 			label: 'Pricing',

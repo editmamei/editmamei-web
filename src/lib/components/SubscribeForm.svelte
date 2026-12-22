@@ -224,11 +224,11 @@
 		aria-live="polite"
 	>
 		{#if status === 'sent'}
-			Check your inbox and click the link to confirm. It works for 48 hours.
+			Check your inbox and click the link to confirm. It works for 7 days.
 		{:else if status === 'error'}
 			{message}
 		{:else}
-			Confirmed opt-in, one click to unsubscribe.
+			We’ll email you a link to confirm. Unsubscribe in one click.
 		{/if}
 	</p>
 </form>

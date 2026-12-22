@@ -26,7 +26,7 @@
 		},
 		{
 			title: 'Your AI sees small previews',
-			body: "So it can check its own work, the same as dropping a photo into a chat. You can switch previews off in Editmamei's settings."
+			body: 'So it can check its own work, the same as dropping a photo into a chat. You can switch previews off in Editmamei’s settings.'
 		},
 		{
 			title: 'Your photos never come to us',
@@ -234,7 +234,7 @@
 				<p class="mt-3 text-copy text-brand/85">
 					Claude Desktop, Cursor and VS Code install it in one click. The ChatGPT desktop app,
 					Claude Code and other apps that support MCP, the standard way AI apps plug into other
-					software, work too. Editmamei brings no chat model of its own, so edits use your AI app's
+					software, work too. Editmamei brings no chat model of its own, so edits use your AI app’s
 					plan.
 				</p>
 			</div>
@@ -337,7 +337,7 @@
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			Editmamei runs GIMP 3.2 in the background, with no window and nothing installed into GIMP. You
 			follow the edit through previews in the chat, then open the saved .xcf in GIMP with every
-			adjustment still live. Most of the tools run in GIMP, on Windows, macOS and Linux, and Pro's
+			adjustment still live. Most of the tools run in GIMP, on Windows, macOS and Linux, and Pro’s
 			mindsets and batch runs work there too.
 		</p>
 
@@ -375,7 +375,7 @@
 							>Install Editmamei with the <a
 								href="#install"
 								class="font-semibold text-brand underline underline-offset-4">steps below</a
-							>. It's the same install for both editors; on Linux, use npm.</span
+							>. It’s the same install for every editor; on Linux, use npm.</span
 						>
 					</li>
 					<li class="flex gap-3">
@@ -393,7 +393,7 @@
 					GIMP somewhere unusual? <a
 						href={GIMP_GUIDE_CUSTOM_PATH_URL}
 						class="font-semibold text-brand underline underline-offset-4">Point Editmamei at it</a
-					>. Have both editors and want GIMP only?
+					>. Have more than one editor and want GIMP only?
 					<a
 						href={GIMP_GUIDE_PIN_EDITOR_URL}
 						class="font-semibold text-brand underline underline-offset-4">Pin the editor</a
@@ -431,7 +431,7 @@
 		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			PhotoCraft is a free, open-source photo editor, and Editmamei drives it with the same tools as
-			Photoshop and GIMP. Nearly all of the tools run in PhotoCraft, and Pro's mindsets, photo sets,
+			Photoshop and GIMP. Nearly all of the tools run in PhotoCraft, and Pro’s mindsets, photo sets,
 			batches, warps and scripts work there too, on Windows, macOS and Linux.
 		</p>
 
@@ -470,7 +470,7 @@
 							>Install Editmamei with the <a
 								href="#install"
 								class="font-semibold text-brand underline underline-offset-4">steps below</a
-							>. It's the same install for every editor.</span
+							>. It’s the same install for every editor.</span
 						>
 					</li>
 					<li class="flex gap-3">
@@ -509,7 +509,7 @@
 
 <section id="limits" class="scroll-mt-20 bg-paper px-4 py-16 md:px-10 md:py-28">
 	<div class="mx-auto max-w-[78rem]">
-		<h2 class="text-section font-[750] text-balance text-brand">What it doesn't do.</h2>
+		<h2 class="text-section font-[750] text-balance text-brand">What it doesn’t do.</h2>
 		<ul class="mt-10 grid gap-5 sm:grid-cols-2">
 			{#each notYet as item (item.title)}
 				<li class="bg-white p-6">

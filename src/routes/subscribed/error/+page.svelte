@@ -4,14 +4,14 @@
 </script>
 
 <svelte:head>
-	<title>That didn't work · Editmamei</title>
+	<title>That didn’t work · Editmamei</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <StatusPage title="That didn't work">
 	<p>
 		Try the link in your email again, or sign up once more with the form in the footer of any page
-		and we'll send a new one.
+		and we’ll send a new one.
 	</p>
 	<p class="mt-6"><a href="/blog">Back to the blog</a></p>
 </StatusPage>

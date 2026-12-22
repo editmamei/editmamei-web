@@ -17,7 +17,7 @@
 		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),
 		{ id: 'claude', label: 'Claude' },
 		{ id: 'chatgpt', label: 'ChatGPT' },
-		{ id: 'other', label: 'Other' }
+		{ id: 'other', label: 'Another app' }
 	];
 	let app = $state(apps[0].id);
 

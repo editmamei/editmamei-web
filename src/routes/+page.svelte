@@ -114,10 +114,11 @@
 					Editmamei Desktop
 				</h3>
 				<p class="mt-3 text-copy text-brand/85">
-					The app for Windows, Mac and Linux. It works in the Photoshop, GIMP or PhotoCraft you
-					already have, and you can take over any time.
+					The app for Windows, Mac and Linux. It works with the Photoshop, GIMP or PhotoCraft you
+					already have, and gives you a file you can keep changing. Your photos stay on your
+					computer, and your AI sees previews.
 				</p>
-				<p class="mt-4 text-copy"><strong>Photos, layouts, video and sound.</strong></p>
+				<p class="mt-4 text-copy"><strong>Photos, design, video and sound.</strong></p>
 				<p class="mt-1 mb-6 text-copy text-brand/85">
 					Photo editing is free. Pro adds the rest for {price('pro-monthly')} a month, with a 7-day trial.
 				</p>
@@ -139,7 +140,7 @@
 				</h3>
 				<p class="mt-3 text-copy text-brand/85">
 					Adds the tools to Claude, ChatGPT and other AI apps, on your phone or your computer.
-					Nothing to install.
+					Nothing to install, and uploads are deleted after 24 hours.
 				</p>
 				<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
 				<p class="mt-1 mb-6 text-copy text-brand/85">
@@ -180,8 +181,7 @@
 	>
 		<h2 id="work-title" class={heading}>What the tools can do.</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
-			Each tool keeps its name whichever app does the work, so you ask the same way and get
-			consistent results.
+			Ask the same way, whether the work happens in Photoshop, GIMP or PhotoCraft.
 		</p>
 		<div
 			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
@@ -198,8 +198,8 @@
 				<figcaption class={caption}>
 					<h3 class="text-card font-bold text-brand">Photos</h3>
 					<span class={tools}
-						>Fix the light and color, select, mask, retouch, remove things, change the sky, develop
-						raw files.</span
+						>Fix the light and color, select, mask and develop raw files. Retouch in Photoshop and
+						PhotoCraft, and change the sky in Photoshop.</span
 					>
 				</figcaption>
 			</figure>
@@ -240,8 +240,8 @@
 			</figure>
 		</div>
 		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			Pro is for the desktop app. Everything here was made with Editmamei. Lungomare and the app in
-			the ad are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
+			Everything here was made with Editmamei. Lungomare and the app in the ad are made up. Photos:
+			Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
@@ -252,8 +252,8 @@
 				A studio of experts, working on your project.
 			</h2>
 			<p class="mt-4 max-w-[40rem] text-lead text-paper/80 md:mt-5">
-				The tools do the work. The experts know what to do with them. Here they are on one campaign,
-				from the photo to the music.
+				The tools do the work. The experts know what to do with them. Here is one campaign, and what
+				each of them does.
 			</p>
 			<div class="mt-8 grid gap-10 md:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-14">
 				<div>
@@ -342,7 +342,7 @@
 					<div class="border-t border-white/22 pt-5">
 						<h3 class={role}>The composer {@render proTag()}</h3>
 						<p class={does}>
-							Writes the music to fit it. Play the film to hear this one. Its own note:
+							Writes the music to fit it. Play the video to hear it. From its own notes:
 						</p>
 						<blockquote class="mt-3 border-l-2 border-accent pl-4 text-copy text-paper">
 							{spotScoreNote}
@@ -358,15 +358,15 @@
 				<div>
 					<h3 class={role}>The producer {@render proTag()}</h3>
 					<p class={does}>
-						Carries one look across a whole shoot, and runs the same job on a folder of photos.
+						Carries one look across a set of up to 20 photos, each with its own settings.
 					</p>
 				</div>
 			</div>
 			<p class="mt-10 text-fine text-paper/70">
-				Pro is for the desktop app. With Connect, the director, the colorist, the critic and the
-				retoucher work on your credits, with no Pro. The campaign was made with Editmamei for a
-				made-up company, and the critic’s notes are its own, shortened. Photo: Margo Evardson on
-				Unsplash.
+				Pro is for Editmamei on your computer. With Connect, the director, the colorist, the critic
+				and the retoucher work on your credits, with no Pro. The campaign was made with Editmamei
+				for a made-up company. The critic’s notes are its own, from the finished photo, shortened.
+				Photo: Margo Evardson on Unsplash.
 			</p>
 		</div>
 	</section>
@@ -404,8 +404,8 @@
 		</span>
 		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
-				>For photos you need Photoshop, GIMP or PhotoCraft. Bring an AI key, a local model or the AI
-				app you already use.</span
+				>For photos you need Photoshop, or GIMP or PhotoCraft, which are both free. For the AI,
+				connect the app you already use, or pick a provider in Editmamei Desktop.</span
 			>
 			<span class="hidden phone:inline"
 				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On

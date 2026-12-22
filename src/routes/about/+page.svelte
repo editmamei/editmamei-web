@@ -7,7 +7,7 @@
 
 <Seo
 	title="About Editmamei"
-	description="Editmamei, a registered trade name of EMBD Artifacts LLC of Maryland, makes AI photo editing that works through real editors: Photoshop, GIMP and PhotoCraft."
+	description="Why Editmamei exists, who makes it, and what we make: AI tools that edit your photos in layers instead of redrawing them."
 	path="/about"
 />
 
@@ -23,8 +23,8 @@
 				and again through every choice made in the edit.
 			</p>
 			<p class="mt-4">
-				Editmamei takes the other path. You describe the change the way you'd brief another editor,
-				your AI plans it, and the editor's own tools carry it out. What comes back is a working
+				Editmamei takes the other path. You describe the change the way you’d brief another editor,
+				your AI plans it, and the editor’s own tools carry it out. What comes back is a working
 				file, not an export from a model: adjustments on their own layers, masks you can repaint,
 				every step still yours to tune.
 			</p>

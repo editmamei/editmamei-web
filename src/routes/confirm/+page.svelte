@@ -44,7 +44,7 @@
 {#if failed}
 	<StatusPage title="That didn't go through">
 		<p>
-			The confirmation service couldn't be reached. Try this link again in a moment, or use the
+			The confirmation service couldn’t be reached. Try this link again in a moment, or use the
 			second link in the email, which confirms directly.
 		</p>
 		<p class="mt-6"><a href="/blog">Back to the blog</a></p>
@@ -54,7 +54,7 @@
 		<p>One moment.</p>
 		<noscript>
 			<p class="mt-6">
-				JavaScript is off in this browser, so this page can't finish the confirmation. Use the
+				JavaScript is off in this browser, so this page can’t finish the confirmation. Use the
 				second link in the email, the one that says it confirms directly. It works without scripts.
 			</p>
 		</noscript>

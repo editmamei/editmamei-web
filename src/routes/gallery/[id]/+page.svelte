@@ -212,7 +212,7 @@
 					{/each}
 				</ol>
 			{:else}
-				<p class="text-brand/85">The steps for this edit weren't shared.</p>
+				<p class="text-brand/85">The steps for this edit weren’t shared.</p>
 			{/if}
 			{#if steps > 0}
 				<p class="mt-5 text-fine text-brand/85">

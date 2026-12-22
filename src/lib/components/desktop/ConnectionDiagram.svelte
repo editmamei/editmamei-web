@@ -57,7 +57,7 @@
 				E
 			</div>
 			<div class="fl-node-title">Editmamei</div>
-			<div class="fl-node-sub">Runs each step with the editor's own tools</div>
+			<div class="fl-node-sub">Runs each step with the editor’s own tools</div>
 		</div>
 
 		<FlowLink

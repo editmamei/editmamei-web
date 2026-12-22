@@ -22,7 +22,7 @@
 			id: 'every-frame',
 			title: 'This video made itself',
 			line: 'The app’s chat, real Photoshop edits, a layout, the music track and the video, each made with the tool it shows.',
-			shows: ['Photos', 'Layouts', 'Video', 'Music'],
+			shows: ['Photos', 'Design', 'Video', 'Sound'],
 			credits: 'Photos: Tim Oun, Angel Ceballos on Unsplash.',
 			video: 'desktop/reel-every-frame-720.mp4',
 			seconds: 32
@@ -31,7 +31,7 @@
 			id: 'every-ad',
 			title: 'One photo. Every ad.',
 			line: 'One edit becomes a billboard, a bus shelter, a story and a feed post, then a cinema spot with its own score.',
-			shows: ['Photos', 'Layouts', 'Video', 'Music'],
+			shows: ['Photos', 'Design', 'Video', 'Sound'],
 			credits:
 				'Lungomare is a made-up brand. Photos: Margo Evardson, Patrick Robert Doyle, John Maldonado, Declan Sun on Unsplash.',
 			video: 'desktop/reel-every-ad-720.mp4',
@@ -80,8 +80,8 @@
 				>
 			</div>
 			<p class="mt-6 text-lead text-[#c9d8d1]">
-				The photo edits, the layouts, the motion and the music in these two all came from the tools
-				on this page. No video or music model was involved. Turn the sound on.
+				The photo edits, the design, the video and the music in these two were all made with the
+				tools on this page. No video or music model was involved. Turn the sound on.
 			</p>
 		</div>
 
@@ -115,7 +115,10 @@
 							width="720"
 							height="1280"
 							class="block aspect-[9/16] w-full"
-							aria-label="{r.title}. A launch reel, {r.seconds} seconds, with music."
+							aria-label="{r.title.replace(
+								/\.$/,
+								''
+							)}. A launch reel, {r.seconds} seconds, with music."
 						>
 							<source src={mediaUrl(r.video)} type="video/mp4" />
 						</video>

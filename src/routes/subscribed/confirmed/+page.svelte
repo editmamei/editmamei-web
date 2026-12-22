@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>You're on the list · Editmamei</title>
+	<title>You’re on the list · Editmamei</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

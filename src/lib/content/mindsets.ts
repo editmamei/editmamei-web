@@ -14,6 +14,8 @@
 export interface MindsetExample {
 	id: string;
 	name: string;
+	/** What the photo shows, for its text description. */
+	subject: string;
 	/** What this mindset looks at first, verbatim from the app. */
 	line: string;
 	before: { w: number; h: number };
@@ -26,6 +28,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'family_photographer',
 		name: 'The Family Photographer',
+		subject: 'A family in a park',
 		line: 'The subject, whatever it is (the people, the view, the shop front, the dog), and whether it is bright and clear enough to show off.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 640 },
@@ -34,6 +37,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'darkroom_printer',
 		name: 'The Darkroom Printer',
+		subject: 'A mountain lake',
 		line: 'Where the light falls, and the darkest and brightest things that must hold detail.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 640 },
@@ -42,6 +46,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'cinematographer',
 		name: 'The Cinematographer',
+		subject: 'A city street at dusk',
 		line: 'Where the light comes from, and what the scene is waiting for.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 401 },
@@ -50,6 +55,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'street_photographer',
 		name: 'The Street Photographer',
+		subject: 'People and their long shadows, from above',
 		line: 'The shapes: lines, repetition, blocks of light and shadow; then the figure inside them.',
 		before: { w: 960, h: 666 },
 		after: { w: 960, h: 960 },
@@ -58,6 +64,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'explorer',
 		name: 'The Explorer',
+		subject: 'A diver with a camera beside a reef',
 		line: 'What the conditions took: the red that water absorbs, the haze of altitude, the noise of the dark, the thin focus of a close-up.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 640 },
@@ -66,6 +73,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'art_director',
 		name: 'The Art Director',
+		subject: 'A mug of tea on a wooden table',
 		line: 'Where this runs and what it has to say.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 540 },
@@ -74,6 +82,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'action_photographer',
 		name: 'The Action Photographer',
+		subject: 'A rugby match in the mud',
 		line: 'The peak: where the action is and the instant it is at its height (the ball, the face, the jump, the note).',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 640 },
@@ -82,6 +91,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'documentarian',
 		name: 'The Documentarian',
+		subject: 'A craftsperson at a workbench',
 		line: 'What happened here, and what in the frame proves it.',
 		before: { w: 733, h: 1100 },
 		after: { w: 733, h: 1100 },
@@ -90,6 +100,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'feed_creator',
 		name: 'The Feed Creator',
+		subject: 'Someone in a fur coat in front of a mural',
 		line: 'The hook: the one thing that makes a thumb stop.',
 		before: { w: 960, h: 640 },
 		after: { w: 880, h: 1100 },
@@ -98,6 +109,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'romantic',
 		name: 'The Romantic',
+		subject: 'A parent kissing a baby',
 		line: 'The connection: who looks at whom, the hands, the touch; then the light that wraps them.',
 		before: { w: 733, h: 1100 },
 		after: { w: 880, h: 1100 },
@@ -106,6 +118,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'hyperrealist',
 		name: 'The Hyperrealist',
+		subject: 'A canyon under a clear sky',
 		line: 'Where the photo holds back: shadows with hidden detail, highlights with color left in them, textures waiting to come out, water or sky that could turn to glass.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 540 },
@@ -114,6 +127,7 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'retoucher',
 		name: 'The Retoucher',
+		subject: 'A close-up of a face',
 		line: 'The face: the eyes, then the skin, then the light on it, and what is temporary against what is them.',
 		before: { w: 960, h: 640 },
 		after: { w: 960, h: 640 },

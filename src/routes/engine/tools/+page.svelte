@@ -23,7 +23,7 @@
 >
 	<p class="text-fine text-brand/85">
 		{toolCounts.total} MCP tools · {toolCounts.community} Community, {toolCounts.pro} Pro · Editmamei
-		{snapshot.version}, updated {snapshot.date} · Connect's tools are on
+		{snapshot.version}, updated {snapshot.date} · Connect’s tools are on
 		<a href={CONNECT_TOOLS_URL} class="font-semibold text-brand underline underline-offset-4"
 			>connect.editmamei.com</a
 		>

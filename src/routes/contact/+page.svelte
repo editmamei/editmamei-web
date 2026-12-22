@@ -60,7 +60,7 @@
 				<dd class="mt-2 text-brand/85">
 					For billing, license or account questions, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>. Please
-					don't raise them in the public GitHub tracker, where invoice details would be visible to
+					don’t raise them in the public GitHub tracker, where invoice details would be visible to
 					everyone. To update payment, cancel, view invoices or remove a device yourself, use your
 					<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>Pro account portal</a>.
 				</dd>
@@ -76,7 +76,7 @@
 					>
 					(preferred), or by email to
 					<a href="mailto:security@editmamei.com" class={link}>security@editmamei.com</a>, which
-					also takes reports about Editmamei Connect and this website. You'll get an acknowledgment
+					also takes reports about Editmamei Connect and this website. You’ll get an acknowledgment
 					within a few business days. More on the
 					<a href="/security" class={link}>security page</a>.
 				</dd>

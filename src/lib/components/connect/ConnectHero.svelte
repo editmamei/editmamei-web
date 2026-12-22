@@ -227,8 +227,7 @@
 			<figcaption
 				class="mx-auto mt-2 max-w-[24rem] text-center text-fine text-balance text-brand/75"
 			>
-				A real Connect session: the request is the one that was sent, and each step is the session's
-				own.
+				A real Connect session, with the request as it was sent and every step it took.
 			</figcaption>
 		</figure>
 	</div>

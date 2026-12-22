@@ -86,7 +86,7 @@ tool_timeout_sec = 600`;
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Yes. The free edition uses more than ${photoshopFeatureFloor} of Photoshop's features, from Curves and Select Subject to Content-Aware Fill, enough for a full edit of any photo. Camera Raw and your recorded Actions are included. Pro adds mindsets, Warp, batch editing across a folder, and graphics, videos and sound.`
+			a: `Yes. The free edition uses more than ${photoshopFeatureFloor} of Photoshop’s features, from Curves and Select Subject to Content-Aware Fill, enough for a full edit of any photo. Camera Raw and your recorded Actions are included. Pro adds mindsets, Warp, batch editing across a folder, and graphics, videos and sound.`
 		},
 		{
 			q: 'Does it work with ChatGPT?',
@@ -166,13 +166,13 @@ tool_timeout_sec = 600`;
 		<div class="space-y-5 text-copy text-brand/85">
 			<p>
 				MCP is the standard way AI apps plug into other software. Editmamei is an MCP server that
-				runs on your computer and lets your AI app use Photoshop's own features: open a file, add a
+				runs on your computer and lets your AI app use Photoshop’s own features: open a file, add a
 				Curves layer, select the sky, mask a subject, retouch, add text, export.
 			</p>
 			<p>
 				You ask for an edit in plain words. Your AI plans the steps, Editmamei carries each one out
 				in Photoshop, and a small preview comes back so the AI can check the result before the next
-				step. When it's done, the document is still in layers, ready for you to keep editing.
+				step. When it’s done, the document is still in layers, ready for you to keep editing.
 			</p>
 			<p>
 				<a
@@ -254,7 +254,7 @@ tool_timeout_sec = 600`;
 				</p>
 				{@render code('json', JSON_CONFIG, 'the JSON config')}
 				<p class="mt-3 text-fine text-paper/80">
-					Each app's file and quirks are in the
+					Each app’s file and quirks are in the
 					<a href={CLIENTS_DOCS_URL} class="font-semibold text-accent underline underline-offset-4"
 						>client guide</a
 					>.
@@ -303,7 +303,7 @@ tool_timeout_sec = 600`;
 			More than {photoshopFeatureFloor} Photoshop features, free.
 		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
-			Your AI works with Photoshop's own adjustments, filters, selections and retouching, called by
+			Your AI works with Photoshop’s own adjustments, filters, selections and retouching, called by
 			the same names you know from its menus.
 		</p>
 		<ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

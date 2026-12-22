@@ -35,7 +35,7 @@
 			</h2>
 			<p class="mt-4 text-lead text-brand/85 md:mt-5">
 				Pro is a license, not a second install: activate it and Editmamei loads the Pro tools next
-				to Community after a restart. In <a
+				to Community. In <a
 					href="/engine#gimp"
 					class="font-semibold text-brand underline underline-offset-4">GIMP</a
 				>, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP

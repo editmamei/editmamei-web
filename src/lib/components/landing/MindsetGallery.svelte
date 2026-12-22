@@ -81,8 +81,8 @@
 							<img
 								src={img(active.id, side)}
 								alt={side === 'before'
-									? `The original photo given to ${active.name}`
-									: `The same photo after ${active.name} edited it in Photoshop`}
+									? `${active.subject}, the original photo`
+									: `${active.subject}, after ${active.name}’s edit`}
 								width={size.w}
 								height={size.h}
 								loading="lazy"

@@ -10,8 +10,8 @@
 
 <StatusPage title="That link has expired">
 	<p>
-		Confirmation links work for 48 hours. Sign up again with the form in the footer of any page, and
-		we'll send a fresh link.
+		Confirmation links work for 7 days. Sign up again with the form in the footer of any page, and
+		we’ll send a fresh link.
 	</p>
 	<p class="mt-6"><a href="/blog">Back to the blog</a></p>
 </StatusPage>

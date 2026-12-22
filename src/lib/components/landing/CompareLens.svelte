@@ -360,7 +360,9 @@
 								<div class="relative bg-neutral-900" style="aspect-ratio: {crop.ratio};">
 									<img
 										src={cropSrc(crop.id, half.key)}
-										alt="{crop.name}, {half.label}"
+										alt={half.key === 'before'
+											? `The ${crop.name.toLowerCase()} in the original photo`
+											: `The ${crop.name.toLowerCase()} in ${mode.tab}’s version`}
 										loading="lazy"
 										draggable="false"
 										class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
@@ -406,7 +408,7 @@
 						</p>
 					</details>
 					<p class="text-fine text-neutral-500">
-						ChatGPT's result is its first try, captured October 22, 2026. Photo: Signature Edits.
+						ChatGPT’s result is its first try, captured October 22, 2026. Photo: Signature Edits.
 					</p>
 				</div>
 			</div>

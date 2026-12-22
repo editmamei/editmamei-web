@@ -10,7 +10,7 @@
 
 <Seo
 	title="Activate Editmamei Pro with your license key"
-	description="Find your Editmamei Pro key, enter it with editmamei activate or in Claude Desktop's extension settings, then restart. Your Pro tools appear."
+	description="Find your Editmamei Pro key and enter it in the Editmamei app, in Claude Desktop, or with one command. Your Pro tools appear."
 	path="/desktop/activate"
 />
 
@@ -18,7 +18,7 @@
 	narrow
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Activate Pro' }]}
 	title="Activate your Pro license"
-	lede="Thanks for going Pro. Activation takes about a minute: find your key, enter it the way that matches how you run Editmamei, and restart. Your Pro tools then appear in your AI app."
+	lede="Thanks for going Pro. Find your key, enter it where you use Editmamei, and your Pro tools appear."
 >
 	<p class="max-w-[40em] text-copy text-brand/85">
 		Already subscribed and just need to manage it?
@@ -44,7 +44,7 @@
 				<div class="min-w-0">
 					<h2 class="text-card font-bold text-brand">Find your license key</h2>
 					<p class="mt-2 text-copy text-brand/85">
-						It's in your purchase confirmation email, and any time in your
+						It’s in your purchase confirmation email, and any time in your
 						<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>account portal</a>
 						(sign in with your purchase email). It looks like
 						<code class={code}>XXXX-XXXX-…</code>.
@@ -61,25 +61,30 @@
 				>
 				<div class="min-w-0 flex-1">
 					<h2 class="text-card font-bold text-brand">Enter your key</h2>
-					<p class="mt-2 text-copy text-brand/85">
-						Pick the one that matches how you installed Editmamei.
-					</p>
+					<p class="mt-2 text-copy text-brand/85">Pick where you use Editmamei.</p>
 					<div class="mt-5 grid gap-4 md:grid-cols-2">
+						<div class="min-w-0 rounded-2xl bg-accent p-5 md:col-span-2">
+							<h3 class="font-bold text-brand">Editmamei Desktop</h3>
+							<p class="mt-2 text-copy">
+								In the app, open <strong>Settings → Plan and license</strong>, paste your key and
+								click <strong>Activate</strong>. The Pro tools load right away.
+							</p>
+						</div>
 						<div class="min-w-0 rounded-2xl bg-paper p-5">
-							<h3 class="font-bold text-brand">Claude Code, npm</h3>
+							<h3 class="font-bold text-brand">Claude Code, Cursor, VS Code and other apps</h3>
 							<p class="mt-2 text-copy text-brand/85">Run this in your terminal:</p>
 							<pre
 								class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-fine text-white"><code
-									>editmamei activate YOUR-KEY</code
+									>npx -y editmamei activate YOUR-KEY</code
 								></pre>
 							<p class="mt-3 text-copy text-brand/85">
 								Then restart your AI app. Check any time with <code class={code}
-									>editmamei license</code
+									>npx -y editmamei license</code
 								>.
 							</p>
 						</div>
 						<div class="min-w-0 rounded-2xl bg-paper p-5">
-							<h3 class="font-bold text-brand">Claude Desktop</h3>
+							<h3 class="font-bold text-brand">The Claude Desktop extension</h3>
 							<p class="mt-2 text-copy text-brand/85">
 								No terminal needed. Open <strong class="text-brand"
 									>Settings → Desktop app → Manage (next to Extensions) → Editmamei</strong
@@ -101,7 +106,8 @@
 				<div class="min-w-0">
 					<h2 class="text-card font-bold text-brand">Confirm Pro is on</h2>
 					<p class="mt-2 text-copy text-brand/85">
-						After the restart, the Pro tools appear in your AI app:
+						In Editmamei Desktop, the plan at the bottom left changes to Pro. In another AI app,
+						restart it and the Pro tools appear:
 					</p>
 					<ul class="mt-3 grid gap-1.5 text-copy text-brand/85 sm:grid-cols-2">
 						{#each PRO_FEATURES as feature (feature.title)}
@@ -125,8 +131,9 @@
 			<div class="py-5">
 				<dt class="font-bold text-brand">Two devices per license</dt>
 				<dd class="mt-1.5 leading-relaxed text-brand/85">
-					Activate a second computer the same way. To switch, run <code class={code}
-						>editmamei deactivate</code
+					Activate a second computer the same way. To switch, choose Deactivate this computer under
+					Settings → Plan and license in the app, or run <code class={code}
+						>npx -y editmamei deactivate</code
 					>
 					on the old one, or remove it in your
 					<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>account portal</a> if you no longer
@@ -149,10 +156,10 @@
 			</div>
 		</dl>
 		<p class="mt-8 text-copy text-brand/85">
-			Stuck? If Pro isn't unlocking, the
+			Stuck? If Pro isn’t unlocking, the
 			<a href={GITHUB_PRO_TROUBLESHOOTING_URL} rel="noopener" class={link}>troubleshooting guide</a>
 			walks through it step by step. Still stuck? <a href="/contact" class={link}>Get in touch</a> and
-			we'll sort it out.
+			we’ll sort it out.
 		</p>
 	</div>
 </section>

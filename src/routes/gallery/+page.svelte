@@ -4,7 +4,7 @@
 	import GalleryCarousel from '#lib/components/GalleryCarousel.svelte';
 	import GalleryWall from '#lib/components/GalleryWall.svelte';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { CONNECT_URL } from '#lib/links.ts';
+	import { TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { CONNECT_ID, ORIGIN } from '#lib/seo/schema.ts';
 	import { solid } from '#lib/ui.ts';
 
@@ -62,7 +62,7 @@
 			</p>
 		</div>
 		<a
-			href={CONNECT_URL}
+			href={TRY_CONNECT_HREF}
 			data-tracked
 			onclick={() => track('gallery-share-cta')}
 			class="{solid} whitespace-nowrap">Start free</a

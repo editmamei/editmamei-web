@@ -41,7 +41,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	tool_guide: {
 		task: 'Learn how to call a tool',
-		summary: "Shows a tool's fields, an example call and a sample result.",
+		summary: 'Shows a tool’s fields, an example call and a sample result.',
 		keywords: ['help', 'fields', 'ops', 'example']
 	},
 	report_problem: {
@@ -83,13 +83,13 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	export_photo: {
 		task: 'Save or export a file',
 		summary:
-			'Writes a file in the format its extension names. Photoshop: JPEG, PNG, PDF, PSD. GIMP adds WebP, TIFF and XCF. PhotoCraft writes JPEG, PNG, WebP, TIFF and PSD.',
+			'Writes a JPEG, PNG or PSD from every editor. PDF, WebP, TIFF and XCF depend on the editor.',
 		keywords: ['jpg', 'png', 'psd', 'xcf', 'tiff', 'webp', 'pdf', 'save as', 'output']
 	},
 	history: {
 		task: 'Undo, redo and restore points',
 		summary:
-			'Undo and redo in Photoshop and PhotoCraft, plus restore points you can save, restore and delete. GIMP uses restore points instead.',
+			'Undo and redo in Photoshop and PhotoCraft. In every editor, restore points you can save, return to and delete.',
 		keywords: ['undo', 'redo', 'checkpoint', 'revert', 'snapshot']
 	},
 	crop: {
@@ -125,25 +125,26 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	compare: {
 		task: 'Measure parts of the image against each other',
 		summary:
-			'Compares regions of the image. GIMP and PhotoCraft also compare before and after; Photoshop and PhotoCraft compare a layer to a region.',
+			'Compares regions of the image. Before and after in GIMP and PhotoCraft; a layer to a region in Photoshop and PhotoCraft.',
 		keywords: ['before and after', 'regions', 'difference']
 	},
 	list_folder: {
-		task: "List a folder's contents",
+		task: 'List a folder’s contents',
 		summary:
 			'Lists the names, kinds and sizes in one folder, never file contents, so you can point your AI at a folder.',
 		keywords: ['browse', 'directory', 'files']
 	},
 	mark_up: {
 		task: 'Mark up the photo',
-		summary: 'Marks up the photo, in AI apps that show interactive panels.'
+		summary:
+			'Opens the photo so you can box an area or tap a spot, in AI apps that show interactive panels.'
 	},
 
 	// Editing
 	select: {
 		task: 'Select part of the photo',
 		summary:
-			'Confines later edits to a selection: shapes, color range, magic wand, layer pixels. Photoshop and PhotoCraft add subject, sky and more.',
+			'Confines later edits to a shape, a color range or a layer’s pixels. Photoshop and PhotoCraft add subject, sky and more.',
 		keywords: [
 			'Select Subject',
 			'Select Sky',
@@ -161,7 +162,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	modify_selection: {
 		task: 'Feather, expand or contract a selection',
 		summary:
-			'Feather, expand, contract, border and smooth a selection. Photoshop and PhotoCraft add grow, similar and refine edge; GIMP and PhotoCraft add harden.',
+			'Feather, expand, contract, border and smooth a selection. Photoshop and PhotoCraft add grow, similar and refine edge.',
 		keywords: ['grow', 'similar', 'refine edge', 'harden', 'transform selection']
 	},
 	saved_selection: {
@@ -200,7 +201,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	add_effect: {
 		task: 'Add a blur, sharpen or other effect',
 		summary:
-			'Blur, sharpen, noise, noise reduction, vignette, shadows/highlights. Photoshop and PhotoCraft add many more, kept as Smart Filters.',
+			'Blur, sharpen, noise, vignette, shadows and highlights. Photoshop and PhotoCraft add many more, kept as Smart Filters.',
 		keywords: [
 			'blur',
 			'sharpen',
@@ -214,14 +215,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		]
 	},
 	manage_filters: {
-		task: "List, hide or remove a layer's effects",
+		task: 'List, hide or remove a layer’s effects',
 		summary:
-			"Lists, shows, hides and removes a layer's editable effects. Setting the blend works in Photoshop and PhotoCraft.",
+			'Lists, shows, hides and removes a layer’s editable effects. Setting the blend works in Photoshop and PhotoCraft.',
 		keywords: ['Smart Filters', 'blend']
 	},
 	bake: {
 		task: 'Turn live effects into pixels',
-		summary: "Turns a layer's live effects into plain pixels."
+		summary: 'Turns a layer’s live effects into plain pixels.'
 	},
 	layer: {
 		task: 'Create and manage layers',
@@ -263,7 +264,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	transform_layer: {
 		task: 'Move, scale or rotate a layer',
 		summary:
-			'Moves, scales, fits, rotates, flips, skews or free-transforms one layer. Photoshop and PhotoCraft can distort onto a selection.',
+			'Moves, scales, fits, rotates, flips or skews one layer. Photoshop and PhotoCraft can distort it onto a selection.',
 		keywords: ['free transform', 'skew', 'distort', 'fit', 'flip']
 	},
 	place_image: {
@@ -274,13 +275,13 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	apply_image: {
 		task: 'Blend channels with Apply Image or Calculations',
 		summary:
-			"Photoshop's Apply Image and Calculations: luminosity blends and masks built from channel math.",
+			'Photoshop’s Apply Image and Calculations: luminosity blends and masks built from channel math.',
 		keywords: ['Apply Image', 'Calculations', 'channels', 'luminosity mask']
 	},
 	retouch: {
 		task: 'Remove or repair part of the photo',
 		summary:
-			"Repairs from the photo's own pixels: fill, patch, move, heal and clone, plus generative remove. Removes a thing by name.",
+			'Repairs from the photo’s own pixels: fill, patch, move, heal and clone, plus generative remove. Removes a thing by name.',
 		keywords: [
 			'Content-Aware Fill',
 			'Patch',
@@ -295,7 +296,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	find_objects: {
 		task: 'Find faces and objects',
 		summary:
-			"Finds faces and everyday objects and returns each one's box, computed on your computer.",
+			'Finds faces and everyday objects and returns each one’s box, computed on your computer.',
 		keywords: ['detect', 'face detection', 'bounding box']
 	},
 	read_scene: {
@@ -307,13 +308,13 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	develop: {
 		task: 'Develop a raw photo with Camera Raw',
 		summary:
-			"Camera Raw as one editable call, a raw file's own settings, and opening a raw file developed into a new document.",
+			'Camera Raw as one editable call, a raw file’s own settings, and opening a raw file developed into a new document.',
 		keywords: ['Camera Raw', 'raw', 'settings']
 	},
 	relight: {
 		task: 'Add lights to the photo',
 		summary:
-			"Adds one to three lights with Photoshop's Relight. Preview is free; render asks first and spends Adobe generative credits. PhotoCraft adds one light as an editable filter.",
+			'Adds light. Photoshop’s Relight asks first and spends Adobe credits; PhotoCraft adds one light as an editable filter.',
 		keywords: ['Relight', 'lighting']
 	},
 	replace_sky: {
@@ -324,7 +325,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	match_layer: {
 		task: 'Match a pasted layer to its surroundings',
 		summary:
-			"Pulls a pasted layer's color and tone toward the pixels around it, with editable curves.",
+			'Pulls a pasted layer’s color and tone toward the pixels around it, with editable curves.',
 		keywords: ['color match', 'blend in']
 	},
 	warp_layer: {
@@ -368,17 +369,20 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	make_graphic: {
 		task: 'Make a graphic',
-		summary: 'Makes a graphic. It needs no editor, but a render helper with a few system parts.'
+		summary:
+			'Makes a poster, title card, social post or ad from your description. Builds it as a layered document in Photoshop or GIMP.'
 	},
 
 	// Video and sound
 	make_video: {
 		task: 'Make a video',
-		summary: 'Makes a video. It needs no editor, but a render helper with a few system parts.'
+		summary:
+			'Makes an ad, reel or title sequence, rendered frame by frame on your computer to MP4 or GIF. Works without an editor.'
 	},
 	make_sound: {
 		task: 'Make a soundtrack',
-		summary: 'Makes a soundtrack. It needs no editor, but a render helper with a few system parts.',
+		summary:
+			'Makes music, jingles and effects, to use alone or under a video. Works without an editor.',
 		keywords: ['audio']
 	},
 
@@ -408,13 +412,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	actions: {
 		task: 'Play a recorded Action',
-		summary: 'Lists your recorded Actions and plays one by name. Follows the allow-code setting.',
+		summary:
+			'Lists your recorded Actions and plays one by name. Can be turned off in the settings.',
 		keywords: ['Photoshop Actions', 'play action']
 	},
 	batch: {
 		task: 'Run one recipe over a folder',
 		summary:
-			"Runs one recipe over a whole folder in the editor's own batch loop. Preview reports what would happen first.",
+			'Runs one recipe over a whole folder in the editor’s own batch loop. Preview reports what would happen first.',
 		keywords: ['folder', 'bulk', 'many photos']
 	},
 	execute_script: {

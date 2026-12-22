@@ -35,7 +35,10 @@
 	];
 	const pro = [
 		['The directors', 'Twelve styles, and a builder for your own. The critic checks the result.'],
-		['Whole shoots', 'Edit one photo and the rest of the set follows, or run one job on a folder.'],
+		[
+			'Whole shoots',
+			'Edit one photo, and up to 19 more follow its look. From Claude Code, Cursor or Claude Desktop, run one job on a whole folder.'
+		],
 		['Design', 'Posters, title cards, social posts and ads in every size, in layers.'],
 		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
 		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.']
@@ -45,11 +48,11 @@
 	const yours = [
 		{
 			title: 'Your computer',
-			body: 'The work happens there, on the full-size photo. Your photo isn’t uploaded to be edited.'
+			body: 'The work happens there, on the full-size photo, and we don’t get a copy. Photoshop’s own generative tools use Adobe’s servers, and Editmamei asks you first.'
 		},
 		{
 			title: 'Your AI',
-			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. A cloud provider sees your messages, what you attach and small previews, and you can switch the previews off. Pick Editmamei AI, and that provider is us.'
+			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. It’s separate from Pro. A cloud provider sees your messages, what you attach, previews, and details such as file names and where a photo was taken. You can switch the previews off. If you use Editmamei AI, that provider is us.'
 		},
 		{
 			title: 'Your files',
@@ -64,17 +67,20 @@
 	const systems = [
 		['Windows', '10 or 11, 64-bit'],
 		['Mac', 'Apple Silicon or Intel, macOS 13.5 or later'],
-		['Linux', 'Ubuntu 22.04+, Debian 12+, recent Fedora or NixOS; x86-64 or ARM64'],
+		[
+			'Linux',
+			'Ubuntu 22.04+, Debian 12+, recent Fedora; x86-64 or ARM64. NixOS has its own package'
+		],
 		[
 			'For photos',
-			'Photoshop 2026 or later, GIMP 3.2 (free) or PhotoCraft. On Linux, GIMP or PhotoCraft.'
+			'Photoshop 2026 or later, or GIMP 3.2 or PhotoCraft, which are both free. On Linux, GIMP or PhotoCraft.'
 		]
 	];
 </script>
 
 <Seo
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
-	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and sound. Free; Pro adds the design tools."
+	description="The app for Windows, Mac and Linux. Your AI edits photos in Photoshop, GIMP or PhotoCraft for free. Pro adds design, video and sound for $9 a month."
 	path="/desktop"
 	image="/og/desktop-2.jpg"
 	imageAlt="Editmamei Desktop: the full set of AI tools, on your computer. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
@@ -93,8 +99,8 @@
 				The full set of AI tools, on your computer.
 			</h1>
 			<p class="mt-5 max-w-[42rem] text-lead text-balance text-brand/85 md:mt-7">
-				Say what you need in your own words. The app does the work in the Photoshop, GIMP or
-				PhotoCraft you already have, in layers you can change by hand.
+				Say what you need in your own words. The app does the work with the Photoshop, GIMP or
+				PhotoCraft you already have, and gives you a file you can keep changing by hand.
 			</p>
 			<div class="mt-7 flex w-full flex-wrap justify-center gap-3 md:mt-9">
 				<a
@@ -131,7 +137,7 @@
 			</p>
 			<div class="mt-8 md:mt-13"><MindsetGallery /></div>
 			<p class="mt-8 text-fine text-brand/75">
-				Free to look through. Making your own, and planning and editing with them, is Pro.
+				You can look through them for free. Editing with them, and making your own, is Pro.
 			</p>
 		</div>
 	</section>
@@ -200,7 +206,7 @@
 			<div>
 				<h2 id="need-title" class={heading}>One line installs it.</h2>
 				<p class={lead}>
-					Copy it, paste it into PowerShell or Terminal, and the app opens. We show you where.
+					Copy it, paste it into PowerShell or Terminal, and it installs. We show you where.
 				</p>
 				<a
 					href={INSTALL_HREF}
@@ -219,7 +225,7 @@
 			</dl>
 		</div>
 		<p class="mt-12 max-w-[46rem] text-copy text-brand/85 md:mt-16">
-			On your phone, or without an editor?
+			On your phone, or without Photoshop, GIMP or PhotoCraft?
 			<a href="/connect" class={textLink}>Editmamei Connect</a> edits photos in the AI app you
 			already use. Only want the MCP server? That’s the
 			<a href="/engine" class={textLink}>Editmamei Engine</a>.

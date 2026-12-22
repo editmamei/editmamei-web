@@ -85,9 +85,9 @@
 			One photo. A whole campaign.
 		</svelte:element>
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
-			All in one chat: the photo, the ads, the film and its music. Every piece is a file you can
-			open and change. No image or music model draws any of it. The photo edit is free. The ads, the
-			film and the music are Pro.
+			All in one chat: the photo, the ads, the video and its music. Every piece is a file you can
+			open and change. No image, video or music model made any of it. The photo edit is free. The
+			ads, the video and the music are Pro.
 		</p>
 
 		<!-- 01 and 02 -->
@@ -209,7 +209,7 @@
 		<div class="mt-20 grid gap-14 lg:grid-cols-[minmax(0,14fr)_minmax(0,9fr)] lg:gap-12">
 			<div>
 				<p class="font-mono text-fine text-accent">03</p>
-				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the film</h3>
+				<h3 class="mt-1 text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the video</h3>
 				<p class="mt-2 max-w-[38em] leading-relaxed text-[#b9c9c2]">
 					Eight seconds, made frame by frame on your computer, with the music mixed under it.
 				</p>
@@ -346,9 +346,8 @@
 		</div>
 
 		<p class="mt-14 text-fine leading-relaxed text-[#8fa59c]">
-			Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash. Every piece was
-			made with Editmamei’s Pro tools: the edit and the ads in Photoshop, the spot and its score
-			with Editmamei’s video and sound tools.
+			Lungomare is a made-up brand for this demo. Photo: Margo Evardson on Unsplash. The edit was
+			made with the free tools in Photoshop. The ads, the video and its music were made with Pro.
 		</p>
 	</div>
 </section>

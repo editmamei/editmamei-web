@@ -8,7 +8,7 @@ updated: 2026-12-18
 ---
 
 When Engine 2.0 came out on December 11, the point of one set of tools was that a new editor could
-join behind the same names without anything changing for you. Four days later, Editmamei Engine 2.1 adds
+join behind the same names without anything changing for you. Four days later, on December 15, Editmamei Engine 2.1 adds
 the third one: [PhotoCraft](https://github.com/storytold/photocraft), an open-source photo editor.
 
 ## The same call in a third editor

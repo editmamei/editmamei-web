@@ -43,7 +43,7 @@
 			},
 			server: {
 				at: { x: 860, y: 270 },
-				title: "Editmamei's server",
+				title: 'Editmamei’s server',
 				sub: ['Edits with real tools.', 'Uploads deleted after 24 hours'],
 				side: 'below'
 			}
@@ -82,7 +82,7 @@
 			},
 			server: {
 				at: { x: 46, y: 584 },
-				title: "Editmamei's server",
+				title: 'Editmamei’s server',
 				sub: ['Edits with real tools.', 'Uploads deleted', 'after 24 hours'],
 				side: 'right'
 			}

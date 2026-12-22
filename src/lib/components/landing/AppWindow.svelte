@@ -40,7 +40,7 @@
 			],
 			img: { src: '/landing/studio/ad-billboard.webp', w: 1440, h: 480 },
 			reply:
-				'Done. Four ads as layered Photoshop files, and the spot with its score, in your folder.'
+				'Done. Four ads as layered Photoshop files, and the video with its music, in your folder.'
 		}
 	];
 	let current = $state(0);
@@ -210,8 +210,8 @@
 	</div>
 	{#if caption}
 		<figcaption class="mt-4 text-center text-fine text-balance text-brand/75">
-			An illustration of the app. The requests, the steps and the results come from real sessions
-			with Editmamei’s tools.
+			An illustration of the app. The steps and the results come from real sessions with Editmamei’s
+			tools.
 		</figcaption>
 	{/if}
 </figure>
