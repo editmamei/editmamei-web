@@ -45,7 +45,7 @@ function section(name, chat = '') {
 	const source = readFileSync(FAQ_PAGE, 'utf8');
 	const block = source.match(new RegExp(`const ${name}: Faq\\[\\] = (\\[[\\s\\S]*?\\n\\t\\]);`));
 	assert.ok(block, `${name} array not found in faq/+page.svelte`);
-	const scope = { ...SCOPE, CHAT_URL: chat };
+	const scope = { ...SCOPE, CHAT_URL: chat, CHAT_PAGE: chat && '/chat' };
 	return new Function(...Object.keys(scope), `return ${block[1]};`)(...Object.values(scope));
 }
 

@@ -12,7 +12,7 @@
 		CONNECT_MCP_URL
 	} from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
-	import { solid, stepNumber } from '#lib/ui.ts';
+	import { solid, stepNumber, textLink } from '#lib/ui.ts';
 
 	const apps = [
 		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),
@@ -111,6 +111,9 @@
 				>
 				<p class="mt-3 text-center text-fine">
 					Free to start: a new account comes with 250 credits.
+					<a href="/chat" data-track="connect-start-chat-page" class={textLink}
+						>More about the chat</a
+					>
 				</p>
 			</div>
 		{/if}

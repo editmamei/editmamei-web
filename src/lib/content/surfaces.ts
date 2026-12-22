@@ -11,14 +11,14 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CHAT_URL, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
+import { CHAT_PAGE, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
 	href: string;
 	/** Short line under the label on a product page's cards. */
 	description?: string;
-	/** Opens another site (connect.editmamei.com, the web chat) rather than a page on this one. */
+	/** Opens another site (connect.editmamei.com) rather than a page on this one. */
 	external?: boolean;
 }
 
@@ -83,12 +83,11 @@ export const connectNav: ProductNav = {
 			description: 'Every tool Connect has.'
 		},
 		// Last, so Open Connect stays the page's main action. Only in a build that has the web chat's address (preview builds, while it is not open).
-		...(CHAT_URL
+		...(CHAT_PAGE
 			? [
 					{
 						label: 'Editmamei Chat',
-						href: CHAT_URL,
-						external: true,
+						href: CHAT_PAGE,
 						description: 'Edit in your browser, with nothing to set up.'
 					}
 				]
@@ -137,8 +136,8 @@ const inMenu = {
 } satisfies Record<ProductId, MenuProduct>;
 
 /** The web chat, only in a build that has its address. */
-const chat: MenuProduct[] = CHAT_URL
-	? [{ id: 'chat', name: 'Chat', line: 'On the web, nothing to install', href: CHAT_URL }]
+const chat: MenuProduct[] = CHAT_PAGE
+	? [{ id: 'chat', name: 'Chat', line: 'On the web, nothing to install', href: CHAT_PAGE }]
 	: [];
 
 /** The header's products. A phone starts with what works there. */

@@ -1,5 +1,6 @@
 import type { RequestHandler } from './$types';
 import { posts } from '#lib/blog.ts';
+import { CHAT_PAGE } from '#lib/links.ts';
 import { snapshot as toolsSnapshot } from '#lib/content/tools/index.ts';
 import { loadGallery } from '#lib/server/gallery.ts';
 
@@ -41,6 +42,9 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/photoshop-mcp-server', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/connect', lastmod: '2026-12-21', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/connect/pricing', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
+	...(CHAT_PAGE
+		? [{ path: '/chat', lastmod: '2026-12-22', priority: '0.9', changefreq: 'monthly' }]
+		: []),
 	{ path: '/pricing', lastmod: '2026-12-21', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/faq', lastmod: '2026-12-21', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/about', lastmod: '2026-12-21', priority: '0.5', changefreq: 'yearly' },

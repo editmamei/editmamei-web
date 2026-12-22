@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
-	import { CHAT_URL } from '#lib/links.ts';
+	import { CHAT_PAGE } from '#lib/links.ts';
 
 	const link = 'font-semibold text-brand underline underline-offset-4';
 </script>
@@ -61,10 +61,10 @@
 						you want, and get it back edited.
 					</dd>
 				</div>
-				{#if CHAT_URL}
+				{#if CHAT_PAGE}
 					<div class="py-5">
 						<dt class="font-bold text-brand">
-							<a href={CHAT_URL} data-track="about-chat" class={link}>Editmamei Chat</a>
+							<a href={CHAT_PAGE} data-track="about-chat" class={link}>Editmamei Chat</a>
 						</dt>
 						<dd class="mt-1">
 							Edit a photo in your browser, with nothing to set up. It uses your Connect account.

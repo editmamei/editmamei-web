@@ -1,4 +1,4 @@
-// Structured data (schema.org JSON-LD) for the three products. Organization and
+// Structured data (schema.org JSON-LD) for the products. Organization and
 // WebSite ship on every page from app.html; each product's entity ships only
 // on its own pages, so /connect never describes Desktop or the Engine and the
 // reverse. The
@@ -6,13 +6,14 @@
 
 import { source } from '#lib/content/tools/tools.generated.json';
 import { mediaUrl } from '#lib/media.ts';
-import { CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
+import { CHAT_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
 export const ORIGIN = 'https://editmamei.com';
 export const ORG_ID = `${ORIGIN}/#org`;
 export const DESKTOP_ID = `${ORIGIN}/desktop#app`;
 export const ENGINE_ID = `${ORIGIN}/engine#app`;
 export const CONNECT_ID = `${ORIGIN}/connect#app`;
+export const CHAT_ID = `${ORIGIN}/chat#app`;
 
 type Json = Record<string, unknown>;
 
@@ -98,6 +99,22 @@ export const connectApp: Json = {
 		offer('2,000 credits', 10, '/connect/pricing'),
 		offer('5,000 credits', 20, '/connect/pricing')
 	]
+};
+
+export const chatApp: Json = {
+	'@type': 'WebApplication',
+	'@id': CHAT_ID,
+	name: 'Editmamei Chat',
+	description:
+		'A web page where you add a photo, say what you want and download the result. It edits the photo you send with real editing tools, and makes cards, posters and social posts.',
+	url: `${ORIGIN}/chat`,
+	image: `${ORIGIN}/icons/icon-512.png`,
+	applicationCategory: 'DesignApplication',
+	operatingSystem: 'Any, in a web browser',
+	isAccessibleForFree: true,
+	installUrl: CHAT_URL,
+	publisher: { '@id': ORG_ID },
+	offers: connectApp.offers
 };
 
 export const desktopHeroVideo: Json = {

@@ -8,7 +8,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
+	import { CHAT_PAGE, CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { mediaUrl, startOnPicture } from '#lib/media.ts';
 	import { spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -133,7 +133,7 @@
 			<span class="phone:hidden"
 				>For Windows, Mac and Linux. Works with the Photoshop, GIMP or PhotoCraft you already have{#if CHAT_URL}.
 					Or
-					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
+					<a href={CHAT_PAGE} data-track="home-hero-chat" class={textLink}>edit in your browser</a
 					>.{:else}.{/if}</span
 			>
 			<span class="hidden phone:inline"
@@ -298,7 +298,7 @@
 					</p>
 					<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
 					<p class="mt-1 mb-6 text-copy text-brand/85">The same account and credits as Connect.</p>
-					<a href={CHAT_URL} data-track="home-ways-chat" class={cardLink}>Open the chat</a>
+					<a href={CHAT_PAGE} data-track="home-ways-chat" class={cardLink}>See the chat</a>
 				</div>
 			{/if}
 		</div>
@@ -564,7 +564,7 @@
 		</p>
 		{#if CHAT_URL}
 			<p class="mt-3 text-copy text-brand/75 phone:hidden">
-				No Photoshop or GIMP? <a href={CHAT_URL} data-track="home-closing-chat" class={textLink}
+				No Photoshop or GIMP? <a href={CHAT_PAGE} data-track="home-closing-chat" class={textLink}
 					>Edit in your browser</a
 				>.
 			</p>

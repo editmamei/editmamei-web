@@ -115,7 +115,7 @@ test(
 			['connect.html', 'connect-hero-chat']
 		]) {
 			const tag = page(file).match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];
-			if (CHAT) assert.ok(tag?.includes(`href="${CHAT}"`), name);
+			if (CHAT) assert.ok(tag?.includes('href="/chat"'), name);
 			else assert.equal(tag, undefined, `${name} is in a build without the chat`);
 		}
 		if (CHAT) {
@@ -163,6 +163,20 @@ test(
 				file
 			);
 		}
+	}
+);
+
+test(
+	'the chat has a page of its own, which opens it, only where the build has its address',
+	{ skip },
+	() => {
+		assert.equal(existsSync(join(BUILD_DIR, 'chat.html')), Boolean(CHAT));
+		assert.equal(page('sitemap.xml').includes('editmamei.com/chat<'), Boolean(CHAT));
+		if (!CHAT) return;
+		const opens = anchors(page('chat.html')).filter((a) => text(a) === 'Open the chat');
+		assert.equal(opens.length, 2);
+		for (const a of opens) assert.ok(a.includes(`href="${CHAT}"`), a);
+		assert.ok(page('connect/start.html').includes(`href="${CHAT}"`));
 	}
 );
 

@@ -3,6 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { PRO_FEATURES_SENTENCE } from '#lib/content/pro-features.ts';
 	import {
+		CHAT_PAGE,
 		CHAT_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_TOOLS_URL,
@@ -236,13 +237,13 @@
 	];
 
 	// Only a build that has the web chat's address answers for it.
-	const connectAndChat: Faq[] = CHAT_URL
+	const connectAndChat: Faq[] = CHAT_PAGE
 		? [
 				...connect,
 				{
 					q: 'What is Editmamei Chat?',
 					a: 'Editing in your browser, with nothing to set up. Add a photo, say what you want, and download the result. It uses a Connect account and its credits, and brings its own AI model.',
-					link: { href: CHAT_URL, label: 'Open Editmamei Chat' }
+					link: { href: CHAT_PAGE, label: 'See Editmamei Chat' }
 				}
 			]
 		: connect;

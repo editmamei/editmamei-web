@@ -85,6 +85,8 @@ export const TRY_CONNECT_HREF = '/connect/start';
  */
 const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
 export const CHAT_URL = chatUrl?.startsWith('https://') ? chatUrl : undefined;
+/** The chat's page on this site, where every mention of it leads; the page and Get started open the chat itself. */
+export const CHAT_PAGE = CHAT_URL ? '/chat' : undefined;
 export const CONNECT_TOOLS_URL = `${CONNECT_URL}/tools`;
 /** One policy for every product, a chapter each. Connect's and Editmamei AI's old addresses lead here too. */
 export const CONNECT_PRIVACY_URL = '/privacy#connect';
