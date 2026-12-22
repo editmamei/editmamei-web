@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CommandLine from '#lib/components/CommandLine.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { PRO_FEATURES } from '#lib/content/pro-features.ts';
@@ -62,8 +63,8 @@
 				<div class="min-w-0 flex-1">
 					<h2 class="text-card font-bold text-brand">Enter your key</h2>
 					<p class="mt-2 text-copy text-brand/85">Pick where you use Editmamei.</p>
-					<div class="mt-5 grid gap-4 md:grid-cols-2">
-						<div class="min-w-0 rounded-2xl bg-accent p-5 md:col-span-2">
+					<div class="mt-5 grid gap-4">
+						<div class="min-w-0 rounded-2xl bg-accent p-5">
 							<h3 class="font-bold text-brand">Editmamei Desktop</h3>
 							<p class="mt-2 text-copy">
 								In the app, open <strong>Settings → Plan and license</strong>, paste your key and
@@ -73,10 +74,12 @@
 						<div class="min-w-0 rounded-2xl bg-paper p-5">
 							<h3 class="font-bold text-brand">Claude Code, Cursor, VS Code and other apps</h3>
 							<p class="mt-2 text-copy text-brand/85">Run this in your terminal:</p>
-							<pre
-								class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-fine text-white"><code
-									>npx -y editmamei activate YOUR-KEY</code
-								></pre>
+							<div class="mt-3">
+								<CommandLine
+									command="npx -y editmamei activate YOUR-KEY"
+									trackAs="activate-command-copied"
+								/>
+							</div>
 							<p class="mt-3 text-copy text-brand/85">
 								Then restart your AI app. Check any time with <code class={code}
 									>npx -y editmamei license</code

@@ -237,7 +237,7 @@
 						Other AI apps take this address as a connector, often called a custom connector.
 					</p>
 					<div class="mt-3 flex items-center gap-2 rounded-xl bg-white p-1.5 pl-3.5">
-						<code class="min-w-0 flex-1 truncate font-mono text-fine">{CONNECT_MCP_URL}</code>
+						<code class="min-w-0 flex-1 font-mono text-fine break-all">{CONNECT_MCP_URL}</code>
 						<button
 							type="button"
 							data-tracked

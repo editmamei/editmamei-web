@@ -78,15 +78,13 @@
 <div class="bg-paper px-4 py-12 md:py-16">
 	<article class="mx-auto max-w-[47rem]">
 		<div
-			class="prose prose-lg max-w-none [--tw-prose-body:var(--color-brand)] [--tw-prose-bold:var(--color-brand)] [--tw-prose-bullets:var(--color-celadon)] [--tw-prose-code:var(--color-brand)] [--tw-prose-headings:var(--color-brand)] [--tw-prose-links:var(--color-brand)] prose-headings:text-balance"
+			class="prose prose-lg max-w-none [--tw-prose-body:var(--color-brand)] [--tw-prose-bold:var(--color-brand)] [--tw-prose-bullets:var(--color-celadon)] [--tw-prose-code:var(--color-brand)] [--tw-prose-headings:var(--color-brand)] [--tw-prose-links:var(--color-brand)] prose-headings:text-balance prose-code:before:content-none prose-code:after:content-none"
 		>
 			<Content />
 		</div>
 		<div class="mt-14"><SubscribeForm /></div>
 		<p class="mt-14 border-t border-brand/20 pt-6 text-copy">
-			<a href="/blog" class="font-semibold text-brand underline underline-offset-4"
-				><span aria-hidden="true">←</span> All posts</a
-			>
+			<a href="/blog" class="font-semibold text-brand underline underline-offset-4">All posts</a>
 		</p>
 	</article>
 </div>

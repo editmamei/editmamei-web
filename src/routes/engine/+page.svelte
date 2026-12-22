@@ -146,7 +146,8 @@
 			<span>
 				<span class="block text-copy font-bold text-brand">Want an app with its own chat?</span>
 				<span class="mt-1 block text-copy text-brand/85"
-					>Editmamei Desktop sets this up for you.</span
+					><span class="font-semibold underline underline-offset-4">Editmamei Desktop</span> sets this
+					up for you.</span
 				>
 			</span>
 		</a>
@@ -529,7 +530,8 @@
 				<span>
 					<span class="block text-copy font-bold">Rather edit from your phone?</span>
 					<span class="mt-1 block text-copy text-white/80"
-						>Editmamei Connect: nothing to install.</span
+						><span class="font-semibold underline underline-offset-4">Editmamei Connect</span>:
+						nothing to install.</span
 					>
 				</span>
 			</a>

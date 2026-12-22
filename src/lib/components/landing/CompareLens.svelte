@@ -250,7 +250,7 @@
 						{#each mode.pins as pin, i (mode.id + pin.label)}
 							<div
 								class="absolute flex -translate-y-1/2 items-center gap-1 transition-opacity duration-300 {pin.x >
-								75
+								60
 									? '-translate-x-[calc(100%-1.375rem)] flex-row-reverse'
 									: '-translate-x-[1.375rem]'} {pin.x > pos + 4
 									? 'opacity-100'
@@ -342,9 +342,9 @@
 
 				<!-- Look closer: one full-resolution crop at a time, original against the chosen result -->
 				<div
-					class="mt-8 lg:grid lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:items-end lg:gap-x-6"
+					class="mt-8 xl:grid xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] xl:items-start xl:gap-x-6"
 				>
-					<div class="flex flex-wrap items-center gap-2 lg:col-span-2">
+					<div class="flex flex-wrap items-center gap-2 xl:col-span-2">
 						<p id="closer-pick" class="mr-1 text-fine font-semibold text-brand">Look closer</p>
 						<div class="flex gap-2" role="group" aria-labelledby="closer-pick">
 							{#each crops as c, i (c.id)}

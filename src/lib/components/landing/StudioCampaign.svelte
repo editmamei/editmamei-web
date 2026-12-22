@@ -196,8 +196,9 @@
 									class="w-full"
 								/>
 								<figcaption class="mt-2 text-fine leading-snug text-[#9fb5ac]">
-									<b class="block font-semibold text-[#e3ebe6]">{ad.name}</b>{ad.size[0]} × {ad
-										.size[1]} · {ad.layers} layers
+									<b class="block font-semibold text-[#e3ebe6]">{ad.name}</b>
+									<span class="block">{ad.size[0]} × {ad.size[1]}</span>
+									<span class="block">{ad.layers} layers</span>
 								</figcaption>
 							</figure>
 						{/each}

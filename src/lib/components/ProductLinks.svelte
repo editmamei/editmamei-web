@@ -28,7 +28,10 @@
 							? 'bg-brand text-white hover:bg-brand-light'
 							: 'bg-white text-brand hover:bg-sage'}"
 					>
-						<span class="block text-card font-bold">{link.label}</span>
+						<span
+							class="block text-card font-bold underline decoration-current/35 decoration-2 underline-offset-4"
+							>{link.label}</span
+						>
 						{#if link.description}
 							<span class="mt-1 block text-copy {i === 0 ? 'text-white/85' : 'text-brand/85'}"
 								>{link.description}</span

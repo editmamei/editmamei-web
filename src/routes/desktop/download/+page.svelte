@@ -227,7 +227,7 @@
 					<ol class="grid grid-cols-1 gap-9">
 						<li>
 							<div class="flex gap-4">{@render step(1, s.open)}</div>
-							<p class="mt-1.5 md:pl-14">
+							<p class="mt-1.5 md:pl-12">
 								{s.how}
 								{#if s.type}<strong class={strong}>{s.type}</strong> {s.then}{/if}
 							</p>
@@ -239,7 +239,7 @@
 									`Paste this line and press ${s.id === 'mac' ? 'Return' : 'Enter'}`
 								)}
 							</div>
-							<div class="mt-4 md:pl-14">
+							<div class="mt-4 md:pl-12">
 								<CommandLine command={s.command} trackAs={s.trackAs} />
 							</div>
 						</li>
@@ -247,7 +247,7 @@
 							<div class="flex gap-4">
 								{@render step(3, 'Open Editmamei and say what you need')}
 							</div>
-							<p class="mt-1.5 md:pl-14">
+							<p class="mt-1.5 md:pl-12">
 								{#if s.id === 'linux'}
 									The app works with <a href={PHOTOCRAFT_RELEASES_URL} class={link}>PhotoCraft</a>,
 									or GIMP 3.2 or later:
@@ -264,7 +264,7 @@
 									only editor, the app’s Home screen may say it found none. The chat still works.
 								{/if}
 							</p>
-							<p class="mt-3 md:pl-14">
+							<p class="mt-3 md:pl-12">
 								Then choose your AI. Connect Claude Desktop, Claude Code, Cursor or the ChatGPT
 								desktop app and it runs on the plan you have. Or add a key from a provider such as
 								OpenAI, Anthropic or Google Gemini, which bills you for what you use. A model on

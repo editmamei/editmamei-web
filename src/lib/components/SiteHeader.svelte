@@ -298,6 +298,9 @@
 				>
 					{cta.label}
 				</a>
+			{:else if !home}
+				<!-- The page is the button's own destination: its room stays, so the menu doesn't move. -->
+				<span class="hidden min-w-[6.25rem] lg:block"></span>
 			{/if}
 
 			<button

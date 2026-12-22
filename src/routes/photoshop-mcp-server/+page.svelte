@@ -122,7 +122,7 @@ tool_timeout_sec = 600`;
 />
 
 {#snippet code(id: string, text: string, label: string)}
-	<div class="mt-3 flex min-w-0 overflow-hidden rounded-xl bg-brand-deep">
+	<div class="mt-3 flex min-w-0 overflow-hidden rounded-xl bg-brand-deep ring-1 ring-white/15">
 		<pre class="min-w-0 flex-1 overflow-x-auto px-4 py-3 font-mono text-fine text-white"><code
 				>{text}</code
 			></pre>
@@ -336,7 +336,8 @@ tool_timeout_sec = 600`;
 		</p>
 		<ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 			{#each photoshopFeatureGroups as g (g.title)}
-				<li class="bg-paper p-6">
+				<!-- A last card on its own takes the whole row. -->
+				<li class="bg-paper p-6 lg:last:nth-[3n+1]:col-span-3">
 					<div class="flex items-baseline justify-between gap-3">
 						<h3 class="text-card font-bold text-brand">{g.title}</h3>
 						<span class="text-fine text-brand/85">{g.items.length}</span>
@@ -414,7 +415,8 @@ tool_timeout_sec = 600`;
 			>
 				<span class="block text-copy font-bold text-brand">No Photoshop?</span>
 				<span class="mt-1 block text-copy text-brand/85"
-					>The same server edits in GIMP or PhotoCraft, free, on Windows, macOS and Linux.</span
+					><span class="font-semibold underline underline-offset-4">The same server</span> edits in GIMP
+					or PhotoCraft, free, on Windows, macOS and Linux.</span
 				>
 			</a>
 			<a
@@ -425,7 +427,8 @@ tool_timeout_sec = 600`;
 			>
 				<span class="block text-copy font-bold">Using ChatGPT or Claude in a browser?</span>
 				<span class="mt-1 block text-copy text-white/80"
-					>Editmamei Connect is the hosted version, with nothing to install.</span
+					><span class="font-semibold underline underline-offset-4">Editmamei Connect</span> is the hosted
+					version, with nothing to install.</span
 				>
 			</a>
 		</div>

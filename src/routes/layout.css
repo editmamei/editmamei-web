@@ -161,6 +161,13 @@
 	backdrop-filter: blur(18px) saturate(140%);
 }
 
+/* No headline ends in one lone word. */
+@layer base {
+	:is(h1, h2, h3) {
+		text-wrap: balance;
+	}
+}
+
 /* Keyboard focus: one ring that shows on every background. */
 :focus-visible {
 	outline: 3px solid var(--color-brand);

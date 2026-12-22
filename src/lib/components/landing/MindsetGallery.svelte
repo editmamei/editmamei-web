@@ -39,7 +39,7 @@
 	</div>
 
 	<div id="mindset-panel" role="tabpanel" aria-labelledby="mindset-tab-{active.id}" class="min-w-0">
-		<div class="grid grid-cols-2 items-end gap-3 md:gap-5">
+		<div class="grid grid-cols-2 items-start gap-3 md:gap-5">
 			{#each ['before', 'after'] as const as side (side)}
 				{@const size = active[side]}
 				<figure class="m-0 min-w-0">
@@ -47,7 +47,7 @@
 						{side === 'before' ? 'Before' : 'After'}
 					</figcaption>
 					<div
-						class="flex max-h-[26rem] items-end justify-center overflow-hidden bg-sage/60"
+						class="flex max-h-[26rem] items-start justify-start overflow-hidden"
 						style="aspect-ratio: {active.before.h > active.before.w ||
 						active.after.h > active.after.w
 							? '4 / 5'

@@ -48,7 +48,7 @@
 {#snippet signUp(n: number)}
 	<li>
 		{@render step(n, 'Create your free account')}
-		<p class="mt-1.5 pl-10">
+		<p class="mt-1.5 pl-11">
 			Connect’s sign-in opens. Confirm your email and you have 150 free credits.
 		</p>
 	</li>
@@ -57,7 +57,7 @@
 {#snippet ask(n: number)}
 	<li>
 		{@render step(n, 'Ask for an edit')}
-		<p class="mt-1.5 pl-10">
+		<p class="mt-1.5 pl-11">
 			Say what you want, such as “Use Editmamei to remove the trash can from my photo.” Connect
 			gives you a place to add the photo.
 		</p>
@@ -121,7 +121,7 @@
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Add Editmamei to ChatGPT')}
-					<p class="mt-1.5 mb-4 pl-10">
+					<p class="mt-1.5 mb-4 pl-11">
 						Open its page and tap <strong class={strong}>Connect</strong>. It then shows up in the
 						ChatGPT app on your phone too.
 					</p>
@@ -148,7 +148,7 @@
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Add Editmamei to Claude')}
-					<p class="mt-1.5 mb-4 pl-10">
+					<p class="mt-1.5 mb-4 pl-11">
 						Open its page in Claude’s directory and add it. It then shows up in the Claude app on
 						your phone too.
 					</p>
@@ -175,7 +175,7 @@
 			<ol class="grid grid-cols-1 gap-6">
 				<li>
 					{@render step(1, 'Copy Connect’s address')}
-					<p class="mt-1.5 mb-4 pl-10"><span class={address}>{CONNECT_MCP_URL}</span></p>
+					<p class="mt-1.5 mb-4 pl-11"><span class={address}>{CONNECT_MCP_URL}</span></p>
 					<CopyLinkButton
 						value={CONNECT_MCP_URL}
 						label="Copy the address"
@@ -185,7 +185,7 @@
 				</li>
 				<li>
 					{@render step(2, 'Add it in your AI app')}
-					<p class="mt-1.5 pl-10">
+					<p class="mt-1.5 pl-11">
 						Look for connectors or MCP servers in its settings, and add a remote one with that
 						address. Muse, Cursor and VS Code can all do it.
 					</p>

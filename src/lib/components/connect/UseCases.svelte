@@ -95,7 +95,7 @@
 		<p class={lead}>Four Connect sessions, each with the steps it took.</p>
 
 		<div
-			class="mt-10 flex gap-2 overflow-x-auto pb-1"
+			class="-mx-2 mt-8 -mb-2 flex gap-2 overflow-x-auto p-2"
 			role="group"
 			aria-label="Which kind of edit to show"
 		>
@@ -139,7 +139,7 @@
 					>
 				</figure>
 
-				<div class="flex flex-col py-2">
+				<div class="flex flex-col py-2 md:justify-center">
 					<h3 id="case-{c.id}" class="text-card font-bold">
 						{c.title}
 					</h3>
