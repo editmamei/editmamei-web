@@ -68,43 +68,28 @@
 <section
 	bind:this={sectionEl}
 	id="editions"
-	class="scroll-mt-20 bg-sage px-4 pb-16 md:px-10 md:pb-28"
+	class="scroll-mt-20 text-brand"
 	aria-labelledby="editions-title"
 >
-	<div class="mx-auto max-w-[78rem]">
-		<div class="mb-10 max-w-[42rem]">
-			<h2 id="editions-title" class="text-section font-[750] text-balance text-brand">
-				Free and Pro, side by side.
-			</h2>
-			<p class="mt-4 text-lead text-brand/85 md:mt-5">
-				Pro is a license, not a second install: activate it and Editmamei loads the Pro tools next
-				to the free ones. In <a
-					href="/engine#gimp"
-					class="font-semibold text-brand underline underline-offset-4">GIMP</a
-				>, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP
-				editing tool is free.
-			</p>
-		</div>
-
-		<!-- The page lists what each has above, so the rows open on request. -->
-		<div class="max-w-[60rem]">
-			{#each editionGroups as group, i (group.title)}
-				<details class="group mt-3 bg-white">
-					<summary
-						class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-4 text-copy font-bold text-brand md:px-5 [&::-webkit-details-marker]:hidden"
-						>{i === 0 ? 'Only in Pro' : `Everything in ${group.title}`}, {group.rows.length} rows<span
-							aria-hidden="true"
-							class="text-card leading-none font-normal group-open:rotate-45">+</span
-						></summary
-					>
-					{@render table(group)}
-				</details>
-			{/each}
-		</div>
-		<p class="mt-6 text-copy">
-			<a href="/engine/tools" class="font-semibold text-brand underline underline-offset-4">
-				See every tool and the edition it is in
-			</a>
-		</p>
+	<h2 id="editions-title" class="text-card font-bold">Free and Pro, feature by feature</h2>
+	<!-- The cards say what most people need, so the rows open on request. -->
+	<div class="mt-4 border-b border-brand/20">
+		{#each editionGroups as group, i (group.title)}
+			<details class="group border-t border-brand/20">
+				<summary
+					class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-3 text-copy font-semibold [&::-webkit-details-marker]:hidden"
+					>{i === 0 ? 'Only in Pro' : group.title}<span
+						aria-hidden="true"
+						class="text-card leading-none font-normal group-open:rotate-45">+</span
+					></summary
+				>
+				<div class="pb-5">{@render table(group)}</div>
+			</details>
+		{/each}
 	</div>
+	<p class="mt-6 text-copy">
+		<a href="/engine/tools" class="font-semibold underline underline-offset-4"
+			>See every tool, and which are in Pro</a
+		>
+	</p>
 </section>

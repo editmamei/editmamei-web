@@ -205,13 +205,15 @@ test(
 		const links = anchors(page('pricing.html'));
 		const to = (label) =>
 			links.filter((a) => text(a) === label).map((a) => a.match(/href="([^"]*)"/)[1]);
-		const [trial, yearly] = [to('Start free trial'), to('Pay yearly')];
+		const [trial, yearly] = [to('Start free trial'), to('Get Pro yearly')];
 		for (const found of [trial, yearly]) {
 			assert.equal(found.length, 1);
 			assert.match(found[0], /^https:\/\/buy\.polar\.sh\/polar_cl_/);
 		}
 		assert.notEqual(trial[0], yearly[0]);
-		assert.deepEqual(to('Buy credits'), ['https://connect.editmamei.com/account']);
+		// One button for each pack size.
+		const account = 'https://connect.editmamei.com/account';
+		assert.deepEqual(to('Buy credits'), [account, account]);
 	}
 );
 
