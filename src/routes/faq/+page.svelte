@@ -219,7 +219,7 @@
 		{
 			q: 'How much does Editmamei Connect cost?',
 			a: 'Connect uses credits. New accounts start with 250 free credits and get up to 100 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI app’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
-			link: { href: '/connect/pricing', label: 'See Connect pricing' }
+			link: { href: '/pricing#credits', label: 'See pricing' }
 		},
 		{
 			q: 'What happens to my photos on Editmamei Connect?',

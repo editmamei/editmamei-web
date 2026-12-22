@@ -120,15 +120,7 @@ export function localizeHtml(html, currency, opts) {
 }
 
 /** The pages whose text shows prices: the Worker swaps amounts only on these. */
-export const PRICE_PAGES = new Set([
-	'/',
-	'/pricing',
-	'/desktop',
-	'/desktop/pricing',
-	'/engine',
-	'/connect',
-	'/connect/pricing'
-]);
+export const PRICE_PAGES = new Set(['/', '/pricing', '/desktop', '/engine', '/connect']);
 
 /**
  * The Worker's answer for one request: the SvelteKit Worker's, localized for a visitor shown EUR or GBP. A USD visitor,

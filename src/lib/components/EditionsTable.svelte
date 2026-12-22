@@ -28,8 +28,7 @@
 		<thead>
 			<tr class="border-b border-brand/20">
 				<th scope="col" class="px-3 py-3 text-fine font-bold md:px-5">Feature</th>
-				<th scope="col" class="w-20 px-1 py-3 text-center text-fine font-bold md:w-32">Community</th
-				>
+				<th scope="col" class="w-20 px-1 py-3 text-center text-fine font-bold md:w-32">Free</th>
 				<th scope="col" class="w-12 px-1 py-3 text-center text-fine font-bold md:w-32">Pro</th>
 			</tr>
 		</thead>
@@ -45,10 +44,10 @@
 					<td class="px-1 py-3 text-center align-top md:px-5">
 						{#if row.community}
 							<span aria-hidden="true" class="font-bold text-brand">✓</span>
-							<span class="sr-only">Included in Community</span>
+							<span class="sr-only">Included in Free</span>
 						{:else}
 							<span aria-hidden="true" class="text-brand/75">–</span>
-							<span class="sr-only">Not in Community</span>
+							<span class="sr-only">Not in Free</span>
 						{/if}
 					</td>
 					<td class="px-1 py-3 text-center align-top md:px-5">
@@ -75,11 +74,11 @@
 	<div class="mx-auto max-w-[78rem]">
 		<div class="mb-10 max-w-[42rem]">
 			<h2 id="editions-title" class="text-section font-[750] text-balance text-brand">
-				Community and Pro, side by side.
+				Free and Pro, side by side.
 			</h2>
 			<p class="mt-4 text-lead text-brand/85 md:mt-5">
 				Pro is a license, not a second install: activate it and Editmamei loads the Pro tools next
-				to Community. In <a
+				to the free ones. In <a
 					href="/engine#gimp"
 					class="font-semibold text-brand underline underline-offset-4">GIMP</a
 				>, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP
@@ -87,24 +86,19 @@
 			</p>
 		</div>
 
+		<!-- The page lists what each has above, so the rows open on request. -->
 		<div class="max-w-[60rem]">
 			{#each editionGroups as group, i (group.title)}
-				{#if i === 0}
-					<h3 class="mb-3 text-card font-bold text-brand">{group.title}</h3>
+				<details class="group mt-3 bg-white">
+					<summary
+						class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-4 text-copy font-bold text-brand md:px-5 [&::-webkit-details-marker]:hidden"
+						>{i === 0 ? 'Only in Pro' : `Everything in ${group.title}`}, {group.rows.length} rows<span
+							aria-hidden="true"
+							class="text-card leading-none font-normal group-open:rotate-45">+</span
+						></summary
+					>
 					{@render table(group)}
-				{:else}
-					<!-- What both have is a long list of ticks, so it opens on request. -->
-					<details class="group mt-3 bg-white">
-						<summary
-							class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-4 text-copy font-bold text-brand md:px-5 [&::-webkit-details-marker]:hidden"
-							>Everything in {group.title}, {group.rows.length} rows<span
-								aria-hidden="true"
-								class="text-card leading-none font-normal group-open:rotate-45">+</span
-							></summary
-						>
-						{@render table(group)}
-					</details>
-				{/if}
+				</details>
 			{/each}
 		</div>
 		<p class="mt-6 text-copy">

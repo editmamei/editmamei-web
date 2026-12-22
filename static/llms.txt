@@ -65,15 +65,13 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - [Editmamei Chat](https://editmamei.com/chat): the chat in the browser: examples, how it works and the two AI models
 - [Editmamei Desktop](https://editmamei.com/desktop): the app, what it does and what it needs
 - [Install Desktop](https://editmamei.com/desktop/download): the one-line installers, and how to remove it
-- [Pro pricing](https://editmamei.com/desktop/pricing): Community and Pro, for Desktop and the Engine
 - [Activate Pro](https://editmamei.com/desktop/activate)
 - [Editmamei Engine](https://editmamei.com/engine): the MCP server on its own: how it works, real sessions, the GIMP and PhotoCraft sections, and install steps
 - [Photoshop MCP server](https://editmamei.com/photoshop-mcp-server): what one is, and the setup for each AI app
 - [Engine tools](https://editmamei.com/engine/tools): every tool for Photoshop, GIMP and PhotoCraft, with what it does and its edition
 - [Engine docs](https://editmamei.com/engine/docs): the install, getting started, FAQ, troubleshooting, GIMP and PhotoCraft guides
 - [Editmamei Connect](https://editmamei.com/connect): how it works, real sessions, and setup
-- [Connect pricing](https://editmamei.com/connect/pricing): free credits and packs
-- [Pricing](https://editmamei.com/pricing): Desktop and Engine beside Connect
+- [Pricing](https://editmamei.com/pricing): Free and Pro for Desktop and the Engine, and credits for Connect and the chat
 - [Gallery](https://editmamei.com/gallery): real edits, each with its before and after and every step it took
 - [FAQ](https://editmamei.com/faq)
 - [Blog](https://editmamei.com/blog): release notes and write-ups

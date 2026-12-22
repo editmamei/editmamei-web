@@ -275,9 +275,8 @@
 					class="mt-4 rounded-xl border border-brand/20 bg-paper px-5 py-3 text-fine text-brand/85"
 				>
 					Pro tools unlock with a license.
-					<a
-						href="/desktop/pricing"
-						class="text-brand underline underline-offset-4 hover:no-underline">See pricing</a
+					<a href="/pricing#pro" class="text-brand underline underline-offset-4 hover:no-underline"
+						>See pricing</a
 					>
 				</p>
 			{/if}

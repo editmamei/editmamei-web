@@ -82,6 +82,6 @@ Pro.
 
 The [changelog](https://github.com/editmamei/editmamei/blob/main/CHANGELOG.md) has the full list,
 [the download page](/desktop/download) has 1.12.0, and mindsets come with
-[Editmamei Pro](/desktop/pricing).
+[Editmamei Pro](/pricing#pro).
 
 — Alex

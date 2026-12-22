@@ -37,9 +37,9 @@ const every = (price: number, duration: string): Json => ({
 
 /** Desktop and the Engine share one license, so both show the same three. */
 const PRO_LICENSE = [
-	offer('Community', 0, '/desktop/pricing'),
-	offer('Pro monthly', 9, '/desktop/pricing', every(9, 'P1M')),
-	offer('Pro yearly', 79, '/desktop/pricing', every(79, 'P1Y'))
+	offer('Community', 0, '/pricing'),
+	offer('Pro monthly', 9, '/pricing', every(9, 'P1M')),
+	offer('Pro yearly', 79, '/pricing', every(79, 'P1Y'))
 ];
 
 export const desktopApp: Json = {
@@ -95,9 +95,9 @@ export const connectApp: Json = {
 	installUrl: CONNECT_URL,
 	publisher: { '@id': ORG_ID },
 	offers: [
-		offer('Free credits', 0, '/connect/pricing'),
-		offer('2,000 credits', 10, '/connect/pricing'),
-		offer('5,000 credits', 20, '/connect/pricing')
+		offer('Free credits', 0, '/pricing'),
+		offer('2,000 credits', 10, '/pricing'),
+		offer('5,000 credits', 20, '/pricing')
 	]
 };
 

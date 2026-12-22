@@ -47,7 +47,6 @@ export const desktopNav: ProductNav = {
 			href: '/desktop/download',
 			description: 'On Windows, Mac or Linux.'
 		},
-		{ label: 'Pricing', href: '/desktop/pricing', description: 'What is free and what Pro adds.' },
 		{
 			label: 'Activate Pro',
 			href: '/desktop/activate',
@@ -70,11 +69,6 @@ export const connectNav: ProductNav = {
 			href: CONNECT_URL,
 			external: true,
 			description: 'Your account, credits and settings.'
-		},
-		{
-			label: 'Pricing',
-			href: '/connect/pricing',
-			description: 'Free credits to start, then packs as you go.'
 		},
 		{
 			label: 'All Connect tools',

@@ -1,4 +1,4 @@
-// The Free vs Pro comparison rows on /desktop/pricing (EditionsTable).
+// The Free vs Pro comparison rows on /pricing (EditionsTable).
 export interface EditionRow {
 	/** Short label, kept to a few words so the row stays readable on a phone. */
 	feature: string;

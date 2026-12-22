@@ -174,7 +174,7 @@
 				</div>
 			</div>
 			<p class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-copy">
-				<a href="/desktop/pricing" class={outline}>See pricing</a>
+				<a href="/pricing#pro" class={outline}>See pricing</a>
 				<a href="/desktop/activate" class="inline-flex min-h-11 items-center {textLink}"
 					>Have a key? Activate Pro</a
 				>

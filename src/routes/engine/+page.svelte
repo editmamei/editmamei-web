@@ -304,7 +304,7 @@
 					{/each}
 				</ul>
 				<a
-					href="/desktop/pricing"
+					href="/pricing#pro"
 					data-tracked
 					onclick={() => track('desktop-pricing')}
 					class="{outlineOnDark} mt-7">See Pro, with a 7-day trial</a

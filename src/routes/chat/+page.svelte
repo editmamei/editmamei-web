@@ -282,7 +282,7 @@
 			<p class="mt-4 max-w-[42rem] text-copy text-brand/85">
 				It’s the same account and the same credits as Editmamei Connect. After the free ones, 2,000
 				credits are {price('connect-pack-2000')} and 5,000 are {price('connect-pack-5000')}.
-				<a href="/connect/pricing" data-track="chat-pricing" class={textLink}>See the prices</a>.
+				<a href="/pricing#credits" data-track="chat-pricing" class={textLink}>See the prices</a>.
 			</p>
 			<div class="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-10">
 				{#each facts as f (f.title)}

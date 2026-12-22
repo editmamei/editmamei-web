@@ -43,7 +43,7 @@ gives, with a brush, pencil, eraser, dodge, burn, sponge, blur, sharpen or smudg
 
 ## Pro in PhotoCraft
 
-With [Editmamei Pro](/desktop/pricing), mindsets, photo sets, batches, warps and scripts work in
+With [Editmamei Pro](/pricing#pro), mindsets, photo sets, batches, warps and scripts work in
 PhotoCraft too. Ask for something open like "make it better" and the mindset's plan names the moves
 PhotoCraft can make, and when one isn't there it offers what is, such as spot healing where no
 object remover runs. Batches now take one recipe in every editor: crop to an aspect, resize,

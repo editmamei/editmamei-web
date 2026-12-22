@@ -354,7 +354,7 @@ tool_timeout_sec = 600`;
 			photographer would, photo sets edited as one, Warp, batch runs across a whole folder, and
 			graphics, videos and sound made from any AI app.
 			<a
-				href="/desktop/pricing"
+				href="/pricing#pro"
 				data-tracked
 				onclick={() => track('psmcp-pro-link')}
 				class="font-semibold text-brand underline underline-offset-4">See Pro</a

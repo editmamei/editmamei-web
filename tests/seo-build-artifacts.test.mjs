@@ -124,13 +124,13 @@ test('all structured data parses, and each product stays on its own pages', { sk
 			assert.ok(!apps.includes('Editmamei Engine'), `${path} carries the Engine entity`);
 		}
 		// Each product's own page and pricing page describe it.
-		if (path === '/desktop/pricing' || path === '/pricing') {
+		if (path === '/pricing') {
 			assert.ok(
 				apps.includes('Editmamei Desktop') && apps.includes('Editmamei Engine'),
 				`${path} lacks a Desktop or Engine entity`
 			);
 		}
-		if (path === '/connect' || path === '/connect/pricing') {
+		if (path === '/connect' || path === '/pricing') {
 			assert.ok(types.includes('WebApplication'), `${path} lacks the Connect entity`);
 		}
 	}

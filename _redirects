@@ -27,6 +27,12 @@
 /desktop/docs     /engine/docs    301
 /desktop/docs/    /engine/docs    301
 #
+# 2026-12-22: one pricing page. The public docs and older posts link to the other two.
+/desktop/pricing  /pricing        301
+/desktop/pricing/ /pricing        301
+/connect/pricing  /pricing        301
+/connect/pricing/ /pricing        301
+#
 # 2026-12: the share pictures were redrawn. Old shared links still ask for the old ones.
 /og-image.png     /og-card-2.jpg  301
 /og/connect.jpg   /og/connect-2.jpg  301

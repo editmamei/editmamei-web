@@ -43,7 +43,8 @@ const ANCHORS = {
 		'install',
 		'limits'
 	],
-	'desktop/pricing.html': ['editions', 'mindsets', 'billing'],
+	// The Desktop and Connect pricing addresses redirect here, and a #fragment on an old link comes along.
+	'pricing.html': ['pro', 'credits', 'editions', 'mindsets', 'billing'],
 	'desktop/download.html': ['engine', 'npm', 'one-line', 'remove']
 };
 
@@ -188,12 +189,37 @@ test(
 test('every Start free for Connect leads to Get started', { skip }, () => {
 	for (const [file, least] of [
 		['connect.html', 3],
-		['connect/pricing.html', 1],
 		['pricing.html', 1]
 	]) {
-		const starts = anchors(page(file)).filter((a) => text(a).startsWith('Start free'));
+		// "Start free trial" is Pro's own button, checked below.
+		const starts = anchors(page(file)).filter((a) => /^Start free(?! trial)/.test(text(a)));
 		assert.ok(starts.length >= least, `${file}: only ${starts.length} Start free links`);
 		for (const a of starts) assert.match(a, /href="\/connect\/start"/, `${file}: ${a}`);
+	}
+});
+
+test(
+	'the pricing page sells Pro by the month and the year, and leads to the account for credits',
+	{ skip },
+	() => {
+		const links = anchors(page('pricing.html'));
+		const to = (label) =>
+			links.filter((a) => text(a) === label).map((a) => a.match(/href="([^"]*)"/)[1]);
+		const [trial, yearly] = [to('Start free trial'), to('Pay yearly')];
+		for (const found of [trial, yearly]) {
+			assert.equal(found.length, 1);
+			assert.match(found[0], /^https:\/\/buy\.polar\.sh\/polar_cl_/);
+		}
+		assert.notEqual(trial[0], yearly[0]);
+		assert.deepEqual(to('Buy credits'), ['https://connect.editmamei.com/account']);
+	}
+);
+
+test('the old pricing addresses are gone, and redirect to the one page', { skip }, () => {
+	const moves = readFileSync(join(BUILD_DIR, '_redirects'), 'utf8');
+	for (const old of ['desktop/pricing', 'connect/pricing']) {
+		assert.equal(existsSync(join(BUILD_DIR, `${old}.html`)), false, old);
+		assert.match(moves, new RegExp(`^/${old}\\s+/pricing\\s+301$`, 'm'), old);
 	}
 });
 
@@ -204,7 +230,7 @@ test('Open Connect stays the first card on the Connect page', { skip }, () => {
 });
 
 test('a button to the install page says what it gives on a phone', { skip }, () => {
-	for (const file of ['desktop.html', 'desktop/pricing.html', 'pricing.html']) {
+	for (const file of ['desktop.html', 'pricing.html']) {
 		const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
 		assert.ok(toInstall.length > 0, `${file} has no install link`);
 		for (const a of toInstall.filter((a) => /Install free/.test(text(a)))) {

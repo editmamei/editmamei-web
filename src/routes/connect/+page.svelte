@@ -316,7 +316,7 @@
 					onclick={() => track('connect-start-setup')}
 					class={solid}>Start free</a
 				>
-				<a href="/connect/pricing" class={outline}>See Connect pricing</a>
+				<a href="/pricing#credits" class={outline}>See pricing</a>
 			</div>
 
 			<h2 id="know-title" class="sr-only">Good to know</h2>
