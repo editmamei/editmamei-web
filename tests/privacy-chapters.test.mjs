@@ -20,7 +20,7 @@ const words = (name) =>
  * What people with an Editmamei account agree to. When a change here matters to them, change the date in editmamei-remote's
  * docs/legal/connect-privacy.md, so Connect asks them to accept it, and UPDATED on the page. Then set the new hash.
  */
-const AGREED = '3970d60441dc7e27';
+const AGREED = '5e88985029f038d7';
 
 test('a change to the chapters an account agrees to is made on purpose', () => {
 	const text = ['Connect', 'Chat', 'Ai', 'Payments', 'Rights'].map(words).join('\n');

@@ -22,8 +22,7 @@
 			<a href="https://privacy.claude.com" rel="noopener noreferrer">Anthropic's privacy center</a>.
 		</li>
 		<li>
-			<strong>Inkling</strong> is run by Cloudflare for us. When it is busy, another open model that
-			Cloudflare runs may answer instead. See
+			<strong>Inkling</strong> is run by Cloudflare for us. See
 			<a
 				href="https://developers.cloudflare.com/workers-ai/platform/data-usage/"
 				rel="noopener noreferrer">how Cloudflare handles data for its AI</a
