@@ -54,10 +54,12 @@
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
-	description="One design studio for projects from start to finish. One way to ask your AI, with consistent results in Photoshop, GIMP or PhotoCraft. Free to install."
+	description="One design studio for projects from start to finish. Say what you need and get consistent results in Photoshop, GIMP and PhotoCraft. Free to install."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
+
+{#snippet proTag()}<span class={pro}>Pro</span>{/snippet}
 
 <div class="bg-paper text-brand">
 	<!-- The first screen. The header sits over the top of it, with no bar of its own. -->
@@ -79,7 +81,7 @@
 			One design studio for projects from start to finish.
 		</h1>
 		<p class="mt-4 max-w-[20.6rem] text-lead text-balance text-brand/85 md:mt-5 md:max-w-[36rem]">
-			One way to ask your AI, with consistent results in Photoshop, GIMP or PhotoCraft.
+			Say what you need in your own words. Get consistent results, whatever you’re making.
 		</p>
 		<div class="mt-7 mb-5 flex w-full flex-wrap justify-center gap-3 md:mt-10 md:mb-6">
 			<a href={INSTALL_HREF} data-track="home-hero-install" class="{solid} phone:hidden"
@@ -96,7 +98,7 @@
 		</div>
 		<p class="text-copy text-brand/75">
 			<span class="phone:hidden"
-				>For Windows, Mac and Linux{#if CHAT_URL}. Or
+				>Works with Photoshop, GIMP and PhotoCraft, on Windows, Mac and Linux{#if CHAT_URL}. Or
 					<a href={CHAT_URL} data-track="home-hero-chat" class={textLink}>edit in your browser</a
 					>.{:else}.{/if}</span
 			>
@@ -181,8 +183,8 @@
 				A studio of experts, working on your project.
 			</h2>
 			<p class="mt-4 max-w-[40rem] text-lead text-paper/80 md:mt-5">
-				Each one knows a craft, and picks up where the last one stopped. This is one real job, from
-				the photo to the music.
+				Each one knows a craft, and picks up where the last one stopped. Here they are around one
+				campaign, from the photo to the music.
 			</p>
 			<div class="mt-8 grid gap-10 md:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-14">
 				<div>
@@ -208,24 +210,31 @@
 							</div>
 						{/each}
 					</div>
-					<div class="mt-6 grid gap-7 md:grid-cols-2 md:gap-10">
+					<div class="mt-6 grid gap-7 md:grid-cols-3 md:gap-8">
 						<div>
-							<h3 class={role}>The photographer</h3>
-							<p class={does}>Edits your photo in Photoshop or GIMP, in layers you can change.</p>
+							<h3 class={role}>The director {@render proTag()}</h3>
+							<p class={does}>
+								Picks the look and plans the work before anything changes. Choose from twelve
+								styles, or teach it yours.
+							</p>
 						</div>
 						<div>
-							<h3 class={role}>The critic</h3>
+							<h3 class={role}>The colorist</h3>
+							<p class={does}>Sets the light and color, in layers you can change.</p>
+						</div>
+						<div>
+							<h3 class={role}>The critic {@render proTag()}</h3>
 							<p class={does}>Measures the result against the plan, and says what to fix.</p>
-							<ol class="mt-3 text-fine text-paper/80">
-								{#each notes as note, i (note)}
-									<li class="flex gap-2.5 border-t border-white/22 py-2">
-										<span class="flex-none font-bold text-accent">{i + 1}</span>
-										<span>{note}</span>
-									</li>
-								{/each}
-							</ol>
 						</div>
 					</div>
+					<ol class="mt-6 grid gap-x-8 text-fine text-paper/80 md:grid-cols-2">
+						{#each notes as note, i (note)}
+							<li class="flex gap-2.5 border-t border-white/22 py-2.5">
+								<span class="flex-none font-bold text-accent">{i + 1}</span>
+								<span>{note}</span>
+							</li>
+						{/each}
+					</ol>
 				</div>
 				<div class="grid content-start gap-9">
 					<div>
@@ -237,7 +246,7 @@
 							loading="lazy"
 							class="block h-auto w-full"
 						/>
-						<h3 class="mt-4 {role}">The designer</h3>
+						<h3 class="mt-4 {role}">The designer {@render proTag()}</h3>
 						<p class={does}>Turns it into posters and ads, with every piece on its own layer.</p>
 					</div>
 					<div>
@@ -249,11 +258,11 @@
 							loading="lazy"
 							class="block h-auto w-full"
 						/>
-						<h3 class="mt-4 {role}">The filmmaker</h3>
+						<h3 class="mt-4 {role}">The filmmaker {@render proTag()}</h3>
 						<p class={does}>Makes the video, frame by frame, on your computer.</p>
 					</div>
 					<div class="border-t border-white/22 pt-5">
-						<h3 class={role}>The composer</h3>
+						<h3 class={role}>The composer {@render proTag()}</h3>
 						<p class={does}>Writes the music to fit it. Its own note for this one:</p>
 						<blockquote class="mt-3 border-l-2 border-accent pl-4 text-copy text-paper">
 							{spotScoreNote}
@@ -261,10 +270,21 @@
 					</div>
 				</div>
 			</div>
-			<p class="mt-10 text-fine text-paper/70 md:mt-14">
-				Editing the photo is free. The other four are <span class={pro}>Pro</span>. A real campaign
-				made with Editmamei for a made-up company, with the critic’s notes shortened. Photo: Margo
-				Evardson on Unsplash.
+			<div class="mt-10 grid gap-7 border-t border-white/22 pt-7 md:mt-14 md:grid-cols-2 md:gap-14">
+				<div>
+					<h3 class={role}>The retoucher</h3>
+					<p class={does}>Removes what shouldn’t be there, and repairs what should.</p>
+				</div>
+				<div>
+					<h3 class={role}>The producer {@render proTag()}</h3>
+					<p class={does}>
+						Carries one look across a whole shoot, and runs the same job on a folder of photos.
+					</p>
+				</div>
+			</div>
+			<p class="mt-10 text-fine text-paper/70">
+				A real campaign, made with Editmamei for a made-up company. The critic’s notes are its own,
+				shortened. Photo: Margo Evardson on Unsplash.
 			</p>
 		</div>
 	</section>

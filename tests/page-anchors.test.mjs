@@ -77,7 +77,9 @@ test(
 			// The sentences around the chat link read whole (a block start drops a leading space).
 			const words = (file) => text(page(file).replace(/<!--[\s\S]*?-->/g, ''));
 			assert.ok(
-				words('index.html').includes('For Windows, Mac and Linux. Or edit in your browser.')
+				words('index.html').includes(
+					'Works with Photoshop, GIMP and PhotoCraft, on Windows, Mac and Linux. Or edit in your browser.'
+				)
 			);
 			assert.ok(words('index.html').includes('or in the AI app you already use. On a computer'));
 			assert.ok(words('desktop/download.html').includes('with nothing to install. Your first'));
