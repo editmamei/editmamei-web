@@ -42,6 +42,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # A launch that has to go live together with other services is waiting on dev (LAUNCH_HOLD.md says how it ends).
+      - name: Refuse to publish while a launch is on hold
+        run: |
+          if [ -f LAUNCH_HOLD.md ]; then
+            echo "::error::The site waits for a launch: see LAUNCH_HOLD.md. The live site is unchanged."
+            exit 1
+          fi
+
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
