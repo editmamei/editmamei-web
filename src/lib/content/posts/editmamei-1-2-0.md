@@ -12,6 +12,6 @@ Now you describe the pass, crop everything to 4:5, resize the long edge to 2000 
 
 Three fixes worth naming. Deleting a layer whose name matched a group deleted the group and everything inside it, and reported success; it now declines and tells you the name belongs to a group. Layer names with accented characters, which is most of them if your Photoshop isn't in English, came back on Windows with the accents turned into question marks, so the next call couldn't match the layer that had just been made. They survive the trip now. And asking whether Photoshop is running, when it isn't, could take thirty seconds and start Photoshop in the process. It answers in about a quarter of a second now, and starts nothing.
 
-The rest is in the [changelog](https://github.com/editmamei/editmamei/blob/main/CHANGELOG.md), and [the download page](/download) has the current build.
+The rest is in the [changelog](https://github.com/editmamei/editmamei/blob/main/CHANGELOG.md), and [the download page](/desktop/download) has the current build.
 
 — Alex

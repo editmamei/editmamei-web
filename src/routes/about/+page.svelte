@@ -1,12 +1,13 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import { CHAT_URL } from '#lib/links.ts';
 
 	const link = 'font-semibold text-brand underline underline-offset-4';
 </script>
 
 <Seo
 	title="About Editmamei"
-	description="Editmamei, a registered trade name of EMBD Artifacts LLC of Maryland, makes AI photo editing that works through real editors like Photoshop and GIMP."
+	description="Editmamei, a registered trade name of EMBD Artifacts LLC of Maryland, makes AI photo editing that works through real editors: Photoshop, GIMP and PhotoCraft."
 	path="/about"
 />
 
@@ -46,8 +47,9 @@
 						<a href="/engine" class={link}>Editmamei Engine</a>
 					</dt>
 					<dd class="mt-1">
-						The Photoshop MCP server, with GIMP and PhotoCraft. Add it to Claude Code, Cursor and
-						other MCP apps, and your AI edits on your computer, in layers you can keep editing.
+						The <a href="/photoshop-mcp-server" class={link}>Photoshop MCP server</a>, with GIMP and
+						PhotoCraft. Add it to Claude Code, Cursor and other MCP apps, and your AI edits on your
+						computer, in layers you can keep editing.
 					</dd>
 				</div>
 				<div class="py-5">
@@ -59,6 +61,16 @@
 						you want, and get it back edited.
 					</dd>
 				</div>
+				{#if CHAT_URL}
+					<div class="py-5">
+						<dt class="font-bold text-brand">
+							<a href={CHAT_URL} data-track="about-chat" class={link}>Editmamei Chat</a>
+						</dt>
+						<dd class="mt-1">
+							Edit a photo in your browser, with nothing to set up. It uses your Connect account.
+						</dd>
+					</div>
+				{/if}
 			</dl>
 		</div>
 

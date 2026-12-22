@@ -10,7 +10,7 @@
 		title,
 		description,
 		path,
-		image = '/og-card.jpg',
+		image = '/og-card-2.jpg',
 		imageAlt,
 		article,
 		schema,
@@ -43,8 +43,8 @@
 	const ownImage = $derived(image.startsWith('https://'));
 	const imageUrl = $derived(ownImage ? image : `${ORIGIN}${image}`);
 	const DEFAULT_ALT =
-		'Editmamei Design Studio: a studio assistant for the tools you already use. A sunset photo edited in 8 layers, a poster layout, a billboard ad, a frame from a video and a music waveform.';
-	const alt = $derived(ownImage || image !== '/og-card.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
+		'Editmamei: one set of AI tools for photos, design, video and sound. Beside it, a lake at sunset, a poster, a frame of a video ad and a cyclist on a coast road.';
+	const alt = $derived(ownImage || image !== '/og-card-2.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
 	const ld = $derived(schema?.length ? ldScript(...schema) : '');
 </script>
 

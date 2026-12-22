@@ -33,6 +33,6 @@ false` turns off the tools that run script code, a setting no tool can change ba
 
 [The GIMP guide](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) covers setup and
 everything above, the [changelog](https://github.com/editmamei/editmamei/blob/main/CHANGELOG.md)
-has the full list, and [the download page](/download) has 1.9.0.
+has the full list, and [the download page](/desktop/download) has 1.9.0.
 
 — Alex

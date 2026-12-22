@@ -19,7 +19,7 @@ export const PRO_FEATURES: ProFeature[] = [
 	{
 		title: 'A whole folder in one pass',
 		detail:
-			'One recipe runs across a folder in Photoshop or GIMP, and you can ask what it would touch before anything opens.'
+			'One recipe runs across a folder in Photoshop, GIMP or PhotoCraft, and you can ask what it would touch before anything opens.'
 	},
 	{
 		title: 'Graphics, videos and sound',
@@ -38,7 +38,7 @@ export const PRO_FEATURES: ProFeature[] = [
 	},
 	{
 		title: 'Scripting',
-		detail: 'Run a script in Photoshop when no specific tool fits.'
+		detail: 'Run a script in Photoshop or PhotoCraft when no specific tool fits.'
 	}
 ];
 

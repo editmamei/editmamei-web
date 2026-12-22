@@ -34,10 +34,10 @@
 
 <Seo
 	title="Editmamei Connect pricing: 150 free credits, packs from $7"
-	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. Credit packs from $7 never expire."
+	description="Editmamei Connect starts with 150 free credits and up to 50 more each month on your sign-up date. Credit packs from $7 don’t expire while your account is open."
 	path="/connect/pricing"
-	image="/og/connect-pricing.jpg"
-	imageAlt="Editmamei Connect pricing: 150 free credits, then packs from $7"
+	image="/og/connect-pricing-2.jpg"
+	imageAlt="Editmamei Connect pricing: start free, pay as you go after that."
 	schema={[connectApp, faqPage(faqs)]}
 />
 

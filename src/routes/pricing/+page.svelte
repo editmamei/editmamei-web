@@ -47,6 +47,8 @@
 	title="Editmamei pricing: Desktop, Engine and Connect"
 	description="Desktop and Engine are free, with one Pro license from $9 a month. Editmamei Connect starts with 150 free credits plus up to 50 a month, then packs from $7."
 	path="/pricing"
+	image="/og/pricing-2.jpg"
+	imageAlt="Editmamei pricing: free to start, Pro when you need more."
 	schema={[desktopApp, engineApp, connectApp]}
 />
 

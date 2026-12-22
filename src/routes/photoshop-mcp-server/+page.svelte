@@ -59,11 +59,11 @@ tool_timeout_sec = 600`;
 		},
 		{
 			title: 'An AI that checks its own work',
-			body: 'After each step your AI can look at a small preview and read histograms, so it sees what changed and corrects course instead of guessing.'
+			body: 'Your AI can measure the photo after each step and, in most apps, look at a small preview, so it corrects course instead of guessing.'
 		},
 		{
 			title: 'Photoshop’s own tools, not a redraw',
-			body: 'Editmamei doesn’t generate or redraw your photo. Every change is made by Photoshop on your full-size photo, and Photoshop’s own AI features, like Relight, run only when you ask for them.'
+			body: 'Editmamei doesn’t generate or redraw your photo. Every change is made by Photoshop on your full-size photo, and Photoshop’s generative features, like Relight, run only when you ask for them.'
 		},
 		{
 			title: 'Nothing added to Photoshop',
@@ -98,7 +98,7 @@ tool_timeout_sec = 600`;
 		},
 		{
 			q: 'Is it generative AI?',
-			a: 'No. Editmamei generates no images. Your AI app decides the steps, and Photoshop carries them out with its ordinary editing tools on your own photo.'
+			a: 'No. Your AI app decides the steps, and Photoshop carries them out with its own editing tools on your own photo. Photoshop has two generative features Editmamei can use, Relight and Generative Remove, and both ask you first every time.'
 		},
 		{
 			q: 'Do my photos get uploaded?',
@@ -115,8 +115,8 @@ tool_timeout_sec = 600`;
 	title="Photoshop MCP server for Claude, ChatGPT, Cursor: Editmamei"
 	description="A free Photoshop MCP server. Your AI app edits in Photoshop on your computer, in adjustment layers and masks you can keep editing. Install with one command."
 	path="/photoshop-mcp-server"
-	image="/og/engine.jpg"
-	imageAlt="Editmamei Engine: Photoshop and GIMP, inside the AI app you already use. A real session in Claude Desktop beside Photoshop."
+	image="/og/photoshop-mcp-server-2.jpg"
+	imageAlt="The Photoshop MCP server for your AI app. Beside it, a waterfall photo being edited in Photoshop."
 	schema={[engineApp, faqPage(faqs)]}
 />
 
@@ -277,10 +277,9 @@ tool_timeout_sec = 600`;
 		<div class="mt-10 max-w-[47rem]">
 			<h3 class="text-card font-bold text-white">Photoshop only</h3>
 			<p class="mt-2 text-copy text-paper/80">
-				Editmamei also drives GIMP. If your app caps how many MCP tools it loads, this package
-				starts the same server for Photoshop only. In any config above, put this package after <code
-					class="text-accent">npx -y</code
-				>
+				Editmamei also drives GIMP and PhotoCraft. If your app caps how many MCP tools it loads,
+				this package starts the same server for Photoshop only. In any config above, put this
+				package after <code class="text-accent">npx -y</code>
 				instead of <code class="text-accent">editmamei</code>:
 			</p>
 			{@render code('ps-only', PS_ONLY_CMD, 'the Photoshop-only command')}
@@ -387,7 +386,7 @@ tool_timeout_sec = 600`;
 			>
 				<span class="block text-copy font-bold text-brand">No Photoshop?</span>
 				<span class="mt-1 block text-copy text-brand/85"
-					>The same server edits in GIMP, free, on Windows, macOS and Linux.</span
+					>The same server edits in GIMP or PhotoCraft, free, on Windows, macOS and Linux.</span
 				>
 			</a>
 			<a

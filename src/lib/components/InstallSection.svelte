@@ -181,7 +181,7 @@
 			<!-- Size is the .mcpb release asset, checked against the GitHub API on
 			     2026-10-23 (v1.9.1 = 36,811,546 bytes). Windows reports about 35 for
 			     that, macOS about 37, so ~35 covers both. Re-check at a release. -->
-			<p class="mt-3 text-fine text-paper/80">Free · Windows &amp; macOS · ~35&nbsp;MB</p>
+			<p class="mt-3 text-fine text-paper/80">Free · Windows &amp; macOS · ~38&nbsp;MB</p>
 		</div>
 
 		<div
@@ -223,8 +223,8 @@
 				<h3 class="text-card font-bold text-white">Requirements</h3>
 				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>
-						Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6. Earlier Photoshop versions
-						may also work, back to Photoshop 2020.
+						Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft. Earlier Photoshop versions may
+						also work, back to Photoshop 2020.
 					</li>
 					<li>
 						Windows 10/11 or macOS 13+ (Apple Silicon or Intel). With GIMP or PhotoCraft it also

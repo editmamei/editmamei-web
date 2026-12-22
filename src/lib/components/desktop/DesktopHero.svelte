@@ -59,8 +59,8 @@
 				>
 			</div>
 			<p class="mt-5 max-w-[46rem] text-copy text-balance text-brand/75">
-				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6, on Windows and Mac. On Linux, GIMP
-				or PhotoCraft.
+				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft, on Windows and Mac. On Linux, GIMP or
+				PhotoCraft.
 			</p>
 		</div>
 

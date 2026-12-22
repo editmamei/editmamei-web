@@ -32,7 +32,7 @@
 			datePublished: post.date,
 			dateModified: post.updated ?? post.date,
 			inLanguage: 'en-US',
-			image: `${ORIGIN}/og-card.jpg`,
+			image: `${ORIGIN}/og-card-2.jpg`,
 			author: { '@type': 'Person', name: 'Alex', worksFor: { '@id': ORG_ID } },
 			publisher: { '@id': ORG_ID }
 		})

@@ -46,6 +46,6 @@ runs past its time limit no longer stops GIMP partway through and takes your lay
 The operation finishes, and the next call reports how it ended.
 
 The [changelog](https://github.com/editmamei/editmamei/blob/main/CHANGELOG.md) has the full
-list, and [the download page](/download) has 1.10.2, the current build.
+list, and [the download page](/desktop/download) has 1.10.2, the current build.
 
 — Alex

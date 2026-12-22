@@ -24,7 +24,7 @@ Raw can also open straight to 16 bit now, which is free in Community. That has t
 decided at the open, because converting afterwards flattens the document, and when the
 request can't be honored the result says so instead of leaving you to spot it later.
 
-Developing the raw file itself is part of Pro. [The download page](/download) has the
+Developing the raw file itself is part of Pro. [The download page](/desktop/download) has the
 current build, and [pricing](/pricing) has what Pro costs.
 
 — Alex

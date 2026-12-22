@@ -83,13 +83,13 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	export_photo: {
 		task: 'Save or export a file',
 		summary:
-			'Writes a file in the format its extension names. Photoshop: JPEG, PNG, PDF, PSD. GIMP adds WebP, TIFF and XCF.',
+			'Writes a file in the format its extension names. Photoshop: JPEG, PNG, PDF, PSD. GIMP adds WebP, TIFF and XCF. PhotoCraft writes JPEG, PNG, WebP, TIFF and PSD.',
 		keywords: ['jpg', 'png', 'psd', 'xcf', 'tiff', 'webp', 'pdf', 'save as', 'output']
 	},
 	history: {
 		task: 'Undo, redo and restore points',
 		summary:
-			'Undo and redo in Photoshop, plus restore points you can save, restore and delete. GIMP uses restore points instead.',
+			'Undo and redo in Photoshop and PhotoCraft, plus restore points you can save, restore and delete. GIMP uses restore points instead.',
 		keywords: ['undo', 'redo', 'checkpoint', 'revert', 'snapshot']
 	},
 	crop: {
@@ -125,7 +125,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	compare: {
 		task: 'Measure parts of the image against each other',
 		summary:
-			'Compares regions of the image. GIMP also compares before and after; Photoshop compares a layer to a region.',
+			'Compares regions of the image. GIMP and PhotoCraft also compare before and after; Photoshop and PhotoCraft compare a layer to a region.',
 		keywords: ['before and after', 'regions', 'difference']
 	},
 	list_folder: {
@@ -143,7 +143,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	select: {
 		task: 'Select part of the photo',
 		summary:
-			'Confines later edits to a selection: shapes, color range, magic wand, layer pixels. Photoshop adds subject, sky and more.',
+			'Confines later edits to a selection: shapes, color range, magic wand, layer pixels. Photoshop and PhotoCraft add subject, sky and more.',
 		keywords: [
 			'Select Subject',
 			'Select Sky',
@@ -161,7 +161,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	modify_selection: {
 		task: 'Feather, expand or contract a selection',
 		summary:
-			'Feather, expand, contract, border and smooth a selection. Photoshop adds grow, similar and refine edge; GIMP adds harden.',
+			'Feather, expand, contract, border and smooth a selection. Photoshop and PhotoCraft add grow, similar and refine edge; GIMP and PhotoCraft add harden.',
 		keywords: ['grow', 'similar', 'refine edge', 'harden', 'transform selection']
 	},
 	saved_selection: {
@@ -176,7 +176,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	add_adjustment: {
 		task: 'Add a tone or color adjustment',
 		summary:
-			'One editable adjustment such as curves or levels. An adjustment layer in Photoshop, a live filter in GIMP.',
+			'One editable adjustment such as curves or levels. An adjustment layer in Photoshop and PhotoCraft, a live filter in GIMP.',
 		keywords: [
 			'Curves',
 			'Levels',
@@ -200,7 +200,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	add_effect: {
 		task: 'Add a blur, sharpen or other effect',
 		summary:
-			'Blur, sharpen, noise, noise reduction, vignette, shadows/highlights. Photoshop adds many more, kept as Smart Filters.',
+			'Blur, sharpen, noise, noise reduction, vignette, shadows/highlights. Photoshop and PhotoCraft add many more, kept as Smart Filters.',
 		keywords: [
 			'blur',
 			'sharpen',
@@ -216,7 +216,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	manage_filters: {
 		task: "List, hide or remove a layer's effects",
 		summary:
-			"Lists, shows, hides and removes a layer's editable effects. Setting the blend is Photoshop only.",
+			"Lists, shows, hides and removes a layer's editable effects. Setting the blend works in Photoshop and PhotoCraft.",
 		keywords: ['Smart Filters', 'blend']
 	},
 	bake: {
@@ -263,7 +263,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	transform_layer: {
 		task: 'Move, scale or rotate a layer',
 		summary:
-			'Moves, scales, fits, rotates, flips, skews or free-transforms one layer. Photoshop can distort onto a selection.',
+			'Moves, scales, fits, rotates, flips, skews or free-transforms one layer. Photoshop and PhotoCraft can distort onto a selection.',
 		keywords: ['free transform', 'skew', 'distort', 'fit', 'flip']
 	},
 	place_image: {
@@ -313,7 +313,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	relight: {
 		task: 'Add lights to the photo',
 		summary:
-			"Adds one to three lights with Photoshop's Relight. Preview is free; render asks first and spends Adobe generative credits.",
+			"Adds one to three lights with Photoshop's Relight. Preview is free; render asks first and spends Adobe generative credits. PhotoCraft adds one light as an editable filter.",
 		keywords: ['Relight', 'lighting']
 	},
 	replace_sky: {
@@ -364,7 +364,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	guides: {
 		task: 'Add or clear guides',
-		summary: 'Adds or clears guides for a person who opens the file in Photoshop.'
+		summary: 'Adds or clears guides for a person who opens the file later.'
 	},
 	make_graphic: {
 		task: 'Make a graphic',
@@ -408,8 +408,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	actions: {
 		task: 'Play a recorded Action',
-		summary:
-			'Lists your recorded Photoshop Actions and plays one by name. Follows the allow-code setting.',
+		summary: 'Lists your recorded Actions and plays one by name. Follows the allow-code setting.',
 		keywords: ['Photoshop Actions', 'play action']
 	},
 	batch: {
@@ -420,7 +419,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	},
 	execute_script: {
 		task: 'Run a script',
-		summary: 'The escape hatch: runs ExtendScript when no tool fits.',
+		summary:
+			'The escape hatch: runs a script in Photoshop, or PhotoCraft’s own commands, when no tool fits.',
 		keywords: ['ExtendScript', 'script']
 	}
 };

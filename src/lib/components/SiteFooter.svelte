@@ -128,6 +128,13 @@
 								>
 							</li>
 						{/each}
+						{#if p.id === 'engine'}
+							<li>
+								<a href="/photoshop-mcp-server" class="hover:text-neutral-950"
+									>Photoshop MCP server</a
+								>
+							</li>
+						{/if}
 						{#if p.id === 'connect'}
 							<li>
 								<a href={CONNECT_PRIVACY_URL} class="hover:text-neutral-950"

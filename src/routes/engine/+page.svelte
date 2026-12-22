@@ -10,7 +10,6 @@
 	import { engineApp, desktopHeroVideo } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { toolCounts } from '#lib/content/tools/index.ts';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
 	import {
 		GITHUB_GIMP_DOCS_URL as GIMP_GUIDE_URL,
@@ -77,7 +76,7 @@
 		'Healing, cloning and content-aware retouching.',
 		'AI selection of a subject, sky or object. Selections are geometric, color-based or gradients.',
 		'Step-by-step undo. Checkpoints take its place.',
-		'Raw camera files without a raw plug-in in GIMP (darktable, RawTherapee or ART).'
+		'Raw camera files, unless darktable or RawTherapee is installed on the computer.'
 	];
 
 	// PhotoCraft, checked against docs/photocraft.md (the two ways to run it, and "What PhotoCraft does differently").
@@ -127,8 +126,8 @@
 	title="Editmamei Engine: Photoshop, GIMP and PhotoCraft MCP server"
 	description="Add Photoshop, GIMP and PhotoCraft to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
-	image="/og/engine.jpg"
-	imageAlt="Editmamei Engine: Photoshop, GIMP and PhotoCraft, inside the AI app you already use. A real session in Claude Desktop beside Photoshop."
+	image="/og/engine-2.jpg"
+	imageAlt="Editmamei Engine: Photoshop, GIMP and PhotoCraft, inside your AI app. Beside it, a waterfall photo being edited in Photoshop."
 	schema={[engineApp, desktopHeroVideo]}
 />
 
@@ -243,8 +242,8 @@
 				<h3 class="text-card font-bold">3. A few minutes</h3>
 				<p class="mt-3 text-copy text-brand/85">
 					A first edit takes a while: the three requests above took 4 to 8 minutes, because your AI
-					looks, plans and checks at every step. With Pro, a look you've saved goes onto the next
-					photo in a few steps.
+					looks, plans and checks at every step. With Pro, a photo set carries the look from one
+					photo to the rest.
 				</p>
 			</div>
 		</div>
@@ -338,8 +337,8 @@
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			Editmamei runs GIMP 3.2 in the background, with no window and nothing installed into GIMP. You
 			follow the edit through previews in the chat, then open the saved .xcf in GIMP with every
-			adjustment still live. {toolCounts.gimp} of the {toolCounts.total} tools run in GIMP, on Windows,
-			macOS and Linux, and Pro's mindsets and batch runs work there too.
+			adjustment still live. Most of the tools run in GIMP, on Windows, macOS and Linux, and Pro's
+			mindsets and batch runs work there too.
 		</p>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-3">
@@ -432,8 +431,8 @@
 		</h2>
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			PhotoCraft is a free, open-source photo editor, and Editmamei drives it with the same tools as
-			Photoshop and GIMP. {toolCounts.photocraft} of the {toolCounts.total} tools run in PhotoCraft, and
-			Pro's mindsets, photo sets, batches, warps and scripts work there too, on Windows, macOS and Linux.
+			Photoshop and GIMP. Nearly all of the tools run in PhotoCraft, and Pro's mindsets, photo sets,
+			batches, warps and scripts work there too, on Windows, macOS and Linux.
 		</p>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-3">

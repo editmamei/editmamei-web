@@ -360,7 +360,7 @@
 						</p>
 						<div class="mt-5">
 							<CommandLine
-								command="npx -y editmamei install"
+								command="npx -y editmamei install --engine-only"
 								trackAs="download-engine-npm-copied"
 							/>
 						</div>

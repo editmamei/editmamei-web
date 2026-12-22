@@ -33,6 +33,6 @@ covers how to use them._
 
 GIMP support is free and works the same in Community and Pro, because Pro's features are
 Photoshop-only. [The GIMP guide](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md)
-covers setup, and [the download page](/download) has the current build.
+covers setup, and [the download page](/desktop/download) has the current build.
 
 — Alex

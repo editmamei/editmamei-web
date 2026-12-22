@@ -38,7 +38,7 @@ export const CATEGORIES: Category[] = [
 	{
 		id: 'design',
 		label: 'Design',
-		blurb: 'Text, shapes, paths, guides and fills.'
+		blurb: 'Text, shapes, paths, guides, fills and brush strokes.'
 	},
 	{
 		id: 'video-sound',

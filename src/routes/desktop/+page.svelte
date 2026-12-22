@@ -76,6 +76,8 @@
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
 	description="An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes the layouts, video and sound. Free; Pro adds the design tools."
 	path="/desktop"
+	image="/og/desktop-2.jpg"
+	imageAlt="Editmamei Desktop: the full set of AI tools, on your computer. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
 	schema={[desktopApp]}
 />
 

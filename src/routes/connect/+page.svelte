@@ -54,8 +54,8 @@
 			body: 'Uploaded photos are deleted 24 hours after upload, and download links stop working after 24 hours.'
 		},
 		{
-			title: 'Your AI sees small previews',
-			body: 'So it can check each step before it moves on, the same as looking at a photo in any chat.'
+			title: 'Your AI checks its work',
+			body: 'It gets small previews and measurements of the photo as it goes, the same as a photo you put in any chat.'
 		}
 	];
 
@@ -75,8 +75,8 @@
 		'Darkroom Printer',
 		'Cinematographer',
 		'Documentarian',
-		'Art Director',
-		'Feed Creator'
+		'Explorer',
+		'Action Photographer'
 	];
 
 	const goodToKnow = [
@@ -90,7 +90,7 @@
 		},
 		{
 			title: 'RAW files',
-			body: 'RAW photos work on the larger workspace, which you can switch to in your Connect account.'
+			body: 'RAW photos work on the larger workspace, which you can switch to in your Connect account. It uses more credits.'
 		},
 		{
 			title: 'Which AI apps',
@@ -103,8 +103,8 @@
 	title="Editmamei Connect: AI photo editing from your phone"
 	description="Add Connect to Claude, ChatGPT or another AI app. Send a photo from your phone, say what you want, and get it back edited with real tools, not redrawn."
 	path="/connect"
-	image="/og/connect.jpg"
-	imageAlt="Editmamei Connect: send a photo, get it back edited"
+	image="/og/connect-2.jpg"
+	imageAlt="Editmamei Connect: send a photo, get it back edited. Beside it, red flowers on a lava field before and after, everything else in black and white."
 	schema={[connectApp, connectFilmVideo]}
 />
 
@@ -173,7 +173,8 @@
 					{#each mindsets as m (m)}<li>The {m}</li>{/each}
 				</ul>
 				<p class="mt-6 max-w-[42rem] text-copy text-brand/85">
-					Connect calls them mindsets. You can name one, or turn them off in your settings.
+					These are six of the twelve. Connect calls them mindsets. You can name one, or turn them
+					off in your settings.
 					<a
 						href="/blog/editmamei-connect-mindsets"
 						data-tracked

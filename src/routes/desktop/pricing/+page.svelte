@@ -114,8 +114,8 @@
 	title="Editmamei Pro pricing: free, or Pro from $9 a month"
 	description="Free in Photoshop and GIMP, Camera Raw included. One Pro subscription unlocks Desktop and Engine: $9 a month (7-day trial) or $79 a year."
 	path="/desktop/pricing"
-	image="/og/desktop-pricing.jpg"
-	imageAlt="Editmamei Pro pricing: free, with Pro from $9 a month"
+	image="/og/desktop-pricing-2.jpg"
+	imageAlt="Editmamei Pro: editing is free, Pro makes the rest. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
 	schema={[desktopApp, engineApp, faqPage(billingFaqs)]}
 />
 

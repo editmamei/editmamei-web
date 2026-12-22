@@ -38,7 +38,7 @@
 
 <PageHero
 	title="Real edits, made in a conversation."
-	lede="Photos people edited by asking their AI app, shared from Editmamei Connect. Open one to see the before, the steps, and the edit as a video."
+	lede="Real photos, edited by asking an AI app and shared from Editmamei Connect. Open one to see the before, the steps, and the edit as a video."
 />
 
 <div class="mx-auto max-w-[83rem] px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
@@ -57,8 +57,8 @@
 		<div>
 			<p class="text-card font-bold text-brand">Share your edit from Connect</p>
 			<p class="mt-1 text-copy text-brand/85">
-				Made something you like in Connect? Ask your AI app to share it. Approved edits get a credit
-				and a link to your page.
+				Made something you like in Connect? Ask your AI app to share it. Approved edits show your
+				name and your link.
 			</p>
 		</div>
 		<a

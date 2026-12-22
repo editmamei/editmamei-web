@@ -45,7 +45,7 @@
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
-	description="One set of AI tools for photos, design, video and sound. Say what you need, and your photos are edited in layers, not redrawn. Free to install."
+	description="One set of AI tools for photos, design, video and sound. Your AI edits in Photoshop, GIMP or PhotoCraft, in layers, not redrawn. Free on Windows, Mac and Linux."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
@@ -164,7 +164,10 @@
 			{/if}
 		</div>
 		<p class="mt-6 text-copy text-brand/85">
-			Want a Photoshop MCP server for Claude Code, Cursor or another AI app? That’s the
+			Want a <a href="/photoshop-mcp-server" data-track="home-ways-mcp" class={textLink}
+				>Photoshop MCP server</a
+			>
+			for Claude Code, Cursor or another AI app? That’s the
 			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
 		</p>
 	</section>
@@ -372,7 +375,7 @@
 	<section class="bg-accent text-brand-deep" aria-labelledby="constant-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-36">
 			<h2 id="constant-title" class="max-w-[73.75rem] text-display font-[780] text-balance">
-				AI models change.<br />How your photo is edited shouldn’t.
+				AI models change. <br />How your photo is edited shouldn’t.
 			</h2>
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
 				Pick any model you like. The tools stay the same, and the critic checks the result by

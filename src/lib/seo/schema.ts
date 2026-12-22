@@ -34,13 +34,20 @@ const every = (price: number, duration: string): Json => ({
 	}
 });
 
+/** Desktop and the Engine share one license, so both show the same three. */
+const PRO_LICENSE = [
+	offer('Community', 0, '/desktop/pricing'),
+	offer('Pro monthly', 9, '/desktop/pricing', every(9, 'P1M')),
+	offer('Pro yearly', 79, '/desktop/pricing', every(79, 'P1Y'))
+];
+
 export const desktopApp: Json = {
 	'@type': 'SoftwareApplication',
 	'@id': DESKTOP_ID,
 	name: 'Editmamei Desktop',
 	alternateName: 'Editmamei',
 	description:
-		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, and makes design, video and sound with Pro, in layers and masks you can keep editing. It also sets up Claude Desktop, Claude Code and Cursor.',
+		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing. With Pro it makes design, video and sound too. It also sets up Claude Desktop, Claude Code and Cursor.',
 	url: `${ORIGIN}/desktop`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',
@@ -49,7 +56,7 @@ export const desktopApp: Json = {
 	isAccessibleForFree: true,
 	downloadUrl: `${ORIGIN}/desktop/download`,
 	publisher: { '@id': ORG_ID },
-	offers: [offer('Free', 0, '/desktop/pricing')]
+	offers: PRO_LICENSE
 };
 
 export const engineApp: Json = {
@@ -64,17 +71,13 @@ export const engineApp: Json = {
 	applicationCategory: 'DesignApplication',
 	operatingSystem: 'Windows 10/11, macOS 13+, Linux (with GIMP or PhotoCraft)',
 	softwareRequirements:
-		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6, and an AI app that supports MCP',
+		'Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft, and an AI app that supports MCP',
 	softwareVersion: snapshot.version,
 	isAccessibleForFree: true,
 	downloadUrl: 'https://www.npmjs.com/package/editmamei',
 	codeRepository: GITHUB_REPO_URL,
 	publisher: { '@id': ORG_ID },
-	offers: [
-		offer('Community', 0, '/desktop/pricing'),
-		offer('Pro monthly', 9, '/desktop/pricing', every(9, 'P1M')),
-		offer('Pro yearly', 79, '/desktop/pricing', every(79, 'P1Y'))
-	]
+	offers: PRO_LICENSE
 };
 
 export const connectApp: Json = {

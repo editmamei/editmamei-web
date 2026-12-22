@@ -3,6 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { PRO_FEATURES_SENTENCE } from '#lib/content/pro-features.ts';
 	import {
+		CHAT_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_TOOLS_URL,
 		GITHUB_FAQ_DOCS_URL,
@@ -88,7 +89,7 @@
 		},
 		{
 			q: 'Which AI can the Editmamei Desktop chat use?',
-			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, or a model you run on your own computer with Ollama.'
+			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model you run on your own computer with Ollama, or Editmamei AI, our optional hosted service.'
 		},
 		{
 			q: 'Can Editmamei Desktop set up Claude Desktop, Claude Code and Cursor?',
@@ -147,7 +148,7 @@
 		},
 		{
 			q: 'Does Editmamei work with Lightroom or Photoshop Elements?',
-			a: "No. Editmamei drives desktop Photoshop and GIMP. Photoshop Elements doesn't expose the scripting interface that full Photoshop does, and Lightroom isn't supported either."
+			a: "No. Editmamei works in Photoshop, GIMP and PhotoCraft. Photoshop Elements doesn't expose the scripting interface that full Photoshop does, and Lightroom isn't supported either."
 		},
 		{
 			q: 'What data does Editmamei Engine collect, and how is it used?',
@@ -169,15 +170,15 @@
 		},
 		{
 			q: 'Can AI automate Photoshop, like applying one look to a whole shoot?',
-			a: 'Yes, in two parts, both in Pro. A photo set carries the look: the AI edits a hero photo with a mindset, then fits the rest of the set to it photo by photo, each with its own settings. A batch carries the mechanical part, running the crop, resize and export across the whole folder as one Photoshop pass. You review the output rather than redo the work.'
+			a: 'Yes, in two parts, both in Pro. A photo set carries the look: the AI edits a hero photo with a mindset, then fits the rest of the set to it photo by photo, each with its own settings. A batch carries the mechanical part, running the crop, resize and export across the whole folder in one pass, in Photoshop, GIMP or PhotoCraft. You review the output rather than redo the work.'
 		},
 		{
 			q: 'Can Editmamei Engine develop raw files?',
-			a: 'In Photoshop, yes, two ways, both free. It develops the raw file before it opens, with Upright leveling, perspective and lens correction, crop with straighten and your saved Camera Raw presets, and can open the result at 16-bit. It also applies Camera Raw to an open photo as a re-editable filter. In GIMP, opening a raw file needs a raw-develop plug-in installed in GIMP (darktable, RawTherapee or ART).'
+			a: 'In Photoshop, yes, two ways, both free. It develops the raw file before it opens, with Upright leveling, perspective and lens correction, crop with straighten and your saved Camera Raw presets, and can open the result at 16-bit. It also applies Camera Raw to an open photo as a re-editable filter. In GIMP, raw files open through darktable or RawTherapee, whichever is installed on your computer.'
 		},
 		{
 			q: 'Does Editmamei Engine use generative AI to create or alter pixels?',
-			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's or GIMP's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The one exception is Photoshop's own Relight, in Photoshop 2027 and later: a generative feature that runs only when you ask for it, asks you first every time, and spends Adobe Firefly credits from your Adobe account."
+			a: "Not unless you ask. Editmamei Engine edits with the editor's own tools (Photoshop's, GIMP's or PhotoCraft's): adjustments, masks, selections and filters. Color grading lands as adjustments you can reopen and retune at any time, and retouching uses Photoshop's content-aware tools on a duplicated layer, so the original stays intact. The AI plans the edit and the editor carries it out. The exceptions are two of Photoshop's own generative features: Generative Remove, and Relight in Photoshop 2027 and later. They run only when you ask, ask you first every time, and spend Adobe Firefly credits from your Adobe account."
 		}
 	];
 
@@ -228,9 +229,21 @@
 		},
 		{
 			q: 'Which AI assistants work with Editmamei Connect?',
-			a: 'Claude (claude.ai, the Claude desktop and phone apps, and Claude Code), ChatGPT, Cursor, VS Code with GitHub Copilot, Codex, Gemini CLI, Goose and Muse all add Connect as a remote MCP server and sign in to it.'
+			a: 'Claude (claude.ai, the Claude desktop and phone apps, and Claude Code), ChatGPT, Cursor, VS Code with GitHub Copilot, Codex, Gemini CLI, Goose, Google Antigravity and Muse all add Connect as a remote MCP server and sign in to it.'
 		}
 	];
+
+	// Only a build that has the web chat's address answers for it.
+	const connectAndChat: Faq[] = CHAT_URL
+		? [
+				...connect,
+				{
+					q: 'What is Editmamei Chat?',
+					a: 'Editing in your browser, with nothing to set up. Add a photo, say what you want, and download the result. It uses a Connect account and its credits, and brings its own AI model.',
+					link: { href: CHAT_URL, label: 'Open Editmamei Chat' }
+				}
+			]
+		: connect;
 
 	const sections = [
 		{
@@ -245,7 +258,7 @@
 			title: 'Editmamei Connect',
 			intro:
 				"A connector for your AI assistant that edits photos on Editmamei's server. Nothing to install.",
-			faqs: connect
+			faqs: connectAndChat
 		},
 		{
 			id: 'engine',
