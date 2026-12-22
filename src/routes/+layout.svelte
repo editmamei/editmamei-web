@@ -6,12 +6,16 @@
 	import ConsentBanner from '#lib/components/ConsentBanner.svelte';
 	import { identifyPage, resetOnceGuards } from '#lib/analytics/clarity.ts';
 	import { startClickTracking } from '#lib/analytics/click-tracking.ts';
+	import { startSmoothAnchors } from '#lib/smooth-anchors.ts';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();
 
 	// Every link and button reports a click (see CLAUDE.md, "Click tracking").
 	onMount(startClickTracking);
+
+	// A link to a place on the same page scrolls there.
+	onMount(startSmoothAnchors);
 
 	// Two things have to happen on every navigation, including the initial one.
 	// Clarity files each page view as its own session unless we hand it a session
