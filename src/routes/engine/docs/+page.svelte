@@ -56,34 +56,34 @@
 />
 
 <PageHero
+	narrow
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Docs' }]}
-	eyebrow="Docs"
 	title="Editmamei Engine documentation"
 	lede="Editmamei Engine is the MCP server that lets your AI app edit photos in Photoshop, GIMP or PhotoCraft on your computer. Most of its guides live in the public repository on GitHub; pick one below."
 />
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl">
-		<ul class="divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem]">
+		<ul class="divide-y divide-brand/20 border-y border-brand/20">
 			{#each links as link (link.href)}
 				<li class="py-5">
 					<a
 						href={link.href}
-						class="text-lg font-bold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-						>{link.label}{#if link.href.startsWith('https://')}<span aria-hidden="true">
-								↗</span
+						class="text-copy font-bold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+						>{link.label}{#if link.href.startsWith('https://')}<span aria-hidden="true"
+								>&nbsp;↗</span
 							><span class="sr-only"> (opens GitHub)</span>{/if}</a
 					>
-					<p class="mt-1 text-[16px] leading-relaxed text-neutral-700">{link.note}</p>
+					<p class="mt-1 text-copy text-brand/85">{link.note}</p>
 				</li>
 			{/each}
 		</ul>
-		<p class="mt-8 text-[15px] text-neutral-700">
+		<p class="mt-8 text-copy text-brand/85">
 			Using Editmamei Connect instead? Its setup steps and tools are on
 			<a
 				href={CONNECT_URL}
 				data-track="docs-connect-link-clicked"
-				class="font-semibold text-brand underline underline-offset-2">connect.editmamei.com</a
+				class="font-semibold text-brand underline underline-offset-4">connect.editmamei.com</a
 			>.
 		</p>
 	</div>

@@ -103,10 +103,11 @@
 }
 
 .lp-h2 {
-	font-size: clamp(2.2rem, 4.4vw, 4rem);
-	line-height: 1.02;
+	font-size: var(--text-section);
+	line-height: var(--text-section--line-height);
 	font-weight: 750;
-	letter-spacing: -0.035em;
+	letter-spacing: var(--text-section--letter-spacing);
+	text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

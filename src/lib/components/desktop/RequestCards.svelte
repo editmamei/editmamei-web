@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { reveal } from '#lib/actions/reveal.ts';
-
 	// Real requests from the "Prompting Photoshop" sessions (Claude Desktop,
 	// medium effort, a fresh chat each). Prompts are verbatim; minutes are from
 	// each take's run record.
@@ -55,15 +53,13 @@
 	let original = $state<Record<string, boolean>>({});
 </script>
 
-<section class="bg-paper px-4 py-20 md:py-28" aria-labelledby="ask-title">
-	<div class="mx-auto max-w-6xl">
+<section class="bg-paper px-4 py-16 md:px-10 md:py-28" aria-labelledby="ask-title">
+	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[40rem]">
-			<p class="lp-eyebrow text-terracotta-ink">What you can ask for</p>
-			<h2 id="ask-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-				<span><span>Say what you want.</span></span>
-				<span><span>Say where it's going.</span></span>
+			<h2 id="ask-title" class="text-section font-[750] text-balance text-brand">
+				Say what you want. Say where it's going.
 			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
+			<p class="mt-4 text-lead text-brand/85 md:mt-5">
 				Three real requests, each in a fresh chat, each with the result it got. You describe the
 				photo you want; your AI works out the steps.
 			</p>
@@ -72,7 +68,7 @@
 		<div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 			{#each cards as card (card.id)}
 				<article
-					class="flex min-w-0 flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-40px_rgba(20,55,49,0.55)] ring-1 ring-brand/10"
+					class="flex min-w-0 flex-col overflow-hidden bg-white shadow-[0_30px_60px_-40px_rgba(20,55,49,0.55)]"
 				>
 					<div class="relative bg-neutral-900">
 						{#if original[card.id]}
@@ -105,7 +101,7 @@
 											class="w-full rounded-md object-cover shadow-md"
 											style="aspect-ratio: {a.ratio};"
 										/>
-										<figcaption class="text-[11.5px] font-semibold text-brand">
+										<figcaption class="text-fine font-semibold text-brand">
 											{a.label}
 										</figcaption>
 									</figure>
@@ -115,7 +111,7 @@
 						<button
 							type="button"
 							onclick={() => (original[card.id] = !original[card.id])}
-							class="absolute top-3 right-3 inline-flex min-h-9 items-center rounded-full px-3 text-[12.5px] font-bold shadow-lg {original[
+							class="absolute top-3 right-3 inline-flex min-h-9 items-center rounded-full px-3 text-fine font-bold shadow-lg {original[
 								card.id
 							]
 								? 'bg-white text-brand'
@@ -125,8 +121,8 @@
 						</button>
 					</div>
 					<div class="flex flex-1 flex-col p-5">
-						<p class="text-[15px] leading-relaxed text-neutral-800">“{card.prompt}”</p>
-						<p class="mt-auto pt-4 text-[12.5px] text-neutral-500">
+						<p class="text-copy text-brand/85">“{card.prompt}”</p>
+						<p class="mt-auto pt-4 text-fine text-brand/75">
 							A real session in Photoshop, {card.minutes}.
 						</p>
 					</div>

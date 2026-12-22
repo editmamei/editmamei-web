@@ -97,7 +97,7 @@
 			<a
 				href="/gallery/{s.id}"
 				tabindex={i === cur ? 0 : -1}
-				class="absolute right-4 bottom-4 rounded-full bg-white px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:bottom-5"
+				class="absolute right-4 bottom-4 rounded-full bg-white px-4 py-2.5 text-fine font-semibold whitespace-nowrap text-brand shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:bottom-5"
 			>
 				See how it was made
 				<span class="sr-only">: {s.title}</span>

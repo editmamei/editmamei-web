@@ -8,7 +8,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<StatusPage eyebrow="Email updates" title="That didn't work">
+<StatusPage title="That didn't work">
 	<p>
 		Try the link in your email again, or sign up once more with the form in the footer of any page
 		and we'll send a new one.

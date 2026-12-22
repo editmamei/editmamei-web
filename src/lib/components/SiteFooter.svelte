@@ -14,7 +14,7 @@
 </script>
 
 <footer class="border-t border-neutral-200 bg-paper">
-	<div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+	<div class="mx-auto max-w-[83rem] px-4 py-12 md:px-10 md:py-16">
 		<div class="grid grid-cols-2 gap-8 md:grid-cols-5 lg:grid-cols-7">
 			<!-- Brand + where to find us -->
 			<div class="col-span-2 md:col-span-5 lg:col-span-2">

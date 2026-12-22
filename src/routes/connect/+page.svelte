@@ -1,18 +1,16 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import '#lib/components/landing/landing.css';
 	import ConnectFlow from '#lib/components/connect/ConnectFlow.svelte';
 	import ConnectHero from '#lib/components/connect/ConnectHero.svelte';
 	import ProductLinks from '#lib/components/ProductLinks.svelte';
 	import { connectNav } from '#lib/content/surfaces.ts';
-	import { CHAT_URL } from '#lib/links.ts';
 	import UseCases from '#lib/components/connect/UseCases.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { connectApp, connectFilmVideo } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
-	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { mediaUrl } from '#lib/media.ts';
+	import { band, column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
 	import {
 		CHATGPT_APP_URL,
 		CLAUDE_CONNECTOR_URL,
@@ -48,15 +46,15 @@
 	// removed; everything else is ordinary editing).
 	const facts = [
 		{
-			title: 'Edited, not redrawn.',
+			title: 'Edited, not redrawn',
 			body: 'Selections, masks, adjustments and retouching, on the photo you sent. AI finds things in the photo and fills in where you remove something; the rest is ordinary editing.'
 		},
 		{
-			title: 'Uploads deleted after 24 hours.',
+			title: 'Deleted after 24 hours',
 			body: 'Uploaded photos are deleted 24 hours after upload, and download links stop working after 24 hours.'
 		},
 		{
-			title: 'Your AI sees small previews.',
+			title: 'Your AI sees small previews',
 			body: 'So it can check each step before it moves on, the same as looking at a photo in any chat.'
 		}
 	];
@@ -112,32 +110,24 @@
 
 <ConnectHero startHref={TRY_CONNECT_HREF} />
 
-<ProductLinks product={connectNav} class="pb-10 md:pb-14" />
+<ProductLinks product={connectNav} class="pb-14 md:pb-20" />
+
+<UseCases />
 
 <!-- How it works. `how-it-works` stays as an alias for older links. -->
-<section
-	id="how"
-	class="relative scroll-mt-16 overflow-hidden bg-brand-deep px-4 py-20 text-paper md:py-28"
-	aria-labelledby="how-title"
->
+<section id="how" class="scroll-mt-16 bg-brand-deep text-paper {band}" aria-labelledby="how-title">
 	<span id="how-it-works" class="block"></span>
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-accent">How it works</p>
-			<h2 id="how-title" class="lp-h2 lp-rise mt-4" use:reveal>
-				<span><span>To our server,</span></span>
-				<span><span>and back, edited.</span></span>
-			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1]">
-				Your AI plans the edit in the chat. Editmamei's server does each step on your photo and
-				shows your AI a small preview, so it can check its work. The finished photo comes back as a
-				download.
-			</p>
-		</div>
+	<div class={column}>
+		<h2 id="how-title" class="{heading} text-white">To our server, and back edited.</h2>
+		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
+			Your AI plans the edit in the chat. Editmamei’s server does each step on your photo and shows
+			your AI a small preview, so it can check its work. The finished photo comes back as a
+			download.
+		</p>
 
-		<div class="lp-fade mt-14" use:reveal>
+		<div class="mt-10 md:mt-14">
 			<ConnectFlow />
-			<p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#a9bcb4]">
+			<p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-fine text-paper/80">
 				<span class="flex items-center gap-2"
 					><span class="inline-block w-8 border-t-[3px] border-accent"></span>Your photo, to and
 					from Editmamei</span
@@ -149,283 +139,202 @@
 			</p>
 		</div>
 
-		<div class="mt-14 grid gap-8 md:grid-cols-3">
+		<div class="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
 			{#each facts as f (f.title)}
-				<div>
-					<h3 class="text-lg font-bold text-[#f4f1e8]">{f.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-[#b9c9c2]">{f.body}</p>
+				<div class="border-t border-white/22 pt-4">
+					<h3 class="text-card font-bold text-white">{f.title}</h3>
+					<p class="mt-2 text-copy text-paper/80">{f.body}</p>
 				</div>
 			{/each}
 		</div>
-		<p class="mt-8 text-[14px] text-[#a9bcb4]">
-			The details are in Connect's
-			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-accent underline underline-offset-2"
+		<p class="mt-8 text-copy text-paper/80">
+			The details are in Connect’s
+			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-accent underline underline-offset-4"
 				>Privacy Policy</a
 			>.
 		</p>
 	</div>
 </section>
 
-<UseCases />
-
-<!-- Mindsets -->
-<section
-	id="mindsets"
-	class="scroll-mt-16 bg-white px-4 py-16 md:py-20"
-	aria-labelledby="mindsets-title"
->
-	<div class="mx-auto max-w-6xl">
-		<h2 id="mindsets-title" class="text-2xl font-bold tracking-tight text-brand md:text-3xl">
-			Edits like a photographer would.
-		</h2>
-		<p class="mt-5 max-w-[42rem] text-[16px] leading-relaxed text-neutral-800">
-			Ask for something open, like “make it better,” and your AI takes on the mindset that fits the
-			photo: how that kind of photographer would crop it, light it and color it. It tells you which
-			mindset it chose and what it plans to change, then waits for your go.
-		</p>
-		<ul class="mt-6 flex flex-wrap gap-2">
-			{#each mindsets as m (m)}
-				<li
-					class="rounded-full border border-prompt-border bg-prompt px-3.5 py-1.5 text-[14px] font-semibold text-brand"
-				>
-					{m}
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-6 max-w-[42rem] text-[15px] leading-relaxed text-neutral-700">
-			Say what the photo is for, or name a mindset. Prefer exact edits? Turn mindsets off in your
-			Connect settings.
-		</p>
-		<p class="mt-4 text-[14px]">
-			<a
-				href="/blog/editmamei-connect-mindsets"
-				data-tracked
-				onclick={() => track('connect-open-mindsets')}
-				class="font-semibold text-brand underline underline-offset-2"
-				>Read more about mindsets <span aria-hidden="true">→</span></a
-			>
-		</p>
-	</div>
-</section>
-
-<!-- Things to ask -->
-<section class="bg-cream px-4 py-16 md:py-20" aria-labelledby="ask-title">
-	<div class="mx-auto max-w-6xl">
-		<h2 id="ask-title" class="text-2xl font-bold tracking-tight text-brand md:text-3xl">
-			Things to ask for.
-		</h2>
-		<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-			{#each prompts as p (p)}
-				<li
-					class="rounded-2xl border border-prompt-border bg-prompt p-4 text-[15px] leading-relaxed text-neutral-800"
-				>
-					“{p}”
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-6 text-[14px]">
-			<a
-				href={CONNECT_TOOLS_URL}
-				data-tracked
-				onclick={() => track('connect-open-tools')}
-				class="font-semibold text-brand underline underline-offset-2"
-				>See everything Connect can do <span aria-hidden="true">→</span></a
-			>
-		</p>
-	</div>
-</section>
-
-<!-- Set up once -->
-<section
-	id="start"
-	class="lp-stage lp-grain scroll-mt-16 overflow-hidden px-4 py-20 md:py-28"
-	aria-labelledby="setup-title"
->
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-accent">Set up</p>
-			<h2 id="setup-title" class="lp-h2 lp-rise mt-4 text-[#f7f4ec]" use:reveal>
-				<span><span>Set it up once.</span></span>
-				<span><span>Then it's on your phone.</span></span>
-			</h2>
-		</div>
-
-		<ol class="mt-12 grid gap-5 lg:grid-cols-3">
-			<li class="lp-glass flex min-w-0 flex-col rounded-[22px] p-6">
-				<p class="text-sm font-bold text-accent">1 · Add the connector</p>
-				<p class="mt-3 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					In Claude or ChatGPT, add Editmamei Connect from its listing.
+<div class="bg-paper text-brand">
+	<!-- The directors (Connect calls them mindsets), and things to ask -->
+	<section id="mindsets" class="scroll-mt-16 {band}" aria-labelledby="mindsets-title">
+		<div class="{column} grid gap-12 lg:grid-cols-2 lg:gap-16">
+			<div>
+				<h2 id="mindsets-title" class={heading}>
+					Say “make it better,” and a director takes it on.
+				</h2>
+				<p class={lead}>
+					Your AI picks the one that fits the photo: how that photographer would crop it, light it
+					and color it. It tells you which one it chose and what it plans to change, then waits for
+					your go.
 				</p>
-				<div class="mt-3 flex flex-wrap gap-2">
+				<ul class="mt-6 grid gap-x-8 gap-y-2 text-copy font-bold sm:grid-cols-2">
+					{#each mindsets as m (m)}<li>The {m}</li>{/each}
+				</ul>
+				<p class="mt-6 max-w-[42rem] text-copy text-brand/85">
+					Connect calls them mindsets. You can name one, or turn them off in your settings.
 					<a
-						href={CLAUDE_CONNECTOR_URL}
-						target="_blank"
-						rel="noopener"
-						data-track="connect-add-to-claude-clicked"
-						class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[15px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-						>Add to Claude <span aria-hidden="true">→</span></a
-					>
-					<a
-						href={CHATGPT_APP_URL}
-						target="_blank"
-						rel="noopener"
-						data-track="connect-add-to-chatgpt-clicked"
-						class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[15px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-						>Add to ChatGPT <span aria-hidden="true">→</span></a
-					>
-				</div>
-				<p class="mt-5 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					Other AI apps take this address as a connector, often called a custom connector.
-				</p>
-				<div
-					class="mt-5 flex items-center gap-2 rounded-xl border border-white/15 bg-black/30 p-1.5 pl-3"
-				>
-					<code class="min-w-0 flex-1 truncate font-mono text-[13.5px] text-accent"
-						>{CONNECT_MCP_URL}</code
-					>
-					<button
-						type="button"
+						href="/blog/editmamei-connect-mindsets"
 						data-tracked
-						onclick={copyUrl}
-						class="min-h-9 flex-none rounded-lg bg-accent px-3 text-[13px] font-bold text-brand-deep"
-						>{copied ? 'Copied' : 'Copy'}</button
-					><span class="sr-only" aria-live="polite">{copied ? 'Link copied' : ''}</span>
-				</div>
-			</li>
-			<li class="lp-glass flex min-w-0 flex-col rounded-[22px] p-6">
-				<p class="text-sm font-bold text-accent">2 · Sign up with your email</p>
-				<p class="mt-3 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					Your AI app opens Connect's sign-in. Confirm your email and you're in, with 150 free
-					credits to start.
-				</p>
-			</li>
-			<li class="lp-glass flex min-w-0 flex-col rounded-[22px] p-6">
-				<p class="text-sm font-bold text-accent">3 · Edit from your phone</p>
-				<p class="mt-3 text-[15.5px] leading-relaxed text-[#dfe8e3]">
-					A connector you add in Claude comes with you to the Claude app on your phone. Ask for an
-					edit and Connect sends you a link to upload the photo.
-				</p>
-			</li>
-		</ol>
-
-		<div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-			<a
-				href={TRY_CONNECT_HREF}
-				data-tracked
-				onclick={() => track('connect-start-setup')}
-				class="inline-flex min-h-13 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-7 text-[17px] font-bold text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
-				>Start free <span aria-hidden="true">→</span></a
-			>
-			<span class="text-[14px] text-[#a9bcb4]"
-				>{CHAT_URL
-					? 'The next page shows how to start, in your browser or in your AI app.'
-					: 'The next page shows the steps for your AI app.'}</span
-			>
-		</div>
-
-		<!-- The launch film has a soundtrack, so it waits for a click instead of autoplaying. -->
-		<figure class="m-0 mt-16">
-			<video
-				class="aspect-video w-full rounded-[20px] bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]"
-				controls
-				playsinline
-				preload="none"
-				poster="/connect/connect-launch-poster.webp"
-				width="1920"
-				height="1080"
-				onplay={() => track('connect-video-play')}
-				aria-label="The Editmamei Connect launch film: adding Connect to Claude, sending a photo from a phone, the edit steps, and the download link."
-			>
-				<source
-					src={mediaUrl('connect/connect-launch-720.mp4')}
-					type="video/mp4"
-					media="(max-width: 640px)"
-				/>
-				<source src={mediaUrl('connect/connect-launch-1080.mp4')} type="video/mp4" />
-			</video>
-			<figcaption class="mt-3 text-[13px] text-[#8fa59c]">
-				The launch film: a real Connect session, from adding the connector to the download link. 70
-				seconds, with sound.
-			</figcaption>
-		</figure>
-	</div>
-</section>
-
-<!-- Credits -->
-<section class="bg-white px-4 py-20 md:py-28" aria-labelledby="credits-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">What it costs</p>
-		<h2 id="credits-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-			<span><span>Free to start.</span></span>
-			<span><span>Pay as you go after that.</span></span>
-		</h2>
-		<div class="mt-12 grid gap-5 lg:grid-cols-2">
-			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
-				<h3 class="text-xl font-bold text-brand">Free</h3>
-				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					150 credits when you sign up, plus a top-up of up to 50 more each month on your sign-up
-					date.
+						onclick={() => track('connect-open-mindsets')}
+						class={textLink}>Read more about mindsets</a
+					>.
 				</p>
 			</div>
-			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
-				<h3 class="text-xl font-bold text-brand">Packs</h3>
-				<p class="mt-3 text-[16px] leading-relaxed text-neutral-800">
-					750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.
-					Pack credits never expire.
+			<div>
+				<h2 class={heading}>Or ask for exactly what you want.</h2>
+				<ul class="mt-6 border-b border-brand/20 text-lead md:mt-8">
+					{#each prompts as p (p)}
+						<li class="border-t border-brand/20 py-3.5">“{p}”</li>
+					{/each}
+				</ul>
+				<p class="mt-6 text-copy">
+					<a
+						href={CONNECT_TOOLS_URL}
+						data-tracked
+						onclick={() => track('connect-open-tools')}
+						class={textLink}>See everything Connect can do</a
+					>
 				</p>
 			</div>
 		</div>
-		<p class="mt-6 text-[14px] text-neutral-600">
-			You can see your balance, and buy more, in your Connect account.
-			<a href="/connect/pricing" class="ml-1 font-semibold text-brand underline underline-offset-2"
-				>See Connect pricing <span aria-hidden="true">→</span></a
-			>
-		</p>
-	</div>
-</section>
+	</section>
 
-<!-- Good to know, then the way to Desktop -->
-<section class="bg-paper px-4 py-16 md:py-20" aria-labelledby="know-title">
-	<div class="mx-auto max-w-6xl">
-		<h2 id="know-title" class="text-2xl font-bold tracking-tight text-brand md:text-3xl">
-			Good to know.
-		</h2>
-		<ul class="mt-8 grid gap-4 sm:grid-cols-2">
-			{#each goodToKnow as item (item.title)}
-				<li class="rounded-xl bg-white p-5 ring-1 ring-brand/10">
-					<h3 class="text-sm font-semibold tracking-tight text-neutral-950">{item.title}</h3>
-					<p class="mt-1.5 text-sm leading-relaxed text-neutral-700">{item.body}</p>
+	<!-- Set up once -->
+	<section
+		id="start"
+		class="scroll-mt-16 bg-accent text-brand-deep {band}"
+		aria-labelledby="setup-title"
+	>
+		<div class={column}>
+			<h2 id="setup-title" class={heading}>Set it up once. Then it’s on your phone.</h2>
+			<ol class="mt-8 grid gap-9 md:mt-12 lg:grid-cols-3 lg:gap-10">
+				<li class="min-w-0 border-t-2 border-brand-deep pt-4">
+					<h3 class="text-card font-bold">1. Add Connect</h3>
+					<p class="mt-2 text-copy">In Claude or ChatGPT, add it from its page.</p>
+					<div class="mt-4 flex flex-wrap gap-3">
+						<a
+							href={CLAUDE_CONNECTOR_URL}
+							target="_blank"
+							rel="noopener"
+							data-track="connect-add-to-claude-clicked"
+							class={solid}>Add to Claude</a
+						>
+						<a
+							href={CHATGPT_APP_URL}
+							target="_blank"
+							rel="noopener"
+							data-track="connect-add-to-chatgpt-clicked"
+							class={solid}>Add to ChatGPT</a
+						>
+					</div>
+					<p class="mt-5 text-copy">
+						Other AI apps take this address as a connector, often called a custom connector.
+					</p>
+					<div class="mt-3 flex items-center gap-2 rounded-xl bg-white p-1.5 pl-3.5">
+						<code class="min-w-0 flex-1 truncate font-mono text-fine">{CONNECT_MCP_URL}</code>
+						<button
+							type="button"
+							data-tracked
+							onclick={copyUrl}
+							class="min-h-11 flex-none rounded-lg bg-brand px-4 text-fine font-bold text-white"
+							>{copied ? 'Copied' : 'Copy'}</button
+						><span class="sr-only" aria-live="polite">{copied ? 'Link copied' : ''}</span>
+					</div>
 				</li>
-			{/each}
-		</ul>
+				<li class="border-t-2 border-brand-deep pt-4">
+					<h3 class="text-card font-bold">2. Sign up with your email</h3>
+					<p class="mt-2 text-copy">
+						Your AI app opens Connect’s sign-in. Confirm your email and you’re in, with 150 free
+						credits to start.
+					</p>
+				</li>
+				<li class="border-t-2 border-brand-deep pt-4">
+					<h3 class="text-card font-bold">3. Edit from your phone</h3>
+					<p class="mt-2 text-copy">
+						A connector you add in Claude comes with you to the Claude app on your phone. Ask for an
+						edit and Connect sends you a link to add the photo.
+					</p>
+				</li>
+			</ol>
 
-		<a
-			href="/desktop"
-			data-tracked
-			onclick={() => track('connect-xlink-desktop')}
-			class="group mt-14 flex items-center justify-between gap-4 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-lg"
-		>
-			<span>
-				<span class="block text-lg font-bold text-brand">Have Photoshop or GIMP?</span>
-				<span class="mt-1 block text-[15px] text-neutral-700"
-					>Editmamei Desktop edits on your own computer, in layers you keep. Free.</span
+			<!-- The launch film has a soundtrack, so it waits for a click instead of autoplaying. -->
+			<figure class="m-0 mt-12 md:mt-16">
+				<video
+					class="aspect-video w-full bg-black"
+					controls
+					playsinline
+					preload="none"
+					poster="/connect/connect-launch-poster.webp"
+					width="1920"
+					height="1080"
+					onplay={() => track('connect-video-play')}
+					aria-label="The Editmamei Connect launch film: adding Connect to Claude, sending a photo from a phone, the edit steps, and the download link."
 				>
-			</span>
-			<span
-				aria-hidden="true"
-				class="text-xl text-brand transition-transform group-hover:translate-x-1">→</span
-			>
-		</a>
+					<source
+						src={mediaUrl('connect/connect-launch-720.mp4')}
+						type="video/mp4"
+						media="(max-width: 640px)"
+					/>
+					<source src={mediaUrl('connect/connect-launch-1080.mp4')} type="video/mp4" />
+				</video>
+				<figcaption class="mt-3 text-fine">
+					A real Connect session, from adding the connector to the download link. 70 seconds, with
+					sound.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
 
-		<p class="mt-8 text-[13px] text-neutral-500">
-			Connect has its own
-			<a href={CONNECT_TERMS_URL} class="font-semibold text-brand underline underline-offset-2"
-				>Terms of Service</a
-			>
-			and
-			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-2"
-				>Privacy Policy</a
-			>, separate from this site's.
-		</p>
-	</div>
-</section>
+	<!-- Credits, and good to know -->
+	<section class={band} aria-labelledby="credits-title">
+		<div class={column}>
+			<h2 id="credits-title" class={heading}>Free to start. Pay as you go after that.</h2>
+			<p class={lead}>
+				150 credits when you sign up, and a top-up of up to 50 more each month on your sign-up date.
+				Then 750 credits for {price('connect-pack-750')}, or 2,000 for {price('connect-pack-2000')}.
+				Pack credits never expire.
+			</p>
+			<div class="mt-7 flex flex-wrap gap-3">
+				<a
+					href={TRY_CONNECT_HREF}
+					data-tracked
+					onclick={() => track('connect-start-setup')}
+					class={solid}>Start free</a
+				>
+				<a href="/connect/pricing" class={outline}>See Connect pricing</a>
+			</div>
+
+			<h2 id="know-title" class="sr-only">Good to know</h2>
+			<dl class="mt-12 grid gap-8 sm:grid-cols-2 md:mt-16 md:gap-10 lg:grid-cols-4">
+				{#each goodToKnow as item (item.title)}
+					<div class="border-t-2 border-brand pt-4">
+						<dt class="text-card font-bold">{item.title}</dt>
+						<dd class="mt-2 text-copy text-brand/85">{item.body}</dd>
+					</div>
+				{/each}
+			</dl>
+			<p class="mt-12 max-w-[46rem] text-copy text-brand/85">
+				Have Photoshop, GIMP or PhotoCraft?
+				<a
+					href="/desktop"
+					data-tracked
+					onclick={() => track('connect-xlink-desktop')}
+					class={textLink}>Editmamei Desktop</a
+				>
+				edits on your own computer, and makes design, video and sound too.
+			</p>
+			<p class="mt-6 text-fine text-brand/75">
+				Connect has its own
+				<a href={CONNECT_TERMS_URL} class="font-semibold text-brand underline underline-offset-2"
+					>Terms of Service</a
+				>
+				and
+				<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-2"
+					>Privacy Policy</a
+				>, separate from this site's.
+			</p>
+		</div>
+	</section>
+</div>

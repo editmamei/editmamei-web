@@ -3,6 +3,7 @@
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
 	import { mediaUrl } from '#lib/media.ts';
+	import { column, outline, solid } from '#lib/ui.ts';
 
 	// The loop is the ch3 take of "Prompting Photoshop": one real Claude Desktop
 	// session replacing a sky in Photoshop, sped up. Frames where Photoshop showed
@@ -34,56 +35,38 @@
 	}
 </script>
 
-<section class="lp-stage lp-grain overflow-hidden" aria-labelledby="desktop-title">
-	<div
-		class="pointer-events-none absolute inset-0 -z-[1]"
-		style="background: radial-gradient(50% 45% at 50% 78%, rgba(206,255,140,0.12), transparent 70%), radial-gradient(40% 40% at 80% 30%, rgba(255,128,64,0.10), transparent 70%);"
-		aria-hidden="true"
-	></div>
-
-	<div class="mx-auto max-w-6xl px-4 pt-12 pb-14 md:pt-20 md:pb-20">
-		<div class="mx-auto max-w-[46rem] text-center">
-			<p class="lp-eyebrow text-accent">Editmamei Engine</p>
+<section class="bg-paper text-brand" aria-labelledby="desktop-title">
+	<div class="{column} pt-10 pb-12 md:pt-16 md:pb-16">
+		<div class="flex flex-col items-center text-center">
+			<p class="text-copy font-bold text-brand/75">Editmamei Engine</p>
 			<h1
 				id="desktop-title"
-				class="mt-4 text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.04em] text-[#f7f4ec]"
+				class="mt-3 max-w-[62rem] text-display font-[780] text-balance md:mt-4"
 			>
-				Photoshop, GIMP and PhotoCraft, inside the AI app you already use<span class="text-accent"
-					>.</span
-				>
+				Photoshop, GIMP and PhotoCraft, inside the AI app you already use.
 			</h1>
-			<p
-				class="mx-auto mt-5 max-w-[34em] text-lg leading-relaxed text-[#c3d2cb] md:mt-6 md:text-xl"
-			>
-				Add the editing tools to Claude Code, Cursor, Claude Desktop and other MCP apps. Your AI
-				makes the edit in Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you
-				can keep working on, and checks the result before it hands it back.
+			<p class="mt-5 max-w-[44rem] text-lead text-balance text-brand/85 md:mt-7">
+				Add one set of tools to Claude Code, Cursor, Claude Desktop and other MCP apps. Your AI
+				edits on your computer, in layers and masks you can keep working on, and checks the result
+				before it hands it back.
 			</p>
-			<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row md:mt-10">
-				<a
-					href="#install"
-					data-tracked
-					onclick={() => track('desktop-install-hero')}
-					class="inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-					>Install free <span aria-hidden="true">↓</span></a
+			<div class="mt-7 flex flex-wrap justify-center gap-3 md:mt-9">
+				<a href="#install" data-tracked onclick={() => track('desktop-install-hero')} class={solid}
+					>Install free</a
 				>
-				<a
-					href="#how"
-					data-tracked
-					onclick={() => track('desktop-how-hero')}
-					class="text-[15px] font-semibold text-[#dfe8e3] underline decoration-white/30 underline-offset-4 hover:decoration-white/70"
+				<a href="#how" data-tracked onclick={() => track('desktop-how-hero')} class={outline}
 					>See how it works</a
 				>
 			</div>
-			<p class="mt-5 text-[14px] text-[#a9bcb4]">
-				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6 · Windows, macOS, and Linux with GIMP
-				or PhotoCraft · Claude Desktop, ChatGPT, Cursor and more
+			<p class="mt-5 max-w-[46rem] text-copy text-balance text-brand/75">
+				Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6, on Windows and Mac. On Linux, GIMP
+				or PhotoCraft.
 			</p>
 		</div>
 
 		<figure class="relative m-0 mt-12 md:mt-16" use:inView={setVisible}>
 			<div
-				class="rounded-[22px] bg-[#17191a] p-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)] ring-1 ring-white/10 md:p-2.5"
+				class="bg-[#17191a] p-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)] ring-white/10 md:p-2.5"
 			>
 				<div class="relative aspect-[1280/718] overflow-hidden rounded-[14px] bg-black">
 					<video
@@ -108,7 +91,7 @@
 					<button
 						type="button"
 						onclick={toggle}
-						class="lp-glass absolute right-3 bottom-3 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold text-white"
+						class="lp-glass absolute right-3 bottom-3 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-fine font-semibold text-brand"
 						aria-label={playing ? 'Pause the session' : 'Play the session'}
 					>
 						{#if playing}
@@ -129,16 +112,10 @@
 					</button>
 				</div>
 			</div>
-			<figcaption class="mt-4 text-center text-[13px] leading-relaxed text-[#8fa59c]">
+			<figcaption class="mt-4 text-center text-fine text-balance text-brand/75">
 				A real session in Claude Desktop and Photoshop: about 8 minutes of work, sped up. Frames
 				where Photoshop zoomed in to check the horizon are left out.
 			</figcaption>
 		</figure>
 	</div>
-
-	<p class="mx-auto max-w-6xl px-4 pb-8 text-[12.5px] leading-normal text-[#8fa59c]">
-		Editmamei Engine is an MCP server: it lets AI apps such as Claude Desktop, ChatGPT and Cursor
-		edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer. Free, with Pro for whole
-		shoots.
-	</p>
 </section>

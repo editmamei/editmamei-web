@@ -21,6 +21,7 @@
 		TRY_CONNECT_HREF,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
+	import { outline } from '#lib/ui.ts';
 
 	// One job: get the visitor the one line for their own computer. The page is
 	// prerendered with Windows open; in the browser it opens the visitor's own
@@ -112,14 +113,11 @@
 		openTarget();
 	});
 
-	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]';
-	const link = 'font-semibold text-brand underline underline-offset-2';
+	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine';
+	const link = 'font-semibold text-brand underline underline-offset-4';
 	const strong = 'font-bold text-brand';
-	const outline =
-		'inline-flex min-h-13 items-center justify-center rounded-2xl border-2 border-brand px-6 text-[17px] font-bold text-brand transition-colors hover:bg-paper';
-	const heading =
-		'text-[26px] leading-tight font-bold tracking-[-0.03em] text-brand md:text-[34px]';
-	const summary = 'cursor-pointer text-[18px] font-bold text-brand';
+	const heading = 'text-section font-bold text-brand';
+	const summary = 'cursor-pointer text-copy font-bold text-brand';
 	const CLAUDE_CODE_CMD = 'claude mcp add --scope user editmamei -- npx -y editmamei';
 </script>
 
@@ -133,19 +131,17 @@
 
 {#snippet step(n: number, title: string)}
 	<span
-		class="grid size-10 flex-none place-items-center rounded-full bg-sage text-[19px] font-bold text-brand"
+		class="grid size-10 flex-none place-items-center rounded-full bg-sage text-lead font-bold text-brand"
 		aria-hidden="true">{n}</span
 	>
-	<h2 class="pt-1 text-[22px] leading-tight font-bold tracking-[-0.02em] text-brand md:text-[24px]">
+	<h2 class="pt-1 text-card font-bold text-brand">
 		{title}
 	</h2>
 {/snippet}
 
-<div class="bg-paper text-[17px] leading-relaxed text-brand/85 md:text-[18px]">
+<div class="bg-paper text-copy text-brand/85">
 	<div class="mx-auto max-w-[56.25rem] px-5 pt-9 md:px-10 md:pt-14">
-		<h1
-			class="text-[clamp(2.75rem,2rem+3vw,4rem)] leading-none font-[750] tracking-[-0.04em] text-brand"
-		>
+		<h1 class="text-section font-[750] text-brand">
 			Install Editmamei <span class="hidden phone:inline">on your computer</span>
 		</h1>
 	</div>
@@ -154,8 +150,8 @@
 	<div class="hidden phone:block">
 		<div class="mx-auto max-w-[56.25rem] px-5 pt-5 pb-12 md:px-10">
 			<p>
-				Editmamei works with Photoshop or GIMP on Windows, Mac or Linux. Send yourself the link and
-				open it there.
+				Editmamei works with Photoshop, GIMP or PhotoCraft on Windows, Mac or Linux. Send yourself
+				the link and open it there.
 			</p>
 			<div class="mt-6">
 				<CopyLinkButton
@@ -165,17 +161,13 @@
 					tone="solid"
 				/>
 			</div>
-			<p class="mt-4 text-[16px]">
+			<p class="mt-4 text-copy">
 				Or type <strong class={strong}>editmamei.com/download</strong> on your computer.
 			</p>
 		</div>
 		<div class="bg-sage">
 			<div class="mx-auto max-w-[56.25rem] px-5 py-12 md:px-10">
-				<h2
-					class="text-[34px] leading-[1.06] font-[750] tracking-[-0.035em] text-balance text-brand"
-				>
-					Or edit a photo right here.
-				</h2>
+				<h2 class="text-section font-[750] text-balance text-brand">Or edit a photo right here.</h2>
 				<p class="mt-4">
 					{#if CHAT_URL}Edit in your browser, or in the AI app you already use, with nothing to
 						install.{:else}Editmamei Connect works from your phone, with nothing to install.{/if} Your
@@ -184,7 +176,7 @@
 				<a
 					href={TRY_CONNECT_HREF}
 					data-track="download-phone-connect-clicked"
-					class="{outline} mt-6 min-h-15 w-full text-[20px]"
+					class="{outline} mt-6 min-h-15 w-full text-lead"
 					>{CHAT_URL ? 'Get started' : 'Try Connect'}</a
 				>
 			</div>
@@ -207,7 +199,7 @@
 			id="one-line"
 			class="mx-auto max-w-[56.25rem] scroll-mt-20 px-5 pb-16 md:px-10 md:pb-20"
 		>
-			<p class="mt-4 text-[19px] md:text-[21px]">One line, and it’s free.</p>
+			<p class="mt-4 text-lead">One line, and it’s free.</p>
 			<div
 				class="mt-8 flex w-fit max-w-full gap-1 rounded-2xl bg-prompt-border/70 p-1.5"
 				role="tablist"
@@ -223,7 +215,7 @@
 						tabindex={os === s.id ? 0 : -1}
 						onclick={() => (os = s.id)}
 						onkeydown={(e) => tabKeydown(e, (n) => (os = systems[n].id))}
-						class="min-h-12 rounded-xl px-4 text-[17px] font-bold transition-colors md:px-6.5 {os ===
+						class="min-h-12 rounded-xl px-4 text-copy font-bold transition-colors md:px-6.5 {os ===
 						s.id
 							? 'bg-brand text-white'
 							: 'text-brand hover:bg-paper'}">{s.label}</button
@@ -267,7 +259,7 @@
 									The app works with GIMP 3.2 or later:
 									<code class={code}>flatpak install flathub org.gimp.GIMP</code>.
 								{:else}
-									The app finds Photoshop or GIMP.
+									The app finds Photoshop, GIMP or PhotoCraft.
 								{/if}
 								Add an AI key, or connect an AI app you already use.
 							</p>
@@ -295,7 +287,7 @@
 							tabindex={app === a.id ? 0 : -1}
 							onclick={() => (app = a.id)}
 							onkeydown={(e) => tabKeydown(e, (n) => (app = apps[n].id))}
-							class="min-h-12 rounded-2xl border-2 border-brand px-5 text-[16px] font-bold transition-colors {app ===
+							class="min-h-12 rounded-2xl border-2 border-brand px-5 text-copy font-bold transition-colors {app ===
 							a.id
 								? 'bg-brand text-white'
 								: 'text-brand hover:bg-paper'}">{a.label}</button
@@ -378,7 +370,7 @@
 		</section>
 
 		<section
-			class="mx-auto max-w-[56.25rem] px-5 py-14 text-[16px] md:px-10 md:text-[17px]"
+			class="mx-auto max-w-[56.25rem] px-5 py-14 text-copy md:px-10"
 			aria-label="More details"
 		>
 			<div class="divide-y divide-brand/18 border-y border-brand/18">
@@ -419,8 +411,8 @@
 							later, or recent Fedora.
 						</li>
 						<li>
-							For photos, Photoshop 2026 or later, or GIMP 3.2 or later. There is no Photoshop for
-							Linux, and most distributions ship an older GIMP.
+							For photos, Photoshop 2026 or later, GIMP 3.2 or later, or PhotoCraft. There is no
+							Photoshop for Linux, and most distributions ship an older GIMP.
 						</li>
 						<li>
 							About 200 MB on Windows, or 260 MB on a Mac or Linux. The app brings its own copy of

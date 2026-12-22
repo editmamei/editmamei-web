@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { reveal } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
+	import { band, column, heading, lead, textLink } from '#lib/ui.ts';
 
 	// Four real Connect sessions. Titles and steps are each session's own share
 	// story; a request is quoted only where its wording was recorded.
@@ -89,18 +89,10 @@
 	}
 </script>
 
-<section class="bg-paper px-4 py-20 md:py-28" aria-labelledby="cases-title">
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[40rem]">
-			<p class="lp-eyebrow text-terracotta-ink">What people edit with it</p>
-			<h2 id="cases-title" class="lp-h2 lp-rise mt-4 text-brand" use:reveal>
-				<span><span>Real edits,</span></span>
-				<span><span>straight from a chat.</span></span>
-			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-				Four real Connect sessions, each with the steps it took. Pick one.
-			</p>
-		</div>
+<section class="bg-sage text-brand {band}" aria-labelledby="cases-title">
+	<div class={column}>
+		<h2 id="cases-title" class={heading}>Real edits, straight from a chat.</h2>
+		<p class={lead}>Four Connect sessions, each with the steps it took.</p>
 
 		<div
 			class="mt-10 flex gap-2 overflow-x-auto pb-1"
@@ -113,7 +105,7 @@
 					aria-pressed={at === i}
 					data-tracked
 					onclick={() => pick(i)}
-					class="min-h-11 flex-none rounded-full border-2 px-3.5 text-[14px] font-semibold transition-colors sm:px-5 sm:text-[15px] {at ===
+					class="min-h-11 flex-none rounded-full border-2 px-4 text-copy font-semibold transition-colors sm:px-5 {at ===
 					i
 						? 'border-brand bg-brand text-white'
 						: 'border-brand/20 bg-white text-brand hover:border-brand/50'}">{item.tab}</button
@@ -125,9 +117,9 @@
 			<article
 				hidden={at !== i}
 				aria-labelledby="case-{c.id}"
-				class="mt-6 grid gap-8 rounded-[26px] bg-white p-4 ring-1 ring-brand/10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:p-6 lg:gap-12"
+				class="mt-6 grid gap-8 bg-white p-4 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:p-6 lg:gap-12"
 			>
-				<figure class="relative m-0 overflow-hidden rounded-[18px] bg-neutral-900">
+				<figure class="relative m-0 overflow-hidden bg-neutral-900">
 					{#key `${c.id}-${at === i && original}`}
 						<img
 							src={at === i && original ? c.before : c.after}
@@ -137,45 +129,30 @@
 						/>
 					{/key}
 					<span
-						class="absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold {original
+						class="absolute top-3 left-3 rounded-full px-3 py-1 text-fine font-bold {original
 							? 'lp-glass text-white'
 							: 'bg-accent text-brand-deep'}">{original ? 'Original' : 'Edited with Connect'}</span
 					>
 					<button
 						type="button"
 						onclick={() => (original = !original)}
-						class="absolute right-3 bottom-3 inline-flex min-h-10 items-center rounded-full px-4 text-[13px] font-bold shadow-lg {original
+						class="absolute right-3 bottom-3 inline-flex min-h-11 items-center rounded-full px-4 text-fine font-bold shadow-lg {original
 							? 'bg-white text-brand'
 							: 'lp-glass text-white'}">{original ? 'Show the result' : 'Show the original'}</button
 					>
 				</figure>
 
 				<div class="flex flex-col py-2">
-					<h3
-						id="case-{c.id}"
-						class="text-2xl leading-tight font-bold tracking-[-0.02em] text-brand md:text-[1.7rem]"
-					>
+					<h3 id="case-{c.id}" class="text-card font-bold">
 						{c.title}
 					</h3>
 					{#if c.request}
-						<p class="mt-4 rounded-2xl bg-cream p-4 text-[16px] leading-relaxed text-neutral-800">
-							<span
-								class="mb-1 block text-[12px] font-bold tracking-wider text-terracotta-ink uppercase"
-								>The request</span
-							>
-							“{c.request}”
-						</p>
+						<p class="mt-3 text-lead">“{c.request}”</p>
 					{/if}
-					<p class="mt-6 text-[12px] font-bold tracking-wider text-neutral-500 uppercase">
-						What it did
-					</p>
-					<ol class="mt-3 grid gap-3">
+					<ol class="mt-5 grid gap-3">
 						{#each c.steps as step, n (step)}
-							<li class="flex gap-3 text-[15.5px] leading-relaxed text-neutral-800">
-								<span
-									class="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand text-[12px] font-bold text-accent"
-									>{n + 1}</span
-								>
+							<li class="flex gap-3 text-copy text-brand/85">
+								<span class="w-5 flex-none font-bold text-brand">{n + 1}</span>
 								{step}
 							</li>
 						{/each}
@@ -186,20 +163,16 @@
 								href={c.gallery}
 								data-tracked
 								onclick={() => track(`connect-case-gallery-${c.id}`)}
-								class="inline-flex min-h-10 items-center text-[15px] font-semibold text-brand underline underline-offset-4"
-								>See every step <span aria-hidden="true" class="ml-1">→</span></a
+								class="inline-flex min-h-11 items-center text-copy {textLink}">See every step</a
 							>
 						{/if}
-						<p class="text-[12.5px] text-neutral-500">
-							A real Connect session. Steps are from the session's own record.
-						</p>
 					</div>
 				</div>
 			</article>
 		{/each}
-		<p class="mt-6 text-[15px] text-neutral-700">
+		<p class="mt-6 text-copy text-brand/85">
 			More real edits are in the
-			<a href="/gallery" class="font-semibold text-brand underline underline-offset-2">gallery</a>.
+			<a href="/gallery" class={textLink}>gallery</a>.
 		</p>
 	</div>
 </section>

@@ -13,6 +13,7 @@
 	} from '#lib/links.ts';
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte';
 	import DownloadSignupDialog from '#lib/components/DownloadSignupDialog.svelte';
+	import { outlineOnDark, solidOnDark } from '#lib/ui.ts';
 
 	const GITHUB_MANUAL_CONFIG_DOCS_URL = `${GITHUB_INSTALLATION_DOCS_URL}#manual-configuration`;
 
@@ -87,14 +88,15 @@
 
 <section
 	id="install"
-	class="scroll-mt-16 bg-brand px-4 py-20 text-paper md:py-28"
+	class="scroll-mt-16 bg-brand px-4 py-16 text-paper md:px-10 md:py-28"
 	aria-labelledby="install-title"
 >
-	<div class="mx-auto max-w-6xl">
+	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-accent">Install</p>
-			<h2 id="install-title" class="lp-h2 mt-4 text-[#f7f4ec]">Install in about a minute.</h2>
-			<p class="mt-6 text-lg leading-relaxed text-[#c9d8d1]">
+			<h2 id="install-title" class="text-section font-[750] text-balance text-white">
+				Install in about a minute.
+			</h2>
+			<p class="mt-4 text-lead text-paper/80 md:mt-5">
 				One click for Claude Desktop, Cursor and VS Code. One command in a terminal for ChatGPT,
 				Claude Code and Codex (it needs Node.js).
 			</p>
@@ -112,9 +114,9 @@
 				}}
 				aria-expanded={openRoute === 'mcpb'}
 				aria-controls="install-mcpb"
-				class="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+				class={solidOnDark}
 			>
-				<span aria-hidden="true">↓</span> Download for Claude Desktop
+				Download for Claude Desktop
 			</a>
 			<!-- Each app opens and asks before adding Editmamei. New tab, because the
 			     page hands off to the app and the visitor should keep this one. -->
@@ -124,7 +126,7 @@
 				rel="noopener"
 				data-tracked
 				onclick={() => track('install-cursor-clicked')}
-				class="inline-flex min-h-13 items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-7 text-[17px] font-bold text-white transition-colors hover:bg-white/10"
+				class={outlineOnDark}
 			>
 				Install in Cursor
 			</a>
@@ -134,7 +136,7 @@
 				rel="noopener"
 				data-tracked
 				onclick={() => track('install-vscode-clicked')}
-				class="inline-flex min-h-13 items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-7 text-[17px] font-bold text-white transition-colors hover:bg-white/10"
+				class={outlineOnDark}
 			>
 				Install in VS Code
 			</a>
@@ -147,7 +149,7 @@
 				}}
 				aria-expanded={openRoute === 'npm'}
 				aria-controls="install-npm"
-				class="inline-flex min-h-13 cursor-pointer items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-7 text-[17px] font-bold text-white transition-colors hover:bg-white/10"
+				class={outlineOnDark}
 			>
 				Install with one command
 			</button>
@@ -156,21 +158,21 @@
 		<div
 			id="install-mcpb"
 			hidden={openRoute !== 'mcpb'}
-			class="mt-5 max-w-3xl rounded-[22px] bg-brand-deep/70 p-6 ring-1 ring-accent/20"
+			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6 ring-accent/20"
 		>
-			<p class="text-[16px] font-semibold text-white">
+			<p class="text-copy font-semibold text-white">
 				Downloading <code
-					class="rounded bg-brand-deep px-1.5 py-0.5 font-mono text-[14px] text-accent"
+					class="rounded bg-brand-deep px-1.5 py-0.5 font-mono text-fine text-accent"
 					>editmamei.mcpb</code
 				>. Three steps left:
 			</p>
-			<ol class="mt-3 list-inside list-decimal space-y-1.5 text-[15px] text-[#c9d8d1]">
+			<ol class="mt-3 list-inside list-decimal space-y-1.5 text-copy text-paper/80">
 				<li>
 					In Claude Desktop, open Settings, then Desktop app, and select Manage next to Extensions.
 				</li>
 				<li>
 					Select Advanced settings, then Install Extension…, and choose the downloaded
-					<code class="rounded bg-brand-deep px-1.5 py-0.5 font-mono text-[14px] text-accent"
+					<code class="rounded bg-brand-deep px-1.5 py-0.5 font-mono text-fine text-accent"
 						>editmamei.mcpb</code
 					>.
 				</li>
@@ -179,22 +181,22 @@
 			<!-- Size is the .mcpb release asset, checked against the GitHub API on
 			     2026-10-23 (v1.9.1 = 36,811,546 bytes). Windows reports about 35 for
 			     that, macOS about 37, so ~35 covers both. Re-check at a release. -->
-			<p class="mt-3 text-[13px] text-[#9fb5ac]">Free · Windows &amp; macOS · ~35&nbsp;MB</p>
+			<p class="mt-3 text-fine text-paper/80">Free · Windows &amp; macOS · ~35&nbsp;MB</p>
 		</div>
 
 		<div
 			id="install-npm"
 			hidden={openRoute !== 'npm'}
-			class="mt-5 max-w-3xl rounded-[22px] bg-brand-deep/70 p-6 ring-1 ring-accent/20"
+			class="mt-5 max-w-[47rem] bg-brand-deep/70 p-6 ring-accent/20"
 		>
-			<p class="text-[16px] font-semibold text-white">Run this in a terminal:</p>
+			<p class="text-copy font-semibold text-white">Run this in a terminal:</p>
 			<pre
 				bind:this={snippetEl}
-				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-[14px] leading-relaxed text-[#f4f1e8]"><code
-					><span class="text-neutral-500">$</span> <span class="text-accent">npx</span
+				class="mt-3 overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 font-mono text-fine text-white"><code
+					><span class="text-brand/75">$</span> <span class="text-accent">npx</span
 					> -y editmamei install --engine-only</code
 				></pre>
-			<p class="mt-3 text-[15px] leading-relaxed text-[#c9d8d1]">
+			<p class="mt-3 text-copy text-paper/80">
 				It adds Editmamei to each of these apps it finds on your computer: the ChatGPT desktop app,
 				Claude Desktop, Claude Code, Cursor and Codex. Then restart your AI app and ask “Is
 				Photoshop connected?” In the ChatGPT desktop app, Editmamei works in Work mode. Other apps
@@ -204,7 +206,7 @@
 					class="font-semibold text-accent underline underline-offset-4">install guide</a
 				>.
 			</p>
-			<p class="mt-2 text-[13px] leading-relaxed text-[#9fb5ac]">
+			<p class="mt-2 text-fine text-paper/80">
 				That command also saves a skill file,
 				<code class="rounded bg-brand-deep px-1 py-0.5 text-accent">editmamei-skill.zip</code>, to
 				your Downloads folder. Upload it at claude.ai under Settings, then Skills (Add, then Upload
@@ -217,9 +219,9 @@
 		</div>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-2">
-			<div class="rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">Requirements</h3>
-				<ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-[#c9d8d1]">
+			<div class="bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">Requirements</h3>
+				<ul class="mt-3 space-y-2 text-copy text-paper/80">
 					<li>
 						Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft 0.24.6. Earlier Photoshop versions
 						may also work, back to Photoshop 2020.
@@ -240,14 +242,14 @@
 					</li>
 				</ul>
 			</div>
-			<div class="rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">AI apps</h3>
-				<ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-[#c9d8d1]">
-					<li>Claude Desktop: one click <span class="text-[#9fb5ac]">(.mcpb)</span></li>
+			<div class="bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">AI apps</h3>
+				<ul class="mt-3 space-y-2 text-copy text-paper/80">
+					<li>Claude Desktop: one click <span class="text-paper/80">(.mcpb)</span></li>
 					<li>Cursor and VS Code: one click</li>
 					<li>ChatGPT desktop app, Claude Code and Codex: one command</li>
 				</ul>
-				<p class="mt-3 text-[15px] leading-relaxed text-[#c9d8d1]">
+				<p class="mt-3 text-copy text-paper/80">
 					Other MCP apps use the same setup; the
 					<a
 						href={GITHUB_MANUAL_CONFIG_DOCS_URL}
@@ -258,7 +260,7 @@
 			</div>
 		</div>
 
-		<p class="mt-8 text-[15px] text-[#9fb5ac]">
+		<p class="mt-8 text-copy text-paper/80">
 			Full setup walkthrough in the
 			<a
 				href={GITHUB_GETTING_STARTED_DOCS_URL}

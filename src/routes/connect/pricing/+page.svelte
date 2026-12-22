@@ -5,25 +5,14 @@
 	import { TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { connectApp, faqPage } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
+	import { band, column, heading, solid, textLink } from '#lib/ui.ts';
 
 	// Connect's prices come from src/lib/pricing/prices.json (synced from Polar);
 	// the rest from the 10-22 product facts. A credit is never defined in public copy (owner rule):
 	// what a credit buys can change as the tools and hosting change.
-	const plans = [
-		{
-			name: 'Free credits',
-			price: '150 credits',
-			cadence: 'when you sign up',
-			body: 'Plus a top-up of up to 50 more credits each month on your sign-up date.',
-			dark: false
-		},
-		{
-			name: 'Credit packs',
-			price: `From ${price('connect-pack-750')}`,
-			cadence: 'pay once',
-			body: `750 credits for ${price('connect-pack-750')}, or 2,000 for ${price('connect-pack-2000')}. Pack credits never expire.`,
-			dark: true
-		}
+	const packs = [
+		{ credits: '750', cost: price('connect-pack-750') },
+		{ credits: '2,000', cost: price('connect-pack-2000') }
 	];
 
 	const faqs = [
@@ -40,6 +29,7 @@
 			a: 'In your Connect account at connect.editmamei.com, where you can also see your balance.'
 		}
 	];
+	const card = 'bg-white p-6 md:p-8';
 </script>
 
 <Seo
@@ -53,67 +43,57 @@
 
 <PageHero
 	crumbs={[{ label: 'Editmamei Connect', href: '/connect' }, { label: 'Pricing' }]}
-	eyebrow="Connect pricing"
-	title="Connect is free to start. Pay as you go after that."
-	lede="Every account starts with free credits and a monthly top-up on its sign-up date. When you want more, buy a pack in your Connect account."
+	title="Start free. Pay as you go after that."
+	lede="Every account starts with free credits and gets more each month. When you want more than that, buy a pack."
 >
 	<a
 		href={TRY_CONNECT_HREF}
 		data-tracked
 		onclick={() => track('connect-start-pricing')}
-		class="inline-flex min-h-13 items-center gap-2 rounded-2xl border-[1.5px] border-accent/50 bg-brand px-7 text-[17px] font-bold text-white shadow-[0_10px_40px_-14px_rgba(206,255,140,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-brand-light motion-reduce:transition-none"
-		>Start free <span aria-hidden="true">→</span></a
+		class={solid}>Start free</a
 	>
 </PageHero>
 
-<section class="bg-paper px-4 py-16 md:py-20">
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-5 lg:grid-cols-2">
-			{#each plans as p (p.name)}
-				<div
-					class="flex flex-col rounded-[22px] p-7 {p.dark
-						? 'bg-brand text-white'
-						: 'bg-white ring-1 ring-brand/10'}"
-				>
-					<h2 class="text-lg font-bold {p.dark ? 'text-accent' : 'text-terracotta-ink'}">
-						{p.name}
-					</h2>
-					<p class="mt-4 text-4xl font-bold tracking-[-0.03em] {p.dark ? '' : 'text-brand'}">
-						{p.price}
-					</p>
-					<p class="mt-1 text-sm {p.dark ? 'text-white/70' : 'text-neutral-500'}">{p.cadence}</p>
-					<p
-						class="mt-5 text-[16px] leading-relaxed {p.dark ? 'text-white/85' : 'text-neutral-800'}"
-					>
-						{p.body}
+<div class="bg-paper text-brand">
+	<section class="{column} pt-10 pb-16 md:pt-14 md:pb-28" aria-label="Prices">
+		<div class="grid gap-4 md:gap-5 lg:grid-cols-3">
+			<div class={card}>
+				<h2 class="text-card font-bold">Free</h2>
+				<p class="mt-3 text-section font-[750]">
+					150 <span class="text-lead font-semibold tracking-normal">credits</span>
+				</p>
+				<p class="mt-3 text-copy text-brand/85">
+					When you sign up, plus a top-up of up to 50 more each month on your sign-up date.
+				</p>
+			</div>
+			{#each packs as p (p.credits)}
+				<div class={card}>
+					<h2 class="text-card font-bold">{p.credits} credits</h2>
+					<p class="mt-3 text-section font-[750]">{p.cost}</p>
+					<p class="mt-3 text-copy text-brand/85">
+						Pay once. Credits from a pack don’t expire while your account is open.
 					</p>
 				</div>
 			{/each}
 		</div>
+	</section>
 
-		<dl class="mt-14 grid gap-8 md:grid-cols-3">
-			{#each faqs as f (f.q)}
-				<div>
-					<dt class="text-[16px] font-semibold text-brand">{f.q}</dt>
-					<dd class="mt-2 text-[15px] leading-relaxed text-neutral-700">{f.a}</dd>
-				</div>
-			{/each}
-		</dl>
-
-		<a
-			href="/desktop/pricing"
-			class="group mt-14 flex items-center justify-between gap-4 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-lg"
-		>
-			<span>
-				<span class="block text-lg font-bold text-brand">Editing on your own computer?</span>
-				<span class="mt-1 block text-[15px] text-neutral-700"
-					>Editmamei Desktop is free in Photoshop or GIMP, with Pro from {price('pro-monthly')} a month.</span
-				>
-			</span>
-			<span
-				aria-hidden="true"
-				class="text-xl text-brand transition-transform group-hover:translate-x-1">→</span
-			>
-		</a>
-	</div>
-</section>
+	<section class="bg-sage {band}" aria-labelledby="questions-title">
+		<div class={column}>
+			<h2 id="questions-title" class={heading}>Before you start.</h2>
+			<dl class="mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+				{#each faqs as f (f.q)}
+					<div class="border-t-2 border-brand pt-4">
+						<dt class="text-card font-bold">{f.q}</dt>
+						<dd class="mt-2 text-copy text-brand/85">{f.a}</dd>
+					</div>
+				{/each}
+			</dl>
+			<p class="mt-10 text-copy text-brand/85">
+				Editing on your own computer? Photo editing there is free, with Pro for {price(
+					'pro-monthly'
+				)} a month. <a href="/desktop/pricing" class={textLink}>See Pro</a>.
+			</p>
+		</div>
+	</section>
+</div>

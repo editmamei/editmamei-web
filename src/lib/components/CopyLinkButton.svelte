@@ -41,8 +41,8 @@
 	data-tracked
 	onclick={copy}
 	class="w-full border-brand px-6 transition-colors {compact
-		? 'min-h-12 rounded-xl border text-[16px] font-semibold'
-		: 'min-h-15 rounded-2xl border-2 text-[20px] font-bold'} {tone === 'solid'
+		? 'min-h-12 rounded-xl border text-copy font-semibold'
+		: 'min-h-15 rounded-2xl border-2 text-lead font-bold'} {tone === 'solid'
 		? 'bg-brand text-white hover:bg-brand-light'
 		: 'text-brand hover:bg-paper'}"
 	><span aria-live="polite">{copied ? 'Copied' : label}</span></button

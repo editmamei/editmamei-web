@@ -160,10 +160,10 @@
 		'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand';
 </script>
 
-<div class="mx-auto max-w-6xl px-4 pb-16">
+<div class="mx-auto max-w-[83rem] bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
 	<div class="space-y-4">
 		<div>
-			<label for="tool-search" class="mb-1 block text-sm font-medium text-neutral-800">
+			<label for="tool-search" class="mb-1 block text-fine font-medium text-brand/85">
 				Search tasks or tool names
 			</label>
 			<input
@@ -174,18 +174,18 @@
 				maxlength="100"
 				autocomplete="off"
 				placeholder="sky, crop, curves, select"
-				class="w-full max-w-xl rounded-lg border border-neutral-300 px-3 py-2 text-base focus:border-brand focus:outline-2 focus:outline-brand/30"
+				class="w-full max-w-xl rounded-lg border border-neutral-300 px-3 py-2 text-copy focus:border-brand focus:outline-2 focus:outline-brand/30"
 			/>
 		</div>
 		<div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-8">
 			<fieldset>
-				<legend class="mb-1.5 text-sm font-medium text-neutral-800">Editor</legend>
+				<legend class="mb-1.5 text-fine font-medium text-brand/85">Editor</legend>
 				<div class="flex flex-wrap gap-1.5">
 					{#each EDITOR_OPTIONS as opt (opt.value)}
 						<label
 							class="{segment} {editor === opt.value
 								? ''
-								: 'border-neutral-300 text-neutral-700 hover:border-neutral-500'}"
+								: 'border-neutral-300 text-brand/85 hover:border-neutral-500'}"
 						>
 							<input
 								type="radio"
@@ -202,13 +202,13 @@
 				</div>
 			</fieldset>
 			<fieldset>
-				<legend class="mb-1.5 text-sm font-medium text-neutral-800">Edition</legend>
+				<legend class="mb-1.5 text-fine font-medium text-brand/85">Edition</legend>
 				<div class="flex flex-wrap gap-1.5">
 					{#each EDITION_OPTIONS as opt (opt.value)}
 						<label
 							class="{segment} {edition === opt.value
 								? ''
-								: 'border-neutral-300 text-neutral-700 hover:border-neutral-500'}"
+								: 'border-neutral-300 text-brand/85 hover:border-neutral-500'}"
 						>
 							<input
 								type="radio"
@@ -229,15 +229,15 @@
 
 	<div class="mt-8 grid gap-8 md:grid-cols-[13rem_1fr]">
 		<fieldset class="md:sticky md:top-20 md:self-start">
-			<legend class="mb-1.5 text-sm font-medium text-neutral-800">Family</legend>
+			<legend class="mb-1.5 text-fine font-medium text-brand/85">Family</legend>
 			<div class="flex flex-wrap gap-1.5 md:flex-col md:gap-0.5">
 				{#each [{ id: 'all', label: 'All' }, ...categories] as c (c.id)}
 					{@const n = countFor('category', c.id)}
 					<label
-						class="flex cursor-pointer items-center justify-between gap-2 rounded-full border px-3 py-1 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand md:rounded-md md:border-transparent {category ===
+						class="flex cursor-pointer items-center justify-between gap-2 rounded-full border px-3 py-1 text-fine has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand md:rounded-md md:border-transparent {category ===
 						c.id
 							? 'border-brand bg-brand text-white'
-							: 'border-neutral-300 text-neutral-700 hover:bg-neutral-100'} {n === 0 &&
+							: 'border-neutral-300 text-brand/85 hover:bg-neutral-100'} {n === 0 &&
 						category !== c.id
 							? 'opacity-50'
 							: ''}"
@@ -258,13 +258,13 @@
 		</fieldset>
 
 		<div class="min-w-0">
-			<p class="text-sm text-neutral-600">
+			<p class="text-fine text-brand/85">
 				<span aria-live="polite">Showing {visible.length} of {tools.length} tools</span>
 				{#if anyFilter}
 					<button
 						type="button"
 						onclick={clearFilters}
-						class="ml-2 text-brand underline underline-offset-2 hover:no-underline"
+						class="ml-2 text-brand underline underline-offset-4 hover:no-underline"
 					>
 						Clear filters
 					</button>
@@ -273,33 +273,30 @@
 
 			{#if edition === 'pro'}
 				<p
-					class="mt-4 rounded-xl border border-neutral-200 bg-paper px-5 py-3 text-sm text-neutral-700"
+					class="mt-4 rounded-xl border border-brand/20 bg-paper px-5 py-3 text-fine text-brand/85"
 				>
 					Pro tools unlock with a license.
 					<a
 						href="/desktop/pricing"
-						class="text-brand underline underline-offset-2 hover:no-underline">See pricing</a
+						class="text-brand underline underline-offset-4 hover:no-underline">See pricing</a
 					>
 				</p>
 			{/if}
 
 			{#if sections.length === 0}
-				<div class="mt-6 rounded-xl border border-neutral-200 bg-paper px-5 py-4 text-neutral-800">
+				<div class="mt-6 rounded-xl border border-brand/20 bg-paper px-5 py-4 text-brand/85">
 					<p class="font-medium">No tool matches that.</p>
-					<p class="mt-1 text-sm text-neutral-700">Try a plainer word, like sky, crop or curves.</p>
+					<p class="mt-1 text-fine text-brand/85">Try a plainer word, like sky, crop or curves.</p>
 				</div>
 			{/if}
 
 			{#each sections as s (s.id)}
 				<section aria-labelledby="cat-{s.id}" class="mt-8 first-of-type:mt-6">
-					<h2
-						id="cat-{s.id}"
-						class="scroll-mt-20 text-lg font-bold tracking-tight text-neutral-950"
-					>
+					<h2 id="cat-{s.id}" class="scroll-mt-20 text-copy font-bold text-brand">
 						{s.label}
-						<span class="font-normal text-neutral-500 tabular-nums">({s.rows.length})</span>
+						<span class="font-normal text-brand/75 tabular-nums">({s.rows.length})</span>
 					</h2>
-					<p class="mt-1 text-sm text-neutral-600">{s.blurb}</p>
+					<p class="mt-1 text-fine text-brand/85">{s.blurb}</p>
 					<ul class="mt-3">
 						{#each s.rows as tool (tool.id)}
 							<ToolRow {tool} showEditor={editor === 'all'} />

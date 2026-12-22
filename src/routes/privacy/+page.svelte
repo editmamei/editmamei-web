@@ -12,45 +12,43 @@
 />
 
 <PageHero
-	eyebrow="Privacy"
+	narrow
 	title="What Editmamei Desktop does with your data."
 	lede="This page covers three things: Editmamei Desktop, the app you install; the Editmamei engine inside it, which drives Photoshop and GIMP; and this website."
 >
-	<p class="max-w-[38em] text-[15px] leading-relaxed text-[#a9bcb4]">
+	<p class="max-w-[38em] text-copy text-brand/85">
 		You can also install the engine on its own, as the
-		<code class="font-mono text-[14px]">editmamei</code> package that AI apps such as Claude Desktop,
-		Claude Code or Cursor run. Everything below about the engine applies either way.
+		<code class="font-mono text-fine">editmamei</code> package that AI apps such as Claude Desktop, Claude
+		Code or Cursor run. Everything below about the engine applies either way.
 	</p>
-	<p class="mt-4 max-w-[38em] text-[15px] leading-relaxed text-[#a9bcb4]">
+	<p class="mt-4 max-w-[38em] text-copy text-brand/85">
 		Two Editmamei services have their own privacy policies, and this page does not describe how they
 		handle data:
 	</p>
-	<ul class="mt-3 max-w-[38em] space-y-2 text-[15px] leading-relaxed text-[#a9bcb4]">
+	<ul class="mt-3 max-w-[38em] space-y-2 text-copy text-brand/85">
 		<li>
-			<strong class="font-semibold text-white">Editmamei Connect</strong> edits the photos you send
+			<strong class="font-semibold text-brand">Editmamei Connect</strong> edits the photos you send
 			it on our server.
-			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-accent underline underline-offset-4"
+			<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-4"
 				>Its own Privacy Policy</a
 			>.
 		</li>
 		<li>
-			<strong class="font-semibold text-white">Editmamei AI</strong> is an optional hosted AI
+			<strong class="font-semibold text-brand">Editmamei AI</strong> is an optional hosted AI
 			service the app's chat can use.
 			<a
 				href={EDITMAMEI_AI_PRIVACY_URL}
 				rel="noopener noreferrer"
-				class="font-semibold text-accent underline underline-offset-4">Its own Privacy Policy</a
+				class="font-semibold text-brand underline underline-offset-4">Its own Privacy Policy</a
 			>.
 		</li>
 	</ul>
 </PageHero>
 
 <section class="bg-paper py-14 md:py-20">
-	<div class="mx-auto max-w-3xl px-4">
-		<h2 id="the-short-version" class="text-2xl font-bold tracking-[-0.02em] text-brand">
-			The short version
-		</h2>
-		<ul class="mt-4 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
+	<div class="mx-auto max-w-[47rem] px-4">
+		<h2 id="the-short-version" class="text-card font-bold text-brand">The short version</h2>
+		<ul class="mt-4 space-y-2.5 text-copy text-brand/85">
 			<li>
 				Editmamei Desktop runs on your computer, and it drives Photoshop or GIMP on the same
 				computer.
@@ -66,32 +64,26 @@
 			<li>A problem report is sent only when you press Send.</li>
 			<li>Your chats, settings and keys are kept on your computer.</li>
 		</ul>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			The legal basis, how long we keep data, and your rights are further down this page.
 		</p>
 
-		<h2
-			id="how-photoshop-and-gimp-are-driven"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="how-photoshop-and-gimp-are-driven" class="mt-12 text-card font-bold text-brand">
 			How Photoshop and GIMP are driven
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			The engine runs on your computer and talks to Photoshop or GIMP on the same computer. It does
 			not send your documents anywhere to edit them. The app's video and graphics tools draw their
 			pages with your system's own web view, on your computer. They download no browser.
 		</p>
 
-		<h2
-			id="the-chat-and-your-ai-provider"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="the-chat-and-your-ai-provider" class="mt-12 text-card font-bold text-brand">
 			The chat and your AI provider
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			The app's chat works with the AI provider you pick in Settings, then AI providers:
 		</p>
-		<ul class="mt-3 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">Ollama</strong>, which runs on your computer.
 			</li>
@@ -109,11 +101,11 @@
 				own policy (see below).
 			</li>
 		</ul>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			When you use the chat, these go from your computer straight to the provider you chose, under
 			that provider's own terms and privacy policy:
 		</p>
-		<ul class="mt-3 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 			<li>What you type, and the conversation so far.</li>
 			<li>
 				Photos and files you attach. A photo is reduced to 1568 pixels on its long side first. A PDF
@@ -132,46 +124,46 @@
 				your user name on the computer.
 			</li>
 		</ul>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			Editmamei does not receive any of this, unless you choose Editmamei AI. The app's window
 			cannot reach the internet itself. Every request to a provider is made by the app, to the
 			address you set up for that provider.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">On your own computer.</strong> With Ollama, or
 			another provider at an address on this computer, the conversation stays on your computer.
 			Ollama can also run on another computer if you turn on Allow another host, and then the
 			conversation goes there. For any other provider, the app sends to the address you entered: any
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">https://</code>
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">https://</code>
 			address, or a plain
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">http://</code>
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">http://</code>
 			address only on this computer.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Your keys.</strong> An API key goes only to the provider
 			it belongs to. When you add a provider, the app also asks it for its list of models, using your
 			key.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Editmamei AI.</strong> Editmamei AI is optional, and
 			the chat works without it. If you add it and choose it, everything listed above goes to
 			Editmamei AI's server instead of another provider's, and
 			<a
 				href={EDITMAMEI_AI_PRIVACY_URL}
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">its own privacy policy</a
+				class="font-semibold text-brand underline underline-offset-4">its own privacy policy</a
 			>
 			applies. While it is added, the app also asks Editmamei AI for your remaining balance.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">What you control:</strong>
 		</p>
-		<ul class="mt-3 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">Let the AI see previews,</strong> in Settings, then
 				General, stops the editing tools from returning images to the model. It covers Photoshop and
 				GIMP. Photos you attach yourself still go. From a terminal:
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>editmamei config set privacy.send_previews_to_llm false</code
 				>.
 			</li>
@@ -186,13 +178,10 @@
 			</li>
 		</ul>
 
-		<h2
-			id="using-the-engine-from-another-ai-app"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="using-the-engine-from-another-ai-app" class="mt-12 text-card font-bold text-brand">
 			Using the engine from another AI app
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			If you use the engine from another AI app, such as Claude Desktop, Claude Code, Cursor or
 			Codex, that app talks to its own AI service under its own terms. When the assistant looks at
 			an edit, a preview JPEG goes to that app and its AI service, as if you had dropped the file
@@ -203,17 +192,14 @@
 			The same previews setting applies.
 		</p>
 
-		<h2
-			id="what-editmamei-does-not-send-us"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="what-editmamei-does-not-send-us" class="mt-12 text-card font-bold text-brand">
 			What Editmamei's software does not send us
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			Unless you choose Editmamei AI for the chat, or attach a picture of the app window to a
 			problem report, Editmamei's software does not send us:
 		</p>
-		<ul class="mt-3 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">Your photos.</strong> No photos, previews, thumbnails,
 				layer renders or other pixels.
@@ -231,26 +217,24 @@
 				fields.
 			</li>
 		</ul>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			Two things you choose to send can contain words from your work. Diagnostic detail, if you turn
 			it on, can name a layer, group or channel, or repeat a value you gave a tool. A problem report
 			contains what you write. Both are described below.
 		</p>
 
-		<h2 id="usage-statistics" class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">
-			Usage statistics
-		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<h2 id="usage-statistics" class="mt-12 text-card font-bold text-brand">Usage statistics</h2>
+		<p class="mt-3 text-copy text-brand/85">
 			Editmamei is built by a small team, so the software sends a thin stream of content-free
 			signals that show what's working and what's breaking. It follows the way editors like VS Code
 			handle telemetry, and every field is documented one by one in the
 			<a
 				href="https://github.com/editmamei/editmamei/blob/main/docs/privacy.md"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">privacy reference</a
+				class="font-semibold text-brand underline underline-offset-4">privacy reference</a
 			>.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">From the engine (on by default).</strong> Per edit: which
 			tool ran, whether it succeeded, an error category if it didn't, and how long it took. Per session:
 			the Editmamei version, your Photoshop version (no GIMP version is recorded), your operating system,
@@ -261,7 +245,7 @@
 			a purchase that failed to install is distinguishable from one that's working. No prompts, no arguments,
 			no content.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">From the Desktop app (on by default).</strong> The app
 			adds a few events of its own, with the same install ID. Once per launch: whether the engine started
 			and how long it took, whether Photoshop and GIMP were found, whether this is the first launch, whether
@@ -272,7 +256,7 @@
 			there were and how the runs ended, and how often the engine stopped. On Windows, the uninstaller
 			sends one last event saying the app was removed.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Provider types and model names.</strong> The app
 			reports provider types: Anthropic, OpenAI, Gemini, OpenRouter, Ollama or other. A provider at
 			any other address counts as other, and that includes Editmamei AI. The app also counts use per
@@ -281,13 +265,13 @@
 			<a
 				href="https://github.com/editmamei/editmamei/blob/main/docs/privacy.md"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">privacy reference</a
+				class="font-semibold text-brand underline underline-offset-4">privacy reference</a
 			>. Any other name is sent as
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">custom</code>, so a
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">custom</code>, so a
 			model you named yourself stays on your computer. These per-model counts, and the counts of
 			error types, carry no install ID.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand"
 				>Feature names (on by default for new installs).</strong
 			>
@@ -297,19 +281,19 @@
 			<a
 				href="https://github.com/editmamei/editmamei/blob/main/docs/feature-names.md"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">published list</a
+				class="font-semibold text-brand underline underline-offset-4">published list</a
 			>; any other name in a script is counted as
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">unknown</code>. A
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">unknown</code>. A
 			file path, layer name, text or the script itself is never sent. These counts carry no install
 			ID. An install from before this setting existed is asked once, in your AI app, before anything
 			is sent, and an unanswered question means off. Your answer is recorded with your install ID,
 			so we know who was asked. Turn it off with
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>editmamei config set telemetry.features false</code
 			>
 			or the Share feature names toggle in Claude Desktop. Switching usage statistics off stops it too.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Diagnostic detail (off until you turn it on).</strong
 			>
 			When you opt in, a sanitized error message and the name of the step that failed, so a bug can be
@@ -317,34 +301,32 @@
 			The message is the error's own text, so it can name a layer, group or channel, or repeat a value
 			you gave a tool; those names are sent as written.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">What none of it carries:</strong> what you type or what
 			the assistant says, API keys, the addresses of your providers, file names or paths (outside opt-in
 			diagnostics, as above), anything from a photo, a custom mindset's name or text, or a time more precise
 			than the day.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Turning it off.</strong> In the app: Settings, then
 			General, then Usage statistics and Diagnostic detail. From a terminal:
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>editmamei config set telemetry.usage false</code
 			>. In Claude Desktop: the extension's Share usage stats toggle. The app's events follow the
 			same Usage statistics setting, and turning it off deletes anything the app had not sent yet.
 			All of these settings live in
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>~/.editmamei/settings.json</code
 			>, a plain text file that is yours to read at any time.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			This data goes to our own infrastructure, not a third-party analytics company.
 		</p>
 
-		<h2 id="offline-mode" class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">
-			Offline mode
-		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<h2 id="offline-mode" class="mt-12 text-card font-bold text-brand">Offline mode</h2>
+		<p class="mt-3 text-copy text-brand/85">
 			Offline mode, in Settings, then General, or
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>editmamei config set offline true</code
 			>, keeps usage statistics, feature names, diagnostic detail and the engine's update check off,
 			including the app's own events. While it is on, the app does not send problem reports: it
@@ -354,29 +336,26 @@
 			already running follows offline mode from its next start.
 		</p>
 
-		<h2
-			id="other-requests-the-software-makes"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="other-requests-the-software-makes" class="mt-12 text-card font-bold text-brand">
 			Other requests the software makes
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			None of these carries your images, documents or file paths.
 		</p>
-		<ul class="mt-4 space-y-3 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-4 space-y-3 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">Engine update check (on by default).</strong>
 				At startup, the engine asks the public npm registry for the latest version number. The request
 				carries no identifiers and no usage data, and it is skipped when you're offline. In the app, this
 				is Tell AI apps about new engine versions. Or run
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>editmamei config set update_check false</code
 				>, or use the Check for updates toggle in the Claude Desktop extension settings.
 			</li>
 			<li>
 				<strong class="font-semibold text-brand">App updates (only when you ask).</strong>
 				The app checks for a new version only when you press Check for updates. It asks
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>downloads.editmamei.com</code
 				>
 				for the latest version and, if you choose to install, downloads the update from there. The request
@@ -384,16 +363,16 @@
 			</li>
 			<li>
 				<strong class="font-semibold text-brand">Installing from a terminal.</strong>
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>npx -y editmamei install</code
 				>
 				downloads the engine from the public npm registry. If you choose Desktop, it reads the list of
 				app versions and downloads the installer from
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>downloads.editmamei.com</code
 				>, checked against Editmamei's signature before it runs. The one-line installers
 				(install.ps1 on Windows, install.sh on Mac and Linux) download the app from
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>downloads.editmamei.com</code
 				>
 				and check it against the fingerprint written in the script. None of these requests carry an install
@@ -424,18 +403,18 @@
 				registers itself with Connect and keeps the sign-in in your system keychain. Once linked, the
 				app asks Connect for your list of photos when you open your Connect photos in the app, and downloads
 				a photo you pick to
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>~/.editmamei/connect</code
 				>. Unlinking asks Connect to end the sign-in. The app does not upload photos to Connect.
 				What Connect does with your account is in
-				<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-2"
+				<a href={CONNECT_PRIVACY_URL} class="font-semibold text-brand underline underline-offset-4"
 					>Connect's own policy</a
 				>.
 			</li>
 			<li>
 				<strong class="font-semibold text-brand">Fonts for Pro video and graphics tools.</strong>
 				These tools use fonts that come with the app. If a font file is missing from
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 					>~/.editmamei/fonts</code
 				>, the engine downloads it from Google's public font collection on GitHub and checks it
 				against a fixed checksum. Like any download, GitHub sees your IP address. Offline mode stops
@@ -443,15 +422,13 @@
 			</li>
 		</ul>
 
-		<h2 id="problem-reports" class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">
-			Problem reports
-		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<h2 id="problem-reports" class="mt-12 text-card font-bold text-brand">Problem reports</h2>
+		<p class="mt-3 text-copy text-brand/85">
 			The app has a Report a problem button, on the sidebar and the Home screen. A report is sent
 			only when you press Send, and it is separate from usage statistics. In offline mode the app
 			sends nothing: it only offers to save the report as a file on your computer.
 		</p>
-		<ul class="mt-4 space-y-3 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-4 space-y-3 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">What is sent.</strong>
 				What you wrote, the kind of problem you picked, the app's version, and your operating system and
@@ -482,9 +459,9 @@
 				Only if you type one, so we can reply. It is deleted with the report.
 			</li>
 		</ul>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			Reports go to our own server at
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>reports.editmamei.com</code
 			>, run on Cloudflare, separate from usage statistics. Your IP address is used only to limit
 			how often and how much can be sent, and it is not stored: to count each day's total, we keep a
@@ -501,14 +478,14 @@
 			R-7F3K2Q). To have it deleted sooner, email
 			<a
 				href="mailto:support@editmamei.com"
-				class="font-semibold text-brand underline underline-offset-2">support@editmamei.com</a
+				class="font-semibold text-brand underline underline-offset-4">support@editmamei.com</a
 			>
 			with that ID.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			<strong class="font-semibold text-brand">Diagnostic files you make yourself.</strong> The
 			engine can also save a diagnostic file to your Downloads folder, with
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>editmamei report</code
 			>
 			or when your assistant uses its report tool. Nothing uploads that file. You read it, then share
@@ -516,32 +493,27 @@
 			list of recent tool calls, with file paths reduced to file names.
 		</p>
 
-		<h2
-			id="what-stays-on-your-computer"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="what-stays-on-your-computer" class="mt-12 text-card font-bold text-brand">
 			What stays on your computer
 		</h2>
 		<div class="mt-4 overflow-x-auto">
-			<table
-				class="w-full min-w-[32rem] border-collapse text-left text-[15px] leading-relaxed text-neutral-700"
-			>
+			<table class="w-full min-w-[32rem] border-collapse text-left text-copy text-brand/85">
 				<thead>
-					<tr class="border-b border-[#ddd6c4] text-brand">
+					<tr class="border-b border-brand/20 text-brand">
 						<th scope="col" class="py-2 pr-4 font-semibold">What</th>
 						<th scope="col" class="py-2 pr-4 font-semibold">Where</th>
 						<th scope="col" class="py-2 font-semibold">How long</th>
 					</tr>
 				</thead>
 				<tbody class="align-top">
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">
 							Saved chats: your messages, the replies, tool results, and the photos in the chat (up
 							to 64 MB of photos per chat). A PDF is not kept, but its text is.
 						</td>
 						<td class="py-3 pr-4"
 							>The app's data folder, in <code
-								class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">chats</code
+								class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">chats</code
 							></td
 						>
 						<td class="py-3">
@@ -549,23 +521,23 @@
 							them in Settings. Turn off Save chats in Settings to stop saving.
 						</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4"
 							>Your AI providers: names, addresses and model settings, with no keys</td
 						>
 						<td class="py-3 pr-4"
-							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>providers.json</code
 							> in the app's settings folder</td
 						>
 						<td class="py-3">Until you remove the provider</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">API keys and the Connect sign-in</td>
 						<td class="py-3 pr-4">
 							Your system keychain (Windows Credential Manager, macOS Keychain, or the Secret
 							Service on Linux). On Linux without a working keychain:
-							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>keys.json</code
 							>
 							in the app's settings folder, readable only by your user account. Settings tells you when
@@ -573,10 +545,10 @@
 						</td>
 						<td class="py-3">Until you remove the key or unlink</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">The Editmamei AI key</td>
 						<td class="py-3 pr-4">
-							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>editmamei-ai-key.json</code
 							>
 							in the app's settings folder, on every system. On macOS and Linux it is readable only by
@@ -584,54 +556,54 @@
 						</td>
 						<td class="py-3">Until you remove it</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">Your Pro license key</td>
 						<td class="py-3 pr-4"
-							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/license.json</code
 							></td
 						>
 						<td class="py-3">Until you deactivate</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">Settings, and the install ID</td>
 						<td class="py-3 pr-4"
-							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/settings.json</code
 							></td
 						>
 						<td class="py-3">Until you delete it</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">Usage statistics not sent yet</td>
 						<td class="py-3 pr-4"
-							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/desktop-telemetry.json</code
 							>, and the engine's own small queue</td
 						>
 						<td class="py-3">Sent at the next launch; deleted when you turn usage statistics off</td
 						>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">Engine session logs</td>
 						<td class="py-3 pr-4"
-							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/sessions/</code
 							></td
 						>
 						<td class="py-3">No automatic cleanup. Delete them whenever you like.</td>
 					</tr>
-					<tr class="border-b border-[#ddd6c4]">
+					<tr class="border-b border-brand/20">
 						<td class="py-3 pr-4">Photos downloaded from Connect, the app's fonts, your mindsets</td
 						>
 						<td class="py-3 pr-4">
-							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/connect</code
 							>,
-							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/fonts</code
 							>,
-							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+							<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 								>~/.editmamei/mindsets</code
 							>
 						</td>
@@ -645,60 +617,52 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			Uninstalling the app does not remove the files in
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">~/.editmamei</code
-			>, or the keys in your system keychain.
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">~/.editmamei</code>,
+			or the keys in your system keychain.
 		</p>
 
-		<h2
-			id="changes-the-app-makes-to-other-apps"
-			class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand"
-		>
+		<h2 id="changes-the-app-makes-to-other-apps" class="mt-12 text-card font-bold text-brand">
 			Changes the app makes to other apps
 		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-3 text-copy text-brand/85">
 			When you choose AI apps during setup, the engine adds Editmamei to their settings files:
 			Claude Desktop, Claude Code, Cursor or Codex. It records what was there before. Stop using
 			Desktop in every AI app puts the earlier setup back, and on Windows the uninstaller does the
 			same. On macOS and Linux, the AI apps start Editmamei through a small launcher in
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>~/.editmamei/bin</code
 			>. If you remove the app, that launcher runs what each AI app used before, so it keeps
 			working. When the app moves an AI app's entry to that launcher, it notes when and which app in
-			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+			<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 				>~/.editmamei/desktop-repoints.json</code
 			>, and a problem report's diagnostics include that note. The app can also switch the Editmamei
 			extension in Claude Desktop off and back on. These are files on your computer, and nothing
 			about them is sent unless you send a problem report.
 		</p>
 
-		<div class="mt-12 border-t border-[#ddd6c4] pt-6">
-			<a
-				href="/engine#how"
-				class="text-[15px] font-semibold text-brand underline underline-offset-2"
-			>
+		<div class="mt-12 border-t border-brand/20 pt-6">
+			<a href="/engine#how" class="text-copy font-semibold text-brand underline underline-offset-4">
 				See how it fits together on the Engine page →
 			</a>
 		</div>
 	</div>
 </section>
 
-<section id="legal" class="border-t border-[#ddd6c4] bg-paper py-16 md:py-20">
-	<div class="mx-auto max-w-3xl px-4">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">
-			Your rights, and the legal basis
-		</h2>
-		<p class="mt-3 text-[16px] leading-relaxed text-neutral-700">
+<section id="legal" class="border-t border-brand/20 bg-paper py-16 md:py-20">
+	<div class="mx-auto max-w-[47rem] px-4">
+		<h2 class="text-card font-bold text-brand">Your rights, and the legal basis</h2>
+		<p class="mt-3 text-copy text-brand/85">
 			Who is responsible for this data, the basis for collecting each kind, how long it is kept, and
 			what you can require us to do. This applies to everyone, not only to people in the EU or UK.
 		</p>
-		<dl class="mt-6 space-y-4 text-[16px] leading-relaxed text-neutral-700">
+		<dl class="mt-6 space-y-4 text-copy text-brand/85">
 			<div>
 				<dt class="font-semibold text-brand">Controller</dt>
 				<dd class="mt-1">
 					EMBD Artifacts LLC, doing business as Editmamei. Contact us at
-					<a href="/contact" class="font-semibold text-brand underline underline-offset-2"
+					<a href="/contact" class="font-semibold text-brand underline underline-offset-4"
 						>editmamei.com/contact</a
 					>.
 				</dd>
@@ -743,7 +707,7 @@
 				<dd class="mt-1">
 					Access, rectification, erasure, and objection. Your install ID is the reference for usage
 					data; print it with
-					<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
+					<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 						>editmamei config get telemetry.install_id</code
 					>
 					and send it to us with your request. For a problem report, the report ID is enough. Two limits
@@ -767,33 +731,33 @@
 				</dd>
 			</div>
 		</dl>
-		<p class="mt-6 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-6 text-copy text-brand/85">
 			Every field the software sends is documented one by one in the
 			<a
 				href="https://github.com/editmamei/editmamei/blob/main/docs/privacy.md"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">privacy reference</a
+				class="font-semibold text-brand underline underline-offset-4">privacy reference</a
 			>.
 		</p>
 	</div>
 </section>
 
-<section id="cookies" class="border-t border-[#ddd6c4] bg-cream py-16 md:py-20">
-	<div class="mx-auto max-w-3xl px-4">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">This website</h2>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+<section id="cookies" class="border-t border-brand/20 bg-cream py-16 md:py-20">
+	<div class="mx-auto max-w-[47rem] px-4">
+		<h2 class="text-card font-bold text-brand">This website</h2>
+		<p class="mt-4 text-copy text-brand/85">
 			Everything above is about Editmamei Desktop and the Editmamei engine. This marketing site is a
 			separate system with its own, ordinary analytics.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			It uses <a
 				href="https://clarity.microsoft.com"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">Microsoft Clarity</a
+				class="font-semibold text-brand underline underline-offset-4">Microsoft Clarity</a
 			> for analytics: session recordings and heatmaps that help us understand how visitors use the site.
 			Clarity operates in two modes depending on your consent:
 		</p>
-		<ul class="mt-4 space-y-2 text-[16px] leading-relaxed text-neutral-700">
+		<ul class="mt-4 space-y-2 text-copy text-brand/85">
 			<li>
 				<strong class="font-semibold text-brand">No cookies (default).</strong> If you decline or haven't
 				yet made a choice, Clarity runs without setting any cookies. No cookies are persisted to your
@@ -803,37 +767,36 @@
 			<li>
 				<strong class="font-semibold text-brand">With cookies (if you accept).</strong>
 				Clarity sets two first-party cookies:
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">_clck</code>
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clck</code>
 				(persists a user ID across sessions, expires in 1 year) and
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]">_clsk</code>
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">_clsk</code>
 				(ties page views within a session, expires in 30 minutes). Both are set by
-				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]"
-					>editmamei.com</code
+				<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine">editmamei.com</code
 				>
 				and processed by Microsoft per their
 				<a
 					href="https://privacy.microsoft.com/en-us/privacystatement"
 					rel="noopener noreferrer"
-					class="font-semibold text-brand underline underline-offset-2">privacy statement</a
+					class="font-semibold text-brand underline underline-offset-4">privacy statement</a
 				>.
 			</li>
 		</ul>
-		<p class="mt-6 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-6 text-copy text-brand/85">
 			You can change your choice at any time using the
 			<button
 				onclick={() => cookieConsent.reopen()}
-				class="cursor-pointer font-semibold text-brand underline underline-offset-2"
+				class="cursor-pointer font-semibold text-brand underline underline-offset-4"
 			>
 				Cookie preferences
 			</button>
 			link in the site footer.
 		</p>
-		<p class="mt-6 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-6 text-copy text-brand/85">
 			The site also uses
 			<a
 				href="https://www.cloudflare.com/web-analytics/"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">Cloudflare Web Analytics</a
+				class="font-semibold text-brand underline underline-offset-4">Cloudflare Web Analytics</a
 			>
 			to count page views and visits, see which sites send visitors here, and measure page speed. It reports
 			the page, the referring site, your browser and device type, your country, and load timings. It sets
@@ -846,40 +809,40 @@
 			<a
 				href="https://www.cloudflare.com/privacypolicy/"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">privacy policy</a
+				class="font-semibold text-brand underline underline-offset-4">privacy policy</a
 			>.
 		</p>
 	</div>
 </section>
 
-<section id="email" class="border-t border-[#ddd6c4] bg-paper py-16 md:py-20">
-	<div class="mx-auto max-w-3xl px-4">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">The email list</h2>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+<section id="email" class="border-t border-brand/20 bg-paper py-16 md:py-20">
+	<div class="mx-auto max-w-[47rem] px-4">
+		<h2 class="text-card font-bold text-brand">The email list</h2>
+		<p class="mt-4 text-copy text-brand/85">
 			If you sign up for updates, we store the address you gave us and which page or link you signed
 			up from, and nothing else. No name, no company, and nothing about how you use Editmamei.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			Signing up stores your address right away, marked unconfirmed, and sends you a confirmation
 			link that expires after 48 hours. Until you click it, nothing is ever sent to that address
 			again. Addresses are held by
 			<a
 				href="https://resend.com"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">Resend</a
+				class="font-semibold text-brand underline underline-offset-4">Resend</a
 			>, who send the mail on our behalf. Every message has an unsubscribe link, and using it takes
 			you off the list immediately.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			The sign-up form uses
 			<a
 				href="https://www.cloudflare.com/turnstile-privacy-policy/"
 				rel="noopener noreferrer"
-				class="font-semibold text-brand underline underline-offset-2">Cloudflare Turnstile</a
+				class="font-semibold text-brand underline underline-offset-4">Cloudflare Turnstile</a
 			> to check that a person, not a script, is signing up. It loads only when you use the form, and
 			Cloudflare sees your browser and IP address for that check.
 		</p>
-		<p class="mt-4 text-[16px] leading-relaxed text-neutral-700">
+		<p class="mt-4 text-copy text-brand/85">
 			The list is never joined to product telemetry. Telemetry carries a random install identifier
 			and never an email address or a name, so there is nothing to connect an address to, and we do
 			not try. They are separate systems with separate consent, and we intend to keep it that way.

@@ -32,18 +32,18 @@
 
 <div
 	class="flex items-stretch overflow-hidden rounded-2xl {tone === 'dark'
-		? 'bg-brand-deep ring-1 ring-white/10'
+		? 'bg-brand-deep ring-white/10'
 		: 'bg-brand-deep'}"
 >
 	<code
-		class="min-w-0 flex-1 overflow-x-auto px-5 py-4 font-mono text-[14px] leading-relaxed whitespace-nowrap text-[#f4f1e8] select-all"
+		class="min-w-0 flex-1 overflow-x-auto px-5 py-4 font-mono text-fine whitespace-nowrap text-white select-all"
 		>{command}</code
 	>
 	<button
 		type="button"
 		data-tracked
 		onclick={copy}
-		class="flex-none border-l border-white/10 px-5 text-[14px] font-bold text-accent transition-colors hover:bg-white/8"
+		class="flex-none border-l border-white/10 px-5 text-fine font-bold text-accent transition-colors hover:bg-white/8"
 		aria-label="Copy the command"
 	>
 		<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>

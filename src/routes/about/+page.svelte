@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 
-	const link = 'font-semibold text-brand underline underline-offset-2';
+	const link = 'font-semibold text-brand underline underline-offset-4';
 </script>
 
 <Seo
@@ -10,11 +10,11 @@
 	path="/about"
 />
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl space-y-14 text-[16px] leading-relaxed text-neutral-700">
-		<h1 class="text-4xl font-bold tracking-[-0.02em] text-brand">About Editmamei</h1>
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem] space-y-14 text-copy text-brand/85">
+		<h1 class="text-section font-bold text-brand">About Editmamei</h1>
 		<div>
-			<h2 class="text-2xl font-bold text-brand">Why Editmamei exists</h2>
+			<h2 class="text-card font-bold text-brand">Why Editmamei exists</h2>
 			<p class="mt-4">
 				Most new AI photo tools are generative. You hand a model your image and it hands back a new
 				picture that resembles it. For plenty of work that trade is fine. Photography is different:
@@ -30,19 +30,19 @@
 		</div>
 
 		<div>
-			<h2 class="text-2xl font-bold text-brand">What we make</h2>
-			<dl class="mt-4 divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
+			<h2 class="text-card font-bold text-brand">What we make</h2>
+			<dl class="mt-4 divide-y divide-brand/20 border-y border-brand/20">
 				<div class="py-5">
-					<dt class="font-bold text-neutral-900">
+					<dt class="font-bold text-brand">
 						<a href="/desktop" class={link}>Editmamei Desktop</a>
 					</dt>
 					<dd class="mt-1">
-						An app for Windows, Mac and Linux: your AI edits photos in Photoshop or GIMP, then makes
-						the layouts, video and sound.
+						The full set of AI tools, on your computer: photos in Photoshop, GIMP or PhotoCraft,
+						then design, video and sound. For Windows, Mac and Linux.
 					</dd>
 				</div>
 				<div class="py-5">
-					<dt class="font-bold text-neutral-900">
+					<dt class="font-bold text-brand">
 						<a href="/engine" class={link}>Editmamei Engine</a>
 					</dt>
 					<dd class="mt-1">
@@ -51,7 +51,7 @@
 					</dd>
 				</div>
 				<div class="py-5">
-					<dt class="font-bold text-neutral-900">
+					<dt class="font-bold text-brand">
 						<a href="/connect" class={link}>Editmamei Connect</a>
 					</dt>
 					<dd class="mt-1">
@@ -63,30 +63,30 @@
 		</div>
 
 		<div>
-			<h2 class="text-2xl font-bold text-brand">The company</h2>
+			<h2 class="text-card font-bold text-brand">The company</h2>
 			<p class="mt-4">
 				Editmamei is a registered trade name (DBA) of EMBD Artifacts LLC, a limited liability
 				company registered in Maryland, United States.
 			</p>
-			<dl class="mt-6 divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
+			<dl class="mt-6 divide-y divide-brand/20 border-y border-brand/20">
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Legal name</dt>
+					<dt class="font-bold text-brand">Legal name</dt>
 					<dd>EMBD Artifacts LLC</dd>
 				</div>
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Doing business as</dt>
+					<dt class="font-bold text-brand">Doing business as</dt>
 					<dd>Editmamei</dd>
 				</div>
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Registered in</dt>
+					<dt class="font-bold text-brand">Registered in</dt>
 					<dd>Maryland, United States</dd>
 				</div>
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Website</dt>
+					<dt class="font-bold text-brand">Website</dt>
 					<dd><a href="/" class={link}>editmamei.com</a></dd>
 				</div>
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Contact</dt>
+					<dt class="font-bold text-brand">Contact</dt>
 					<dd>
 						<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>, or see
 						the
@@ -94,7 +94,7 @@
 					</dd>
 				</div>
 				<div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-					<dt class="font-bold text-neutral-900">Security</dt>
+					<dt class="font-bold text-brand">Security</dt>
 					<dd>
 						<a href="mailto:security@editmamei.com" class={link}>security@editmamei.com</a>
 					</dd>
@@ -102,7 +102,7 @@
 			</dl>
 		</div>
 
-		<p class="text-[14px] text-neutral-500">
+		<p class="text-fine text-brand/75">
 			Editmamei is an independent product, not affiliated with Adobe.
 		</p>
 	</div>

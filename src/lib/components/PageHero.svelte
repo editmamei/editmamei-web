@@ -1,23 +1,23 @@
 <script lang="ts">
-	import '#lib/components/landing/landing.css';
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { ORIGIN, ldScript } from '#lib/seo/schema.ts';
+	import { column, reading } from '#lib/ui.ts';
 
-	// The opening band of every inner page: the same dark stage, type and
-	// spacing as the home and product pages, so the site reads as one piece.
+	// The opening of every inner page, in the home page's type, color and spacing.
 	let {
-		eyebrow,
 		title,
 		lede,
 		crumbs,
+		narrow = false,
 		children
 	}: {
-		eyebrow?: string;
 		title: string;
 		lede?: string;
-		/** Breadcrumb trail above the eyebrow, last item being this page. */
+		/** Breadcrumb trail above the title, last item being this page. */
 		crumbs?: { label: string; href?: string }[];
+		/** Lines up with a page that is mostly read. */
+		narrow?: boolean;
 		/** Optional actions or a note under the lede. */
 		children?: Snippet;
 	} = $props();
@@ -46,22 +46,18 @@
 	{/if}
 </svelte:head>
 
-<section class="lp-stage lp-grain overflow-hidden px-4 pt-12 pb-14 md:pt-16 md:pb-16">
-	<div
-		class="pointer-events-none absolute inset-0 -z-[1]"
-		style="background: radial-gradient(45% 70% at 85% 0%, rgba(206,255,140,0.10), transparent 70%);"
-		aria-hidden="true"
-	></div>
-	<div class="mx-auto max-w-6xl">
+<section class="bg-paper pt-10 text-brand md:pt-16">
+	<div class={narrow ? reading : column}>
 		{#if crumbs?.length}
-			<nav aria-label="Breadcrumb" class="mb-4 text-[13px] text-[#9fb5ac]">
-				<ol class="flex flex-wrap items-center gap-1.5">
+			<nav aria-label="Breadcrumb" class="mb-5 text-fine text-brand/75">
+				<ol class="flex flex-wrap items-center gap-x-1.5">
 					{#each crumbs as c, i (i)}
 						<li>
 							{#if c.href && i < crumbs.length - 1}
-								<a href={c.href} class="hover:text-[#f4f1e8]">{c.label}</a>
+								<a href={c.href} class="inline-block py-1 underline underline-offset-4">{c.label}</a
+								>
 							{:else}
-								<span aria-current="page" class="text-[#dfe8e3]">{c.label}</span>
+								<span aria-current="page">{c.label}</span>
 							{/if}
 						</li>
 						{#if i < crumbs.length - 1}<li aria-hidden="true">/</li>{/if}
@@ -69,14 +65,9 @@
 				</ol>
 			</nav>
 		{/if}
-		{#if eyebrow}<p class="lp-eyebrow text-accent">{eyebrow}</p>{/if}
-		<h1
-			class="mt-3 max-w-[22ch] text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] text-[#f7f4ec]"
-		>
-			{title}
-		</h1>
+		<h1 class="max-w-[56rem] text-section font-[780] text-balance">{title}</h1>
 		{#if lede}
-			<p class="mt-5 max-w-[40em] text-lg leading-relaxed text-[#c3d2cb]">{lede}</p>
+			<p class="mt-4 max-w-[44rem] text-lead text-pretty text-brand/85 md:mt-5">{lede}</p>
 		{/if}
 		{#if children}<div class="mt-7">{@render children()}</div>{/if}
 	</div>

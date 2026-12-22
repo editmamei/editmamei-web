@@ -141,7 +141,7 @@
 	<div
 		class="mx-auto flex items-center justify-between gap-4 px-4 py-3 {home
 			? 'max-w-[83rem] md:px-10 md:py-5'
-			: 'max-w-6xl'}"
+			: 'max-w-[83rem] md:px-10'}"
 	>
 		<a
 			href="/"

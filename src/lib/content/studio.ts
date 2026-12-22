@@ -73,30 +73,3 @@ export const spotLanes: { name: string; notes: Note[] }[] = [
 /** The note the AI wrote at the top of the spot's score script, word for word. */
 export const spotScoreNote =
 	'Warm swell under the photo, a piano note on each line, a riser into the yellow wipe at 4.55, then an open major chord and a bright arpeggio for the card.';
-
-/** The launch reel's score, first 20.6 s: loudness of 96 slices, 0 to 1, measured from the WAV. */
-export const SCORE_SECONDS = 20.6;
-export const scorePeaks = [
-	1, 0.52, 0.37, 0.35, 0.35, 0.35, 0.19, 0.36, 0.33, 0.88, 0.4, 0.75, 0.66, 0.53, 0.39, 0.18, 0.47,
-	0.34, 0.56, 0.44, 0.19, 0.48, 0.33, 0.4, 0.25, 0.42, 0.23, 0.2, 0.54, 0.29, 0.42, 0.34, 0.43,
-	0.24, 0.2, 0.42, 0.19, 0.51, 0.25, 0.4, 0.25, 0.24, 0.45, 0.37, 0.56, 0.39, 0.49, 0.32, 0.16, 0.4,
-	0.33, 0.4, 0.37, 0.48, 0.2, 0.17, 0.53, 0.21, 0.41, 0.32, 0.41, 0.34, 0.36, 0.41, 0.2, 0.53, 0.22,
-	0.41, 0.25, 0.31, 0.35, 0.42, 0.47, 0.2, 0.47, 0.3, 0.24, 0.35, 0.31, 0.41, 0.37, 0.48, 0.24,
-	0.28, 0.48, 0.21, 0.41, 0.31, 0.41, 0.2, 0.28, 0.37, 0.28, 0.27, 0.11, 0.09
-];
-
-/** What to ask for, each one a thing the Pro tools make today. */
-export const studioMakes = [
-	{
-		group: 'Layouts',
-		items: 'Posters, flyers, title cards, social posts, stories, thumbnails, ads in every size'
-	},
-	{
-		group: 'Video',
-		items: 'Reels and Shorts up to 45 seconds, wide video up to 90, GIFs up to 6, up to 4K'
-	},
-	{
-		group: 'Sound',
-		items: 'Music beds, jingles, stingers and sound effects up to 3 minutes, mixed under your video'
-	}
-];

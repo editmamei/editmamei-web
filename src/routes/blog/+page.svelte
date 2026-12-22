@@ -14,32 +14,32 @@
 />
 
 <PageHero
-	eyebrow="Blog"
+	narrow
 	title="Release notes and write-ups."
 	lede="What changed in each release, and longer pieces on how Editmamei works and what an edit costs."
 />
 
-<div class="mx-auto max-w-3xl px-4 py-12">
+<div class="mx-auto max-w-[52rem] px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
 	{#if data.posts.length === 0}
-		<p class="text-neutral-600">No posts yet.</p>
+		<p class="text-brand/85">No posts yet.</p>
 	{:else}
 		<ul class="space-y-10">
 			{#each data.posts as post (post.slug)}
 				<li>
 					<article>
-						<p class="text-sm text-neutral-500">
+						<p class="text-fine text-brand/75">
 							<time datetime={post.date}>{formatDate(post.date)}</time>
 							{#if post.draft}
 								<span
-									class="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-600"
+									class="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-fine font-medium text-brand/85"
 									>Draft</span
 								>
 							{/if}
 						</p>
-						<h2 class="mt-1 text-xl font-semibold tracking-tight text-neutral-900">
+						<h2 class="mt-1 text-card font-semibold text-brand">
 							<a href={`/blog/${post.slug}`} class="hover:underline">{post.title}</a>
 						</h2>
-						<p class="mt-2 text-neutral-600">{post.description}</p>
+						<p class="mt-2 text-brand/85">{post.description}</p>
 					</article>
 				</li>
 			{/each}

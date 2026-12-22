@@ -18,14 +18,13 @@
 
 <PageHero
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Tools' }]}
-	eyebrow="Engine tools"
 	title="Every MCP tool for Photoshop, GIMP and PhotoCraft."
 	lede="One set of tools works the same way in Photoshop, GIMP and PhotoCraft. Each row is one MCP tool your AI app can call, with what it does, which editors it runs in and whether it's free or Pro. Where an option exists in only one editor, the row says so."
 >
-	<p class="text-sm text-[#9fb5ac]">
+	<p class="text-fine text-brand/85">
 		{toolCounts.total} MCP tools · {toolCounts.community} Community, {toolCounts.pro} Pro · Editmamei
 		{snapshot.version}, updated {snapshot.date} · Connect's tools are on
-		<a href={CONNECT_TOOLS_URL} class="font-semibold text-accent underline underline-offset-2"
+		<a href={CONNECT_TOOLS_URL} class="font-semibold text-brand underline underline-offset-4"
 			>connect.editmamei.com</a
 		>
 	</p>

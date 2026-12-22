@@ -12,17 +12,13 @@
 	import { ads, spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
+	import { heading, outline, solid, textLink } from '#lib/ui.ts';
 
 	// One page for everyone. Only the button differs: a computer installs Desktop, a
 	// phone or tablet can't, so there it says Get started and leads to Connect. Where the
 	// build has the web chat, a computer is offered it as a text link beside Install.
 	const INSTALL_HREF = '/desktop/download';
-	const textLink = 'font-semibold text-brand underline underline-offset-4';
 
-	const button =
-		'inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-copy font-bold transition-colors md:px-6';
-	const solid = `${button} bg-brand text-white hover:bg-brand-light`;
-	const heading = 'text-section font-[750] text-balance';
 	const caption = 'pt-3 text-fine text-brand/85';
 	const pro =
 		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-fine font-bold text-brand-deep';
@@ -43,7 +39,7 @@
 
 	// What Connect gives every account, on a phone too. Its layout maker is not open to everyone, so no posters here.
 	const connectMakes = 'Photos, product shots, stories, collages and stickers.';
-	const cardLink = `${button} mt-auto border-[1.5px] border-brand hover:bg-sage`;
+	const cardLink = `${outline} mt-auto`;
 	const tools = 'mt-1.5 block text-copy text-brand/85';
 </script>
 
@@ -85,11 +81,7 @@
 			<span class="hidden phone:contents">
 				<a href={TRY_CONNECT_HREF} data-track="home-hero-get-started" class={solid}>Get started</a>
 			</span>
-			<a
-				href="#work"
-				data-track="home-hero-see-work"
-				class="{button} border-[1.5px] border-brand hover:bg-sage">See what it makes</a
-			>
+			<a href="#work" data-track="home-hero-see-work" class={outline}>See what it makes</a>
 		</div>
 		<p class="text-copy text-brand/75">
 			<span class="phone:hidden"

@@ -154,18 +154,18 @@
 	{#if !showIntro}
 		<!-- The container supplies the heading. -->
 	{:else if dark}
-		<p class="text-sm font-semibold text-neutral-100">Want to hear about new releases?</p>
-		<p class="mt-1.5 text-sm leading-relaxed text-neutral-300">
+		<p class="text-fine font-semibold text-neutral-100">Want to hear about new releases?</p>
+		<p class="mt-1.5 text-fine text-neutral-300">
 			New releases and new posts. Nothing else, and you can leave whenever you want.
 		</p>
 	{:else if !compact}
-		<p class="text-base font-semibold tracking-tight text-neutral-900">Get the updates</p>
-		<p class="mt-2 text-sm leading-relaxed text-neutral-600">
+		<p class="text-copy font-semibold text-brand">Get the updates</p>
+		<p class="mt-2 text-fine text-brand/85">
 			New releases and new posts. Nothing else, and you can leave whenever you want.
 		</p>
 	{:else}
-		<p class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">Updates</p>
-		<p class="mt-3 text-sm text-neutral-600">New releases and new posts.</p>
+		<p class="text-fine font-semibold tracking-wider text-brand/75 uppercase">Updates</p>
+		<p class="mt-3 text-fine text-brand/85">New releases and new posts.</p>
 	{/if}
 
 	<div class="mt-3 flex flex-wrap gap-2">

@@ -14,6 +14,7 @@
 		MCPB_DOWNLOAD_URL,
 		VSCODE_INSTALL_URL
 	} from '#lib/links.ts';
+	import { outlineOnDark, solidOnDark } from '#lib/ui.ts';
 
 	// A page for people who search for a Photoshop MCP server by that name: what
 	// one is, how to add Editmamei to their AI app, and what it does in
@@ -122,7 +123,7 @@ tool_timeout_sec = 600`;
 {#snippet code(id: string, text: string, label: string)}
 	<div class="relative mt-3 min-w-0">
 		<pre
-			class="overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 pr-20 font-mono text-[14px] leading-relaxed text-[#f4f1e8]"><code
+			class="overflow-x-auto rounded-xl bg-brand-deep px-4 py-3 pr-20 font-mono text-fine text-white"><code
 				>{text}</code
 			></pre>
 		<button
@@ -130,7 +131,7 @@ tool_timeout_sec = 600`;
 			data-tracked
 			onclick={() => copy(id, text)}
 			aria-label={`Copy ${label}`}
-			class="absolute top-2 right-2 cursor-pointer rounded-lg bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-accent transition-colors hover:bg-white/20"
+			class="absolute top-2 right-2 cursor-pointer rounded-lg bg-brand-light px-3 py-1.5 text-fine font-semibold text-accent transition-colors hover:bg-white/20"
 			>{copied === id ? 'Copied' : 'Copy'}</button
 		>
 	</div>
@@ -138,31 +139,31 @@ tool_timeout_sec = 600`;
 
 <PageHero
 	crumbs={[{ label: 'Editmamei Engine', href: '/engine' }, { label: 'Photoshop MCP server' }]}
-	eyebrow="Photoshop MCP server"
 	title="The Photoshop MCP server for your AI app"
 	lede="Editmamei connects Claude, ChatGPT, Cursor and other AI apps to Adobe Photoshop on your computer. Ask for an edit in the chat, and it happens in Photoshop with Photoshop's own tools, as layers and masks you can keep editing. Free to use."
 >
 	<div class="max-w-xl">
-		<p class="text-[15px] font-semibold text-[#dfe8e3]">
+		<p class="text-copy font-semibold text-brand/85">
 			Install it in Claude, ChatGPT, Cursor and Codex at once:
 		</p>
 		{@render code('hero', INSTALL_CMD, 'the install command')}
-		<p class="mt-3 text-[14px] text-[#9fb5ac]">
+		<p class="mt-3 text-fine text-brand/85">
 			Needs Node.js 22 or later. Prefer one click?
-			<a href="#setup" class="font-semibold text-accent underline underline-offset-4"
+			<a href="#setup" class="font-semibold text-brand underline underline-offset-4"
 				>See every way to install</a
 			>.
 		</p>
 	</div>
 </PageHero>
 
-<section class="bg-paper px-4 py-16 md:py-24" aria-labelledby="what-title">
-	<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+<section class="bg-paper px-4 py-16 md:px-10 md:py-28" aria-labelledby="what-title">
+	<div class="mx-auto grid max-w-[78rem] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
 		<div>
-			<p class="lp-eyebrow text-terracotta-ink">What it is</p>
-			<h2 id="what-title" class="lp-h2 mt-4 text-brand">Your AI decides. Photoshop edits.</h2>
+			<h2 id="what-title" class="text-section font-[750] text-balance text-brand">
+				Your AI decides. Photoshop edits.
+			</h2>
 		</div>
-		<div class="space-y-5 text-[17px] leading-relaxed text-neutral-800">
+		<div class="space-y-5 text-copy text-brand/85">
 			<p>
 				MCP is the standard way AI apps plug into other software. Editmamei is an MCP server that
 				runs on your computer and lets your AI app use Photoshop's own features: open a file, add a
@@ -178,10 +179,8 @@ tool_timeout_sec = 600`;
 					href="/engine"
 					data-tracked
 					onclick={() => track('psmcp-desktop-link')}
-					class="font-semibold text-brand underline underline-offset-2"
-					>See real requests and results on the Editmamei Engine page <span aria-hidden="true"
-						>→</span
-					></a
+					class="font-semibold text-brand underline underline-offset-4"
+					>See real requests and results on the Editmamei Engine page</a
 				>
 			</p>
 		</div>
@@ -190,13 +189,14 @@ tool_timeout_sec = 600`;
 
 <section
 	id="setup"
-	class="scroll-mt-16 bg-brand px-4 py-16 text-paper md:py-24"
+	class="scroll-mt-16 bg-brand px-4 py-16 text-paper md:px-10 md:py-28"
 	aria-labelledby="setup-title"
 >
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-accent">Set it up</p>
-		<h2 id="setup-title" class="lp-h2 mt-4 text-[#f7f4ec]">Add it to your AI app.</h2>
-		<p class="mt-5 max-w-[42rem] text-lg leading-relaxed text-[#c9d8d1]">
+	<div class="mx-auto max-w-[78rem]">
+		<h2 id="setup-title" class="text-section font-[750] text-balance text-white">
+			Add it to your AI app.
+		</h2>
+		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			Pick your app. After any of these, restart the app, open Photoshop and ask “Is Photoshop
 			connected?”
 		</p>
@@ -206,8 +206,9 @@ tool_timeout_sec = 600`;
 				href={MCPB_DOWNLOAD_URL}
 				data-tracked
 				onclick={() => track('psmcp-download-mcpb')}
-				class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-accent px-6 text-[16px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-				><span aria-hidden="true">↓</span> Download for Claude Desktop</a
+				class={solidOnDark}
+			>
+				Download for Claude Desktop</a
 			>
 			<a
 				href={CURSOR_INSTALL_URL}
@@ -215,8 +216,7 @@ tool_timeout_sec = 600`;
 				rel="noopener"
 				data-tracked
 				onclick={() => track('psmcp-install-cursor')}
-				class="inline-flex min-h-12 items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-6 text-[16px] font-bold text-white transition-colors hover:bg-white/10"
-				>Install in Cursor</a
+				class={outlineOnDark}>Install in Cursor</a
 			>
 			<a
 				href={VSCODE_INSTALL_URL}
@@ -224,11 +224,10 @@ tool_timeout_sec = 600`;
 				rel="noopener"
 				data-tracked
 				onclick={() => track('psmcp-install-vscode')}
-				class="inline-flex min-h-12 items-center justify-center rounded-2xl border-[1.5px] border-accent/50 px-6 text-[16px] font-bold text-white transition-colors hover:bg-white/10"
-				>Install in VS Code</a
+				class={outlineOnDark}>Install in VS Code</a
 			>
 		</div>
-		<p class="mt-3 text-[14px] text-[#9fb5ac]">
+		<p class="mt-3 text-fine text-paper/80">
 			For Claude Desktop: Settings, Desktop app, Manage next to Extensions, then Advanced settings
 			and Install Extension, and choose the downloaded <code class="text-accent"
 				>editmamei.mcpb</code
@@ -236,38 +235,38 @@ tool_timeout_sec = 600`;
 		</p>
 
 		<div class="mt-12 grid gap-6 lg:grid-cols-2">
-			<div class="min-w-0 rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">ChatGPT desktop app, Claude Code, Codex</h3>
-				<p class="mt-2 text-[15px] leading-relaxed text-[#c9d8d1]">
+			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">ChatGPT desktop app, Claude Code, Codex</h3>
+				<p class="mt-2 text-copy text-paper/80">
 					One command adds Editmamei to each of these it finds, and to Claude Desktop and Cursor:
 				</p>
 				{@render code('install', INSTALL_CMD, 'the install command')}
-				<p class="mt-3 text-[14px] leading-relaxed text-[#9fb5ac]">
+				<p class="mt-3 text-fine text-paper/80">
 					In the ChatGPT desktop app, quit it fully from the system tray, reopen it, and use Work
 					mode.
 				</p>
 			</div>
-			<div class="min-w-0 rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">Any other MCP app</h3>
-				<p class="mt-2 text-[15px] leading-relaxed text-[#c9d8d1]">
+			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">Any other MCP app</h3>
+				<p class="mt-2 text-copy text-paper/80">
 					Windsurf, Gemini CLI, Cline, Warp, Kiro, JetBrains AI Assistant and most others take this
 					entry in their MCP settings:
 				</p>
 				{@render code('json', JSON_CONFIG, 'the JSON config')}
-				<p class="mt-3 text-[14px] leading-relaxed text-[#9fb5ac]">
+				<p class="mt-3 text-fine text-paper/80">
 					Each app's file and quirks are in the
 					<a href={CLIENTS_DOCS_URL} class="font-semibold text-accent underline underline-offset-4"
 						>client guide</a
 					>.
 				</p>
 			</div>
-			<div class="min-w-0 rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">By hand: Claude Code</h3>
+			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">By hand: Claude Code</h3>
 				{@render code('claude-code', CLAUDE_CODE_CMD, 'the Claude Code command')}
 			</div>
-			<div class="min-w-0 rounded-[22px] bg-brand-deep/60 p-6 ring-1 ring-white/10">
-				<h3 class="text-lg font-bold text-white">By hand: ChatGPT desktop app and Codex</h3>
-				<p class="mt-2 text-[15px] leading-relaxed text-[#c9d8d1]">
+			<div class="min-w-0 bg-brand-deep/60 p-6 ring-white/10">
+				<h3 class="text-card font-bold text-white">By hand: ChatGPT desktop app and Codex</h3>
+				<p class="mt-2 text-copy text-paper/80">
 					Add to <code class="text-accent">~/.codex/config.toml</code>. The longer timeouts give the
 					first start and the slower steps room to finish.
 				</p>
@@ -275,9 +274,9 @@ tool_timeout_sec = 600`;
 			</div>
 		</div>
 
-		<div class="mt-10 max-w-3xl">
-			<h3 class="text-lg font-bold text-white">Photoshop only</h3>
-			<p class="mt-2 text-[15px] leading-relaxed text-[#c9d8d1]">
+		<div class="mt-10 max-w-[47rem]">
+			<h3 class="text-card font-bold text-white">Photoshop only</h3>
+			<p class="mt-2 text-copy text-paper/80">
 				Editmamei also drives GIMP. If your app caps how many MCP tools it loads, this package
 				starts the same server for Photoshop only. In any config above, put this package after <code
 					class="text-accent">npx -y</code
@@ -287,7 +286,7 @@ tool_timeout_sec = 600`;
 			{@render code('ps-only', PS_ONLY_CMD, 'the Photoshop-only command')}
 		</div>
 
-		<p class="mt-10 text-[15px] text-[#9fb5ac]">
+		<p class="mt-10 text-copy text-paper/80">
 			Requirements: Adobe Photoshop 2026 or later (earlier versions back to 2020 may also work) on
 			Windows 10/11 or macOS 13+, and Node.js 22 or later (except with the Claude Desktop download).
 			Full steps are in the
@@ -299,30 +298,29 @@ tool_timeout_sec = 600`;
 	</div>
 </section>
 
-<section class="bg-white px-4 py-16 md:py-24" aria-labelledby="tools-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">What it can do</p>
-		<h2 id="tools-title" class="lp-h2 mt-4 max-w-[24ch] text-brand">
+<section class="bg-white px-4 py-16 md:px-10 md:py-28" aria-labelledby="tools-title">
+	<div class="mx-auto max-w-[78rem]">
+		<h2 id="tools-title" class="max-w-[24ch] text-section font-[750] text-balance text-brand">
 			More than {photoshopFeatureFloor} Photoshop features, free.
 		</h2>
-		<p class="mt-5 max-w-[42rem] text-lg leading-relaxed text-neutral-700">
+		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			Your AI works with Photoshop's own adjustments, filters, selections and retouching, called by
 			the same names you know from its menus.
 		</p>
 		<ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 			{#each photoshopFeatureGroups as g (g.title)}
-				<li class="rounded-[22px] bg-paper p-6 ring-1 ring-brand/10">
+				<li class="bg-paper p-6">
 					<div class="flex items-baseline justify-between gap-3">
-						<h3 class="text-lg font-bold text-brand">{g.title}</h3>
-						<span class="text-[14px] text-neutral-600">{g.items.length}</span>
+						<h3 class="text-card font-bold text-brand">{g.title}</h3>
+						<span class="text-fine text-brand/85">{g.items.length}</span>
 					</div>
-					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">
+					<p class="mt-2 text-copy text-brand/85">
 						{g.summary ?? g.items.join(', ')}
 					</p>
 				</li>
 			{/each}
 		</ul>
-		<p class="mt-8 max-w-[48rem] text-[16px] leading-relaxed text-neutral-800">
+		<p class="mt-8 max-w-[48rem] text-copy text-brand/85">
 			<strong class="text-brand">Pro adds</strong> mindsets, which edit the way a kind of
 			photographer would, photo sets edited as one, Warp, batch runs across a whole folder, and
 			graphics, videos and sound made from any AI app.
@@ -330,53 +328,53 @@ tool_timeout_sec = 600`;
 				href="/desktop/pricing"
 				data-tracked
 				onclick={() => track('psmcp-pro-link')}
-				class="font-semibold text-brand underline underline-offset-2">See Pro</a
+				class="font-semibold text-brand underline underline-offset-4">See Pro</a
 			>
 			·
 			<a
 				href="/engine/tools"
 				data-tracked
 				onclick={() => track('psmcp-tools-link')}
-				class="font-semibold text-brand underline underline-offset-2"
-				>How Editmamei reaches each one <span aria-hidden="true">→</span></a
+				class="font-semibold text-brand underline underline-offset-4"
+				>How Editmamei reaches each one</a
 			>
 		</p>
 	</div>
 </section>
 
-<section class="bg-paper px-4 py-16 md:py-24" aria-labelledby="look-title">
-	<div class="mx-auto max-w-6xl">
-		<p class="lp-eyebrow text-terracotta-ink">Choosing one</p>
-		<h2 id="look-title" class="lp-h2 mt-4 max-w-[22ch] text-brand">
+<section class="bg-paper px-4 py-16 md:px-10 md:py-28" aria-labelledby="look-title">
+	<div class="mx-auto max-w-[78rem]">
+		<h2 id="look-title" class="max-w-[22ch] text-section font-[750] text-balance text-brand">
 			What to look for in a Photoshop MCP server.
 		</h2>
 		<ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 			{#each checklist as item (item.title)}
-				<li class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-					<h3 class="text-lg font-bold text-brand">{item.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">{item.body}</p>
+				<li class="bg-white p-6">
+					<h3 class="text-card font-bold text-brand">{item.title}</h3>
+					<p class="mt-2 text-copy text-brand/85">{item.body}</p>
 				</li>
 			{/each}
 		</ul>
 	</div>
 </section>
 
-<section class="bg-white px-4 py-16 md:py-24" aria-labelledby="faq-title">
-	<div class="mx-auto max-w-3xl">
-		<p class="lp-eyebrow text-terracotta-ink">Questions</p>
-		<h2 id="faq-title" class="lp-h2 mt-4 text-brand">Common questions.</h2>
-		<dl class="mt-10 divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
+<section class="bg-white px-4 py-16 md:px-10 md:py-28" aria-labelledby="faq-title">
+	<div class="mx-auto max-w-[47rem]">
+		<h2 id="faq-title" class="text-section font-[750] text-balance text-brand">
+			Common questions.
+		</h2>
+		<dl class="mt-10 divide-y divide-brand/20 border-y border-brand/20">
 			{#each faqs as f (f.q)}
 				<div class="py-6">
-					<dt class="text-lg font-bold text-brand">{f.q}</dt>
-					<dd class="mt-2 text-[16px] leading-relaxed text-neutral-700">{f.a}</dd>
+					<dt class="text-copy font-bold text-brand">{f.q}</dt>
+					<dd class="mt-2 text-copy text-brand/85">{f.a}</dd>
 				</div>
 			{/each}
 		</dl>
-		<p class="mt-8 text-[15px] text-neutral-700">
+		<p class="mt-8 text-copy text-brand/85">
 			More in the <a
 				href="/faq#engine"
-				class="font-semibold text-brand underline underline-offset-2">FAQ</a
+				class="font-semibold text-brand underline underline-offset-4">FAQ</a
 			>.
 		</p>
 
@@ -385,10 +383,10 @@ tool_timeout_sec = 600`;
 				href="/engine#gimp"
 				data-tracked
 				onclick={() => track('psmcp-xlink-gimp')}
-				class="group rounded-[22px] bg-paper p-6 ring-1 ring-brand/10 transition-shadow hover:shadow-md"
+				class="group bg-paper p-6 transition-colors hover:bg-sage"
 			>
-				<span class="block text-lg font-bold text-brand">No Photoshop?</span>
-				<span class="mt-1 block text-[15px] text-neutral-700"
+				<span class="block text-copy font-bold text-brand">No Photoshop?</span>
+				<span class="mt-1 block text-copy text-brand/85"
 					>The same server edits in GIMP, free, on Windows, macOS and Linux.</span
 				>
 			</a>
@@ -396,10 +394,10 @@ tool_timeout_sec = 600`;
 				href="/connect"
 				data-tracked
 				onclick={() => track('psmcp-xlink-connect')}
-				class="group rounded-[22px] bg-brand p-6 text-white transition-shadow hover:shadow-lg"
+				class="group bg-brand p-6 text-white transition-colors hover:bg-sage"
 			>
-				<span class="block text-lg font-bold">Using ChatGPT or Claude in a browser?</span>
-				<span class="mt-1 block text-[15px] text-white/80"
+				<span class="block text-copy font-bold">Using ChatGPT or Claude in a browser?</span>
+				<span class="mt-1 block text-copy text-white/80"
 					>Editmamei Connect is the hosted version, with nothing to install.</span
 				>
 			</a>

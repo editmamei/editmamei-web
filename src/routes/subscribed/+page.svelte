@@ -16,7 +16,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<StatusPage eyebrow="Email updates" title="Check your inbox">
+<StatusPage title="Check your inbox">
 	<p>
 		There's a confirmation link waiting. It works for 48 hours, and you are not on the list until
 		you confirm.

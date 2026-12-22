@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { inView, reveal } from '#lib/actions/reveal.ts';
+	import { inView } from '#lib/actions/reveal.ts';
 
 	// Set Sail, a real session's PSD. Each state was exported from the file in
 	// Photoshop: every edit layer hidden, then turned on one at a time, bottom
@@ -93,17 +93,15 @@
 </script>
 
 <section
-	class="lp-stage lp-grain overflow-hidden px-4 py-20 md:py-28"
+	class="lp-stage lp-grain overflow-hidden px-4 py-16 md:px-10 md:py-28"
 	aria-labelledby="layers-title"
 >
-	<div class="mx-auto max-w-6xl">
+	<div class="mx-auto max-w-[78rem]">
 		<div class="max-w-[40rem]">
-			<p class="lp-eyebrow text-accent">The file you get back</p>
-			<h2 id="layers-title" class="lp-h2 lp-rise mt-4 text-[#f7f4ec]" use:reveal>
-				<span><span>One photo, eight layers.</span></span>
-				<span><span>Every one still editable.</span></span>
+			<h2 id="layers-title" class="text-section font-[750] text-balance text-white">
+				One photo, eight layers. Every one still editable.
 			</h2>
-			<p class="mt-6 text-lg leading-relaxed text-[#c3d2cb]">
+			<p class="mt-4 text-lead text-paper/80 md:mt-5">
 				Your AI builds the edit the way a retoucher would: adjustment layers and masks, stacked on
 				your untouched original. Open the file and change any of it by hand, or ask for a different
 				take on one step.
@@ -116,7 +114,7 @@
 		>
 			<figure class="m-0 min-w-0">
 				<div
-					class="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]"
+					class="relative aspect-[4/3] overflow-hidden bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]"
 				>
 					<img
 						src={src(prev)}
@@ -135,23 +133,23 @@
 						/>
 					{/key}
 					<span
-						class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold text-white"
+						class="lp-glass absolute top-3 left-3 rounded-full px-3 py-1 text-fine font-semibold text-white"
 						>{shown === 0 ? 'Original' : `${shown} of ${N} layers`}</span
 					>
 				</div>
-				<figcaption class="mt-4 min-h-[3.2em] text-[15px] leading-relaxed text-[#c3d2cb]">
+				<figcaption class="mt-4 min-h-[3.2em] text-copy text-paper/80">
 					{#if shown === 0}
-						<span class="font-semibold text-[#f4f1e8]">The original.</span> It stays at the bottom of
-						the file, untouched.
+						<span class="font-semibold text-white">The original.</span> It stays at the bottom of the
+						file, untouched.
 					{:else}
-						<span class="font-semibold text-[#f4f1e8]">{layers[shown - 1].name}.</span>
+						<span class="font-semibold text-white">{layers[shown - 1].name}.</span>
 						{layers[shown - 1].note}
 					{/if}
 				</figcaption>
 			</figure>
 
-			<div class="lp-glass rounded-2xl p-3 text-[14px] text-[#e9efe9]">
-				<div class="mb-2 flex items-center justify-between px-1 text-[11px] text-[#9fb5ac]">
+			<div class="lp-glass rounded-2xl p-3 text-fine text-[#e9efe9]">
+				<div class="mb-2 flex flex-col px-1 text-fine text-paper/80">
 					<span class="tracking-[0.12em] uppercase">Layers</span>
 					<span>Tap one to see the photo up to it</span>
 				</div>
@@ -162,11 +160,11 @@
 								type="button"
 								onclick={() => pick(i + 1)}
 								aria-pressed={shown === i + 1}
-								class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-all motion-reduce:transition-none {i <
+								class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-all {i <
 								shown
 									? 'opacity-100'
 									: 'opacity-40'} {shown === i + 1
-									? 'bg-white/12 ring-1 ring-accent/60'
+									? 'bg-white/12 ring-accent/60'
 									: 'hover:bg-white/5'}"
 							>
 								<span
@@ -174,7 +172,7 @@
 								></span>
 								<span class="flex min-w-0 flex-col">
 									<span class="truncate font-semibold">{layer.name}</span>
-									<span class="text-[11.5px] text-[#9fb5ac]">{layer.kind}</span>
+									<span class="text-fine text-paper/80">{layer.kind}</span>
 								</span>
 							</button>
 						</li>
@@ -186,13 +184,13 @@
 							aria-pressed={shown === 0}
 							class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors {shown ===
 							0
-								? 'bg-white/12 ring-1 ring-accent/60'
+								? 'bg-white/12 ring-accent/60'
 								: 'hover:bg-white/5'}"
 						>
 							<span class="size-2 flex-none rounded-full bg-white/40"></span>
 							<span class="flex min-w-0 flex-col">
 								<span class="truncate font-semibold">Background</span>
-								<span class="text-[11.5px] text-[#9fb5ac]">Your original</span>
+								<span class="text-fine text-paper/80">Your original</span>
 							</span>
 						</button>
 					</li>
@@ -200,8 +198,8 @@
 			</div>
 		</div>
 
-		<p class="mt-8 max-w-[44rem] text-[15px] leading-relaxed text-[#a9bcb4]">
-			<span class="font-semibold text-[#f4f1e8]">The request:</span> “{request}” A real session in
+		<p class="mt-8 max-w-[44rem] text-copy text-paper/80">
+			<span class="font-semibold text-white">The request:</span> “{request}” A real session in
 			Photoshop, on an iPhone photo.
 		</p>
 	</div>

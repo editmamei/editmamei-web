@@ -11,6 +11,7 @@
 		CONNECT_MCP_URL
 	} from '#lib/links.ts';
 	import { tabKeydown } from '#lib/tabs.ts';
+	import { solid } from '#lib/ui.ts';
 
 	const apps = [
 		...(chatUrl ? [{ id: 'chat', label: 'Editmamei Chat' }] : []),
@@ -20,10 +21,8 @@
 	];
 	let app = $state(apps[0].id);
 
-	const solid =
-		'flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-[16px] font-semibold text-white transition-colors hover:bg-brand-light';
 	const strong = 'font-bold text-brand';
-	const address = 'font-mono text-[14px] font-semibold break-all text-brand select-all';
+	const address = 'font-mono text-fine font-semibold break-all text-brand select-all';
 </script>
 
 <Seo
@@ -36,10 +35,10 @@
 {#snippet step(n: number, title: string)}
 	<div class="flex items-center gap-3">
 		<span
-			class="grid size-7 flex-none place-items-center rounded-full bg-sage text-[14px] font-bold text-brand"
+			class="grid size-7 flex-none place-items-center rounded-full bg-sage text-fine font-bold text-brand"
 			aria-hidden="true">{n}</span
 		>
-		<h2 class="text-[17px] leading-tight font-semibold tracking-[-0.01em] text-brand">{title}</h2>
+		<h2 class="text-copy font-semibold text-brand">{title}</h2>
 	</div>
 {/snippet}
 
@@ -62,12 +61,10 @@
 	</li>
 {/snippet}
 
-<div class="bg-paper text-[15px] leading-relaxed text-brand/85 md:text-[16px]">
+<div class="bg-paper text-copy text-brand/85">
 	<div class="mx-auto max-w-[34rem] px-5 pt-6 pb-10 md:pt-14 md:pb-24">
-		<h1 class="text-[30px] leading-tight font-bold tracking-[-0.03em] text-brand md:text-[38px]">
-			Get started
-		</h1>
-		<p class="mt-1.5 text-[16px] leading-normal">Where do you want to edit?</p>
+		<h1 class="text-section font-bold text-brand">Get started</h1>
+		<p class="mt-1.5 text-copy">Where do you want to edit?</p>
 
 		<!-- One row on every phone: the padding gives way first, then the type at 320 px. -->
 		<div class="mt-4 flex rounded-xl bg-sage p-1" role="tablist" aria-label="Where to edit">
@@ -81,10 +78,12 @@
 					tabindex={app === a.id ? 0 : -1}
 					onclick={() => (app = a.id)}
 					onkeydown={(e) => tabKeydown(e, (n) => (app = apps[n].id))}
-					class="min-h-10 flex-auto rounded-lg px-1 text-[13px] font-semibold whitespace-nowrap transition-colors min-[360px]:text-[14px] {app ===
+					class="min-h-10 flex-auto rounded-lg px-1 text-fine font-semibold whitespace-nowrap transition-colors {app ===
 					a.id
 						? 'bg-brand text-white'
-						: 'text-brand hover:bg-brand/8'}">{a.label}</button
+						: 'text-brand hover:bg-brand/8'}"
+					>{#if a.id === 'chat'}<span class="max-[359px]:sr-only">Editmamei&nbsp;</span
+						>Chat{:else}{a.label}{/if}</button
 				>
 			{/each}
 		</div>
@@ -97,13 +96,13 @@
 				hidden={app !== 'chat'}
 				class="mt-5"
 			>
-				<p class="text-[16px]">
+				<p class="text-copy">
 					Edit right in your browser. Add a photo, say what you want, and download the result.
 				</p>
-				<a href={chatUrl} data-track="connect-start-chat-clicked" class="{solid} mt-5"
+				<a href={chatUrl} data-track="connect-start-chat-clicked" class="{solid} mt-5 w-full"
 					>Open Editmamei Chat</a
 				>
-				<p class="mt-3 text-center text-[13px]">
+				<p class="mt-3 text-center text-fine">
 					Free to start: a new account comes with 150 credits.
 				</p>
 			</div>
@@ -127,7 +126,7 @@
 						target="_blank"
 						rel="noopener"
 						data-track="connect-start-chatgpt-clicked"
-						class={solid}>Open in ChatGPT</a
+						class="{solid} w-full">Open in ChatGPT</a
 					>
 				</li>
 				{@render signUp(2)}
@@ -154,7 +153,7 @@
 						target="_blank"
 						rel="noopener"
 						data-track="connect-start-claude-clicked"
-						class={solid}>Open in Claude</a
+						class="{solid} w-full">Open in Claude</a
 					>
 				</li>
 				{@render signUp(2)}
@@ -193,9 +192,9 @@
 			</ol>
 		</div>
 
-		<p class="mt-7 border-t border-brand/18 pt-5 text-[14px]">
+		<p class="mt-7 border-t border-brand/18 pt-5 text-fine">
 			Uploaded photos are deleted after 24 hours.
-			<a href="/connect" class="font-semibold text-brand underline underline-offset-2"
+			<a href="/connect" class="font-semibold text-brand underline underline-offset-4"
 				>More about Connect</a
 			>
 		</p>

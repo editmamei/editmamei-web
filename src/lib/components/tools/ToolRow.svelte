@@ -28,31 +28,31 @@
 	}
 </script>
 
-<li class="border-t border-neutral-200 py-4 first:border-t-0">
+<li class="border-t border-brand/20 py-4 first:border-t-0">
 	<div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
 		<div class="min-w-0">
-			<h3 id={tool.id} class="scroll-mt-24 text-base font-semibold text-neutral-950">
+			<h3 id={tool.id} class="scroll-mt-24 text-copy font-semibold text-brand">
 				{tool.task}{#if tool.editors.length > 0}<span class="sr-only">
 						({LIST.format(tool.editors.map((e) => EDITOR_LABEL[e]))})</span
 					>{/if}
 			</h3>
-			<p class="mt-1 text-sm leading-relaxed text-neutral-700">{tool.summary}</p>
+			<p class="mt-1 text-fine text-brand/85">{tool.summary}</p>
 			{#if tool.editorsNote}
-				<p class="mt-1 text-xs leading-relaxed text-neutral-600">{tool.editorsNote}</p>
+				<p class="mt-1 text-fine text-brand/85">{tool.editorsNote}</p>
 			{/if}
 		</div>
 		<div class="flex shrink-0 flex-wrap gap-1.5 md:justify-end">
 			{#if showEditor}
 				{#each tool.editors as e (e)}
 					<span
-						class="rounded-full border border-neutral-300 px-2 py-0.5 text-xs whitespace-nowrap text-neutral-700"
+						class="rounded-full border border-neutral-300 px-2 py-0.5 text-fine whitespace-nowrap text-brand/85"
 					>
 						{EDITOR_LABEL[e]}
 					</span>
 				{/each}
 			{/if}
 			<span
-				class="rounded-full border px-2 py-0.5 text-xs whitespace-nowrap {tool.edition === 'pro'
+				class="rounded-full border px-2 py-0.5 text-fine whitespace-nowrap {tool.edition === 'pro'
 					? 'border-neutral-400 font-medium text-neutral-800'
 					: 'border-neutral-200 text-neutral-600'}"
 			>
@@ -61,13 +61,13 @@
 		</div>
 	</div>
 	<div class="mt-2 flex items-center gap-2">
-		<code class="font-mono text-xs break-all text-neutral-500">{tool.id}</code>
+		<code class="font-mono text-fine break-all text-brand/75">{tool.id}</code>
 		<button
 			type="button"
 			data-tracked
 			onclick={copyId}
 			aria-label="Copy tool name {tool.id}"
-			class="rounded border border-neutral-200 px-1.5 py-0.5 text-xs text-neutral-600 hover:border-neutral-400 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-brand"
+			class="rounded border border-brand/20 px-1.5 py-0.5 text-fine text-brand/85 hover:border-neutral-400 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-brand"
 		>
 			<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
 		</button>

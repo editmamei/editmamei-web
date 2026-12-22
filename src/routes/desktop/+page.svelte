@@ -11,6 +11,7 @@
 	import { desktopApp } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { track } from '#lib/analytics/clarity.ts';
+	import { column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
 
 	// The app's page, in the home page's format: what it is, that it edits and does not
 	// redraw, what it makes, the directors, what is free and what is Pro, then the install.
@@ -24,15 +25,6 @@
 		const id = location.hash.slice(1);
 		if (ENGINE_SECTIONS.has(id) && !document.getElementById(id)) location.replace(`/engine#${id}`);
 	});
-
-	const button =
-		'inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-copy font-bold transition-colors md:px-6';
-	const solid = `${button} bg-brand text-white hover:bg-brand-light`;
-	const outline = `${button} border-[1.5px] border-brand hover:bg-sage`;
-	const heading = 'text-section font-[750] text-balance';
-	const lead = 'mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5';
-	const textLink = 'font-semibold text-brand underline underline-offset-4';
-	const column = 'mx-auto max-w-[83rem] px-4 md:px-10';
 
 	const free = [
 		'Light, color and Camera Raw',

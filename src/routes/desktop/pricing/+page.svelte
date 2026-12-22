@@ -1,15 +1,14 @@
 <script lang="ts">
-	import '#lib/components/landing/landing.css';
 	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import EditionsTable from '#lib/components/EditionsTable.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { track } from '#lib/analytics/clarity.ts';
-	import { PRO_FEATURES } from '#lib/content/pro-features.ts';
 	import { toolCounts } from '#lib/content/tools/index.ts';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
 	import { desktopApp, engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { price } from '#lib/pricing/price.ts';
+	import { band, column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
 
 	// ──────────────────────────────────────────────────────────────────────
 	// PRODUCTION Polar checkout links (org `editmamei`). Checkout shows
@@ -27,7 +26,7 @@
 			name: 'Community',
 			price: 'Free',
 			cadence: 'no time limit',
-			body: `More than ${photoshopFeatureFloor} Photoshop features, plus GIMP. A complete edit of any photo, in Desktop or the Engine.`,
+			body: `More than ${photoshopFeatureFloor} Photoshop features, plus GIMP and PhotoCraft. A complete edit of any photo.`,
 			cta: 'Install free',
 			fine: '',
 			href: '/desktop/download',
@@ -59,33 +58,39 @@
 
 	// What each tier covers, for Desktop and the Engine alike.
 	const freeCovers = [
-		'Editing in Photoshop and GIMP',
-		'Camera Raw and raw files',
-		"The app's own chat, with the AI provider you choose",
-		'Setting up Claude Desktop, Claude Code and Cursor',
-		'Linking Editmamei Connect'
+		'Light, color, Camera Raw and raw files',
+		'Selections, masks and layers',
+		'Retouching, and removing things by name',
+		'New skies, in Photoshop',
+		'Text, shapes and layer styles',
+		'Desktop’s own chat, with any AI model you pick',
+		'The same tools in Claude Desktop, Claude Code and Cursor'
 	];
 
-	const proApp = [
+	const proAdds = [
 		{
-			title: 'Mindsets',
-			body: 'Twelve built in, and a builder for your own. Your AI plans each edit the way that kind of photographer would.'
+			title: 'The directors',
+			body: 'Twelve styles, and a builder for your own. Each one plans the edit, and the critic checks the result.'
 		},
 		{
-			title: 'Photo sets and whole-folder batches',
-			body: 'Edit one hero photo and the rest of the trip follows it, or run the same crop, resize and export across a folder.'
+			title: 'Whole shoots',
+			body: 'Edit one photo and the rest of the set follows, or run the same crop, resize and export on a folder.'
 		},
 		{
-			title: 'Layouts and graphics, in the app',
-			body: 'Posters, title cards, social posts and ads, built as named layers; in Photoshop, text comes in as live type wherever it can. Part of Editmamei Desktop.'
+			title: 'Design',
+			body: 'Posters, title cards, social posts and ads, built as named layers. In Photoshop, text comes in as live type wherever it can.'
 		},
 		{
-			title: 'Video, in the app',
-			body: 'Any video you can describe, from an ad to a launch reel, rendered on your computer. Part of Editmamei Desktop.'
+			title: 'Video',
+			body: 'Any video you can describe, from an ad to a launch reel, made on your computer.'
 		},
 		{
-			title: 'Music and sound, in the app',
-			body: 'Music beds, jingles and sound effects, played on recorded instruments or synthesizers and mixed under your video. Part of Editmamei Desktop.'
+			title: 'Sound',
+			body: 'Music, jingles and effects, played on recorded instruments or synthesizers and mixed under your video.'
+		},
+		{
+			title: 'Finer control',
+			body: 'Point at the part of the photo you mean, in AI apps that show panels. Bend a layer to fit a surface, and run scripts when no tool fits.'
 		}
 	];
 
@@ -116,217 +121,126 @@
 
 <PageHero
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Pricing' }]}
-	eyebrow="Pro pricing"
-	title="Free in Photoshop and GIMP. Pro for the whole shoot."
-	lede="Free covers editing in Photoshop and GIMP, with no time limit. Pro adds mindsets, photo sets, folder batch, graphics, video and sound, in Editmamei Desktop and the Engine. One subscription, one license for both, on up to two of your computers. If it lapses, you're back on Free, never locked out of your work."
->
-	<a
-		href="/desktop/download"
-		data-tracked
-		onclick={() => track('desktop-install-pricing-hero')}
-		class="inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep shadow-[0_10px_40px_-12px_rgba(206,255,140,0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-		><InstallLabel /> <span aria-hidden="true">→</span></a
-	>
-</PageHero>
+	title="Editing is free. Pro makes the rest."
+	lede="One Pro license works in Editmamei Desktop and the Engine, on up to two of your computers. If it lapses you’re back on Free, never locked out of your work."
+/>
 
-<section class="bg-paper px-4 py-16 md:py-20">
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-5 lg:grid-cols-3">
+<div class="bg-paper text-brand">
+	<section class="{column} pt-10 pb-16 md:pt-14 md:pb-28" aria-label="Plans">
+		<div class="grid gap-4 md:gap-5 lg:grid-cols-3">
 			{#each plans as p (p.id)}
-				<div
-					class="flex flex-col rounded-[22px] p-7 {p.dark
-						? 'bg-brand text-white'
-						: 'bg-white ring-1 ring-brand/10'}"
-				>
-					<div class="flex items-center justify-between gap-3">
-						<h2 class="text-lg font-bold {p.dark ? 'text-accent' : 'text-terracotta-ink'}">
-							{p.name}
-						</h2>
-						{#if p.dark}
-							<span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-brand-deep"
-								>Best value</span
-							>
-						{/if}
-					</div>
-					<p class="mt-4 text-4xl font-bold tracking-[-0.03em] {p.dark ? '' : 'text-brand'}">
-						{p.price}
+				<div class="flex flex-col items-start p-6 md:p-8 {p.dark ? 'bg-accent' : 'bg-white'}">
+					<h2 class="text-card font-bold">{p.name}</h2>
+					<p class="mt-3 text-section font-[750]">
+						{p.price} <span class="text-lead font-semibold tracking-normal">{p.cadence}</span>
 					</p>
-					<p class="mt-1 text-sm {p.dark ? 'text-white/70' : 'text-neutral-500'}">{p.cadence}</p>
-					<p
-						class="mt-5 mb-7 text-[16px] leading-relaxed {p.dark
-							? 'text-white/85'
-							: 'text-neutral-800'}"
-					>
-						{p.body}
-					</p>
+					<p class="mt-3 mb-6 text-copy text-brand/85">{p.body}</p>
 					<a
 						href={p.href}
 						rel="nofollow"
 						data-tracked
 						onclick={() => track(`desktop-plan-${p.id}`)}
-						class="mt-auto inline-flex min-h-12 items-center justify-center rounded-2xl px-5 text-[16px] font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transition-none {p.dark
-							? 'bg-accent text-brand-deep'
-							: 'bg-brand text-white hover:bg-brand-light'}"
+						class="{p.id === 'community' ? outline : solid} mt-auto"
 						>{#if p.href === '/desktop/download'}<InstallLabel
 								computer={p.cta}
 							/>{:else}{p.cta}{/if}</a
 					>
 					<!-- Same slot on every card, so the buttons line up across the row. -->
-					<p class="mt-2.5 min-h-10 text-center text-xs leading-relaxed text-neutral-500">
-						{p.fine}
-					</p>
+					<p class="mt-3 text-fine text-brand/75 lg:min-h-[4.1rem]">{p.fine}</p>
 				</div>
 			{/each}
 		</div>
-		<p class="mt-6 flex items-start gap-2.5 text-[15px] leading-relaxed text-neutral-700">
-			<span aria-hidden="true" class="mt-2 size-2 flex-none rounded-full bg-terracotta"></span>
-			<span
-				><strong class="font-semibold text-brand">Early-adopter pricing.</strong> A monthly or annual
-				subscription keeps the rate it started at for as long as it stays active.</span
-			>
+		<p class="mt-6 max-w-[46rem] text-copy text-brand/85">
+			<strong class="text-brand">Early-adopter pricing.</strong> A monthly or yearly subscription keeps
+			the rate it started at for as long as it stays active.
 		</p>
-	</div>
-</section>
+	</section>
 
-<section class="bg-white px-4 py-16 md:py-20" aria-labelledby="covers-title">
-	<div class="mx-auto max-w-6xl">
-		<div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-			<div class="rounded-[22px] bg-paper p-7 ring-1 ring-brand/10">
-				<p class="lp-eyebrow text-terracotta-ink">Free</p>
-				<h2 id="covers-title" class="mt-3 text-2xl font-bold text-brand">What Free covers</h2>
-				<ul class="mt-5 grid gap-2.5 text-[16px] leading-relaxed text-neutral-800">
-					{#each freeCovers as item (item)}
-						<li class="flex gap-3">
-							<span aria-hidden="true" class="mt-2.5 size-1.5 flex-none rounded-full bg-brand"
-							></span>
-							<span>{item}</span>
-						</li>
-					{/each}
-				</ul>
-			</div>
-			<div class="rounded-[22px] bg-brand p-7 text-white">
-				<p class="lp-eyebrow text-accent">Pro</p>
-				<h2 class="mt-3 text-2xl font-bold">What Pro adds</h2>
-				<ul class="mt-5 grid gap-5 sm:grid-cols-2">
-					{#each proApp as p (p.title)}
-						<li>
-							<p class="font-bold text-accent">{p.title}</p>
-							<p class="mt-1 text-[14.5px] leading-relaxed text-white/80">{p.body}</p>
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-<EditionsTable />
-
-<section class="bg-paper px-4 py-20 md:py-24" aria-labelledby="when-title">
-	<div class="mx-auto max-w-6xl">
-		<div class="max-w-[42rem]">
-			<p class="lp-eyebrow text-terracotta-ink">Community or Pro</p>
-			<h2 id="when-title" class="lp-h2 mt-4 text-brand">When do you need Pro?</h2>
-			<p class="mt-6 text-lg leading-relaxed text-neutral-700">
-				Community covers a complete edit of one photo: Camera Raw and raw files, layers, adjustment
-				layers, masks, selections including Select Subject and Select Sky, sky replacement,
-				content-aware retouching, filters, text and shapes, with previews and histograms to check
-				the result. Pro earns its place when you want the AI to edit the way a photographer would,
-				or one look across a whole shoot. Mindsets work in GIMP too, and so do photo sets, folder
-				batch, graphics, video and sound; only warp and scripting are for Photoshop alone.
+	<section class="bg-sage {band}" aria-labelledby="covers-title">
+		<div class={column}>
+			<h2 id="covers-title" class={heading}>When do you need Pro?</h2>
+			<p class={lead}>
+				Free covers a complete edit of any one photo. Pro is for a whole shoot, your own style, and
+				everything you make beyond the photo.
 			</p>
-		</div>
-		<ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-			{#each PRO_FEATURES as feature (feature.title)}
-				<li class="rounded-[22px] bg-white p-6 ring-1 ring-brand/10">
-					<h3 class="text-lg leading-snug font-bold text-brand">{feature.title}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-neutral-700">{feature.detail}</p>
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-8 text-[15px]">
-			<a
-				href="/engine/tools?edition=pro"
-				class="font-semibold text-brand underline underline-offset-2"
-				>See all {toolCounts.pro} Pro tools <span aria-hidden="true">→</span></a
-			>
-		</p>
-	</div>
-</section>
-
-<section id="mindsets" class="scroll-mt-20 bg-white px-4 py-20 md:py-24">
-	<div class="mx-auto max-w-3xl">
-		<p class="lp-eyebrow text-terracotta-ink">Mindsets</p>
-		<h2 class="lp-h2 mt-4 text-brand">How mindsets work.</h2>
-		<div class="mt-8 grid gap-5 text-[17px] leading-relaxed text-neutral-700">
-			<p>
-				A mindset is a way of editing, not a filter. Ask for something open, like "make it better,"
-				and the AI looks at the photo and takes on the mindset that fits it: how the Family
-				Photographer, the Darkroom Printer or the Street Photographer would crop it, light it and
-				color it. Twelve are built in. Name one yourself, or say what the photo is for.
-			</p>
-			<p>
-				Before it edits, the AI tells you which mindset it chose and what it plans to change. As it
-				works, Editmamei measures each step and tells the AI where the photo is drifting from the
-				plan, and at the end the AI reviews the result against it.
-			</p>
-			<p>
-				You can make a mindset of your own by answering a few questions: what you look at first, how
-				you crop, the looks you like and how far you push them. In AI apps that show panels, the
-				questions open as a form. Your mindset is saved as a file on your computer, so you can keep
-				it, share it, or use one a friend sent you.
-			</p>
-			<p>
-				For a whole shoot, photo sets and folder batch do different jobs. A photo set carries the
-				look: the AI edits a hero photo with a mindset, then fits the rest of the set to it, each
-				with its own values. Folder batch handles the mechanical steps (crop, resize, rotate and
-				export) across a folder in one Photoshop pass.
-			</p>
-		</div>
-	</div>
-</section>
-
-<section id="billing" class="scroll-mt-20 bg-paper px-4 py-20 md:py-24">
-	<div class="mx-auto max-w-3xl">
-		<p class="lp-eyebrow text-terracotta-ink">Billing</p>
-		<h2 class="lp-h2 mt-4 text-brand">Billing questions.</h2>
-		<dl class="mt-8 divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
-			{#each billingFaqs as { q, a } (q)}
-				<div class="py-6">
-					<dt class="text-lg font-bold text-brand">{q}</dt>
-					<dd class="mt-2.5 text-[16px] leading-relaxed text-neutral-700">{a}</dd>
+			<div class="mt-8 grid gap-10 md:mt-13 lg:grid-cols-[2fr_3fr] lg:gap-16">
+				<div class="border-t-2 border-brand pt-5">
+					<h3 class="text-card font-bold">Free</h3>
+					<ul class="mt-4 grid gap-2.5 text-copy text-brand/85">
+						{#each freeCovers as item (item)}<li>{item}</li>{/each}
+					</ul>
 				</div>
-			{/each}
-		</dl>
-		<p class="mt-6 text-[15px] text-neutral-700">
-			Already have a key? Activating it is on
-			<a href="/desktop/activate" class="font-semibold text-brand underline underline-offset-2"
-				>Activate Pro</a
-			>.
-		</p>
-	</div>
-</section>
+				<div class="border-t-2 border-brand pt-5">
+					<h3 class="text-card font-bold">What Pro adds</h3>
+					<dl class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+						{#each proAdds as p (p.title)}
+							<div>
+								<dt class="text-copy font-bold">{p.title}</dt>
+								<dd class="mt-1 text-copy text-brand/85">{p.body}</dd>
+							</div>
+						{/each}
+					</dl>
+				</div>
+			</div>
+			<p class="mt-8 text-copy">
+				<a href="/engine/tools?edition=pro" class={textLink}>See all {toolCounts.pro} Pro tools</a>
+			</p>
+		</div>
+	</section>
 
-<section class="bg-paper px-4 pb-24">
-	<div
-		class="lp-stage lp-grain mx-auto max-w-6xl overflow-hidden rounded-[28px] px-6 py-16 text-center md:py-20"
-	>
-		<div
-			class="pointer-events-none absolute inset-0 -z-[1]"
-			style="background: radial-gradient(45% 70% at 50% 120%, rgba(206,255,140,0.22), transparent 70%);"
-			aria-hidden="true"
-		></div>
-		<h2 class="lp-h2 text-[#f7f4ec]">Not sure yet? Start free.</h2>
-		<p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#c3d2cb]">
-			Install Editmamei Desktop, or add the Engine to your AI app with npm. Add Pro whenever you're
-			ready, with nothing to reinstall.
+	<EditionsTable />
+
+	<section id="mindsets" class="scroll-mt-20 {band}" aria-labelledby="mindsets-title">
+		<div class="{column} grid gap-8 lg:grid-cols-2 lg:gap-16">
+			<h2 id="mindsets-title" class={heading}>How a director works.</h2>
+			<div class="grid gap-5 text-copy text-brand/85">
+				<p>
+					The app calls them mindsets. A mindset is a way of editing, not a filter. Ask for
+					something open, like “make it better,” and your AI picks the one that fits the photo: how
+					the Family Photographer, the Darkroom Printer or the Street Photographer would crop it,
+					light it and color it. Or name one yourself.
+				</p>
+				<p>
+					Before it edits, it tells you which one it chose and what it plans to change. As it works,
+					Editmamei measures each step and says where the photo is drifting from the plan. At the
+					end it reviews the result.
+				</p>
+				<p>
+					Make your own by answering a few questions: what you look at first, how you crop, the
+					looks you like and how far you push them. It’s saved as a file on your computer, so you
+					can keep it, share it, or use one a friend sent you.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="billing" class="scroll-mt-20 bg-white {band}" aria-labelledby="billing-title">
+		<div class={column}>
+			<h2 id="billing-title" class={heading}>Billing questions.</h2>
+			<dl class="mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+				{#each billingFaqs as { q, a } (q)}
+					<div class="border-t-2 border-brand pt-4">
+						<dt class="text-card font-bold">{q}</dt>
+						<dd class="mt-2 text-copy text-brand/85">{a}</dd>
+					</div>
+				{/each}
+			</dl>
+			<p class="mt-10 text-copy text-brand/85">
+				Already have a key? <a href="/desktop/activate" class={textLink}>Activate Pro</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class="{column} {band} text-center">
+		<h2 class={heading}>Not sure yet? Start free.</h2>
+		<p class="mx-auto mt-4 max-w-[36rem] text-lead text-balance text-brand/85">
+			Add Pro whenever you’re ready, with nothing to reinstall.
 		</p>
 		<a
 			href="/desktop/download"
 			data-tracked
 			onclick={() => track('desktop-install-pricing-footer')}
-			class="mt-8 inline-flex min-h-13 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-brand-deep transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-			><InstallLabel /> <span aria-hidden="true">→</span></a
+			class="{solid} mt-7"><InstallLabel /></a
 		>
-	</div>
-</section>
+	</section>
+</div>

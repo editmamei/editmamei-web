@@ -9,7 +9,7 @@
 </svelte:head>
 
 {#if page.status === 404}
-	<StatusPage eyebrow="404" title="Page not found">
+	<StatusPage title="Page not found">
 		<p>That page doesn't exist. These are good places to start:</p>
 		<p class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
 			<a href="/">Home</a>
@@ -19,7 +19,7 @@
 		</p>
 	</StatusPage>
 {:else}
-	<StatusPage eyebrow={String(page.status)} title="Something went wrong">
+	<StatusPage title="Something went wrong">
 		<p>Try <a href="/">home</a>.</p>
 	</StatusPage>
 {/if}

@@ -3,7 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { CONNECT_TERMS_URL, GITHUB_LICENSE_URL } from '#lib/links.ts';
 
-	const link = 'font-semibold text-brand underline underline-offset-2';
+	const link = 'font-semibold text-brand underline underline-offset-4';
 
 	// Section (a): Editmamei Community Edition, FSL-1.1-MIT.
 	//
@@ -224,23 +224,21 @@ support@editmamei.com`;
 />
 
 <PageHero
-	eyebrow="License"
+	narrow
 	title="Two licenses, in plain words."
 	lede="Two licenses cover Editmamei Desktop and Editmamei Engine. Community's source is public and source-available; Pro is a separate, paid add-on with its own commercial terms."
 >
-	<p class="max-w-[40em] text-[15px] leading-relaxed text-[#a9bcb4]">
+	<p class="max-w-[40em] text-copy text-brand/85">
 		Editmamei Connect is a hosted service, not software you install, and runs under its own
-		<a href={CONNECT_TERMS_URL} class="font-semibold text-accent underline underline-offset-4"
+		<a href={CONNECT_TERMS_URL} class="font-semibold text-brand underline underline-offset-4"
 			>Terms of Service</a
 		>.
 	</p>
 </PageHero>
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl text-[16px] leading-relaxed text-neutral-700">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">
-			Editmamei Community: FSL-1.1-MIT
-		</h2>
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem] text-copy text-brand/85">
+		<h2 class="text-card font-bold text-brand">Editmamei Community: FSL-1.1-MIT</h2>
 		<p class="mt-4">
 			Editmamei Community is <a href="https://fair.io" rel="noopener noreferrer" class={link}
 				>Fair Source</a
@@ -268,23 +266,19 @@ support@editmamei.com`;
 			commercially licensed module; its source is not published. See below.
 		</p>
 
-		<div class="mt-8 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 md:p-8">
-			<pre
-				class="font-sans text-sm leading-relaxed whitespace-pre-wrap text-neutral-800">{FSL_LICENSE_TEXT}</pre>
+		<div class="mt-8 bg-white p-6 md:p-8">
+			<pre class="font-sans text-fine whitespace-pre-wrap text-brand/85">{FSL_LICENSE_TEXT}</pre>
 		</div>
 
-		<h2 class="mt-16 text-2xl font-bold tracking-[-0.02em] text-brand">
-			Editmamei Pro: commercial license
-		</h2>
+		<h2 class="mt-16 text-card font-bold text-brand">Editmamei Pro: commercial license</h2>
 		<p class="mt-4">
 			Editmamei Pro is a paid module and subscription, activated over Community. It is not covered
 			by the FSL-1.1-MIT license above; its source is not published, and it is licensed under the
 			separate commercial agreement below.
 		</p>
 
-		<div class="mt-8 rounded-[22px] bg-white p-6 ring-1 ring-brand/10 md:p-8">
-			<pre
-				class="font-sans text-sm leading-relaxed whitespace-pre-wrap text-neutral-800">{PRO_LICENSE_TEXT}</pre>
+		<div class="mt-8 bg-white p-6 md:p-8">
+			<pre class="font-sans text-fine whitespace-pre-wrap text-brand/85">{PRO_LICENSE_TEXT}</pre>
 		</div>
 
 		<p class="mt-10">

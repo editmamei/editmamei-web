@@ -8,7 +8,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<StatusPage eyebrow="Email updates" title="That link has expired">
+<StatusPage title="That link has expired">
 	<p>
 		Confirmation links work for 48 hours. Sign up again with the form in the footer of any page, and
 		we'll send a fresh link.

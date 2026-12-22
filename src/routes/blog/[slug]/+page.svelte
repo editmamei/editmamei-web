@@ -56,17 +56,18 @@
 </svelte:head>
 
 <PageHero
+	narrow
 	crumbs={[{ label: 'Blog', href: '/blog' }, { label: post.title }]}
 	title={post.title}
 	lede={post.description}
 >
-	<p class="text-[14px] text-[#9fb5ac]">
+	<p class="text-fine text-brand/85">
 		By Alex · <time datetime={post.date}>{formatDate(post.date)}</time>
 		{#if post.updated}
 			· Updated <time datetime={post.updated}>{formatDate(post.updated)}</time>
 		{/if}
 		{#if post.draft}
-			<span class="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-xs font-medium text-white"
+			<span class="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-fine font-medium text-brand"
 				>Draft</span
 			>
 		{/if}
@@ -74,12 +75,12 @@
 </PageHero>
 
 <div class="bg-paper px-4 py-12 md:py-16">
-	<article class="mx-auto max-w-3xl">
+	<article class="mx-auto max-w-[47rem]">
 		<div class="prose prose-lg max-w-none prose-neutral">
 			<Content />
 		</div>
-		<p class="mt-14 border-t border-[#ddd6c4] pt-6 text-[15px]">
-			<a href="/blog" class="font-semibold text-brand underline underline-offset-2"
+		<p class="mt-14 border-t border-brand/20 pt-6 text-copy">
+			<a href="/blog" class="font-semibold text-brand underline underline-offset-4"
 				><span aria-hidden="true">←</span> All posts</a
 			>
 		</p>

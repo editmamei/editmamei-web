@@ -3,8 +3,8 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { GITHUB_SECURITY_ADVISORY_URL, GITHUB_SECURITY_POLICY_URL } from '#lib/links.ts';
 
-	const link = 'font-semibold text-brand underline underline-offset-2';
-	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-[14px]';
+	const link = 'font-semibold text-brand underline underline-offset-4';
+	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine';
 </script>
 
 <Seo
@@ -14,14 +14,14 @@
 />
 
 <PageHero
-	eyebrow="Security"
+	narrow
 	title="Reporting a security issue"
 	lede="Where a security report goes depends on what it's about. Whichever it is, please report it privately, not in a public issue."
 />
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl text-[16px] leading-relaxed text-neutral-700">
-		<h2 class="text-2xl font-bold tracking-[-0.02em] text-brand">Editmamei Engine</h2>
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem] text-copy text-brand/85">
+		<h2 class="text-card font-bold text-brand">Editmamei Engine</h2>
 		<p class="mt-3">
 			For a vulnerability in the <code class={code}>editmamei</code> npm package (the CLI and the MCP
 			server you install), the full policy lives on GitHub: scope, what to include, and our response timelines.
@@ -48,14 +48,14 @@
 			report would be too.
 		</p>
 
-		<h2 class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">Editmamei Connect</h2>
+		<h2 class="mt-12 text-card font-bold text-brand">Editmamei Connect</h2>
 		<p class="mt-3">
 			For an issue in Editmamei Connect at connect.editmamei.com, its sign-in or the files it
 			handles, email
 			<a href="mailto:security@editmamei.com" class={link}>security@editmamei.com</a>.
 		</p>
 
-		<h2 class="mt-12 text-2xl font-bold tracking-[-0.02em] text-brand">This website</h2>
+		<h2 class="mt-12 text-card font-bold text-brand">This website</h2>
 		<p class="mt-3">
 			For an issue in editmamei.com itself or its hosting, email
 			<a href="mailto:security@editmamei.com" class={link}>security@editmamei.com</a>. A PGP key is

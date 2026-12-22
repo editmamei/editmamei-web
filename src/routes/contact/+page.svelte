@@ -8,8 +8,9 @@
 		GITHUB_README_URL,
 		GITHUB_SECURITY_ADVISORY_URL
 	} from '#lib/links.ts';
+	import { solid } from '#lib/ui.ts';
 
-	const link = 'font-semibold text-brand underline underline-offset-2';
+	const link = 'font-semibold text-brand underline underline-offset-4';
 </script>
 
 <Seo
@@ -19,34 +20,32 @@
 />
 
 <PageHero
-	eyebrow="Contact"
+	narrow
 	title="Get in touch"
 	lede="Bugs and setup questions go to GitHub, where the answer helps the next person too. Billing, accounts and anything private go to support@editmamei.com."
 />
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl">
-		<dl class="divide-y divide-[#ddd6c4] border-y border-[#ddd6c4] text-[16px] leading-relaxed">
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem]">
+		<dl class="divide-y divide-brand/20 border-y border-brand/20 text-copy">
 			<div class="py-7">
-				<dt class="text-xl font-bold text-brand">Support</dt>
-				<dd class="mt-2 text-neutral-700">
+				<dt class="text-card font-bold text-brand">Support</dt>
+				<dd class="mt-2 text-brand/85">
 					For installation help, bug reports and general questions about Editmamei Desktop and
 					Editmamei Engine, open a public issue on GitHub first, since the answer will help others
 					too. For anything private, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>.
 				</dd>
 				<dd class="mt-4">
-					<a
-						href={GITHUB_ISSUES_URL}
-						class="inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-light"
+					<a href={GITHUB_ISSUES_URL} class={solid}
 						>Open an issue on GitHub <span aria-hidden="true" class="ml-1.5">↗</span></a
 					>
 				</dd>
 			</div>
 
 			<div class="py-7">
-				<dt class="text-xl font-bold text-brand">Editmamei Connect</dt>
-				<dd class="mt-2 text-neutral-700">
+				<dt class="text-card font-bold text-brand">Editmamei Connect</dt>
+				<dd class="mt-2 text-brand/85">
 					Your credit balance, purchases and the option to delete your account are in your account
 					at <a href={CONNECT_URL} data-track="contact-connect-account-clicked" class={link}
 						>connect.editmamei.com</a
@@ -57,8 +56,8 @@
 			</div>
 
 			<div class="py-7">
-				<dt class="text-xl font-bold text-brand">Billing and Pro licenses</dt>
-				<dd class="mt-2 text-neutral-700">
+				<dt class="text-card font-bold text-brand">Billing and Pro licenses</dt>
+				<dd class="mt-2 text-brand/85">
 					For billing, license or account questions, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>. Please
 					don't raise them in the public GitHub tracker, where invoice details would be visible to
@@ -68,8 +67,8 @@
 			</div>
 
 			<div class="py-7">
-				<dt class="text-xl font-bold text-brand">Security disclosures</dt>
-				<dd class="mt-2 text-neutral-700">
+				<dt class="text-card font-bold text-brand">Security disclosures</dt>
+				<dd class="mt-2 text-brand/85">
 					Found a vulnerability in the Editmamei software? Report it privately rather than in a
 					public issue: through a
 					<a href={GITHUB_SECURITY_ADVISORY_URL} rel="noopener noreferrer" class={link}
@@ -84,8 +83,8 @@
 			</div>
 
 			<div class="py-7">
-				<dt class="text-xl font-bold text-brand">Documentation</dt>
-				<dd class="mt-2 text-neutral-700">
+				<dt class="text-card font-bold text-brand">Documentation</dt>
+				<dd class="mt-2 text-brand/85">
 					The
 					<a href={GITHUB_README_URL} class={link}>README on GitHub</a>
 					covers installation, configuration and every tool, and the
@@ -94,7 +93,7 @@
 				</dd>
 			</div>
 		</dl>
-		<p class="mt-8 text-[14px] text-neutral-500">
+		<p class="mt-8 text-fine text-brand/75">
 			Editmamei is an independent product, not affiliated with Adobe.
 		</p>
 	</div>

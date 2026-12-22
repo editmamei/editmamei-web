@@ -289,44 +289,42 @@
 </svelte:head>
 
 <PageHero
-	eyebrow="FAQ"
+	narrow
 	title="Questions about Editmamei"
-	lede="Editmamei comes three ways: Desktop is an app that edits in Photoshop or GIMP on your computer, Engine adds the same editing to the AI app you already use, and Connect edits the photos you send from any device."
+	lede="Desktop is the app for your computer. Connect works in the AI app on your phone. Engine is the MCP server on its own."
 >
 	<nav aria-label="FAQ sections" class="flex flex-wrap gap-2">
 		{#each sections as s (s.id)}
 			<a
 				href="#{s.id}"
-				class="lp-glass inline-flex min-h-10 items-center rounded-full px-4 text-[14px] font-semibold text-white"
+				class="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-brand px-4 text-copy font-semibold hover:bg-sage"
 				>{s.title}</a
 			>
 		{/each}
 	</nav>
 </PageHero>
 
-<section class="bg-paper px-4 py-14 md:py-20">
-	<div class="mx-auto max-w-3xl">
+<section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
+	<div class="mx-auto max-w-[47rem]">
 		{#each sections as s, i (s.id)}
 			<section id={s.id} class="scroll-mt-24 {i > 0 ? 'mt-16 md:mt-20' : ''}">
-				<h2
-					class="text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-brand md:text-[2rem]"
-				>
+				<h2 class="text-section font-bold text-brand">
 					{s.title}
 				</h2>
 				{#if s.intro}
-					<p class="mt-2 text-[16px] leading-relaxed text-neutral-600">{s.intro}</p>
+					<p class="mt-2 text-copy text-brand/85">{s.intro}</p>
 				{/if}
-				<dl class="mt-8 divide-y divide-[#ddd6c4] border-y border-[#ddd6c4]">
+				<dl class="mt-8 divide-y divide-brand/20 border-y border-brand/20">
 					{#each s.faqs as { q, a, link, extra } (q)}
 						<div class="py-6">
-							<dt class="text-lg leading-snug font-bold text-brand">{q}</dt>
-							<dd class="mt-2.5 text-[16px] leading-relaxed text-neutral-700">
+							<dt class="text-copy font-bold text-brand">{q}</dt>
+							<dd class="mt-2.5 text-copy text-brand/85">
 								{a}
 								{#if link}
 									<a
 										href={link.href}
-										class="mt-3 inline-flex min-h-9 items-center font-semibold text-brand underline underline-offset-2"
-										>{link.label} <span aria-hidden="true" class="ml-1">→</span></a
+										class="mt-2 flex min-h-11 w-fit items-center font-semibold text-brand underline underline-offset-4"
+										>{link.label}</a
 									>
 								{/if}
 								{#if extra}
@@ -335,8 +333,8 @@
 										target="_blank"
 										rel="noopener"
 										data-track={extra.track}
-										class="mt-3 ml-5 inline-flex min-h-9 items-center font-semibold text-brand underline underline-offset-2"
-										>{extra.label} <span aria-hidden="true" class="ml-1">→</span></a
+										class="flex min-h-11 w-fit items-center font-semibold text-brand underline underline-offset-4"
+										>{extra.label}</a
 									>
 								{/if}
 							</dd>
@@ -346,27 +344,27 @@
 			</section>
 		{/each}
 
-		<div class="mt-14 grid gap-3 text-[15px] leading-relaxed text-neutral-700">
+		<div class="mt-14 grid gap-3 text-copy text-brand/85">
 			<p>
 				Still have questions? See the full <a
 					href={GITHUB_FAQ_DOCS_URL}
-					class="font-semibold text-brand underline underline-offset-2">documentation on GitHub</a
+					class="font-semibold text-brand underline underline-offset-4">documentation on GitHub</a
 				>
 				or
-				<a href="/contact" class="font-semibold text-brand underline underline-offset-2"
+				<a href="/contact" class="font-semibold text-brand underline underline-offset-4"
 					>get in touch</a
 				>.
 			</p>
 			<p>
 				Using GIMP? The <a
 					href={GITHUB_GIMP_DOCS_URL}
-					class="font-semibold text-brand underline underline-offset-2">GIMP guide</a
+					class="font-semibold text-brand underline underline-offset-4">GIMP guide</a
 				> covers requirements, detection, and what it can and can't do yet.
 			</p>
 			<p>
 				Something not working? The <a
 					href={GITHUB_TROUBLESHOOTING_DOCS_URL}
-					class="font-semibold text-brand underline underline-offset-2">troubleshooting guide</a
+					class="font-semibold text-brand underline underline-offset-4">troubleshooting guide</a
 				> covers Pro not unlocking, Photoshop not responding, and checking an update applied.
 			</p>
 		</div>

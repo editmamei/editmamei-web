@@ -42,7 +42,7 @@
 </svelte:head>
 
 {#if failed}
-	<StatusPage eyebrow="Email updates" title="That didn't go through">
+	<StatusPage title="That didn't go through">
 		<p>
 			The confirmation service couldn't be reached. Try this link again in a moment, or use the
 			second link in the email, which confirms directly.
@@ -50,7 +50,7 @@
 		<p class="mt-6"><a href="/blog">Back to the blog</a></p>
 	</StatusPage>
 {:else}
-	<StatusPage eyebrow="Email updates" title="Confirming">
+	<StatusPage title="Confirming">
 		<p>One moment.</p>
 		<noscript>
 			<p class="mt-6">
