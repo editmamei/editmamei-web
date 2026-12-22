@@ -217,6 +217,19 @@ test(
 	}
 );
 
+test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
+	assert.equal(existsSync(join(BUILD_DIR, 'account.html')), false);
+	for (const file of ['index.html', 'pricing.html', 'contact.html']) {
+		const links = anchors(page(file)).filter((a) => text(a) === 'Account');
+		assert.ok(links.length >= 2, file);
+		for (const a of links)
+			assert.ok(a.includes('href="https://connect.editmamei.com/account"'), `${file}: ${a}`);
+	}
+	const manage = anchors(page('pricing.html')).filter((a) => text(a) === 'manage your plan');
+	assert.equal(manage.length, 1);
+	assert.ok(manage[0].includes('href="https://polar.sh/editmamei/portal"'), manage[0]);
+});
+
 test('the old pricing addresses are gone, and redirect to the one page', { skip }, () => {
 	const moves = readFileSync(join(BUILD_DIR, '_redirects'), 'utf8');
 	for (const old of ['desktop/pricing', 'connect/pricing']) {

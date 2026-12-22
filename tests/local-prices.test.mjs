@@ -206,7 +206,8 @@ test('every moved address in _redirects is still a source the router redirects',
 		.filter((l) => l && !l.startsWith('#'))
 		.map((l) => l.split(/\s+/));
 	assert.ok(sources.length >= 14);
-	for (const [from, , status] of sources) assert.equal(status, '301', from);
+	// 302 is /account alone (tests/redirects.test.mjs).
+	for (const [from, , status] of sources) assert.match(status, /^30[12]$/, from);
 	const deployed = JSON.parse(
 		readFileSync(join(REPO_ROOT, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
 	);

@@ -1,4 +1,4 @@
-// Pins the permanent redirects in _redirects (served by Workers static assets
+// Pins the redirects in _redirects (served by Workers static assets
 // before any file): every target is a real page, no source shadows a real
 // page, and every source is covered with and without its trailing slash.
 // vite.config.ts lets prerender follow links to these sources, so a typo
@@ -43,10 +43,14 @@ function rules() {
 		});
 }
 
+/** The one address that leads to another site: a temporary redirect, so it can change. */
+const OFF_SITE = { '/account': 'https://connect.editmamei.com/account' };
+const offSite = ({ from }) => Object.hasOwn(OFF_SITE, bare(from));
+
 const bare = (path) => path.replace(/(.)\/$/, '$1');
 
 test('_redirects has rules, each a permanent 301 between site paths', () => {
-	const list = rules();
+	const list = rules().filter((r) => !offSite(r));
 	assert.ok(list.length > 0, '_redirects is empty');
 	for (const { from, to, status } of list) {
 		assert.equal(status, '301', `${from} should be a permanent 301`);
@@ -54,9 +58,18 @@ test('_redirects has rules, each a permanent 301 between site paths', () => {
 	}
 });
 
+test('/account leads to the sign-in at Connect, as a temporary 302', () => {
+	const list = rules().filter(offSite);
+	assert.equal(list.length, 2);
+	for (const { from, to, status } of list) {
+		assert.equal(to, OFF_SITE[bare(from)]);
+		assert.equal(status, '302');
+	}
+});
+
 test('every redirect target is a real page or file', () => {
 	const pages = diskRoutes();
-	for (const { from, to } of rules()) {
+	for (const { from, to } of rules().filter((r) => !offSite(r))) {
 		const path = bare(to.split('#')[0].split('?')[0]);
 		if (/\.\w+$/.test(path))
 			assert.ok(existsSync(join(REPO_ROOT, 'static', path)), `${from}: no file at static${path}`);

@@ -4,7 +4,12 @@
 	import PricingPlans, { type PlanGroup } from '#lib/components/PricingPlans.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
-	import { CHAT_URL, CONNECT_ACCOUNT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
+	import {
+		CHAT_URL,
+		CONNECT_ACCOUNT_URL,
+		CUSTOMER_PORTAL_URL,
+		TRY_CONNECT_HREF
+	} from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp, engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { column, textLink } from '#lib/ui.ts';
@@ -240,7 +245,7 @@
 			</div>
 			<p class="mt-6 text-copy">
 				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>, or
-				<a href="/account" class={textLink}>manage your plan</a>.
+				<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={textLink}>manage your plan</a>.
 			</p>
 		</section>
 		<EditionsTable />

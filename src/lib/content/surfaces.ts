@@ -11,7 +11,7 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CHAT_PAGE, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
+import { CHAT_PAGE, CONNECT_ACCOUNT_URL, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
@@ -148,5 +148,5 @@ export const mainNav: NavLink[] = [
 	{ label: 'Pricing', href: '/pricing' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'FAQ', href: '/faq' },
-	{ label: 'Account', href: '/account' }
+	{ label: 'Account', href: CONNECT_ACCOUNT_URL, external: true }
 ];

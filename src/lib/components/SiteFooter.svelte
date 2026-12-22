@@ -5,6 +5,7 @@
 	import { cookieConsent } from '#lib/stores/cookieConsent.ts';
 	import { productNavs } from '#lib/content/surfaces.ts';
 	import {
+		CONNECT_ACCOUNT_URL,
 		CONNECT_PRIVACY_URL,
 		CUSTOMER_PORTAL_URL,
 		GITHUB_CHANGELOG_URL,
@@ -205,7 +206,10 @@
 						<a href="/about" class="inline-block py-1 hover:text-brand hover:underline">About</a>
 					</li>
 					<li>
-						<a href="/account" class="inline-block py-1 hover:text-brand hover:underline">Account</a
+						<a
+							href={CONNECT_ACCOUNT_URL}
+							rel="noopener"
+							class="inline-block py-1 hover:text-brand hover:underline">Account</a
 						>
 					</li>
 					<li>

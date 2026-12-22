@@ -1,4 +1,4 @@
-# Permanent moves. Copied into the build by @sveltejs/adapter-cloudflare and
+# Moves. Copied into the build by @sveltejs/adapter-cloudflare and
 # applied by Workers static assets. The Worker runs first for every page, so it
 # asks the router for these when SvelteKit has no page there
 # (worker/redirects.js). Exact paths only, so nothing under an old path is
@@ -32,6 +32,10 @@
 /desktop/pricing/ /pricing        301
 /connect/pricing  /pricing        301
 /connect/pricing/ /pricing        301
+#
+# The account is on its own site. Temporary (302), so browsers ask again if the address changes.
+/account          https://connect.editmamei.com/account  302
+/account/         https://connect.editmamei.com/account  302
 #
 # 2026-12: the share pictures were redrawn. Old shared links still ask for the old ones.
 /og-image.png     /og-card-2.jpg  301
