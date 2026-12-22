@@ -28,6 +28,9 @@ jobs:
   # from repository-level variables here, not from the production environment.
   build:
     runs-on: ubuntu-latest
+    env:
+      # Where every mention of the web chat leads. Without it the site leaves the chat out.
+      VITE_CHAT_URL: https://chat.editmamei.com/
     steps:
       - name: Refuse to deploy any ref but main
         if: github.ref != 'refs/heads/main'

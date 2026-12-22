@@ -1,8 +1,18 @@
 # Editmamei
 
-> Editmamei is one set of AI tools for photos, design, video and sound. It lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes three ways: Editmamei Desktop, an app for Windows, Mac and Linux with its own chat that edits in Adobe Photoshop, GIMP or PhotoCraft on your computer; Editmamei Engine, the same tools as an MCP server for AI apps such as Claude Desktop, Claude Code and Cursor; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server. The brand name is Editmamei Design Studio: beyond photo editing, Desktop and the Engine with Pro also lay out posters, social posts and ads, make video, and write music and sound effects.
+> Editmamei is one set of AI tools for photos, design, video and sound. It lets AI apps edit your real photo with professional editing tools instead of redrawing it. It comes four ways: Editmamei Chat, which edits the photos you add and makes cards, posters and social posts right in the browser, with no other AI app needed; Editmamei Desktop, an app for Windows, Mac and Linux with its own chat that edits in Adobe Photoshop, GIMP or PhotoCraft on your computer; Editmamei Engine, the same tools as an MCP server for AI apps such as Claude Desktop, Claude Code and Cursor; and Editmamei Connect, a hosted MCP connector for AI apps such as Claude and ChatGPT that edits the photos you send it, from your phone or computer, on Editmamei's server. The brand name is Editmamei Design Studio: beyond photo editing, Desktop and the Engine with Pro also lay out posters, social posts and ads, make video, and write music and sound effects.
 
 Ask a typical AI app to edit a photo and it generates a new picture from yours, so faces, lettering and fine detail can change. With Editmamei, the AI plans the edit and real editing tools carry it out on the original photo, so what you didn't ask to change stays as it was.
+
+## Editmamei Chat
+
+A chat in the browser, at https://chat.editmamei.com, for a phone or a computer. Nothing to install, and no other AI app or editing software needed.
+
+- Add a photo, say what you want and download the result. It edits photos and makes cards, posters and social posts.
+- Two AI models to pick from, Inkling and Claude Haiku. Both can do everything the chat does. A chat stays on the model it started with.
+- Works on the same tools, account and credits as Editmamei Connect: 250 free credits to start and up to 100 more each month, then packs (2,000 for $10, 5,000 for $20). The AI and the editing both use credits.
+- Privacy: the chat has its own chapter in the privacy policy, https://editmamei.com/privacy#chat
+- More about it: https://editmamei.com/chat
 
 ## Editmamei Desktop
 
@@ -52,6 +62,7 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 ## Links
 
 - [Home](https://editmamei.com): what Editmamei is, what it makes, and how to install it
+- [Editmamei Chat](https://editmamei.com/chat): the chat in the browser: examples, how it works and the two AI models
 - [Editmamei Desktop](https://editmamei.com/desktop): the app, what it does and what it needs
 - [Install Desktop](https://editmamei.com/desktop/download): the one-line installers, and how to remove it
 - [Pro pricing](https://editmamei.com/desktop/pricing): Community and Pro, for Desktop and the Engine

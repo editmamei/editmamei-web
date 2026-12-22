@@ -26,8 +26,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Shows the Editmamei Chat tab on /connect/start. Previews only: the chat is
-      # not open to visitors yet, so the live builds leave this out.
+      # The preview site leads to the preview chat; the live builds lead to the live one.
       VITE_CHAT_URL: https://editmamei-chat-staging.editmamei.workers.dev/
     steps:
       - name: Refuse to run from any ref but dev

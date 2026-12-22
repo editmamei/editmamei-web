@@ -79,9 +79,9 @@ export const CLAUDE_CONNECTOR_URL = 'https://claude.ai/directory/editmamei-conne
 /** Where "Get started" on a phone leads, and every "Try Connect" button. Change it here, nowhere else. */
 export const TRY_CONNECT_HREF = '/connect/start';
 /**
- * Editmamei Chat, the web chat. Only preview builds set VITE_CHAT_URL while the chat is not
- * open to visitors: without it every mention of the chat is left out of the page. A value that
- * is not an https address counts as unset.
+ * Editmamei Chat, the web chat. The build sets VITE_CHAT_URL (the workflows): without it every
+ * mention of the chat is left out of the page. A value that is not an https address counts as
+ * unset.
  */
 const chatUrl: string | undefined = import.meta.env.VITE_CHAT_URL;
 export const CHAT_URL = chatUrl?.startsWith('https://') ? chatUrl : undefined;
