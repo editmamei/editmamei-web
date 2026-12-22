@@ -52,15 +52,12 @@
 		}
 	];
 
+	// Both can do the same work with the same editing behind them, so they are described as equals.
 	const models = [
 		{
 			name: 'Inkling',
-			pick: 'Every chat starts here, and it’s the one to try first.',
+			pick: 'Every new chat starts here.',
 			facts: [
-				{
-					label: 'Its tools',
-					text: 'A smaller set, one simple tool per job: crop, light, color, retouching, cutouts, text and layouts.'
-				},
 				{
 					label: 'When it’s busy',
 					text: 'People take turns. The page tells you, and your edit goes on by itself.'
@@ -70,12 +67,11 @@
 		},
 		{
 			name: 'Claude Haiku',
-			pick: 'Pick it when Inkling can’t do what you asked, or doesn’t get it right.',
+			pick: 'Another eye on the same photo.',
 			facts: [
-				{ label: 'Its tools', text: 'Every tool the chat has, with all their settings.' },
 				{
 					label: 'When it’s busy',
-					text: 'It has a limit of its own, so it’s the one to try when Inkling is busy.'
+					text: 'It has a limit of its own, so it can be free when Inkling is busy.'
 				},
 				{ label: 'Who runs it', text: 'Anthropic, the company that makes Claude.' }
 			]
@@ -211,10 +207,11 @@
 		aria-labelledby="models-title"
 	>
 		<div class={column}>
-			<h2 id="models-title" class="{heading} text-white">Two AI models. Start with Inkling.</h2>
+			<h2 id="models-title" class="{heading} text-white">Two AI models. The same studio.</h2>
 			<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
-				The model reads your request, looks at the photo and works the editing tools. You pick it
-				under the message box.
+				The model reads your request, looks at the photo and works the editing tools. Both can do
+				everything the chat does, and they don’t always make the same choices. If one doesn’t give
+				you what you pictured, ask the other.
 			</p>
 			<div class="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 md:gap-12">
 				{#each models as m (m.name)}
@@ -233,7 +230,8 @@
 				{/each}
 			</div>
 			<p class="mt-10 max-w-[46rem] text-copy text-paper/80">
-				A chat stays on the model it started with. Picking another one starts a new chat.
+				You pick the model under the message box. A chat stays on the model it started with, so
+				picking the other one starts a new chat.
 			</p>
 		</div>
 	</section>
