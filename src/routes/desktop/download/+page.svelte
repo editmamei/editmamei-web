@@ -93,16 +93,18 @@
 		document.getElementById(`tab-${os}`)?.focus();
 	}
 
-	/** Opens what an address like #npm points at: the folded detail, and on a phone the steps. */
+	/** Opens what an address like #npm points at: the folded detail, an app’s tab, and on a phone the steps. */
 	async function openTarget() {
 		const id = location.hash.slice(1);
 		if (!id) return;
 		const target = document.getElementById(id);
 		if (!target?.closest('.for-computer')) return;
 		showSteps = true;
+		// The steps for one AI app, which its tab opens.
+		app = apps.find((a) => id === `app-panel-${a.id}`)?.id ?? app;
 		if (target instanceof HTMLDetailsElement) target.open = true;
 		await tick();
-		target.scrollIntoView();
+		(target.closest('#engine') ?? target).scrollIntoView();
 	}
 
 	onMount(() => {
@@ -276,10 +278,9 @@
 					</ol>
 					{#if s.id === 'windows'}
 						<p class="mt-9">
-							If Smart App Control is on, Windows blocks this app for now. You can <a
-								href="/connect"
-								class={link}>edit with Connect</a
-							> instead.
+							If Smart App Control is on, Windows might block this app. You can try
+							<a href="#app-panel-other" class={link}>Editmamei Engine from npm</a> instead, or
+							<a href="/connect" class={link}>edit with Connect</a>, which installs nothing.
 						</p>
 					{/if}
 				</div>
@@ -297,9 +298,10 @@
 		<!-- The engine's update notice links to this section, so its update steps stay here. -->
 		<section id="engine" class="scroll-mt-16 bg-sage">
 			<div class="mx-auto max-w-[56.25rem] px-4 py-14 md:px-10 md:py-16">
-				<h2 class={heading}>Already use an AI app?</h2>
+				<h2 class={heading}>Don’t want a separate app?</h2>
 				<p class="mt-3">
-					Skip the Editmamei app and add Editmamei to the one you have. The same steps update it.
+					Skip the Editmamei app and add Editmamei Engine to the AI app you already have. The same
+					steps update it.
 				</p>
 				<div class="mt-6 flex flex-wrap gap-2.5" role="tablist" aria-label="Your AI app">
 					{#each apps as a (a.id)}
@@ -458,8 +460,10 @@
 							no Linux version: there, use the app’s own chat, Claude Code or Cursor.
 						</li>
 						<li>
-							On a Windows PC with Smart App Control turned on, Windows blocks apps that aren’t
-							signed, so Editmamei Desktop can’t run there yet.
+							On a Windows PC with Smart App Control turned on, Windows might block Editmamei
+							Desktop, because it isn’t signed yet. Try
+							<a href="#app-panel-other" class={link}>Editmamei Engine from npm</a>, or
+							<a href="/connect" class={link}>Connect</a>.
 						</li>
 						<li>
 							On NixOS, the app comes as a Nix package with GIMP from nixpkgs. The
