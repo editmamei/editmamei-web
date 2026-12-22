@@ -30,7 +30,7 @@ const ORIGIN = 'https://editmamei.com';
 // when the post list does. /engine/tools uses the TOOLS_SNAPSHOT sentinel:
 // its lastmod is the date of the generated tool snapshot it renders.
 const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefreq: string }> = [
-	{ path: '/', lastmod: '2026-12-20', priority: '1.0', changefreq: 'weekly' },
+	{ path: '/', lastmod: '2026-12-21', priority: '1.0', changefreq: 'weekly' },
 	{ path: '/desktop', lastmod: '2026-12-06', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/desktop/download', lastmod: '2026-12-20', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/desktop/pricing', lastmod: '2026-12-10', priority: '0.8', changefreq: 'monthly' },

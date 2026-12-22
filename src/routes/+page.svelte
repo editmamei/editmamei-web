@@ -1,11 +1,14 @@
 <script lang="ts">
-	// The Design Studio home, short on purpose: about 250 words and five sections.
-	// The first screen says what Editmamei is and how to get it, with no demo.
-	// The work, the experts and the prices come after it.
+	// The Design Studio home, short on purpose. The first screen says what Editmamei is
+	// and how to get it, with no demo. Then the products, the set of tools and the experts.
+	// A phone is promised only what it can use there: photos and social posts, through
+	// Connect or the web chat. Video, sound and layouts need the desktop app.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { track } from '#lib/analytics/clarity.ts';
 	import { CHAT_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
+	import { mediaUrl } from '#lib/media.ts';
 	import { ads, spotScoreNote } from '#lib/content/studio.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp } from '#lib/seo/schema.ts';
@@ -38,23 +41,15 @@
 	const role = 'text-card font-bold text-white';
 	const does = 'mt-1.5 text-copy text-paper/80';
 
-	const plans = [
-		{
-			name: 'Free',
-			cost: price('free'),
-			body: 'Photo editing in Photoshop and GIMP.'
-		},
-		{
-			name: 'Pro',
-			cost: `${price('pro-monthly')} a month`,
-			body: 'The critic, photo sets, layouts, video and sound. 7-day trial.'
-		}
-	];
+	// What Connect gives every account, on a phone too. Its layout maker is not open to everyone, so no posters here.
+	const connectMakes = 'Photos, product shots, stories, collages and stickers.';
+	const cardLink = `${button} mt-auto border-[1.5px] border-brand hover:bg-sage`;
+	const tools = 'mt-1.5 block text-copy text-brand/85';
 </script>
 
 <Seo
 	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
-	description="One design studio for projects from start to finish. Say what you need and get consistent results in Photoshop, GIMP and PhotoCraft. Free to install."
+	description="One set of AI tools for photos, design, video and sound. Say what you need, and your photos are edited in layers, not redrawn. Free to install."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
@@ -78,10 +73,10 @@
 		<h1
 			class="mt-6 max-w-[21.25rem] text-section font-bold text-balance md:mt-8 md:max-w-[47.5rem]"
 		>
-			One design studio for projects from start to finish.
+			One set of AI tools for photos, design, video and sound.
 		</h1>
 		<p class="mt-4 max-w-[20.6rem] text-lead text-balance text-brand/85 md:mt-5 md:max-w-[36rem]">
-			Say what you need in your own words. Get consistent results, whatever you’re making.
+			Say what you need in your own words. Your photos are edited in layers, not redrawn.
 		</p>
 		<div class="mt-7 mb-5 flex w-full flex-wrap justify-center gap-3 md:mt-10 md:mb-6">
 			<a href={INSTALL_HREF} data-track="home-hero-install" class="{solid} phone:hidden"
@@ -103,23 +98,96 @@
 					>.{:else}.{/if}</span
 			>
 			<span class="hidden phone:inline"
-				>Use the software already on your computer.
-				<a
+				>Photos and social posts, right on your phone.<br /><a
 					href="/desktop"
 					data-track="home-hero-see-desktop"
-					class="inline-flex min-h-11 items-center {textLink}">Get the desktop app</a
+					class="inline-flex min-h-11 items-center {textLink}"
+					>Get the desktop app for video and sound</a
 				></span
 			>
 		</p>
 	</section>
 
-	<!-- What it makes -->
+	<!-- The products: where you work, what each one makes, what it costs. -->
+	<section
+		id="ways"
+		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-14 pb-10 md:px-10 md:pt-10 md:pb-20"
+		aria-labelledby="ways-title"
+	>
+		<h2 id="ways-title" class={heading}>Pick where you work.</h2>
+		<div class="mt-7 grid gap-4 md:mt-13 md:gap-5 {CHAT_URL ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}">
+			<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-last">
+				<h3 class="text-card font-bold">
+					<span class="block text-fine font-semibold text-brand/75">On your computer</span>
+					Editmamei Desktop
+				</h3>
+				<p class="mt-3 text-copy text-brand/85">
+					The app for Windows, Mac and Linux. It works in the Photoshop, GIMP or PhotoCraft you
+					already have, and you can take over any time.
+				</p>
+				<p class="mt-4 text-copy"><strong>Photos, layouts, video and sound.</strong></p>
+				<p class="mt-1 mb-6 text-copy text-brand/85">
+					Photo editing is free. Pro adds the rest for {price('pro-monthly')} a month, with a 7-day trial.
+				</p>
+				<a href={INSTALL_HREF} data-track="home-ways-install" class="{cardLink} phone:hidden"
+					>Install free</a
+				>
+				<span class="mt-auto hidden phone:block"
+					><a href="/desktop" data-track="home-ways-see-desktop" class={cardLink}
+						>See the desktop app</a
+					></span
+				>
+			</div>
+			<div class="flex flex-col items-start bg-white p-6 md:p-8">
+				<h3 class="text-card font-bold">
+					<span class="block text-fine font-semibold text-brand/75"
+						>In the AI app you already use</span
+					>
+					Editmamei Connect
+				</h3>
+				<p class="mt-3 text-copy text-brand/85">
+					Adds the tools to Claude, ChatGPT and other AI apps, on your phone or your computer.
+					Nothing to install.
+				</p>
+				<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
+				<p class="mt-1 mb-6 text-copy text-brand/85">
+					150 free credits to start, then packs from {price('connect-pack-750')}.
+				</p>
+				<a href="/connect" data-track="home-ways-connect" class={cardLink}>See Connect</a>
+			</div>
+			{#if CHAT_URL}
+				<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-first">
+					<h3 class="text-card font-bold">
+						<span class="block text-fine font-semibold text-brand/75">In your browser</span>
+						Editmamei Chat
+					</h3>
+					<p class="mt-3 text-copy text-brand/85">
+						Open the page, add a photo and say what you want. No other AI app, and nothing to
+						install.
+					</p>
+					<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
+					<p class="mt-1 mb-6 text-copy text-brand/85">The same account and credits as Connect.</p>
+					<a href={CHAT_URL} data-track="home-ways-chat" class={cardLink}>Open the chat</a>
+				</div>
+			{/if}
+		</div>
+		<p class="mt-6 text-copy text-brand/85">
+			Want a Photoshop MCP server for Claude Code, Cursor or another AI app? That’s the
+			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
+		</p>
+	</section>
+
+	<!-- The set of tools, and something made with each kind. -->
 	<section
 		id="work"
 		class="mx-auto max-w-[83rem] scroll-mt-4 px-4 pt-14 pb-16 md:px-10 md:pt-10 md:pb-32"
 		aria-labelledby="work-title"
 	>
-		<h2 id="work-title" class={heading}>Photos, layouts, video and sound.</h2>
+		<h2 id="work-title" class={heading}>What the tools can do.</h2>
+		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
+			Each tool keeps its name whichever app does the work, so you ask the same way and get
+			consistent results.
+		</p>
 		<div
 			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
 		>
@@ -133,7 +201,11 @@
 					class="{picture} aspect-[16/10]"
 				/>
 				<figcaption class={caption}>
-					<strong class="block text-brand">A photo edit</strong>Photoshop, in layers
+					<h3 class="text-card font-bold text-brand">Photos</h3>
+					<span class={tools}
+						>Fix the light and color, select, mask, retouch, remove things, change the sky, develop
+						raw files.</span
+					>
 				</figcaption>
 			</figure>
 			<figure class="m-0">
@@ -146,7 +218,8 @@
 					class="{picture} aspect-[2/3]"
 				/>
 				<figcaption class={caption}>
-					<strong class="block text-brand">A poster</strong>Photoshop, seven layers
+					<h3 class="text-card font-bold text-brand">Design {@render proTag()}</h3>
+					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
 				</figcaption>
 			</figure>
 			<figure class="m-0">
@@ -159,20 +232,21 @@
 					class="{picture} aspect-[2/3] object-[center_45%]"
 				/>
 				<figcaption class={caption}>
-					<strong class="block text-brand">An app ad</strong>Video, no photo needed
+					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
+					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
 				</figcaption>
 			</figure>
 			<figure class="m-0 max-md:col-span-2">
 				<div class="md:h-[440px]"><ScoreLanes /></div>
 				<figcaption class={caption}>
-					<strong class="block text-brand">The music for an ad</strong>Written and played note by
-					note
+					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
+					<span class={tools}>Music, jingles and effects, written note by note.</span>
 				</figcaption>
 			</figure>
 		</div>
 		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			All made with Editmamei. All but the photo edit are Pro. Lungomare and the app in the ad are
-			made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
+			Pro is for the desktop app. Everything here was made with Editmamei. Lungomare and the app in
+			the ad are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
@@ -183,8 +257,8 @@
 				A studio of experts, working on your project.
 			</h2>
 			<p class="mt-4 max-w-[40rem] text-lead text-paper/80 md:mt-5">
-				Each one knows a craft, and picks up where the last one stopped. Here they are around one
-				campaign, from the photo to the music.
+				The tools do the work. The experts know what to do with them. Here they are on one campaign,
+				from the photo to the music.
 			</p>
 			<div class="mt-8 grid gap-10 md:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-14">
 				<div>
@@ -247,23 +321,34 @@
 							class="block h-auto w-full"
 						/>
 						<h3 class="mt-4 {role}">The designer {@render proTag()}</h3>
-						<p class={does}>Turns it into posters and ads, with every piece on its own layer.</p>
+						<p class={does}>
+							Turns it into posters and ads, with every piece on its own layer. This billboard crops
+							in closer on the rider.
+						</p>
 					</div>
 					<div>
-						<img
-							src="/landing/studio/spot-poster.webp"
+						<!-- No speech, so no captions: the line it shows is in the label. -->
+						<video
+							controls
+							playsinline
+							preload="none"
+							poster="/landing/studio/spot-line.webp"
 							width="1280"
 							height="692"
-							alt="A frame of the video ad: the cyclist on the coast road"
-							loading="lazy"
 							class="block h-auto w-full"
-						/>
+							aria-label="The video ad, eight seconds with music: Some roads are worth the long way"
+							onplay={() => track('home-film-played')}
+						>
+							<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
+						</video>
 						<h3 class="mt-4 {role}">The filmmaker {@render proTag()}</h3>
 						<p class={does}>Makes the video, frame by frame, on your computer.</p>
 					</div>
 					<div class="border-t border-white/22 pt-5">
 						<h3 class={role}>The composer {@render proTag()}</h3>
-						<p class={does}>Writes the music to fit it. Its own note for this one:</p>
+						<p class={does}>
+							Writes the music to fit it. Play the film to hear this one. Its own note:
+						</p>
 						<blockquote class="mt-3 border-l-2 border-accent pl-4 text-copy text-paper">
 							{spotScoreNote}
 						</blockquote>
@@ -283,8 +368,10 @@
 				</div>
 			</div>
 			<p class="mt-10 text-fine text-paper/70">
-				A real campaign, made with Editmamei for a made-up company. The critic’s notes are its own,
-				shortened. Photo: Margo Evardson on Unsplash.
+				Pro is for the desktop app. With Connect, the director, the colorist, the critic and the
+				retoucher work on your credits, with no Pro. The campaign was made with Editmamei for a
+				made-up company, and the critic’s notes are its own, shortened. Photo: Margo Evardson on
+				Unsplash.
 			</p>
 		</div>
 	</section>
@@ -296,19 +383,19 @@
 				AI models change.<br />How your photo is edited shouldn’t.
 			</h2>
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
-				Pick any model you like. The studio keeps one set of calls for every app and, with Pro, a
-				critic that measures with no AI model.
+				Pick any model you like. The tools stay the same, and the critic checks the result by
+				measuring it, with no AI model.
 			</p>
 		</div>
 	</section>
 
-	<!-- Install and prices. `fork`, `install` and `ways` stay so older links land here. -->
+	<!-- Install. `fork` and `install` stay so older links land here. -->
 	<section
 		id="install"
 		class="mx-auto flex max-w-[56.25rem] flex-col items-center px-4 pt-16 pb-16 text-center md:px-10 md:pt-34 md:pb-24"
 		aria-labelledby="start-title"
 	>
-		<span id="fork"></span><span id="ways"></span>
+		<span id="fork"></span>
 		<h2 id="start-title" class={heading}>Open the studio.</h2>
 		<a
 			href={INSTALL_HREF}
@@ -322,13 +409,13 @@
 		</span>
 		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
-				>For photos you need Photoshop or GIMP. Bring an AI key, a local model or the AI app you
-				already use.</span
+				>For photos you need Photoshop, GIMP or PhotoCraft. Bring an AI key, a local model or the AI
+				app you already use.</span
 			>
 			<span class="hidden phone:inline"
 				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On
 					your phone you need only the AI app you already use.{/if} On a computer, the studio works in
-				your own Photoshop or GIMP.</span
+				your own Photoshop, GIMP or PhotoCraft.</span
 			>
 		</p>
 		{#if CHAT_URL}
@@ -338,16 +425,6 @@
 				>.
 			</p>
 		{/if}
-		<div class="mt-12 grid w-full gap-7 text-left md:mt-16 md:grid-cols-2 md:gap-10">
-			{#each plans as p (p.name)}
-				<div class="border-t-2 border-brand pt-4">
-					<h3 class="text-card font-bold">
-						{p.name}, {p.cost}
-					</h3>
-					<p class="mt-2 text-copy text-brand/85">{p.body}</p>
-				</div>
-			{/each}
-		</div>
 		<p class="mt-8 text-copy">
 			<a
 				href="/pricing"

@@ -48,6 +48,24 @@ test('the first screen on a phone links to the desktop app', { skip }, () => {
 	assert.ok(link?.includes('href="/desktop"'), 'the desktop link is gone');
 });
 
+test(
+	'the home page has a card for each product, and says what a phone needs the app for',
+	{ skip },
+	() => {
+		const home = readFileSync(join(BUILD_DIR, 'index.html'), 'utf8');
+		for (const [name, href] of [
+			['home-ways-install', '/desktop/download'],
+			['home-ways-see-desktop', '/desktop'],
+			['home-ways-connect', '/connect'],
+			['home-ways-engine', '/engine']
+		]) {
+			const tag = home.match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0] ?? '';
+			assert.ok(tag.includes(`href="${href}"`), name);
+		}
+		assert.ok(home.includes('Get the desktop app for video and sound'));
+	}
+);
+
 // The address the build was given: links.ts keeps the chat only for an https one.
 const CHAT = /^https:\/\//.test(process.env.VITE_CHAT_URL ?? '')
 	? process.env.VITE_CHAT_URL
@@ -67,6 +85,7 @@ test(
 		for (const [file, name] of [
 			['index.html', 'home-hero-chat'],
 			['index.html', 'home-closing-chat'],
+			['index.html', 'home-ways-chat'],
 			['connect.html', 'connect-hero-chat']
 		]) {
 			const tag = page(file).match(new RegExp(`<a[^>]*data-track="${name}"[^>]*>`))?.[0];

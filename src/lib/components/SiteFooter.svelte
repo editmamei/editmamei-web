@@ -22,8 +22,8 @@
 					Editmamei <span class="font-medium text-neutral-500">Design Studio</span>
 				</p>
 				<p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-600">
-					Your AI, working in the real tools: Photoshop and GIMP on your computer with Editmamei
-					Desktop, or from any device with Connect.
+					Your AI, working in the real tools: Photoshop, GIMP and PhotoCraft on your computer with
+					Editmamei Desktop, or from any device with Connect.
 				</p>
 				<ul class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600">
 					<li>
