@@ -40,9 +40,10 @@
 		<li>
 			<strong>The chat you have open.</strong> Your messages, the replies, the steps, the previews and
 			your sign-in are held on our server so an edit goes on when you close the tab or lock your phone.
-			They are deleted 24 hours after you last use the chat, and at once when you sign out. Starting a
-			new chat deletes the conversation before it. We don't read it, and we don't keep a copy to improve
-			the AI.
+			So are the figures your account shows: the credits you have left and what this month took. They
+			are deleted 24 hours after you last use the chat, and at once when you sign out. Starting a new
+			chat deletes the conversation before it. We don't read it, and we don't keep a copy to improve the
+			AI.
 		</li>
 		<li>
 			<strong>Past chats</strong> are kept in your own browser, not on our server: the newest 50, with
