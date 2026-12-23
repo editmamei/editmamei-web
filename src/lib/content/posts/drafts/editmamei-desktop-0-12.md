@@ -26,7 +26,7 @@ There is a new Account page above Settings. It shows how many credits you have l
 and when your next free ones arrive. You can also turn saved chats off there, or sign out.
 
 The Editmamei Connect screen is now called Cloud photos. It lists the photos you edited in the cloud,
-in Editmamei Chat or from an AI app, and opens them in Photoshop.
+in Editmamei Chat or from an AI app, and opens them in the editor you use.
 
 ## Getting it
 

@@ -456,9 +456,10 @@
 							copy of Node.js.
 						</li>
 						<li>
-							An AI: add a key under Settings → AI providers, or connect Claude Desktop, Claude
-							Code, Cursor or the ChatGPT desktop app under Settings → AI apps. Claude Desktop has
-							no Linux version: there, use the app’s own chat, Claude Code or Cursor.
+							An AI: sign in to your Editmamei account and the app’s chat is ready, add a key under
+							Settings → AI providers, or connect Claude Desktop, Claude Code, Cursor or the ChatGPT
+							desktop app under Settings → AI apps. Claude Desktop has no Linux version: there, use
+							the app’s own chat, Claude Code or Cursor.
 						</li>
 						<li>
 							On a Windows PC with Smart App Control turned on, Windows might block Editmamei
