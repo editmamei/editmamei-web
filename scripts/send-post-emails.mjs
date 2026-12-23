@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 export const EMAIL_POSTS_SINCE = '2026-11-12';
 /** Published posts that are not mailed. Take a slug out to mail its post at the next deploy. */
-export const NOT_MAILED = [];
+export const NOT_MAILED = ['editmamei-desktop-0-12'];
 export const SEGMENT_ID = '4496fce6-cedd-4a45-ab8b-cea7e58e2292';
 export const FROM = 'Editmamei <updates@noreply.editmamei.com>';
 export const SITE = 'https://editmamei.com';
