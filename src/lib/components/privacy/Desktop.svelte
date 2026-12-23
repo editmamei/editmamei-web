@@ -21,6 +21,10 @@
 	</li>
 	<li>A problem report is sent only when you press Send.</li>
 	<li>Your chats, settings and keys are kept on your computer.</li>
+	<li>
+		Remote control is off until you turn it on. While it is on, file names and previews of the
+		photos an AI app opens go through our servers to that app.
+	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
 	The legal basis and how long we keep data are at the end of this chapter.
@@ -31,8 +35,11 @@
 </h3>
 <p class="mt-3 text-copy text-brand/85">
 	The engine runs on your computer and talks to Photoshop, GIMP or PhotoCraft on the same computer.
-	It does not send your documents anywhere to edit them. The app's video and graphics tools draw
-	their pages with your system's own web view, on your computer. They download no browser.
+	It does not send your documents anywhere to edit them, and that is so with
+	<a href="#remote-control" class="font-semibold text-brand underline underline-offset-4"
+		>Remote control</a
+	> too. The app's video and graphics tools draw their pages with your system's own web view, on your
+	computer. They download no browser.
 </p>
 
 <h3 id="the-chat-and-your-ai-provider" class="mt-12 text-card font-bold text-brand">
@@ -144,12 +151,57 @@
 	applies.
 </p>
 
+<h3 id="remote-control" class="mt-12 text-card font-bold text-brand">Remote control</h3>
+<p class="mt-3 text-copy text-brand/85">
+	Remote control lets you edit the photos on this computer from Editmamei Chat, or from another AI
+	app on any device. It is off until you turn it on. It works only after you sign in, choose which
+	folders to share, and turn it on. It then stays on, also with the app's window closed, until you
+	turn it off or quit the app. On Windows you can choose to have it turn on by itself each time you
+	sign in to the computer. That is off unless you choose it.
+</p>
+<p class="mt-4 text-copy text-brand/85">
+	While it is on, these leave your computer, and only when the AI app asks for them:
+</p>
+<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
+	<li>
+		The names of the files and folders inside the folders you share, and where those folders are on
+		your computer. A path like this often includes your user name on the computer.
+	</li>
+	<li>
+		Facts about a photo the AI app opens: its size, its layers and any text in them, its colors, and
+		the details saved in the file, such as the camera, title and copyright.
+	</li>
+	<li>
+		Previews of a photo it opens, at most 2048 pixels on the long side, unless you switch previews
+		off. A preview can show one part of a photo up close.
+	</li>
+</ul>
+<p class="mt-4 text-copy text-brand/85">
+	The photo file itself is not sent. The edits are made on your computer, and finished photos are
+	saved there.
+</p>
+<p class="mt-4 text-copy text-brand/85">
+	All of this goes through Editmamei Connect and our relay, both hosted by Cloudflare, to the AI app
+	you use. They pass it on and don't keep it. What the AI app does with it is up to that company's
+	own policy. In Editmamei Chat,
+	<a href="#chat" class="font-semibold text-brand underline underline-offset-4">the Chat chapter</a>
+	says what is kept, and
+	<a href="#connect" class="font-semibold text-brand underline underline-offset-4"
+		>Connect's chapter</a
+	> says what your account keeps about your computer.
+</p>
+<p class="mt-4 text-copy text-brand/85">
+	On your computer, the app keeps a list of the newest 300 things AI apps did: when, which app, what
+	it did and the photo's file name. You can clear it. The key that identifies your computer is kept
+	in your system keychain, until you forget the computer.
+</p>
+
 <h3 id="what-editmamei-does-not-send-us" class="mt-12 text-card font-bold text-brand">
 	What Editmamei's software does not send us
 </h3>
 <p class="mt-3 text-copy text-brand/85">
-	Unless you choose Editmamei AI for the chat, or attach a picture of the app window to a problem
-	report, Editmamei's software does not send us:
+	Unless you choose Editmamei AI for the chat, turn on Remote control, or attach a picture of the
+	app window to a problem report, Editmamei's software does not send us:
 </p>
 <ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 	<li>
@@ -277,9 +329,9 @@
 	>, keeps usage statistics, feature names, diagnostic detail and the engine's update check off,
 	including the app's own events. While it is on, the app does not send problem reports: it offers
 	to save them to a file instead. Things you set up yourself still connect: your AI provider,
-	Editmamei Connect, a Pro license and its module updates, and an app update you ask for. The font
-	download described below does not happen in offline mode. An engine that is already running
-	follows offline mode from its next start.
+	Editmamei Connect, Remote control, a Pro license and its module updates, and an app update you ask
+	for. The font download described below does not happen in offline mode. An engine that is already
+	running follows offline mode from its next start.
 </p>
 
 <h3 id="other-requests-the-software-makes" class="mt-12 text-card font-bold text-brand">
@@ -493,6 +545,29 @@
 					user account.
 				</td>
 				<td class="py-3">Until you remove it</td>
+			</tr>
+			<tr class="border-b border-brand/20">
+				<td class="py-3 pr-4">Remote control: the folders you share and your switches</td>
+				<td class="py-3 pr-4"
+					><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
+						>remote.json</code
+					> in the app's settings folder</td
+				>
+				<td class="py-3">Until you delete it</td>
+			</tr>
+			<tr class="border-b border-brand/20">
+				<td class="py-3 pr-4">Remote control: what AI apps did, the newest 300</td>
+				<td class="py-3 pr-4"
+					><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
+						>remote-activity.json</code
+					> in the app's data folder</td
+				>
+				<td class="py-3">Until you clear the list</td>
+			</tr>
+			<tr class="border-b border-brand/20">
+				<td class="py-3 pr-4">The key that identifies this computer for Remote control</td>
+				<td class="py-3 pr-4">Your system keychain, as above</td>
+				<td class="py-3">Until you forget the computer in the app</td>
 			</tr>
 			<tr class="border-b border-brand/20">
 				<td class="py-3 pr-4">Your Pro license key</td>
