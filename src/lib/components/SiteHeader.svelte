@@ -133,7 +133,7 @@
 			class="flex min-w-0 items-center gap-2.5 overflow-hidden font-bold tracking-tight text-brand"
 			aria-label="Editmamei Design Studio home"
 		>
-			<img src="/icons/icon-64.png" alt="" width="40" height="40" class="size-9 shrink-0" />
+			<img src="/icons/icon-64.png?v=2" alt="" width="40" height="40" class="size-9 shrink-0" />
 			<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
 			<span class="flex flex-col leading-none max-[359px]:hidden">
 				<span class="text-lg leading-tight">Editmamei</span>

@@ -247,7 +247,13 @@
 			class="mt-10 flex flex-col gap-3 border-t border-brand/15 pt-6 text-fine text-brand/75 sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p class="flex items-center gap-2">
-				<img src="/icons/favicon-32.png" alt="" width="20" height="20" class="size-5 rounded-md" />
+				<img
+					src="/icons/favicon-32.png?v=2"
+					alt=""
+					width="20"
+					height="20"
+					class="size-5 rounded-md"
+				/>
 				<span>© {year} Editmamei</span>
 			</p>
 			<p class="flex flex-wrap items-center gap-x-4 gap-y-1">

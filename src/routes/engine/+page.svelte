@@ -128,7 +128,7 @@
 	title="Editmamei Engine: Photoshop, GIMP and PhotoCraft MCP server"
 	description="Add Photoshop, GIMP and PhotoCraft to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
-	image="/og/engine-2.jpg"
+	image="/og/engine-3.jpg"
 	imageAlt="Editmamei Engine: Photoshop, GIMP and PhotoCraft, inside your AI app. Beside it, a waterfall photo being edited in Photoshop."
 	schema={[engineApp, desktopHeroVideo]}
 />

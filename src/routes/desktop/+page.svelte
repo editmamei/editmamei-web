@@ -83,7 +83,7 @@
 	title="Editmamei Desktop: your AI, working in Photoshop and GIMP"
 	description="The app for Windows, Mac and Linux. Your AI edits photos in Photoshop, GIMP or PhotoCraft for free. Pro adds design, video and sound for $9 a month."
 	path="/desktop"
-	image="/og/desktop-2.jpg"
+	image="/og/desktop-3.jpg"
 	imageAlt="Editmamei Desktop: the full set of AI tools, on your computer. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
 	schema={[desktopApp]}
 />

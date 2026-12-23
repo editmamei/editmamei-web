@@ -117,7 +117,7 @@ tool_timeout_sec = 600`;
 	title="Photoshop MCP server for Claude, ChatGPT, Cursor: Editmamei"
 	description="A free Photoshop MCP server. Your AI app edits in Photoshop on your computer, in adjustment layers and masks you can keep editing. Install with one command."
 	path="/photoshop-mcp-server"
-	image="/og/photoshop-mcp-server-2.jpg"
+	image="/og/photoshop-mcp-server-3.jpg"
 	imageAlt="The Photoshop MCP server for your AI app. Beside it, a waterfall photo being edited in Photoshop."
 	schema={[engineApp, faqPage(faqs)]}
 />

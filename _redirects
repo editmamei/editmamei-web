@@ -37,10 +37,21 @@
 /account          https://connect.editmamei.com/account  302
 /account/         https://connect.editmamei.com/account  302
 #
-# 2026-12: the share pictures were redrawn. Old shared links still ask for the old ones.
-/og-image.png     /og-card-2.jpg  301
-/og/connect.jpg   /og/connect-2.jpg  301
-/og/engine.jpg    /og/engine-2.jpg  301
-/og/tools.jpg     /og/tools-2.jpg  301
-/og/connect-pricing.jpg  /og/connect-pricing-2.jpg  301
-/og/desktop-pricing.jpg  /og/desktop-pricing-2.jpg  301
+# The share pictures get a new name when they are redrawn. Old shared links still ask for the old ones.
+/og-image.png                        /og-card-3.jpg  301
+/og-card.jpg                         /og-card-3.jpg  301
+/og-card-2.jpg                       /og-card-3.jpg  301
+/og/connect.jpg                      /og/connect-3.jpg  301
+/og/connect-2.jpg                    /og/connect-3.jpg  301
+/og/desktop-2.jpg                    /og/desktop-3.jpg  301
+/og/engine.jpg                       /og/engine-3.jpg  301
+/og/engine-2.jpg                     /og/engine-3.jpg  301
+/og/tools.jpg                        /og/tools-3.jpg  301
+/og/tools-2.jpg                      /og/tools-3.jpg  301
+/og/pricing-2.jpg                    /og/pricing-3.jpg  301
+/og/photoshop-mcp-server-2.jpg       /og/photoshop-mcp-server-3.jpg  301
+/og/connect-pricing.jpg              /og/pricing-3.jpg  301
+/og/connect-pricing-2.jpg            /og/pricing-3.jpg  301
+/og/desktop-pricing.jpg              /og/pricing-3.jpg  301
+/og/desktop-pricing-2.jpg            /og/pricing-3.jpg  301
+/connect/connect-launch-poster.webp  /connect/connect-launch-poster-2.webp  301

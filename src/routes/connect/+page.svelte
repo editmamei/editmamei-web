@@ -133,7 +133,7 @@
 	title="Edit photos with ChatGPT or Claude: Editmamei Connect"
 	description="Edit your photos in ChatGPT, Claude or another AI app. Send one from your phone, say what you want, and get it back edited with real tools, not redrawn."
 	path="/connect"
-	image="/og/connect-2.jpg"
+	image="/og/connect-3.jpg"
 	imageAlt="Editmamei Connect: send a photo, get it back edited. Beside it, red flowers on a lava field before and after, everything else in black and white."
 	schema={[connectApp, connectFilmVideo]}
 />
@@ -314,7 +314,7 @@
 					controls
 					playsinline
 					preload="none"
-					poster="/connect/connect-launch-poster.webp"
+					poster="/connect/connect-launch-poster-2.webp"
 					width="1920"
 					height="1080"
 					onclick={startOnPicture}
