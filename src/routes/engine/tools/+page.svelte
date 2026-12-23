@@ -3,7 +3,6 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import ToolDirectory from '#lib/components/tools/ToolDirectory.svelte';
 	import { snapshot, toolCounts } from '#lib/content/tools/index.ts';
-	import { CONNECT_TOOLS_URL } from '#lib/links.ts';
 	import { engineApp } from '#lib/seo/schema.ts';
 </script>
 
@@ -23,10 +22,7 @@
 >
 	<p class="text-fine text-brand/85">
 		{toolCounts.total} MCP tools · {toolCounts.community} Community, {toolCounts.pro} Pro · Editmamei
-		{snapshot.version}, updated {snapshot.date} · Connect’s tools are on
-		<a href={CONNECT_TOOLS_URL} class="font-semibold text-brand underline underline-offset-4"
-			>connect.editmamei.com</a
-		>
+		{snapshot.version}, updated {snapshot.date}
 	</p>
 </PageHero>
 

@@ -11,7 +11,7 @@
 // - Engine (/engine): the MCP server on its own (npm `editmamei`, the .mcpb,
 //   the Claude plugin), for AI apps you already use and for developers.
 
-import { CHAT_PAGE, CONNECT_ACCOUNT_URL, CONNECT_TOOLS_URL, CONNECT_URL } from '#lib/links.ts';
+import { CHAT_PAGE, CONNECT_ACCOUNT_URL, CONNECT_URL } from '#lib/links.ts';
 
 export interface NavLink {
 	label: string;
@@ -71,10 +71,9 @@ export const connectNav: ProductNav = {
 			description: 'Your account, credits and settings.'
 		},
 		{
-			label: 'All Connect tools',
-			href: CONNECT_TOOLS_URL,
-			external: true,
-			description: 'Every tool Connect has.'
+			label: 'What to ask',
+			href: '/connect#prompts',
+			description: 'Edits to try on your own photo.'
 		},
 		// Last, so Open Connect stays the page's main action. Only in a build that has the web chat's address (preview builds, while it is not open).
 		...(CHAT_PAGE

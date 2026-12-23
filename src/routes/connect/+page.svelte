@@ -18,7 +18,6 @@
 		CONNECT_MCP_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_TERMS_URL,
-		CONNECT_TOOLS_URL,
 		TRY_CONNECT_HREF
 	} from '#lib/links.ts';
 
@@ -60,14 +59,44 @@
 		}
 	];
 
-	// Verbatim from Connect's own starter prompts (its tools page).
+	// Things to ask, by what the photo is for: plain requests, each one something Connect’s tools do.
 	const prompts = [
-		'Remove the trash can on the left side of the photo.',
-		'Turn this into a product photo for my Etsy shop, on a pure white background.',
-		'Show me this shirt in navy, olive and burgundy.',
-		'Blur the background like portrait mode.',
-		'Make it black and white with a dramatic sky.',
-		'Is this photo ready for an Amazon listing?'
+		{
+			title: 'Clean it up',
+			asks: [
+				'Remove the trash can on the left side of the photo.',
+				'Clean up the dust spots and small blemishes.',
+				'Make it brighter and fix the colors.',
+				'Smooth the skin a little. Keep it natural.'
+			]
+		},
+		{
+			title: 'Sell it online',
+			asks: [
+				'Turn this into a product photo for my Etsy shop, on a pure white background.',
+				'Show me this shirt in navy, olive and burgundy.',
+				'Cut out the product and give me a transparent PNG.',
+				'Is this photo ready for an Amazon listing?'
+			]
+		},
+		{
+			title: 'Post it',
+			asks: [
+				'Blur the background like portrait mode.',
+				'Make it black and white with a dramatic sky.',
+				'Split this panorama into an Instagram carousel.',
+				'Save this look as “summer” so I can use it again.'
+			]
+		},
+		{
+			title: 'Have fun',
+			asks: [
+				'Make a sticker of my dog with a white border.',
+				'Turn these photos into a collage.',
+				'Make a meme. Top text: “Monday morning”. Bottom text: “Already tired”.',
+				'Turn this into a demotivational poster titled “Ambition”.'
+			]
+		}
 	];
 
 	// The mindsets an open request can take on, as Connect names them.
@@ -162,7 +191,7 @@
 <div class="bg-paper text-brand">
 	<!-- The directors (Connect calls them mindsets), and things to ask -->
 	<section id="mindsets" class="scroll-mt-16 {band}" aria-labelledby="mindsets-title">
-		<div class="{column} grid gap-12 lg:grid-cols-2 lg:gap-16">
+		<div class="{column} grid gap-8 lg:grid-cols-2 lg:gap-16">
 			<div>
 				<h2 id="mindsets-title" class={heading}>
 					Say “make it better,” and a director takes it on.
@@ -172,8 +201,10 @@
 					light it and color it. It tells you which one it chose and what it plans to change, then
 					waits for your go.
 				</p>
-				<ul class="mt-6 grid gap-x-8 gap-y-2 text-copy font-bold sm:grid-cols-2">
-					{#each mindsets as m (m)}<li>The {m}</li>{/each}
+			</div>
+			<div>
+				<ul class="border-b border-brand/20 text-lead font-bold sm:grid sm:grid-cols-2 sm:gap-x-8">
+					{#each mindsets as m (m)}<li class="border-t border-brand/20 py-3">The {m}</li>{/each}
 				</ul>
 				<p class="mt-6 max-w-[42rem] text-copy text-brand/85">
 					These are six of the twelve. Connect calls them mindsets. You can name one, or turn them
@@ -186,22 +217,30 @@
 					>.
 				</p>
 			</div>
-			<!-- Connect’s own setup page links here. -->
-			<div id="prompts" class="scroll-mt-20">
-				<h2 class={heading}>Or ask for exactly what you want.</h2>
-				<ul class="mt-6 border-b border-brand/20 text-lead md:mt-8">
-					{#each prompts as p (p)}
-						<li class="border-t border-brand/20 py-3.5">“{p}”</li>
-					{/each}
-				</ul>
-				<p class="mt-6 text-copy">
-					<a
-						href={CONNECT_TOOLS_URL}
-						data-tracked
-						onclick={() => track('connect-open-tools')}
-						class={textLink}>See everything Connect can do</a
-					>
-				</p>
+		</div>
+	</section>
+
+	<!-- Connect’s own setup page and its old tools page lead here. -->
+	<section id="prompts" class="scroll-mt-16 bg-sage {band}" aria-labelledby="prompts-title">
+		<div class={column}>
+			<h2 id="prompts-title" class={heading}>Or ask for exactly what you want.</h2>
+			<p class={lead}>
+				Say it like this, with a photo of your own. If it’s not quite right, say “undo that” or
+				“make it subtler.”
+			</p>
+			<div class="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+				{#each prompts as group (group.title)}
+					<div>
+						<h3 class="text-card font-bold">{group.title}</h3>
+						<ul class="mt-3 border-b border-brand/20 text-copy">
+							{#each group.asks as ask, i (ask)}
+								<li class="border-t border-brand/20 py-3 {i > 2 ? 'max-md:hidden' : ''}">
+									“{ask}”
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
 			</div>
 		</div>
 	</section>

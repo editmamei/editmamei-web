@@ -23,7 +23,7 @@ And for posting: crops for each platform, a wide photo split into carousel slide
 
 ## Getting started
 
-Sign up at [connect.editmamei.com](https://connect.editmamei.com) with your email address. Your account works as soon as you confirm your email, and every account starts with 250 free credits, which pay for editing time on the server, plus up to 100 more each month. When you need more, there are credit packs from $10. The setup page walks you through adding Connect to Claude, and the [tools page](https://connect.editmamei.com/tools) has prompts to try on your first photo.
+Sign up at [connect.editmamei.com](https://connect.editmamei.com) with your email address. Your account works as soon as you confirm your email, and every account starts with 250 free credits, which pay for editing time on the server, plus up to 100 more each month. When you need more, there are credit packs from $10. The setup page walks you through adding Connect to Claude, and the [Connect page](/connect#prompts) has prompts to try on your first photo.
 
 If you'd rather have the edit in Photoshop as layers you can keep working on, the desktop app is still the one for that, and nothing about it changes.
 

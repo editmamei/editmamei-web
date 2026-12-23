@@ -6,7 +6,6 @@
 		CHAT_PAGE,
 		CHAT_URL,
 		CONNECT_PRIVACY_URL,
-		CONNECT_TOOLS_URL,
 		GITHUB_FAQ_DOCS_URL,
 		GITHUB_GIMP_DOCS_URL,
 		DESKTOP_INSTALL_UNIX,
@@ -210,7 +209,7 @@
 		{
 			q: 'What can Editmamei Connect do?',
 			a: 'Clean up a photo (remove an object by naming it, heal dust spots and small blemishes, fix brightness and color), make product photos (a white or studio backdrop, a transparent cutout, the same item in other colors, and a check against Amazon, Etsy, Shopify and eBay image guidelines), retouch portraits (background blur and light skin smoothing), apply looks you can save and reuse, make posts (platform crops, carousel slides, story frames, photo grids, memes and stickers), and run the same edit over up to ten photos at once.',
-			link: { href: CONNECT_TOOLS_URL, label: 'See every Connect tool' }
+			link: { href: '/connect#prompts', label: 'See what to ask for' }
 		},
 		{
 			q: 'Can I get a layered file from Editmamei Connect?',
