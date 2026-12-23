@@ -10,15 +10,43 @@
 
 /*
  * Editmamei Wink: our own typeface, in two cuts. Wink is tight, for headlines and the name; Wink Text is open,
- * for everything read. One file per weight, no request to another company. SIL Open Font License, with the name
- * reserved: static/fonts/OFL.txt has to stay beside the files.
+ * for everything read. One static file per weight, no request to another company. Headings ask for 750 and 780,
+ * which draw as Bold: only the name on the home page is Extrabold.
+ * Each weight comes twice: "-basic" holds what our own pages use and is all a visitor loads; the other holds the
+ * rest of the Western European letters. Both are cut in Editmamei Wink's own folder, not here.
+ * SIL Open Font License, with the name reserved: static/fonts/OFL.txt stays beside the files.
  */
 @font-face {
 	font-family: 'Editmamei Wink Text';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-regular-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
 	src: url('/fonts/editmamei-wink-text-regular.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-medium-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
 }
 @font-face {
 	font-family: 'Editmamei Wink Text';
@@ -26,6 +54,21 @@
 	font-weight: 500;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-text-medium.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-semibold-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
 }
 @font-face {
 	font-family: 'Editmamei Wink Text';
@@ -33,6 +76,21 @@
 	font-weight: 600;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-text-semibold.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-bold-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
 }
 @font-face {
 	font-family: 'Editmamei Wink Text';
@@ -40,6 +98,21 @@
 	font-weight: 700;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-text-bold.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-semibold-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
 }
 @font-face {
 	font-family: 'Editmamei Wink';
@@ -47,13 +120,43 @@
 	font-weight: 600;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-semibold.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
 }
 @font-face {
 	font-family: 'Editmamei Wink';
 	font-style: normal;
-	font-weight: 700 799; /* headings ask for 750 and 780; only the name is Extrabold */
+	font-weight: 700 799;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-bold-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 700 799;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-bold.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 800;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-extrabold-basic.woff2') format('woff2');
+	unicode-range:
+		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
+		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
 }
 @font-face {
 	font-family: 'Editmamei Wink';
@@ -61,6 +164,11 @@
 	font-weight: 800;
 	font-display: swap;
 	src: url('/fonts/editmamei-wink-extrabold.woff2') format('woff2');
+	unicode-range:
+		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
+		U+00FD-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0304, U+0306-030A,
+		U+0323, U+0327, U+2002, U+2009, U+200B, U+201A, U+201E, U+2032-2033, U+2044, U+2122, U+2191,
+		U+2193, U+2212;
 }
 @font-face {
 	font-family: 'Wink Text Fallback';
@@ -123,24 +231,7 @@
 	line-gap-override: 0%;
 }
 
-/*
- * Bricolage Grotesque — kept only for the gallery's share pictures (share-kit.js).
- * Self-hosted variable woff2 (weight 200–800, optical sizing applies
- * automatically by size). No Google Fonts request — keeps the static build
- * fully self-contained. Source: Google Fonts, OFL. Files in static/fonts/.
- */
-@font-face {
-	font-family: 'Bricolage Grotesque';
-	font-style: normal;
-	font-weight: 200 800;
-	font-display: swap;
-	src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
-	unicode-range:
-		U+00A1-00A2, U+00A4-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00F0, U+00F2-00FB,
-		U+00FD-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-2012,
-		U+2015-2017, U+201A-201B, U+201E-2021, U+2023-2025, U+2027-2038, U+203B-206F, U+2122, U+2191,
-		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* Letters Wink lacks (Polish, Czech, Turkish and more) come from the font it grew out of. OFL. */
 @font-face {
 	font-family: 'Bricolage Grotesque';
 	font-style: normal;
@@ -152,62 +243,6 @@
 		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
 		U+A720-A7FF;
 }
-
-@font-face {
-	font-family: 'Bricolage Grotesque';
-	font-style: normal;
-	font-weight: 200 800;
-	font-display: swap;
-	src: url('/fonts/bricolage-grotesque-basic-2.woff2') format('woff2');
-	unicode-range:
-		U+0020-007E, U+00A0, U+00A3, U+00A9, U+00B7, U+00D7, U+00E9, U+00F1, U+00FC, U+2013-2014,
-		U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC;
-}
-@font-face {
-	font-family: 'Bricolage Fallback';
-	font-weight: 100 500;
-	src: local('Arial');
-	size-adjust: 104.5%;
-	ascent-override: 89%;
-	descent-override: 25.8%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Bricolage Fallback';
-	font-weight: 501 740;
-	src: local('Arial Bold'), local('Arial');
-	size-adjust: 101%;
-	ascent-override: 92.1%;
-	descent-override: 26.7%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Bricolage Fallback';
-	font-weight: 741 900;
-	src: local('Arial Bold'), local('Arial');
-	size-adjust: 99%;
-	ascent-override: 93.9%;
-	descent-override: 27.3%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Bricolage Fallback Roboto';
-	font-weight: 100 500;
-	src: local('Roboto');
-	size-adjust: 105%;
-	ascent-override: 88.6%;
-	descent-override: 25.7%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Bricolage Fallback Roboto';
-	font-weight: 501 900;
-	src: local('Roboto Bold'), local('Roboto');
-	size-adjust: 107%;
-	ascent-override: 86.9%;
-	descent-override: 25.2%;
-	line-gap-override: 0%;
-}
 /*
  * Brand color tokens — single source of truth (centralized 2026-06-13).
  * Tailwind v4 turns each --color-* into utilities (bg-brand, text-accent,
@@ -218,11 +253,11 @@
 @theme {
 	/* Everything read is Wink Text. Headlines and the name are Wink (font-headline). */
 	--font-sans:
-		'Editmamei Wink Text', 'Wink Text Fallback', 'Wink Text Fallback Roboto', ui-sans-serif,
-		system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		'Editmamei Wink Text', 'Bricolage Grotesque', 'Wink Text Fallback', 'Wink Text Fallback Roboto',
+		ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-headline:
-		'Editmamei Wink', 'Wink Fallback', 'Wink Fallback Roboto', ui-sans-serif, system-ui,
-		-apple-system, 'Segoe UI', Roboto, sans-serif;
+		'Editmamei Wink', 'Bricolage Grotesque', 'Wink Fallback', 'Wink Fallback Roboto', ui-sans-serif,
+		system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
 	--color-brand: #143731; /* Evergreen — primary brand surface / text */
 	--color-brand-light: #1f4d44; /* lighter evergreen — button hover, borders/dividers */

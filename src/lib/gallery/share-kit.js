@@ -30,8 +30,8 @@ export const MAX_SLIDES = 10;
 
 const DEEP = '#0f2922';
 const ACCENT = '#ceff8c';
-const TITLE_FONT = '"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
-const BODY_FONT = '"Geist", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
+const TITLE_FONT = '"Editmamei Wink", ui-sans-serif, system-ui, sans-serif';
+const BODY_FONT = '"Geist", "Editmamei Wink Text", ui-sans-serif, system-ui, sans-serif';
 
 /**
  * The beats of a share: the before, one per chapter (its frame, or the after for a chapter with no frame),
@@ -94,7 +94,7 @@ export async function loadPictures(urls) {
 /** Wait for the faces the canvas text uses, so the first frame is not drawn in a fallback font. */
 export async function loadFonts() {
   if (!document.fonts || !document.fonts.load) return;
-  await Promise.all(['800 52px "Bricolage Grotesque"', '600 34px "Bricolage Grotesque"'].map((f) => document.fonts.load(f).catch(() => undefined)));
+  await Promise.all(['800 52px "Editmamei Wink"', '700 34px "Editmamei Wink"', '500 32px "Editmamei Wink Text"', '600 30px "Editmamei Wink Text"'].map((f) => document.fonts.load(f).catch(() => undefined)));
 }
 
 const ease = (p) => p * p * (3 - 2 * p);

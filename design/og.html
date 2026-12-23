@@ -10,9 +10,24 @@
 		-->
 		<style>
 			@font-face {
-				font-family: B;
-				src: url(../static/fonts/bricolage-grotesque-latin.woff2) format('woff2');
-				font-weight: 200 800;
+				font-family: Wink;
+				src: url(../static/fonts/editmamei-wink-bold.woff2) format('woff2');
+				font-weight: 700 799;
+			}
+			@font-face {
+				font-family: Wink;
+				src: url(../static/fonts/editmamei-wink-extrabold.woff2) format('woff2');
+				font-weight: 800;
+			}
+			@font-face {
+				font-family: WinkText;
+				src: url(../static/fonts/editmamei-wink-text-regular.woff2) format('woff2');
+				font-weight: 400;
+			}
+			@font-face {
+				font-family: WinkText;
+				src: url(../static/fonts/editmamei-wink-text-bold.woff2) format('woff2');
+				font-weight: 700;
 			}
 			* {
 				box-sizing: border-box;
@@ -23,7 +38,7 @@
 				width: 1200px;
 				height: 630px;
 				overflow: hidden;
-				font-family: B, sans-serif;
+				font-family: WinkText, sans-serif;
 				color: #143731;
 				background: #faf8f3;
 			}
@@ -50,8 +65,8 @@
 				align-items: center;
 				gap: 14px;
 				font-size: 32px;
+				font-family: Wink;
 				font-weight: 800;
-				letter-spacing: -0.02em;
 			}
 			.brand img {
 				width: 50px;
@@ -60,8 +75,9 @@
 				margin-top: 44px;
 				font-size: 64px;
 				line-height: 1;
+				font-family: Wink;
 				font-weight: 780;
-				letter-spacing: -0.045em;
+				letter-spacing: -0.01em;
 				text-wrap: balance;
 			}
 			p {

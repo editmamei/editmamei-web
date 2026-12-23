@@ -128,7 +128,7 @@ export function emailText(post) {
 export function emailHtml(post) {
 	const url = escapeHtml(postUrl(post.slug));
 	const font =
-		"font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+		"font-family:'Editmamei Wink Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
 	return [
 		'<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">',
 		escapeHtml(post.description),

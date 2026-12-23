@@ -1,5 +1,6 @@
 // The site is set in Editmamei Wink (headlines) and Wink Text (everything read), one file per weight. A character
-// they lack is drawn in another font, and a weight with no file is drawn in the wrong one.
+// they lack is drawn in another font, and a weight with no file is drawn in the wrong one. Each weight comes twice:
+// "-basic" holds what our pages use, and one character outside it makes the browser fetch the other file as well.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,9 +14,7 @@ const BUILD = join(ROOT, '.svelte-kit', 'cloudflare');
 const skip = existsSync(join(BUILD, 'index.html')) ? false : 'run npm run build first';
 
 const css = readFileSync(join(ROOT, 'src', 'routes', 'layout.css'), 'utf8');
-const files = [...css.matchAll(/url\('\/fonts\/(editmamei-wink[a-z-]*\.woff2)'\)/g)].map(
-	(m) => m[1]
-);
+const all = [...css.matchAll(/url\('\/fonts\/(editmamei-wink[a-z-]*\.woff2)'\)/g)].map((m) => m[1]);
 
 /** The characters a woff2 file really holds, from its own character table (WOFF2 sections 4 and 5; cmap format 4). */
 function characters(file) {
@@ -56,6 +55,18 @@ function characters(file) {
 	}
 	return held;
 }
+const small = all.filter((file) => file.endsWith('-basic.woff2'));
+const files = all.filter((file) => !small.includes(file));
+
+/** The ranges layout.css gives the face that uses this file. */
+function ranges(file) {
+	const face = css.split('@font-face').find((block) => block.includes(`/${file}'`));
+	return [...face.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)].map(([, from, to]) => [
+		parseInt(from, 16),
+		parseInt(to ?? from, 16)
+	]);
+}
+const inside = (list, code) => list.some(([from, to]) => code >= from && code <= to);
 
 test('every weight holds the same characters, English and Western European', () => {
 	assert.equal(files.length, 7);
@@ -70,24 +81,49 @@ test('every weight holds the same characters, English and Western European', () 
 		);
 });
 
+test('each small file holds what the page is told it holds, and never overlaps the other', () => {
+	assert.deepEqual(
+		small.map((file) => file.replace('-basic', '')),
+		files
+	);
+	const told = ranges(small[0]);
+	const rest = ranges(files[0]);
+	for (const file of small) {
+		assert.deepEqual(ranges(file), told, file);
+		const held = characters(file);
+		assert.ok(!held.has(0xe8), `${file} is cut down`);
+		for (const [from, to] of told)
+			for (let code = from; code <= to; code++) {
+				assert.ok(held.has(code), `U+${code.toString(16)} is missing from ${file}`);
+				assert.ok(!inside(rest, code), `U+${code.toString(16)} is in both`);
+			}
+	}
+	for (const file of files) {
+		assert.deepEqual(ranges(file), rest, file);
+		for (const code of characters(file))
+			assert.ok(inside(told, code) || inside(rest, code), `U+${code.toString(16)} is in neither`);
+	}
+});
+
 test('app.html preloads the two fonts every page opens with, and the license is beside the files', () => {
 	const app = readFileSync(join(ROOT, 'src', 'app.html'), 'utf8');
 	const preloaded = [...app.matchAll(/href="\/fonts\/([^"]+)"/g)].map((m) => m[1]);
 	assert.deepEqual(preloaded.sort(), [
-		'editmamei-wink-bold.woff2',
-		'editmamei-wink-text-regular.woff2'
+		'editmamei-wink-bold-basic.woff2',
+		'editmamei-wink-text-regular-basic.woff2'
 	]);
-	for (const file of preloaded) assert.ok(files.includes(file), file);
+	for (const file of preloaded) assert.ok(small.includes(file), file);
 	assert.match(
 		readFileSync(join(ROOT, 'static', 'fonts', 'OFL.txt'), 'utf8'),
 		/Reserved Font Name/
 	);
 });
 
-test('no built page needs a letter the font lacks', { skip }, () => {
-	const held = characters(files[0]);
-	// Signs, not letters: the old font had none of these either, and the system draws them.
-	const signs = new Set('→↗↓↑✓✎▾⇆');
+test('no built page needs more than the small files', { skip }, () => {
+	const told = ranges(small[0]);
+	const rest = ranges(files[0]);
+	// Signs, not letters: Wink has none of these, and the system draws them.
+	const signs = new Set('→↗✓✎▾⇆');
 	const pages = readdirSync(BUILD, { recursive: true }).filter((f) => String(f).endsWith('.html'));
 	assert.ok(pages.length > 30);
 	for (const page of pages) {
@@ -97,9 +133,14 @@ test('no built page needs a letter the font lacks', { skip }, () => {
 			.replace(/<head>[\s\S]*?<\/head>/, '')
 			.replace(/<(script|style|code|pre|svg)\b[\s\S]*?<\/\1>/g, '')
 			.replace(/<[^>]+>/g, '');
-		const extra = [...new Set(text)].filter(
-			(c) => !/\s/.test(c) && !signs.has(c) && !held.has(c.codePointAt(0))
+		const extra = [...new Set(text)].filter((c) => {
+			const code = c.codePointAt(0);
+			return !/\s/.test(c) && !signs.has(c) && !inside(told, code);
+		});
+		assert.deepEqual(
+			extra.map((c) => `${c}${inside(rest, c.codePointAt(0)) ? '' : ' (not in Wink at all)'}`),
+			[],
+			`${page} uses characters outside the small files`
 		);
-		assert.deepEqual(extra, [], `${page} uses characters the font lacks`);
 	}
 });
