@@ -42,8 +42,9 @@
 	see how a visit goes from page to page: the pages you open, what you click and when, and the site you
 	came from. Cloudflare keeps this with your IP address, your browser, device and language, your approximate
 	location, such as your city, and two random numbers, one for your browser and one for the visit. The
-	numbers are kept in your browser's storage for editmamei.com for up to a year. They are not a cookie,
-	and they are not sent to Editmamei Connect or to any other site.
+	numbers are kept in your browser's storage for editmamei.com, not in a cookie, and they are not sent
+	to Editmamei Connect or to any other site. We use them for up to a year; the next page you open here
+	after that removes them.
 </p>
 <p class="mt-6 text-copy text-brand/85">
 	You can change your choice at any time using the
@@ -70,9 +71,9 @@
 	buttons, and actions such as playing a video, using Cloudflare Zaraz. If you haven't accepted cookies,
 	each count holds the name of the action, the page it happened on, the time, your browser and device
 	type, and your approximate location, such as your city. Like any request to this site, it reaches Cloudflare
-	from your IP address, but we leave the address out of the count, along with anything that would tie
-	one click to another. It sets no cookies and stores nothing on your device, so it also runs whichever
-	choice you make. These counts aren't sent to anyone else, except that Clarity records the same actions
+	from your IP address, but we leave the address out of the count, and every count carries the same placeholder
+	instead of a number for your browser. It sets no cookies and stores nothing on your device, so it runs
+	even if you decline. These counts aren't sent to anyone else, except that Clarity records the same actions
 	if you accepted cookies. Cloudflare processes this data under its
 	<a
 		href="https://www.cloudflare.com/privacypolicy/"

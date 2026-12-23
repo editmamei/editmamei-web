@@ -29,7 +29,8 @@
 
 		resetOnceGuards();
 		identifyPage(nav.to?.url.pathname ?? '/');
-		viewPage();
+		// Back and Forward through the filters are no new page either.
+		if (!nav.shallow) viewPage(true);
 	});
 
 	// One soundtrack at a time: a video or audio that starts with sound, or gets it while playing, pauses any

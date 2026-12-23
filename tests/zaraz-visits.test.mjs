@@ -26,8 +26,19 @@ async function load({
 	const sent = [];
 	const set = (name, value) =>
 		Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
-	set('window', { location: new URL(href) });
-	set('document', { referrer });
+	const leave = new Set();
+	const cleared = [];
+	set('window', {
+		location: new URL(href),
+		addEventListener: (type, run) => type === 'pagehide' && leave.add(run)
+	});
+	set('document', {
+		referrer,
+		set cookie(line) {
+			cleared.push(line);
+		}
+	});
+	set('sessionStorage', { getItem: () => null, setItem() {}, removeItem() {} });
 	set('localStorage', {
 		getItem: (k) => store.get(k) ?? null,
 		setItem: (k, v) => store.set(k, v),
@@ -52,7 +63,7 @@ async function load({
 		});
 	});
 	const zaraz = await import(`../src/lib/analytics/zaraz.ts?load=${++fresh}`);
-	return { ...zaraz, store, sent };
+	return { ...zaraz, store, sent, cleared, leave: () => leave.forEach((run) => run()) };
 }
 const settle = () => new Promise((done) => setImmediate(done));
 const idsKept = (page) => JSON.parse(page.store.get(VISIT)).ids;
@@ -65,7 +76,8 @@ test('without this yes there is no page view, and nothing is kept', async () => 
 		page.countAction('install-npm-clicked');
 		assert.equal(page.sent.length, 1);
 		await page.sent[0].answer('{"visitor":"9"}');
-		assert.equal(page.store.has(VISIT), false);
+		assert.deepEqual(Object.fromEntries(page.store), kept);
+		assert.equal(page.sent[0].system.device.ip, '');
 	}
 });
 
@@ -97,7 +109,7 @@ test('after a yes, the ids Zaraz answers with go with everything that follows', 
 
 	await page.sent[1].answer('{"visitor":"9","later":true}');
 	assert.equal(idsKept(page), '{"visitor":"9","later":true}');
-	page.viewPage();
+	page.viewPage(true);
 	assert.equal(
 		page.sent[2].system.page.referrer,
 		undefined,
@@ -178,6 +190,98 @@ test('the ids last a year from the first one, however often the visitor returns'
 	assert.deepEqual(old.sent[0].system.cookies, {});
 });
 
+test('a page opened without a current yes, or after a year, removes ids left behind', async () => {
+	const visit = (since) => JSON.stringify({ ids: '{"visitor":"9"}', since });
+	for (const kept of [
+		{ [CONSENT]: 'granted', [VISIT]: visit(Date.now()) },
+		{ [VISIT]: visit(Date.now()) },
+		{ [CONSENT]: YES, [VISIT]: visit(Date.now() - 366 * DAY) },
+		{ [CONSENT]: YES, [VISIT]: visit(Date.now() + 9 * DAY) }
+	]) {
+		const page = await load({ kept });
+		page.viewPage(true);
+		assert.equal(page.store.has(VISIT), false);
+	}
+});
+
+test('leaving the page sends what was waiting, once', async () => {
+	const page = await load({ kept: { [CONSENT]: YES } });
+	page.viewPage(true);
+	page.countAction('checkout-clicked');
+	page.viewPage(true);
+	page.countAction('install-npm-clicked');
+	assert.equal(page.sent.length, 1);
+	page.leave();
+	const names = ['Pageview', 'checkout-clicked', 'Pageview', 'install-npm-clicked'];
+	assert.deepEqual(
+		page.sent.map((s) => s.name),
+		names
+	);
+	for (const s of [...page.sent]) await s.answer('{"visitor":"9"}');
+	assert.equal(page.sent.length, names.length);
+});
+
+test('an answer that never comes holds a click back two seconds at most', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const page = await load({ kept: { [CONSENT]: YES } });
+	page.viewPage(true);
+	page.countAction('install-npm-clicked');
+	t.mock.timers.tick(1999);
+	assert.equal(page.sent.length, 1);
+	t.mock.timers.tick(1);
+	assert.equal(page.sent.length, 2);
+	page.countAction('install-npm-clicked');
+	assert.equal(page.sent.length, 3, 'and later ones not at all');
+});
+
+test('a fetch that throws at once breaks neither the page nor the next click', async () => {
+	const page = await load({ kept: { [CONSENT]: YES } });
+	const { fetch } = globalThis;
+	globalThis.fetch = () => {
+		throw new Error('replaced');
+	};
+	assert.doesNotThrow(() => page.viewPage(true));
+	await settle();
+	globalThis.fetch = fetch;
+	page.countAction('install-npm-clicked');
+	assert.equal(page.sent.length, 1);
+});
+
+test('yes, no and yes again: an answer from before the no brings nothing back', async () => {
+	const page = await load({ kept: { [CONSENT]: YES } });
+	page.viewPage(true);
+	page.countAction('install-npm-clicked');
+	page.store.set(CONSENT, 'denied');
+	page.forgetVisit();
+	page.store.set(CONSENT, YES);
+	await page.sent[0].answer('{"visitor":"9"}');
+	assert.equal(page.store.has(VISIT), false);
+	assert.equal(page.sent[1].system.device.ip, '');
+});
+
+test('the banner: a yes files this page once, and a no removes the ids and the cookies of Clarity', async () => {
+	const { store, sent, cleared } = await load();
+	// The banner's own copy of the module, which clarity.ts shares.
+	const { setConsent } = await import('../src/lib/analytics/clarity.ts');
+	store.set(CONSENT, YES);
+	setConsent(true);
+	setConsent(true);
+	assert.deepEqual(
+		sent.map((s) => s.name),
+		['Pageview']
+	);
+	await sent[0].answer('{"visitor":"9"}');
+	assert.equal(store.has(VISIT), true);
+	assert.deepEqual(cleared, []);
+	store.set(CONSENT, 'denied');
+	setConsent(false);
+	assert.equal(store.has(VISIT), false);
+	assert.deepEqual(cleared, [
+		'_clck=; Max-Age=0; path=/; domain=editmamei.com',
+		'_clsk=; Max-Age=0; path=/; domain=editmamei.com'
+	]);
+});
+
 test('previews and local dev send nothing, whatever the answer', async () => {
 	const page = await load({ href: 'http://localhost:5173/', kept: { [CONSENT]: YES } });
 	page.viewPage();
@@ -189,4 +293,5 @@ test('the page and the snippet that loads Clarity read the same yes', () => {
 	const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 	assert.ok(read('src/lib/stores/cookieConsent.ts').includes(`const GRANTED = '${YES}'`));
 	assert.ok(read('src/app.html').includes(`=== '${YES}'`));
+	assert.match(read('src/routes/+layout.svelte'), /if \(!nav\.shallow\) viewPage\(true\);/);
 });

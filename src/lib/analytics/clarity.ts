@@ -183,16 +183,16 @@ export function setConsent(granted: boolean): void {
 			window.clarity?.('consent', false);
 			window.clarity?.('stop');
 			window.clarity = undefined;
-			// Someone whose earlier yes no longer counts is asked again with Clarity not loaded, so it
-			// can't clear its own cookies.
-			for (const name of ['_clck', '_clsk'])
-				document.cookie = `${name}=; Max-Age=0; path=/; domain=editmamei.com`;
 			sessionStorage.removeItem(TAB_ID_KEY);
 			sessionStorage.removeItem(CLARITY_TAB_KEY);
 		}
 	} catch {
 		// Clarity errors must never break the page.
 	}
-	if (granted) viewPage();
-	else forgetVisit();
+	if (granted) return viewPage();
+	forgetVisit();
+	// Someone whose earlier yes no longer counts is asked again with Clarity not loaded, so it can't
+	// clear its own cookies.
+	for (const name of ['_clck', '_clsk'])
+		document.cookie = `${name}=; Max-Age=0; path=/; domain=editmamei.com`;
 }
