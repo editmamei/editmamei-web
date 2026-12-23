@@ -12,9 +12,10 @@ Editmamei has [its own chat](/chat) now. Until this week, editing with nothing t
 
 This one started as a cyclist on a coast road under a pale sky, and the request was, "Make this feel like golden hour, with a warm orange sky."
 
-![A cyclist on a coast road under a pale sky, before the edit](/chat/ride-before.webp)
-
-![The same cyclist in warm light under an orange sky, after the edit](/chat/ride-after.webp)
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem">
+	<img src="/chat/ride-before.webp" alt="A cyclist on a coast road under a pale sky, before the edit" width="640" height="800" style="margin: 0; width: 100%; height: auto" />
+	<img src="/chat/ride-after.webp" alt="The same cyclist in warm light under an orange sky, after the edit" width="640" height="800" style="margin: 0; width: 100%; height: auto" />
+</div>
 
 You see each step while it works, and the edit keeps going on our server if you lock your phone or close the tab. The photo you get back is the one you sent, edited. AI finds things in it and fills in where you remove something, and the rest is the same kind of editing Editmamei has always done.
 
