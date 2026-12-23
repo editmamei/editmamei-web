@@ -27,6 +27,13 @@
 		a setting or a picture.
 	</p>
 	<p>
+		<strong>Photos that go to and from your computer.</strong> If you switch it on in Editmamei Desktop,
+		photos you add on another device are copied to your computer, and finished ones are copied back to
+		your account. Your account keeps them like any other photo you upload: for 24 hours, or in your photo
+		storage if your plan has it. If you turn on the photo folder, your computer can also list, rename,
+		move and delete the photos in your storage.
+	</p>
+	<p>
 		<strong>Referrals.</strong> If you sign up through someone's invite link, we keep who invited you,
 		to give them their credits.
 	</p>
@@ -51,8 +58,8 @@
 	</p>
 	<p>
 		<strong>Your credits.</strong> Each time credits are added or used: when, how many, and what for.
-		For answers in Editmamei Chat, that is the AI model's name; after two days, one line a day says how
-		many answers there were and what they took.
+		For answers from Editmamei AI, in Editmamei Chat or Editmamei Desktop, that is the AI model's name;
+		after two days, one line a day says how many answers there were and what they took.
 	</p>
 	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,

@@ -25,6 +25,10 @@
 		Remote control is off until you turn it on. While it is on, file names and previews of the
 		photos an AI app opens go through our servers to that app.
 	</li>
+	<li>
+		Photo files go between this computer and your account only if you switch that on, or turn on the
+		photo folder.
+	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
 	The legal basis and how long we keep data are at the end of this chapter.
@@ -35,7 +39,7 @@
 </h3>
 <p class="mt-3 text-copy text-brand/85">
 	The engine runs on your computer and talks to Photoshop, GIMP or PhotoCraft on the same computer.
-	It does not send your documents anywhere to edit them, and that is so with
+	It does not send your documents anywhere to edit them. That is so with
 	<a href="#remote-control" class="font-semibold text-brand underline underline-offset-4"
 		>Remote control</a
 	> too. The app's video and graphics tools draw their pages with your system's own web view, on your
@@ -61,8 +65,8 @@
 		your computer or hosted, such as LM Studio or a server you run yourself.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">Editmamei AI</strong>, our own hosted service (see
-		below).
+		<strong class="font-semibold text-brand">Editmamei AI</strong>, our own hosted service, once you
+		sign in to your Editmamei account (see below).
 	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
@@ -109,10 +113,11 @@
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">Editmamei AI.</strong> Editmamei AI is optional, and the
-	chat works without it. If you add it and choose it, everything listed above goes to Editmamei AI's
-	server instead of another provider's, and
+	chat works without it. When you choose it, everything listed above goes to Editmamei AI's server
+	instead of another provider's, and
 	<a href="#ai" class="font-semibold text-brand underline underline-offset-4">its own chapter</a> applies.
-	While it is added, the app also asks Editmamei AI for your remaining balance.
+	While you are signed in, the app also asks for the credits you have left and what used them, and lists
+	your cloud photos when you open that page. Your sign-in is kept in your computer's own password store.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">What you control:</strong>
@@ -177,8 +182,28 @@
 	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
-	The photo file itself is not sent. The edits are made on your computer, and finished photos are
-	saved there.
+	The edits are made on your computer, and finished photos are saved there. The photo files
+	themselves stay there too, unless you turn on one of these two switches. Both are off until you
+	do:
+</p>
+<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
+	<li>
+		<strong class="font-semibold text-brand">Get photos you add.</strong>
+		A photo you added on another device, such as your phone, is copied to the folder you chose for finished
+		photos when an AI app opens it.
+	</li>
+	<li>
+		<strong class="font-semibold text-brand">Send finished photos.</strong> A finished photo that was
+		made from one in your account is copied there after it is saved. Any other finished photo is sent
+		only when the AI app is asked to. Files with layers are never sent.
+	</li>
+</ul>
+<p class="mt-4 text-copy text-brand/85">
+	These files go straight between your computer and Editmamei Connect, not through the relay, and
+	never to the AI model.
+	<a href="#connect" class="font-semibold text-brand underline underline-offset-4"
+		>Connect's chapter</a
+	> says how long your account keeps them.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	All of this goes through Editmamei Connect and our relay, both hosted by Cloudflare, to the AI app
@@ -196,12 +221,43 @@
 	in your system keychain, until you forget the computer.
 </p>
 
+<h3 id="photo-folder" class="mt-12 text-card font-bold text-brand">
+	Your photo storage as a folder
+</h3>
+<p class="mt-3 text-copy text-brand/85">
+	If your plan has photo storage, Editmamei Desktop on Windows can show those photos as a folder in
+	File Explorer. It is off until you turn it on. While it is on:
+</p>
+<ul class="mt-3 space-y-2.5 text-copy text-brand/85">
+	<li>
+		Every photo you put in the folder is uploaded to your account and kept there. So is a photo you
+		save again: the original stays beside it.
+	</li>
+	<li>
+		A photo in your account is downloaded when you, or a program on your computer, open it. Until
+		then only its name, size and date are on your computer.
+	</li>
+	<li>
+		What you rename, move or delete in the folder is renamed, moved or put in the trash in your
+		account.
+	</li>
+	<li>
+		The app asks Connect for changes every 10 seconds while you use the computer, and every minute
+		when you don't. It also starts when you sign in to Windows, without a window. You can switch
+		that off.
+	</li>
+</ul>
+<p class="mt-4 text-copy text-brand/85">
+	No AI app is part of this. When you turn the folder off, the photos you downloaded stay on your
+	computer as ordinary files, and the rest are in your account only.
+</p>
+
 <h3 id="what-editmamei-does-not-send-us" class="mt-12 text-card font-bold text-brand">
 	What Editmamei's software does not send us
 </h3>
 <p class="mt-3 text-copy text-brand/85">
-	Unless you choose Editmamei AI for the chat, turn on Remote control, or attach a picture of the
-	app window to a problem report, Editmamei's software does not send us:
+	Unless you choose Editmamei AI for the chat, turn on Remote control or the photo folder, or attach
+	a picture of the app window to a problem report, Editmamei's software does not send us:
 </p>
 <ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 	<li>
@@ -254,9 +310,9 @@
 	installed, how many AI models you added for each provider type, which provider type the chat is set
 	to, which AI apps were set to use the app, whether a Pro license key has been entered (never the key),
 	and the chat's approval setting. Once per session: how long the app was open, how many times each of
-	its five screens was opened, how many chat runs, model replies and tool calls there were and how the
-	runs ended, and how often the engine stopped. On Windows, the uninstaller sends one last event saying
-	the app was removed.
+	Home, Chat, Mindsets, Cloud photos and Settings was opened, how many chat runs, model replies and tool
+	calls there were and how the runs ended, and how often the engine stopped. On Windows, the uninstaller
+	sends one last event saying the app was removed.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">Provider types and model names.</strong> The app reports
@@ -328,10 +384,11 @@
 		>npx -y editmamei config set offline true</code
 	>, keeps usage statistics, feature names, diagnostic detail and the engine's update check off,
 	including the app's own events. While it is on, the app does not send problem reports: it offers
-	to save them to a file instead. Things you set up yourself still connect: your AI provider,
-	Editmamei Connect, Remote control, a Pro license and its module updates, and an app update you ask
-	for. The font download described below does not happen in offline mode. An engine that is already
-	running follows offline mode from its next start.
+	to save them to a file instead, and it does not check for app updates when it opens. Things you
+	set up yourself still connect: your AI provider, your Editmamei account, Remote control, the photo
+	folder, a Pro license and its module updates, and an app update you ask for. The font download
+	described below does not happen in offline mode. An engine that is already running follows offline
+	mode from its next start.
 </p>
 
 <h3 id="other-requests-the-software-makes" class="mt-12 text-card font-bold text-brand">
@@ -351,13 +408,16 @@
 		>, or use the Check for updates toggle in the Claude Desktop extension settings.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">App updates (only when you ask).</strong>
-		The app checks for a new version only when you press Check for updates. It asks
+		<strong class="font-semibold text-brand">App updates.</strong>
+		The app can check for a new version when it opens. This is on for new installs. If you already had
+		the app, it asks you first and stays off until you say yes. Change it in Settings, then General, under
+		Check for app updates at launch. App versions without that setting check only when you press Check
+		for updates, which always works. The app asks
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>downloads.editmamei.com</code
 		>
-		for the latest version and, if you choose to install, downloads the update from there. The request
-		carries no install ID. Each update is checked against Editmamei's signature before it installs.
+		for the latest version, with no install ID. Nothing installs until you choose to. The update is then
+		downloaded from there and checked against Editmamei's signature before it installs.
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">Installing from a terminal.</strong>
@@ -395,15 +455,14 @@
 		channel, which is the same for every app install. The update check setting does not switch it off.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">Editmamei Connect (only if you link it).</strong>
-		Linking your Connect account in the app opens Connect's sign-in page in your browser. The app registers
-		itself with Connect and keeps the sign-in in your system keychain. Once linked, the app asks Connect
-		for your list of photos when you open your Connect photos in the app, and downloads a photo you pick
-		to
+		<strong class="font-semibold text-brand">Your Editmamei account (only if you sign in).</strong>
+		Signing in from the app opens the sign-in page of Editmamei Connect, which holds your account, in
+		your browser. The app keeps the sign-in in your system keychain. While you are signed in, the app
+		asks Connect for your list of photos when you open Cloud photos, and downloads a photo you pick to
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>~/.editmamei/connect</code
-		>. Unlinking asks Connect to end the sign-in. The app does not upload photos to Connect. What
-		Connect does with your account is in
+		>. Signing out asks Connect to end the sign-in. Cloud photos never uploads a photo. What Connect
+		does with your account is in
 		<a href="#connect" class="font-semibold text-brand underline underline-offset-4"
 			>Connect's chapter</a
 		>.
@@ -525,7 +584,7 @@
 				<td class="py-3">Until you remove the provider</td>
 			</tr>
 			<tr class="border-b border-brand/20">
-				<td class="py-3 pr-4">API keys and the Connect sign-in</td>
+				<td class="py-3 pr-4">API keys and the sign-in to your Editmamei account</td>
 				<td class="py-3 pr-4">
 					Your system keychain (Windows Credential Manager, macOS Keychain, or the Secret Service on
 					Linux). On Linux without a working keychain:
@@ -533,7 +592,7 @@
 					in the app's settings folder, readable only by your user account. Settings tells you when that
 					file is in use.
 				</td>
-				<td class="py-3">Until you remove the key or unlink</td>
+				<td class="py-3">Until you remove the key or sign out</td>
 			</tr>
 			<tr class="border-b border-brand/20">
 				<td class="py-3 pr-4">The Editmamei AI key</td>
@@ -563,6 +622,24 @@
 					> in the app's data folder</td
 				>
 				<td class="py-3">Until you clear the list</td>
+			</tr>
+			<tr class="border-b border-brand/20">
+				<td class="py-3 pr-4"
+					>Photos copied to and from your account: which file here is which photo there</td
+				>
+				<td class="py-3 pr-4"
+					><code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
+						>remote-photos.json</code
+					>,
+					<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
+						>photo-folder.json</code
+					>
+					and
+					<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
+						>photo-folder-known.json</code
+					> in the app's folders</td
+				>
+				<td class="py-3">Until you delete them</td>
 			</tr>
 			<tr class="border-b border-brand/20">
 				<td class="py-3 pr-4">The key that identifies this computer for Remote control</td>

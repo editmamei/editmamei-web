@@ -33,7 +33,8 @@
 		What those companies do with the conversation, and how long they keep it, is up to their own
 		policies, not this one. When a chat works on your own computer, the model gets the same things
 		from there: the steps, what they returned, and the newest previews. We send it to them only to
-		get your answer. The full photo is never sent to the model, only previews of it.
+		get your answer. The full photo is never sent to the model, only previews of it. A photo you add
+		for a chat on your computer goes to your account first, and your computer copies it from there.
 	</p>
 
 	<h3 id="chat-keep">What we keep, and for how long</h3>

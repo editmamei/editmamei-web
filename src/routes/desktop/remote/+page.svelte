@@ -46,6 +46,25 @@
 			switch is on the same page of the app, and it is off until you set it.
 		</p>
 
+		<h2 class={h2}>Send photos from your phone</h2>
+		<p class={text}>
+			In Editmamei Desktop, under Remote control, switch on Get photos you add. Then add a photo in
+			the chat on your phone, and it is copied to your computer when the edit starts. Switch on Send
+			finished photos too, and the finished one goes back to your account, where you can download it
+			on your phone. It is saved on your computer either way.
+		</p>
+		<p class={text}>
+			Your account keeps these photos for 24 hours, or in your photo storage if your plan has it.
+		</p>
+
+		<h2 class={h2}>See your photo storage in File Explorer</h2>
+		<p class={text}>
+			This needs Windows and a plan with photo storage. In Editmamei Desktop, open Cloud photos and
+			press Turn on. Your photos show up as files, with a folder for each album. A photo is
+			downloaded when you open it, and what you save in the folder goes to your account. Deleting a
+			photo there moves it to the trash of your account, where it stays for 30 days.
+		</p>
+
 		<h2 class={h2}>What an AI app can do</h2>
 		<p class={text}>
 			See the names in the folders you share, open photos from them, look at previews, edit, and
