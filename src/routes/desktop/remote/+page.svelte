@@ -70,6 +70,10 @@
 			Press Forget this computer in the app, or Remove in your account settings if you don’t have
 			the computer with you. It can’t connect again until you sign in on it.
 		</p>
+		<p class={text}>
+			An account has one computer. When another one takes its place, your AI apps ask you to sign in
+			again, so none of them can work on the new one before you say so.
+		</p>
 
 		<p class="mt-12 text-copy text-brand/85">
 			What leaves your computer while it is on is in
