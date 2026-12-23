@@ -2,6 +2,8 @@
 title: 'Editmamei Desktop 0.12: sign in and start editing'
 description: 'Editmamei Desktop 0.12 comes with an AI. Sign in with your Editmamei account and the chat is ready to edit in Photoshop, GIMP or PhotoCraft, with no key to paste.'
 date: 2026-12-23
+seoTitle: 'Editmamei Desktop 0.12: a chat with AI built in'
+seoDescription: 'Sign in with your Editmamei account and the Desktop chat is ready to edit in Photoshop, GIMP or PhotoCraft, with no key to paste.'
 ---
 
 Until now the chat in Editmamei Desktop needed an AI you brought yourself: a key from an AI
