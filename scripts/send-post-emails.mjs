@@ -25,6 +25,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const EMAIL_POSTS_SINCE = '2026-11-12';
+/** Published posts that are not mailed. Take a slug out to mail its post at the next deploy. */
+export const NOT_MAILED = ['introducing-editmamei-chat'];
 export const SEGMENT_ID = '4496fce6-cedd-4a45-ab8b-cea7e58e2292';
 export const FROM = 'Editmamei <updates@noreply.editmamei.com>';
 export const SITE = 'https://editmamei.com';
@@ -81,9 +83,9 @@ export function loadPosts(dir = DEFAULT_POSTS_DIR) {
 	);
 }
 
-/** Posts that are eligible to be mailed (on or after the since-date). */
-export function selectPosts(posts, since = EMAIL_POSTS_SINCE) {
-	return posts.filter((p) => p.date >= since);
+/** Posts that are eligible to be mailed (on or after the since-date, and not held back). */
+export function selectPosts(posts, since = EMAIL_POSTS_SINCE, held = NOT_MAILED) {
+	return posts.filter((p) => p.date >= since && !held.includes(p.slug));
 }
 
 /* ---------- the email ---------- */

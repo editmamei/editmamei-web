@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
 	EMAIL_POSTS_SINCE,
+	NOT_MAILED,
 	SEGMENT_ID,
 	FROM,
 	loadPosts,
@@ -82,6 +83,18 @@ test('selection: since-date cutoff, drafts and _ files excluded, slug from filen
 	const slugs = selectPosts(loadPosts(dir)).map((p) => p.slug);
 	assert.deepEqual(slugs, ['new-post', 'newer-post']);
 	assert.equal(EMAIL_POSTS_SINCE, '2026-11-12');
+});
+
+test('selection: a post held back is not mailed until its slug is taken out', () => {
+	const dir = postsDir({ 'a.md': post('a', '2026-12-01'), 'b.md': post('b', '2026-12-01') });
+	assert.deepEqual(
+		selectPosts(loadPosts(dir), EMAIL_POSTS_SINCE, ['a']).map((p) => p.slug),
+		['b']
+	);
+	const published = new Set(loadPosts().map((p) => p.slug));
+	for (const slug of NOT_MAILED) assert.ok(published.has(slug), `${slug} is not a published post`);
+	const mailed = selectPosts(loadPosts()).map((p) => p.slug);
+	for (const slug of NOT_MAILED) assert.ok(!mailed.includes(slug));
 });
 
 test('selection: quoted frontmatter values are unquoted', () => {
