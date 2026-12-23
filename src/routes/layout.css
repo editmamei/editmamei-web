@@ -9,7 +9,122 @@
 @custom-variant phone (@media (hover: none) and (pointer: coarse));
 
 /*
- * Bricolage Grotesque — the brand typeface (headings, body, wordmark).
+ * Editmamei Wink: our own typeface, in two cuts. Wink is tight, for headlines and the name; Wink Text is open,
+ * for everything read. One file per weight, no request to another company. SIL Open Font License, with the name
+ * reserved: static/fonts/OFL.txt has to stay beside the files.
+ */
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-regular.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-medium.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-semibold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink Text';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-text-bold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-semibold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 700 799; /* headings ask for 750 and 780; only the name is Extrabold */
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-bold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Editmamei Wink';
+	font-style: normal;
+	font-weight: 800;
+	font-display: swap;
+	src: url('/fonts/editmamei-wink-extrabold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Wink Text Fallback';
+	font-style: normal;
+	font-weight: 100 550;
+	src: local('Arial');
+	size-adjust: 101%;
+	ascent-override: 93.1%;
+	descent-override: 25.7%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Wink Text Fallback';
+	font-style: normal;
+	font-weight: 551 900;
+	src: local('Arial Bold'), local('Arial');
+	size-adjust: 97%;
+	ascent-override: 96.9%;
+	descent-override: 26.8%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Wink Text Fallback Roboto';
+	font-style: normal;
+	font-weight: 100 550;
+	src: local('Roboto');
+	size-adjust: 101.5%;
+	ascent-override: 92.6%;
+	descent-override: 25.6%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Wink Text Fallback Roboto';
+	font-style: normal;
+	font-weight: 551 900;
+	src: local('Roboto Bold'), local('Roboto');
+	size-adjust: 103%;
+	ascent-override: 91.3%;
+	descent-override: 25.2%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Wink Fallback';
+	font-style: normal;
+	font-weight: 100 900;
+	src: local('Arial Bold'), local('Arial');
+	size-adjust: 91%;
+	ascent-override: 103.3%;
+	descent-override: 28.6%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Wink Fallback Roboto';
+	font-style: normal;
+	font-weight: 100 900;
+	src: local('Roboto Bold'), local('Roboto');
+	size-adjust: 96.5%;
+	ascent-override: 97.4%;
+	descent-override: 26.9%;
+	line-gap-override: 0%;
+}
+
+/*
+ * Bricolage Grotesque — kept only for the gallery's share pictures (share-kit.js).
  * Self-hosted variable woff2 (weight 200–800, optical sizing applies
  * automatically by size). No Google Fonts request — keeps the static build
  * fully self-contained. Source: Google Fonts, OFL. Files in static/fonts/.
@@ -101,10 +216,13 @@
  * Palette reference: design/palette.md.
  */
 @theme {
-	/* Bricolage Grotesque is the site-wide default sans (headings, body, wordmark). */
+	/* Everything read is Wink Text. Headlines and the name are Wink (font-headline). */
 	--font-sans:
-		'Bricolage Grotesque', 'Bricolage Fallback', 'Bricolage Fallback Roboto', ui-sans-serif,
+		'Editmamei Wink Text', 'Wink Text Fallback', 'Wink Text Fallback Roboto', ui-sans-serif,
 		system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-headline:
+		'Editmamei Wink', 'Wink Fallback', 'Wink Fallback Roboto', ui-sans-serif, system-ui,
+		-apple-system, 'Segoe UI', Roboto, sans-serif;
 
 	--color-brand: #143731; /* Evergreen — primary brand surface / text */
 	--color-brand-light: #1f4d44; /* lighter evergreen — button hover, borders/dividers */
@@ -120,17 +238,17 @@
 	 */
 	--text-display: clamp(2.4rem, 1.4rem + 4.2vw, 4.9rem); /* one statement on a page */
 	--text-display--line-height: 0.98;
-	--text-display--letter-spacing: -0.045em;
+	--text-display--letter-spacing: -0.015em;
 	--text-section: clamp(
 		2.25rem,
 		1.6rem + 2.6vw,
 		3.5rem
 	); /* the page's headline and each section's */
 	--text-section--line-height: 1.04;
-	--text-section--letter-spacing: -0.035em;
+	--text-section--letter-spacing: -0.01em;
 	--text-card: clamp(1.375rem, 1.3rem + 0.32vw, 1.625rem); /* a card, a plan, a person in a list */
 	--text-card--line-height: 1.2;
-	--text-card--letter-spacing: -0.02em;
+	--text-card--letter-spacing: 0em;
 	--text-lead: clamp(1.1875rem, 1.13rem + 0.24vw, 1.375rem); /* the line under a headline */
 	--text-lead--line-height: 1.45;
 	--text-copy: clamp(1.0625rem, 1.04rem + 0.08vw, 1.125rem); /* everything read, and buttons */
@@ -165,6 +283,10 @@
 @layer base {
 	:is(h1, h2, h3) {
 		text-wrap: balance;
+	}
+	/* The three headline sizes, and an article's own headings. */
+	:is(.text-display, .text-section, .text-card, .prose :is(h1, h2, h3)) {
+		font-family: var(--font-headline);
 	}
 }
 

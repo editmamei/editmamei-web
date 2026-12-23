@@ -42,7 +42,7 @@
 			<p class="text-copy font-bold text-brand/75">Editmamei Engine</p>
 			<h1
 				id="desktop-title"
-				class="mt-3 max-w-[62rem] text-display font-[780] text-balance md:mt-4"
+				class="mt-3 max-w-[64rem] text-display font-[780] text-balance md:mt-4"
 			>
 				Photoshop, GIMP and PhotoCraft, inside the AI app you already use.
 			</h1>

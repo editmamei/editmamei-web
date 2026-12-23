@@ -1,5 +1,5 @@
-// Every page preloads a small cut of the brand font that holds only the characters the site uses. One character
-// outside it makes the browser fetch the full file as well, for every reader of that page.
+// The site is set in Editmamei Wink (headlines) and Wink Text (everything read), one file per weight. A character
+// they lack is drawn in another font, and a weight with no file is drawn in the wrong one.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,17 +12,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD = join(ROOT, '.svelte-kit', 'cloudflare');
 const skip = existsSync(join(BUILD, 'index.html')) ? false : 'run npm run build first';
 
-/** The ranges layout.css gives the face that uses this file. */
-function ranges(file) {
-	const css = readFileSync(join(ROOT, 'src', 'routes', 'layout.css'), 'utf8');
-	const face = css.split('@font-face').find((block) => block.includes(file));
-	return [...face.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)].map(([, from, to]) => [
-		parseInt(from, 16),
-		parseInt(to ?? from, 16)
-	]);
-}
-
-const inside = (list, code) => list.some(([from, to]) => code >= from && code <= to);
+const css = readFileSync(join(ROOT, 'src', 'routes', 'layout.css'), 'utf8');
+const files = [...css.matchAll(/url\('\/fonts\/(editmamei-wink[a-z-]*\.woff2)'\)/g)].map(
+	(m) => m[1]
+);
 
 /** The characters a woff2 file really holds, from its own character table (WOFF2 sections 4 and 5; cmap format 4). */
 function characters(file) {
@@ -64,28 +57,37 @@ function characters(file) {
 	return held;
 }
 
-test('the small cut holds every character the page is told it holds', () => {
-	const held = characters('bricolage-grotesque-basic-2.woff2');
-	assert.ok(held.has(0x41) && !held.has(0x100), 'the character table was read');
-	for (const [from, to] of ranges('bricolage-grotesque-basic-2.woff2'))
-		for (let code = from; code <= to; code++)
-			assert.ok(held.has(code), `U+${code.toString(16)} is drawn in another font`);
+test('every weight holds the same characters, English and Western European', () => {
+	assert.equal(files.length, 7);
+	const first = [...characters(files[0])].sort((a, b) => a - b);
+	for (const char of 'AZaz09éñüß×·–—‘’“”•…€™')
+		assert.ok(first.includes(char.codePointAt(0)), `${char} is drawn in another font`);
+	for (const file of files)
+		assert.deepEqual(
+			[...characters(file)].sort((a, b) => a - b),
+			first,
+			file
+		);
 });
 
-test('app.html preloads the small cut, and the two cuts of the font never overlap', () => {
+test('app.html preloads the two fonts every page opens with, and the license is beside the files', () => {
+	const app = readFileSync(join(ROOT, 'src', 'app.html'), 'utf8');
+	const preloaded = [...app.matchAll(/href="\/fonts\/([^"]+)"/g)].map((m) => m[1]);
+	assert.deepEqual(preloaded.sort(), [
+		'editmamei-wink-bold.woff2',
+		'editmamei-wink-text-regular.woff2'
+	]);
+	for (const file of preloaded) assert.ok(files.includes(file), file);
 	assert.match(
-		readFileSync(join(ROOT, 'src', 'app.html'), 'utf8'),
-		/href="\/fonts\/bricolage-grotesque-basic-2\.woff2"/
+		readFileSync(join(ROOT, 'static', 'fonts', 'OFL.txt'), 'utf8'),
+		/Reserved Font Name/
 	);
-	const rest = ranges('bricolage-grotesque-latin.woff2');
-	for (const [from, to] of ranges('bricolage-grotesque-basic-2.woff2'))
-		for (let code = from; code <= to; code++)
-			assert.ok(!inside(rest, code), `U+${code.toString(16)} is in both`);
 });
 
-test('no built page needs the full font', { skip }, () => {
-	const small = ranges('bricolage-grotesque-basic-2.woff2');
-	const full = ranges('bricolage-grotesque-latin.woff2');
+test('no built page needs a letter the font lacks', { skip }, () => {
+	const held = characters(files[0]);
+	// Signs, not letters: the old font had none of these either, and the system draws them.
+	const signs = new Set('→↗↓↑✓✎▾⇆');
 	const pages = readdirSync(BUILD, { recursive: true }).filter((f) => String(f).endsWith('.html'));
 	assert.ok(pages.length > 30);
 	for (const page of pages) {
@@ -95,10 +97,9 @@ test('no built page needs the full font', { skip }, () => {
 			.replace(/<head>[\s\S]*?<\/head>/, '')
 			.replace(/<(script|style|code|pre|svg)\b[\s\S]*?<\/\1>/g, '')
 			.replace(/<[^>]+>/g, '');
-		const extra = [...new Set(text)].filter((c) => {
-			const code = c.codePointAt(0);
-			return !inside(small, code) && inside(full, code);
-		});
-		assert.deepEqual(extra, [], `${page} uses characters outside the small font`);
+		const extra = [...new Set(text)].filter(
+			(c) => !/\s/.test(c) && !signs.has(c) && !held.has(c.codePointAt(0))
+		);
+		assert.deepEqual(extra, [], `${page} uses characters the font lacks`);
 	}
 });

@@ -109,7 +109,7 @@
 			<StudioRing />
 		</div>
 		<p
-			class="text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.02em] [@media(max-height:480px)]:text-[4.5rem]"
+			class="font-headline text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.01em] [@media(max-height:480px)]:text-[4.5rem]"
 		>
 			Editmamei
 		</p>

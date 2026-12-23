@@ -130,13 +130,13 @@
 	<div class="mx-auto flex max-w-[83rem] items-center justify-between gap-4 px-4 py-3 md:px-10">
 		<a
 			href="/"
-			class="flex min-w-0 items-center gap-2.5 overflow-hidden font-bold tracking-tight text-brand"
+			class="flex min-w-0 items-center gap-2.5 overflow-hidden font-bold text-brand"
 			aria-label="Editmamei Design Studio home"
 		>
 			<img src="/icons/icon-64.png?v=2" alt="" width="40" height="40" class="size-9 shrink-0" />
 			<!-- Below 360 px the name and the bar's button don't both fit: the icon stands alone. -->
 			<span class="flex flex-col leading-none max-[359px]:hidden">
-				<span class="text-lg leading-tight">Editmamei</span>
+				<span class="font-headline text-lg leading-tight">Editmamei</span>
 				<span
 					class="mt-0.5 text-[11px] font-semibold tracking-[0.16em] text-terracotta-ink uppercase"
 					>Design Studio</span

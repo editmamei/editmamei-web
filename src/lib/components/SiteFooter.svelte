@@ -21,7 +21,7 @@
 			<!-- Brand + where to find us -->
 			<div class="col-span-2 md:col-span-5 lg:col-span-2">
 				<p class="text-copy font-bold text-brand">
-					Editmamei <span class="font-medium text-brand/75">Design Studio</span>
+					Editmamei <span class="font-normal text-brand/75">Design Studio</span>
 				</p>
 				<p class="mt-2 max-w-md text-fine leading-relaxed text-brand/85">
 					One set of AI tools for photos, design, video and sound on your computer, with Editmamei
