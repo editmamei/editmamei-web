@@ -18,8 +18,14 @@
 	</p>
 	<ul>
 		<li>
-			<strong>Claude Haiku</strong> is run by Anthropic. See
-			<a href="https://privacy.claude.com" rel="noopener noreferrer">Anthropic's privacy center</a>.
+			<strong>Claude Haiku</strong> is made by Anthropic. We reach it through Cloudflare, with zero
+			data retention on: the conversation isn't stored once the model has answered. Anthropic may
+			still keep one where the law requires it, or for up to 2 years if its safety systems flag it.
+			See
+			<a
+				href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+				rel="noopener noreferrer">Anthropic's data retention page</a
+			>.
 		</li>
 		<li>
 			<strong>Inkling</strong> is run by Cloudflare for us. See
@@ -30,9 +36,9 @@
 		</li>
 	</ul>
 	<p>
-		What those companies do with the conversation, and how long they keep it, is up to their own
-		policies, not this one. We send it to them only to get your answer. The full photo is never sent
-		to the model, only previews of it.
+		We send the conversation to those companies only to get your answer. How they handle it is set
+		by their own policies, linked above. The full photo is never sent to the model, only previews of
+		it.
 	</p>
 
 	<h3 id="chat-keep">What we keep, and for how long</h3>

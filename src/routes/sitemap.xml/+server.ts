@@ -41,7 +41,7 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/photoshop-mcp-server', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/connect', lastmod: '2026-12-21', priority: '0.9', changefreq: 'monthly' },
 	...(CHAT_PAGE
-		? [{ path: '/chat', lastmod: '2026-12-22', priority: '0.9', changefreq: 'monthly' }]
+		? [{ path: '/chat', lastmod: '2026-12-23', priority: '0.9', changefreq: 'monthly' }]
 		: []),
 	{ path: '/pricing', lastmod: '2026-12-22', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/faq', lastmod: '2026-12-21', priority: '0.7', changefreq: 'monthly' },

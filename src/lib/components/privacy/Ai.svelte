@@ -32,10 +32,10 @@
 	</p>
 	<p>
 		Which company runs the model depends on the one you pick at the top of the chat: Claude Haiku is
-		run by Anthropic, and Inkling by Cloudflare for us, each under its own policy (<a href="#chat"
-			>linked above</a
-		>). We send them the conversation only to get your answer, and we keep none of it. What we note
-		for ourselves is the same as for Editmamei Chat, with nothing that says whose it was.
+		made by Anthropic, and Inkling is run by Cloudflare for us. How each one handles the
+		conversation is described <a href="#chat">above</a>. We send them the conversation only to get
+		your answer, and we keep none of it. What we note for ourselves is the same as for Editmamei
+		Chat, with nothing that says whose it was.
 	</p>
 	<p>
 		<strong>If you have a test key from us:</strong> it works until the test ends. For a test key we keep
