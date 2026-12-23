@@ -20,12 +20,11 @@
 		<li>
 			<strong>Claude Haiku</strong> is made by Anthropic. We reach it through Cloudflare, with zero
 			data retention on: the conversation isn't stored once the model has answered. Anthropic may
-			still keep one where the law requires it, or for up to 2 years if its safety systems flag it.
-			See
+			still keep one where the law requires it, or if its safety systems flag it.
 			<a
 				href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
-				rel="noopener noreferrer">Anthropic's data retention page</a
-			>.
+				rel="noopener noreferrer">Its data retention page</a
+			> says for how long.
 		</li>
 		<li>
 			<strong>Inkling</strong> is run by Cloudflare for us. See
