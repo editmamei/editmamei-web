@@ -34,5 +34,8 @@ in Editmamei Chat or from an AI app, and opens them in Photoshop.
 Settings and check for updates. If you had signed in to Editmamei Connect in the app before, sign in
 once more after the update.
 
+From this version on, the app can look for updates by itself when it opens. If you already had the
+app, it asks you first. It never installs one until you say so.
+
 The [privacy policy](/privacy#ai) says what Editmamei AI receives, which companies run the models,
 and what is kept.

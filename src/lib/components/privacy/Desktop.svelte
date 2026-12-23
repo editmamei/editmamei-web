@@ -203,9 +203,9 @@
 	installed, how many AI models you added for each provider type, which provider type the chat is set
 	to, which AI apps were set to use the app, whether a Pro license key has been entered (never the key),
 	and the chat's approval setting. Once per session: how long the app was open, how many times each of
-	its five screens was opened, how many chat runs, model replies and tool calls there were and how the
-	runs ended, and how often the engine stopped. On Windows, the uninstaller sends one last event saying
-	the app was removed.
+	Home, Chat, Mindsets, Cloud photos and Settings was opened, how many chat runs, model replies and tool
+	calls there were and how the runs ended, and how often the engine stopped. On Windows, the uninstaller
+	sends one last event saying the app was removed.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">Provider types and model names.</strong> The app reports
@@ -277,10 +277,10 @@
 		>npx -y editmamei config set offline true</code
 	>, keeps usage statistics, feature names, diagnostic detail and the engine's update check off,
 	including the app's own events. While it is on, the app does not send problem reports: it offers
-	to save them to a file instead. Things you set up yourself still connect: your AI provider,
-	Editmamei Connect, a Pro license and its module updates, and an app update you ask for. The font
-	download described below does not happen in offline mode. An engine that is already running
-	follows offline mode from its next start.
+	to save them to a file instead, and it does not check for app updates when it opens. Things you
+	set up yourself still connect: your AI provider, your Editmamei account, a Pro license and its
+	module updates, and an app update you ask for. The font download described below does not happen
+	in offline mode. An engine that is already running follows offline mode from its next start.
 </p>
 
 <h3 id="other-requests-the-software-makes" class="mt-12 text-card font-bold text-brand">
@@ -300,13 +300,16 @@
 		>, or use the Check for updates toggle in the Claude Desktop extension settings.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">App updates (only when you ask).</strong>
-		The app checks for a new version only when you press Check for updates. It asks
+		<strong class="font-semibold text-brand">App updates.</strong>
+		The app can check for a new version when it opens. This is on for new installs. If you already had
+		the app, it asks you first and stays off until you say yes. Change it in Settings, then General, under
+		Check for app updates at launch. App versions without that setting check only when you press Check
+		for updates, which always works. The app asks
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>downloads.editmamei.com</code
 		>
-		for the latest version and, if you choose to install, downloads the update from there. The request
-		carries no install ID. Each update is checked against Editmamei's signature before it installs.
+		for the latest version, with no install ID. Nothing installs until you choose to. The update is then
+		downloaded from there and checked against Editmamei's signature before it installs.
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">Installing from a terminal.</strong>
@@ -344,15 +347,14 @@
 		channel, which is the same for every app install. The update check setting does not switch it off.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">Editmamei Connect (only if you link it).</strong>
-		Linking your Connect account in the app opens Connect's sign-in page in your browser. The app registers
-		itself with Connect and keeps the sign-in in your system keychain. Once linked, the app asks Connect
-		for your list of photos when you open your Connect photos in the app, and downloads a photo you pick
-		to
+		<strong class="font-semibold text-brand">Your Editmamei account (only if you sign in).</strong>
+		Signing in from the app opens the sign-in page of Editmamei Connect, which holds your account, in
+		your browser. The app keeps the sign-in in your system keychain. While you are signed in, the app
+		asks Connect for your list of photos when you open Cloud photos, and downloads a photo you pick to
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>~/.editmamei/connect</code
-		>. Unlinking asks Connect to end the sign-in. The app does not upload photos to Connect. What
-		Connect does with your account is in
+		>. Signing out asks Connect to end the sign-in. Cloud photos never uploads a photo. What Connect
+		does with your account is in
 		<a href="#connect" class="font-semibold text-brand underline underline-offset-4"
 			>Connect's chapter</a
 		>.
@@ -474,7 +476,7 @@
 				<td class="py-3">Until you remove the provider</td>
 			</tr>
 			<tr class="border-b border-brand/20">
-				<td class="py-3 pr-4">API keys and the Connect sign-in</td>
+				<td class="py-3 pr-4">API keys and the sign-in to your Editmamei account</td>
 				<td class="py-3 pr-4">
 					Your system keychain (Windows Credential Manager, macOS Keychain, or the Secret Service on
 					Linux). On Linux without a working keychain:
@@ -482,7 +484,7 @@
 					in the app's settings folder, readable only by your user account. Settings tells you when that
 					file is in use.
 				</td>
-				<td class="py-3">Until you remove the key or unlink</td>
+				<td class="py-3">Until you remove the key or sign out</td>
 			</tr>
 			<tr class="border-b border-brand/20">
 				<td class="py-3 pr-4">The Editmamei AI key</td>
