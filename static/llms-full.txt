@@ -1,6 +1,6 @@
 # Editmamei Engine: full user documentation
 
-This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.1 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
+This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.3 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
 
 Contents: Getting started, Installation, AI apps, FAQ, Pro features, GIMP, PhotoCraft, Troubleshooting, Privacy and data handling.
 
@@ -482,7 +482,7 @@ Not supported: LM Studio (the model does not receive images that tools return, s
 
 ## Known limits across clients
 
-**Tool count.** Editmamei registers 48 tools in Community and 58 with Pro. The same tools serve Photoshop, GIMP and PhotoCraft. Some clients cap the number of tools:
+**Tool count.** A Community install lists 53 tools: the 48 it includes, and 5 that need Pro and say so when called. With Pro the list has 58. The same tools serve Photoshop, GIMP and PhotoCraft. Some clients cap the number of tools:
 
 - Cursor: commonly reported as 40. This figure is not in Cursor's documentation.
 - Windsurf / Devin Desktop: 100 ([docs](https://docs.devin.ai/desktop/cascade/mcp)).
@@ -1400,7 +1400,7 @@ None of these are needed. Add one to the `env` of Editmamei in your AI app's MCP
 | Setting                           | What it does                                                                                                                                                                                                                                                                                |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `EDITMAMEI_PHOTOCRAFT`            | `off`: PhotoCraft is not used, even when installed. `headless`: never use the window. Unset or `auto`: the window when PhotoCraft allows agents, headless otherwise. `bridge`: PhotoCraft's control server (below), also chosen by any other value when `EDITMAMEI_PHOTOCRAFT_PORT` is set. |
-| `EDITMAMEI_PHOTOCRAFT_READ_ROOTS` | Folders PhotoCraft may open photos from, separated by `;` on Windows and `:` elsewhere. Default: your home folder.                                                                                                                                                                          |
+| `EDITMAMEI_PHOTOCRAFT_READ_ROOTS` | Folders PhotoCraft may open photos and masks from, separated by `;` on Windows and `:` elsewhere. Default: your home folder.                                                                                                                                                                |
 | `EDITMAMEI_PHOTOCRAFT_WRITE_ROOT` | The one folder exports and saves go to. Default: `Pictures/Editmamei` in your home folder, created when needed.                                                                                                                                                                             |
 | `EDITMAMEI_PHOTOCRAFT_CLI`        | The full path to `photocraft-cli`, or to the PhotoCraft AppImage, when it isn't in a place Editmamei looks.                                                                                                                                                                                 |
 | `EDITMAMEI_PHOTOCRAFT_PORT`       | `bridge` only: the port PhotoCraft's control server listens on (`--control`).                                                                                                                                                                                                               |
@@ -1416,15 +1416,28 @@ photocraft --control 47911 --control-token-file C:/Users/you/.photocraft-token -
 
 Then set `EDITMAMEI_PHOTOCRAFT` to `bridge`, `EDITMAMEI_PHOTOCRAFT_PORT` and `EDITMAMEI_PHOTOCRAFT_TOKEN_FILE` to the same port and token file, and the folder settings to the same folders. PhotoCraft creates the token file the first time. Pick any free port.
 
+### Several conversations in one process
+
+An app that runs the engine as a library and serves several people or conversations from one process gives each its own PhotoCraft:
+
+- Make a `PhotoCraftBackend` per conversation, started `headless`. In the window (`auto` or `bridge`) every backend reaches the one PhotoCraft open there, with its documents and its own folder settings, so `withPhotoCraft` refuses a backend that isn't headless.
+- Give each its own write folder and its own read folders. PhotoCraft's read and write folders are where its file access stops, so no conversation's read folders may contain another conversation's folder (the write folder is always readable too). The default read folder, the home folder, is shared: set `readRoots` for each. The engine's temporary files (masks, composites, exports in progress) go in the write folder, so it must be the conversation's alone.
+- A backend belongs to one conversation for its whole life: never pool or reuse it. Close it when the conversation ends.
+- Run every call for the conversation inside `withPhotoCraft(backend, fn)` (`src/editors/photocraft/connection.ts`): verb calls, status, the document list. Everything under that call reaches that conversation's PhotoCraft, with its own documents, numbering and undo. Give the verb engine a `sessionKey` that names the same conversation: without it, a call that names no document takes the last document any conversation used, and in another conversation that id is another document.
+- `withPhotoCraft(undefined, fn)` runs a conversation with no PhotoCraft.
+
+Outside any such call the engine uses the one PhotoCraft it was started with, so the desktop app and the command-line server need nothing.
+
 ---
 
 ## Files
 
-PhotoCraft opens only photos inside its read folders and writes only inside its write folder. Headless, those are the folders above: your home folder to read, `Pictures/Editmamei` to write. In the PhotoCraft window, PhotoCraft's own AI agent folder settings apply, and Editmamei writes where they allow. A write outside the write folder is refused, and the error names the folder.
+PhotoCraft opens only photos and mask images inside its read folders and writes only inside its write folder. Headless, those are the folders above: your home folder to read, `Pictures/Editmamei` to write. In the PhotoCraft window, PhotoCraft's own AI agent folder settings apply, and Editmamei writes where they allow. A write outside the write folder is refused, and the error names the folder.
 
-`export_photo` picks the format from the extension: `.psd` keeps layers (and the open document becomes that file); `.jpg`, `.png`, `.webp` and `.tif` are flattened copies.
+`export_photo` picks the format from the extension: `.psd` keeps layers (and the open document becomes that file); `.jpg`, `.png`, `.webp` and `.tif` are flattened copies. Transparent areas go onto white unless you ask to keep them (`.png` and `.webp`). `lossless` writes a `.webp` without loss; the PhotoCraft window can use its own export settings instead, and `export_photo` then says so. `bit_depth` writes 8 or 16 bits from a copy, so the open document keeps its own; a `.psd` written that way leaves the open document as it is.
 
 - In the PhotoCraft window, JPEG and WebP quality can come from PhotoCraft's own export settings. `export_photo` warns when it couldn't use the quality you asked for.
+- A big save can take a while. Headless, Editmamei waits up to 10 minutes for PhotoCraft to finish one step; in the PhotoCraft window, or when it can't tell whether a window is open, it waits a minute, since a longer wait there is usually a dialog. When it stops waiting it says so: PhotoCraft may still finish the step, so check the document before trying again. An export it stopped waiting for doesn't reach the file you named: export it again.
 - PhotoCraft writes a Shadows/Highlights Smart Filter into a PSD or TIFF only with its default settings. `export_photo` warns when that happens. Keep the document open in PhotoCraft to keep re-tuning it.
 
 ---
@@ -1435,7 +1448,7 @@ Most tools and ops run the same as in Photoshop. The [tools list](https://github
 
 - No `retouch op=generative_remove` and no `replace_sky`: both are Photoshop features.
 - `develop` works on a layer (`adjust_layer`, `read_layer`) and opens raw files (`open_raw`), but doesn't read or write a raw file's own settings or presets.
-- `text` places text by position, not `on_object`, and doesn't warp it.
+- `text` places text by position, not `on_object`. `fit` shrinks text to its box, but not text that was scaled or rotated as a layer.
 - Clarity is a Camera Raw Smart Filter, because PhotoCraft has no Clarity adjustment layer.
 - `relight` adds one light, kept as an editable filter.
 - `actions` lists and plays the Actions in the PhotoCraft window; a headless session has none.
@@ -1721,8 +1734,9 @@ install (the `editmamei` MCP server), not about the
 [editmamei.com](https://editmamei.com) website, which has its own
 [privacy policy](https://editmamei.com/privacy).
 
-The short version: your photos aren't uploaded to us. What Editmamei sends to its own
-servers is content-free usage data, tied to a random install ID (documented field-for-field
+The short version: your photos aren't uploaded to us, unless you choose
+[Editmamei AI](#your-ai-assistant-is-a-cloud-service) as the AI in the Desktop app's chat. What
+Editmamei sends to its own servers is otherwise content-free usage data, tied to a random install ID (documented field-for-field
 below, and you can switch it off with one command). If you have Pro, your license key also goes
 to a third-party licensing service, and to Editmamei's delivery endpoint on each startup (see
 [Pro](#pro)). (When your AI assistant needs to see an edit, a preview goes to
@@ -1732,7 +1746,11 @@ that assistant, along with tool results; covered under "Your AI assistant is a c
 
 ## What Editmamei never sends to us
 
-There is one line Editmamei does not cross, on any setting or edition:
+There is one exception to this section: Editmamei AI, an AI you can choose in the Desktop app's
+chat. Editmamei runs that service, so what the chat sends goes to Editmamei, as it would to any other
+AI provider you choose. See [Your AI assistant is a cloud service](#your-ai-assistant-is-a-cloud-service).
+
+Apart from that, there is one line Editmamei does not cross, on any setting or edition:
 
 - **Your images.** No photos, previews, thumbnails, layer renders, or other pixel data are ever
   sent to Editmamei.
@@ -1749,7 +1767,7 @@ channel, or a value you gave a tool, and that name is sent as written. See
 [Diagnostic event](#diagnostic-event-only-if-you-opt-in).
 
 The previews your AI assistant looks at are a separate matter: that's your AI client talking
-to its own cloud, not Editmamei. See [Your AI assistant is a cloud service](#your-ai-assistant-is-a-cloud-service).
+to its own cloud, not Editmamei, unless the AI you chose is Editmamei AI. See [Your AI assistant is a cloud service](#your-ai-assistant-is-a-cloud-service).
 
 ---
 
@@ -1788,7 +1806,7 @@ run. These are the keys:
 | `telemetry.install_id` | string | random | A random ID, minted once, so installs can be counted without knowing who you are. It is not derived from anything about you, but it is stable, so it is still personal data and you have rights over it — see [Your rights, and the legal basis](#your-rights-and-the-legal-basis). **Read-only**: you can see it, but it isn't something you set. |
 | `privacy.send_previews_to_llm` | boolean | `true` | A control over sending images to your AI assistant. When `false`, no tool returns image bytes to the model: previews from `preview`, `selection_preview`, `find_objects` and `read_scene` (annotated images), and `compare` (before/after images; see [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for GIMP) come back as text only, with dimensions, numbers and a note that the image was withheld. This includes an image inside another tool's result, such as the last step of `run_steps`. GIMP's `latest-preview.jpg`, written on your own disk, is unaffected. |
 | `update_check` | boolean | `true` (on) | Check the public npm registry at startup for a newer version (see "Update check" below). The opt-out tier. |
-| `offline` | boolean | absent (off) | Offline mode. While it is on, `telemetry.usage`, `telemetry.features`, `telemetry.diagnostics` and `update_check` are off, and turning one of them on is refused until offline mode is off again. Turning it off leaves them off, to turn back on one by one. A Claude Desktop extension switch moved to on while it is on is overridden instead, and stays off until it is moved again. A value other than `false` reads as on. It also turns off the Editmamei Desktop app's own events. An engine that is already running follows it from its next start. It also stops the downloads described under [Render helper](#render-helper-the-windows-runtime-download) and [Pro](#pro). Anything you set up yourself, such as an online AI model, Connect or a Pro license, still connects. |
+| `offline` | boolean | absent (off) | Offline mode. While it is on, `telemetry.usage`, `telemetry.features`, `telemetry.diagnostics` and `update_check` are off, and turning one of them on is refused until offline mode is off again. Turning it off leaves them off, to turn back on one by one. A Claude Desktop extension switch moved to on while it is on is overridden instead, and stays off until it is moved again. A value other than `false` reads as on. It also turns off the Editmamei Desktop app's own events and its [check for app updates at launch](#app-updates), which comes back by itself if it was on. An engine that is already running follows it from its next start. It also stops the downloads described under [Render helper](#render-helper-the-windows-runtime-download) and [Pro](#pro). Anything you set up yourself, such as an online AI model, Connect or a Pro license, still connects. |
 | `editor` | string | `"auto"` | Pin which editor(s) register at boot: `auto`, `photoshop`, or `gimp`. The `EDITMAMEI_EDITOR` env var still wins if set. See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md#pinning-the-editor). |
 | `gimp_path` | string \| null | `null` | Pin a specific GIMP binary (an absolute path; `EDITMAMEI_GIMP_PATH=flatpak` is the way to use Flatpak). `null` = auto-detect (the `EDITMAMEI_GIMP_PATH` env var still wins if set). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md#pointing-at-a-custom-install). |
 | `desktop_toggles` | object | absent | The Claude Desktop extension's toggle values at its last launch, so Editmamei can tell when one was changed. Written by Editmamei, and never sent anywhere. |
@@ -2320,8 +2338,8 @@ measurements, and document metadata. That's a property of
 using a cloud AI, and a function of which assistant you choose, not a hop Editmamei adds.
 
 **Editmamei AI.** One exception: if you choose Editmamei AI in the Desktop app, Editmamei runs that
-AI service. It has its own [privacy policy](https://ai.editmamei.com/privacy), which covers what it
-receives and keeps.
+AI service, and your Editmamei account's credits pay for it. The
+[privacy policy](https://editmamei.com/privacy#ai) says what it receives and keeps.
 
 ---
 
@@ -2463,7 +2481,7 @@ counts described under "App counts", with no install ID.
 |---|---|
 | `v`, `type`, `install_id`, `ts_bucket`, `app_version`, `platform` | As above. |
 | `open_s` | Seconds the app was open, up to a day. A session that crosses midnight is closed and a new one starts. |
-| `screen_home`, `screen_chat`, `screen_mindsets`, `screen_connect`, `screen_settings` | How many times each of the app's five screens was opened. Nothing about what was on them. |
+| `screen_home`, `screen_chat`, `screen_mindsets`, `screen_connect`, `screen_settings` | How many times Home, Chat, Mindsets, Cloud photos and Settings were opened. Nothing about what was on them. |
 | `chat_runs` | How many times you sent something to the chat. |
 | `chat_steps`, `chat_tool_calls` | How many model replies and editing-tool calls those runs made. A count, never which tools or with what. |
 | `runs_plan`, `runs_edit` | Runs in Plan mode and in Edit mode. |
@@ -2550,6 +2568,9 @@ A model's name is something you typed or picked, so it is treated as text that m
 
 ### What the app never sends
 
+The app's own events never carry any of this. The chat is separate: what you write there and the photos
+in it go to the AI you chose, which is Editmamei's own service if you chose Editmamei AI.
+
 - What you type or what the assistant says: no chat text, prompts or replies.
 - Your API keys, or the addresses of the providers you add.
 - File names, file paths or folder names.
@@ -2572,6 +2593,24 @@ the same nightly job as the engine's per-install counts. App counts carry no ins
 24 months, like the feature names above. As with those, a daily row can on a quiet day be matched to
 one install's activity, so they are described as having no ID, never as anonymous. Your rights to
 access and erasure, below, cover the per-install rows too.
+
+### App updates
+
+The app can check for a new version of itself when it opens. The check is on for a new install. If
+you already had the app, it asks you first, and the check stays off until you say yes. A yes also
+checks right away. Change it in Settings, then General, under **Check for app updates at launch**.
+App versions without that setting check only when you press **Check for updates** in Settings, and
+that button works with the setting off too.
+
+- The app asks `downloads.editmamei.com` for the latest version. The request carries no install ID
+  and no usage data.
+- Nothing installs until you choose to. The update is then downloaded from the same place, and
+  checked against Editmamei's signature before it installs.
+- At launch, a check that fails says nothing and is not repeated until the next launch.
+- Offline mode, or a settings file that can't be read, turns the check at launch off. A copy
+  installed with Nix never checks, because Nix updates it.
+- Your answer is kept in `update-check.json`, in the app's own settings folder on your computer. It
+  is separate from the engine's `update_check` setting, described under [Update check](#update-check).
 
 ### Problem reports
 
