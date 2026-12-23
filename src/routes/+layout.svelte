@@ -6,6 +6,7 @@
 	import ConsentBanner from '#lib/components/ConsentBanner.svelte';
 	import { identifyPage, resetOnceGuards } from '#lib/analytics/clarity.ts';
 	import { startClickTracking } from '#lib/analytics/click-tracking.ts';
+	import { viewPage } from '#lib/analytics/zaraz.ts';
 	import { startSmoothAnchors } from '#lib/smooth-anchors.ts';
 	import { onMount } from 'svelte';
 
@@ -17,17 +18,18 @@
 	// A link to a place on the same page scrolls there.
 	onMount(startSmoothAnchors);
 
-	// Two things have to happen on every navigation, including the initial one.
+	// Three things have to happen on every navigation, including the initial one.
 	// Clarity files each page view as its own session unless we hand it a session
 	// ID (cookieless mode has no `_clsk` to do that for us), and the trackOnce
 	// guards are module-scoped, so they would suppress engagement events on every
-	// page after the first.
+	// page after the first. And Zaraz files a page view, for a visitor who accepted cookies.
 	afterNavigate((nav) => {
 		// The /tools filters update the URL with a shallow goto: not a new page view.
 		if (nav.shallow && nav.type === 'goto') return;
 
 		resetOnceGuards();
 		identifyPage(nav.to?.url.pathname ?? '/');
+		viewPage();
 	});
 
 	// One soundtrack at a time: a video or audio that starts with sound, or gets it while playing, pauses any

@@ -92,7 +92,8 @@
 				else window.setTimeout(load, 2000);
 			};
 			try {
-				if (localStorage.getItem('editmamei-cookie-consent') === 'granted') window.startClarity();
+				// The same word as GRANTED in src/lib/stores/cookieConsent.ts.
+				if (localStorage.getItem('editmamei-cookie-consent') === 'granted-2') window.startClarity();
 			} catch {
 				/* no storage: no answer to read, so no recording */
 			}

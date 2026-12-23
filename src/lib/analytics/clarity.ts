@@ -19,10 +19,11 @@
  * infrastructure" section — these events don't reconcile into the
  * product's privacy framing.
  *
- * `track()` also posts each event to Cloudflare Zaraz, whose counts can be read
- * by API. It calls Zaraz's HTTP Events API rather than loading the Zaraz script,
- * because the script sets a cookie before any cookie choice.
+ * `track()` also counts each event in Cloudflare Zaraz, whose counts can be read
+ * by API (zaraz.ts).
  */
+
+import { countAction, forgetVisit, viewPage } from '#lib/analytics/zaraz.ts';
 
 type ClarityFn = (
 	cmd: 'event' | 'set' | 'upgrade' | 'consent' | 'identify' | 'stop',
@@ -35,30 +36,6 @@ declare global {
 		/** Set in src/app.html: loads Clarity once, for a visitor who accepted cookies. */
 		startClarity?: () => void;
 	}
-}
-
-/** `eventsApiPath` in the zone's Zaraz config. */
-const ZARAZ_EVENTS_PATH = '/z/c7f3a9';
-
-function countInZaraz(name: string): void {
-	// Previews and local dev have no Zaraz, and would otherwise add to the counts.
-	if (window.location.hostname !== 'editmamei.com') return;
-	void fetch(ZARAZ_EVENTS_PATH, {
-		method: 'POST',
-		keepalive: true,
-		credentials: 'omit',
-		referrerPolicy: 'no-referrer',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({
-			events: [
-				{
-					client: { __zarazTrack: name },
-					// No query string: the page's address can carry session tokens.
-					system: { page: { url: window.location.origin + window.location.pathname } }
-				}
-			]
-		})
-	}).catch(() => {});
 }
 
 /**
@@ -79,7 +56,7 @@ export function track(name: string): void {
 		// Clarity errors must never break the page. Swallow.
 	}
 	try {
-		countInZaraz(name);
+		countAction(name);
 	} catch {
 		// see above
 	}
@@ -192,9 +169,9 @@ export function identifyPage(path: string): void {
 }
 
 /**
- * The visitor's answer to the cookie banner. Yes loads Clarity and files this page under the tab's
- * session. No stops it, has it clear its own cookies and forgets the tab's id; it is not loaded again
- * until another yes.
+ * The visitor's answer to the cookie banner, already stored. Yes loads Clarity, files this page under
+ * the tab's session, and files it in Zaraz as a page view. No stops Clarity, clears its cookies, and
+ * forgets the tab's id and the Zaraz ids; nothing is loaded or kept again until another yes.
  */
 export function setConsent(granted: boolean): void {
 	if (typeof window === 'undefined') return;
@@ -206,10 +183,16 @@ export function setConsent(granted: boolean): void {
 			window.clarity?.('consent', false);
 			window.clarity?.('stop');
 			window.clarity = undefined;
+			// Someone whose earlier yes no longer counts is asked again with Clarity not loaded, so it
+			// can't clear its own cookies.
+			for (const name of ['_clck', '_clsk'])
+				document.cookie = `${name}=; Max-Age=0; path=/; domain=editmamei.com`;
 			sessionStorage.removeItem(TAB_ID_KEY);
 			sessionStorage.removeItem(CLARITY_TAB_KEY);
 		}
 	} catch {
 		// Clarity errors must never break the page.
 	}
+	if (granted) viewPage();
+	else forgetVisit();
 }
