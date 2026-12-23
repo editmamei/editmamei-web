@@ -13,7 +13,7 @@
  * for everything read. One static file per weight, no request to another company. Headings ask for 750 and 780,
  * which draw as Bold: only the name on the home page is Extrabold.
  * Each weight comes twice: "-basic" holds what our own pages use and is all a visitor loads; the other holds the
- * rest of the Western European letters. Both are cut in Editmamei Wink's own folder, not here.
+ * rest of the Western European letters.
  * SIL Open Font License, with the name reserved: static/fonts/OFL.txt stays beside the files.
  */
 @font-face {

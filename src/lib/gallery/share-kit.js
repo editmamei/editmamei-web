@@ -30,8 +30,9 @@ export const MAX_SLIDES = 10;
 
 const DEEP = '#0f2922';
 const ACCENT = '#ceff8c';
-const TITLE_FONT = '"Editmamei Wink", ui-sans-serif, system-ui, sans-serif';
-const BODY_FONT = '"Geist", "Editmamei Wink Text", ui-sans-serif, system-ui, sans-serif';
+// Bricolage Grotesque draws the letters Wink does not have (Polish, Czech, Turkish).
+const TITLE_FONT = '"Editmamei Wink", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
+const BODY_FONT = '"Geist", "Editmamei Wink Text", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
 
 /**
  * The beats of a share: the before, one per chapter (its frame, or the after for a chapter with no frame),
@@ -91,10 +92,16 @@ export async function loadPictures(urls) {
   return Object.fromEntries(pairs);
 }
 
-/** Wait for the faces the canvas text uses, so the first frame is not drawn in a fallback font. */
-export async function loadFonts() {
+/**
+ * Wait for the faces the canvas text uses, so no frame is drawn in a fallback font. The browser fetches a font file only for
+ * the characters it is asked about, so it is asked about the words these beats show: a title in French needs a second file.
+ * @param {ReturnType<typeof timeline>} beats
+ */
+export async function loadFonts(beats) {
   if (!document.fonts || !document.fonts.load) return;
-  await Promise.all(['800 52px "Editmamei Wink"', '700 34px "Editmamei Wink"', '500 32px "Editmamei Wink Text"', '600 30px "Editmamei Wink Text"'].map((f) => document.fonts.load(f).catch(() => undefined)));
+  const words = ['Editmamei', ...beats.flatMap((b) => [b.title, b.text, b.counter])].filter(Boolean).join(' ');
+  const faces = [`800 52px ${TITLE_FONT}`, `700 34px ${TITLE_FONT}`, `500 32px ${BODY_FONT}`, `600 30px ${BODY_FONT}`];
+  await Promise.all(faces.map((f) => document.fonts.load(f, words).catch(() => undefined)));
 }
 
 const ease = (p) => p * p * (3 - 2 * p);

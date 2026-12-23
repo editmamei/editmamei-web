@@ -105,6 +105,26 @@ test('each small file holds what the page is told it holds, and never overlaps t
 	}
 });
 
+test('every weight the pages ask for has its own file', () => {
+	const faces = css.split('@font-face').flatMap((block) => {
+		const [, family] = block.match(/font-family: '(Editmamei Wink(?: Text)?)'/) ?? [];
+		const [, from, to = from] = block.match(/font-weight: (\d+)(?: (\d+))?;/) ?? [];
+		const [, file] = block.match(/editmamei-wink-(?:text-)?([a-z]+)\.woff2/) ?? [];
+		return family && file ? [{ family, from: +from, to: +to, file }] : [];
+	});
+	const drawn = (family, weight) =>
+		faces
+			.filter((f) => f.family === family && f.from <= weight && weight <= f.to)
+			.map((f) => f.file);
+	const read = { 400: 'regular', 500: 'medium', 600: 'semibold', 700: 'bold' };
+	for (const [weight, file] of Object.entries(read))
+		assert.deepEqual(drawn('Editmamei Wink Text', +weight), [file], weight);
+	// Headlines ask for 750 and 780. Without the range they would all be drawn in Extrabold.
+	const headline = { 600: 'semibold', 700: 'bold', 750: 'bold', 780: 'bold', 800: 'extrabold' };
+	for (const [weight, file] of Object.entries(headline))
+		assert.deepEqual(drawn('Editmamei Wink', +weight), [file], weight);
+});
+
 test('app.html preloads the two fonts every page opens with, and the license is beside the files', () => {
 	const app = readFileSync(join(ROOT, 'src', 'app.html'), 'utf8');
 	const preloaded = [...app.matchAll(/href="\/fonts\/([^"]+)"/g)].map((m) => m[1]);
@@ -113,10 +133,13 @@ test('app.html preloads the two fonts every page opens with, and the license is 
 		'editmamei-wink-text-regular-basic.woff2'
 	]);
 	for (const file of preloaded) assert.ok(small.includes(file), file);
-	assert.match(
-		readFileSync(join(ROOT, 'static', 'fonts', 'OFL.txt'), 'utf8'),
-		/Reserved Font Name/
-	);
+	const license = readFileSync(join(ROOT, 'static', 'fonts', 'OFL.txt'), 'utf8');
+	for (const part of [
+		/Reserved Font Name "Editmamei Wink"/,
+		/The Bricolage Grotesque Project Authors/,
+		/SIL OPEN FONT LICENSE Version 1\.1/
+	])
+		assert.match(license, part);
 });
 
 test('no built page needs more than the small files', { skip }, () => {

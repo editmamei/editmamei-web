@@ -27,7 +27,7 @@ Measured from the 1024 px master, not auto-traced:
 - **E**: `build/extract_e.py` takes iso-contours of the anti-aliased lime coverage at 0.5 and reduces them to straight segments (28 polygons, 306 vertices; the art is all straight edges). Stored in `build/e_paths.json`.
 - **Ring**: a 27.7 px stroke at radius 474.3 about the canvas center, round ends at 31.73° and 57.87°. SVG has no conic gradient, so it is drawn as 120 short arcs, each with its own linear gradient.
 - **Spark**: the master's outline measured along rays from its center (dense near the tips), then a closed smooth spline.
-- **Wordmark**: Bricolage Grotesque ExtraBold at opsz 96 (the default instance of `static/fonts/bricolage-grotesque-latin.woff2`, OFL), converted to outlines with the font's pair kerning.
+- **Wordmark**: Bricolage Grotesque ExtraBold at opsz 96 (the default instance of `build/bricolage-grotesque-latin.woff2`, OFL: `static/fonts/OFL.txt`), converted to outlines with the font's pair kerning.
 
 The full-color mark renders within about 1 px of the master everywhere (anti-aliasing at edges only).
 

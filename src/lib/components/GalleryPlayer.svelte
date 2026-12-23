@@ -16,10 +16,11 @@
 		let gone = false;
 		(async () => {
 			try {
-				await loadFonts();
+				const beats = timeline(share);
+				await loadFonts(beats);
 				const pictures = await loadPictures([share.before, share.after, ...share.frames]);
 				if (gone || !canvas) return;
-				stop = play(canvas, timeline(share), pictures);
+				stop = play(canvas, beats, pictures);
 				playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 			} catch {
 				failed = true;

@@ -17,7 +17,7 @@ ns = runpy.run_path(str(BUILD / "build_mark.py"))
 ring_svg, spark_path, doc, wd, ww, cap = ns["ring_svg"], ns["spark_path"], ns["doc"], ns["wd"], ns["ww"], ns["cap"]
 LIME, EVERGREEN, LIME_CREAM, WHITE = "#92C33E", "#143731", "#CEFF8C", "#FFFFFF"
 
-font = TTFont(str(BUILD.parents[3] / "static" / "fonts" / "bricolage-grotesque-latin.woff2"))
+font = TTFont(str(BUILD / "bricolage-grotesque-latin.woff2"))
 gs = font.getGlyphSet()
 g = gs[font.getBestCmap()[ord("E")]]
 bp = BoundsPen(gs)

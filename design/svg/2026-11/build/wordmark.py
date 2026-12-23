@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 
 from pathlib import Path
 
-FONT = str(Path(__file__).resolve().parents[4] / "static" / "fonts" / "bricolage-grotesque-latin.woff2")
+FONT = str(Path(__file__).resolve().parent / "bricolage-grotesque-latin.woff2")
 
 
 def _kern_value(font, left, right):
