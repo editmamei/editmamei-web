@@ -1,6 +1,6 @@
-# Editmamei logo SVGs
+# Editmamei logo SVGs, the mark before December 2026
 
-Vector versions of the live mark (the engraved E in the gradient ring with the spark, `../Editmamei-icon.png`) and the wordmark, for print, merch and anything that needs to scale. Built 2026-11-21. Never deployed: `design/` is not served.
+Kept for reference: the current logo is in [the folder above](../README.md). Vector versions of the old mark (the engraved E in the gradient ring with the spark, `../../Editmamei-icon-2026-11.png`) and the wordmark, for print, merch and anything that needs to scale. Built 2026-11-21. Never deployed: `design/` is not served.
 
 ## Files
 
@@ -18,7 +18,7 @@ Vector versions of the live mark (the engraved E in the gradient ring with the s
 
 **Embroidery:** the engraved stripes are about 0.5 mm wide at hat size, below the ~1 mm embroidery minimum, so stitched items use the `embroidery` versions. Printed items (DTF, sublimation, mugs) can use the full mark.
 
-Colors: lime `#92C33E` (sampled from the master), evergreen `#143731`, lime cream `#CEFF8C` (both from `../palette.md`). The ring gradient runs from `#092c21` to `#bce498`, sampled every 3° around the master.
+Colors: lime `#92C33E` (sampled from the master), evergreen `#143731`, lime cream `#CEFF8C` (both from `../../palette.md`). The ring gradient runs from `#092c21` to `#bce498`, sampled every 3° around the master.
 
 ## How they were made
 
@@ -36,8 +36,8 @@ The full-color mark renders within about 1 px of the master everywhere (anti-ali
 Needs Python with numpy, Pillow, scipy and fontTools (with brotli for the woff2).
 
 ```sh
-python design/svg/build/extract_e.py design/Editmamei-icon.png design/svg/build/e_paths.json
-python design/svg/build/build_mark.py design/Editmamei-icon.png design/svg/build/e_paths.json design/svg
+python design/svg/2026-11/build/extract_e.py design/Editmamei-icon-2026-11.png design/svg/2026-11/build/e_paths.json
+python design/svg/2026-11/build/build_mark.py design/Editmamei-icon-2026-11.png design/svg/2026-11/build/e_paths.json design/svg/2026-11
 ```
 
 If the master PNG changes, run both steps. The build is deterministic: re-running it reproduces the files byte for byte.
@@ -48,4 +48,4 @@ The wordmark, the lockups and `explorations/` use the font file's default instan
 
 ## Explorations (not the logo)
 
-`explorations/` holds a 2026-11-21 test of the mark with Bricolage Grotesque's own capital E in place of the engraved E: lime (A), evergreen (B), lime with an evergreen 3D shadow (C), C for dark fabric (D), and lockups. None is adopted; the engraved E is the mark. Regenerate with `python design/svg/build/explore_bricolage_e.py`.
+`explorations/` holds a 2026-11-21 test of the mark with Bricolage Grotesque's own capital E in place of the engraved E: lime (A), evergreen (B), lime with an evergreen 3D shadow (C), C for dark fabric (D), and lockups. None is adopted; the engraved E is the mark. Regenerate with `python design/svg/2026-11/build/explore_bricolage_e.py`.
