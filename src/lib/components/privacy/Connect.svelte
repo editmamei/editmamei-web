@@ -42,8 +42,8 @@
 	</p>
 	<p>
 		<strong>Your credits.</strong> Each time credits are added or used: when, how many, and what for.
-		For answers in Editmamei Chat, that is the AI model's name; after two days, one line a day says how
-		many answers there were and what they took.
+		For answers from Editmamei AI, in Editmamei Chat or Editmamei Desktop, that is the AI model's name;
+		after two days, one line a day says how many answers there were and what they took.
 	</p>
 	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,

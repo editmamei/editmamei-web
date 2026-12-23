@@ -54,8 +54,8 @@
 		your computer or hosted, such as LM Studio or a server you run yourself.
 	</li>
 	<li>
-		<strong class="font-semibold text-brand">Editmamei AI</strong>, our own hosted service (see
-		below).
+		<strong class="font-semibold text-brand">Editmamei AI</strong>, our own hosted service, once you
+		sign in to your Editmamei account (see below).
 	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
@@ -102,10 +102,11 @@
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">Editmamei AI.</strong> Editmamei AI is optional, and the
-	chat works without it. If you add it and choose it, everything listed above goes to Editmamei AI's
-	server instead of another provider's, and
+	chat works without it. When you choose it, everything listed above goes to Editmamei AI's server
+	instead of another provider's, and
 	<a href="#ai" class="font-semibold text-brand underline underline-offset-4">its own chapter</a> applies.
-	While it is added, the app also asks Editmamei AI for your remaining balance.
+	While you are signed in, the app also asks for the credits you have left and what used them, and lists
+	your cloud photos when you open that page. Your sign-in is kept in your computer's own password store.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	<strong class="font-semibold text-brand">What you control:</strong>

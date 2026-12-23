@@ -53,7 +53,7 @@
 		},
 		{
 			title: 'Your AI',
-			body: 'Use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. It’s separate from Pro. A cloud provider sees your messages, what you attach, previews, and details such as file names and where a photo was taken. You can switch the previews off. If you use Editmamei AI, that provider is us.'
+			body: 'Sign in to your Editmamei account and the chat is ready, with Editmamei AI and no key to paste. Or use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. It’s separate from Pro. A cloud provider sees your messages, what you attach, previews, and details such as file names and where a photo was taken. You can switch the previews off. If you use Editmamei AI, that provider is us.'
 		},
 		{
 			title: 'Your files',

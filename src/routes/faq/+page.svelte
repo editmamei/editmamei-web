@@ -91,7 +91,7 @@
 		},
 		{
 			q: 'Which AI can the Editmamei Desktop chat use?',
-			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model you run on your own computer with Ollama, or Editmamei AI, our optional hosted service.'
+			a: 'Your choice of provider: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model you run on your own computer with Ollama, or Editmamei AI, our own hosted service, which comes with your Editmamei account and uses its credits.'
 		},
 		{
 			q: 'Can Editmamei Desktop set up my other AI apps?',

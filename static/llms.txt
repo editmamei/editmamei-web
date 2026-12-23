@@ -18,7 +18,7 @@ A chat in the browser, at https://chat.editmamei.com, for a phone or a computer.
 
 An app for Windows, Mac and Linux that runs on your computer, next to the photo editor it drives. It bundles the Editmamei Engine.
 
-- Has its own chat. You pick the AI: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model on your own computer with Ollama, or Editmamei AI, an optional hosted service.
+- Has its own chat. You pick the AI: Anthropic, OpenAI, Google Gemini or OpenRouter, any OpenAI-compatible service, a model on your own computer with Ollama, or Editmamei AI, which comes with an Editmamei account and uses its credits.
 - Edits in Adobe Photoshop 2026 or later, GIMP 3.2 or PhotoCraft, as layers, masks and adjustments you can keep editing by hand.
 - Settings → AI apps sets up Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app to edit through the app. Removing the app gives them back the setup they had.
 - Needs macOS 13.5 or later on a Mac. There is no Photoshop for Linux, so there it needs GIMP 3.2 or later (from Flathub, for example) or PhotoCraft.
