@@ -3,7 +3,8 @@
 	import { band, column, heading, lead, tab, tabOff, tabOn, textLink } from '#lib/ui.ts';
 
 	// Four real Connect sessions. Titles and steps are each session's own share
-	// story; a request is quoted only where its wording was recorded.
+	// story; a request is quoted only where its wording was recorded. The pendant was
+	// asked for again on 2026-12-24, with the tools Connect has since 1.27.0.
 	type Case = {
 		id: string;
 		tab: string;
@@ -28,9 +29,8 @@
 				'Sized to 2000 × 2000, Etsy’s recommended minimum, without softening the engraving.'
 			],
 			before: '/connect/case/pendant-before-720.webp',
-			after: '/connect/case/pendant-after-720.webp',
-			alt: 'A gold pendant',
-			gallery: '/gallery/98232766e7a89771'
+			after: '/connect/case/pendant-charcoal-720.webp',
+			alt: 'A gold pendant'
 		},
 		{
 			id: 'cleanup',
