@@ -49,7 +49,7 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/contact', lastmod: '2026-10-23', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/license', lastmod: '2026-10-23', priority: '0.4', changefreq: 'yearly' },
 	{ path: '/privacy', lastmod: '2026-12-23', priority: '0.4', changefreq: 'yearly' },
-	{ path: '/security', lastmod: '2026-10-23', priority: '0.3', changefreq: 'yearly' },
+	{ path: '/security', lastmod: '2026-12-24', priority: '0.3', changefreq: 'yearly' },
 	{ path: '/blog', lastmod: 'NEWEST_POST', priority: '0.6', changefreq: 'weekly' },
 	{ path: '/gallery', lastmod: 'NEWEST_ENTRY', priority: '0.6', changefreq: 'daily' }
 ];
