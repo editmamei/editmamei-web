@@ -23,11 +23,11 @@
 	</p>
 	<p>
 		<strong>Your photos and edits.</strong> The photos you upload, the files made from them, and editing
-		work saved while a session is paused. If you saved a look before [deploy day], we keep its name and
-		its filter settings (numbers, never a photo) until [30 days later]. Until then it is in your data
-		download. If you make your own mindset, we keep its name, the choices you picked and anything you
-		wrote for it. If you share an edit, we also keep what you shared: the before and after photos, the
-		frames in between, the list of editing steps, the title, and the name and link you enter.
+		work saved while a session is paused. If you saved a look before December 24, 2026, we keep its name
+		and its filter settings (numbers, never a photo) until January 23, 2027. Until then it is in your
+		data download. If you make your own mindset, we keep its name, the choices you picked and anything
+		you wrote for it. If you share an edit, we also keep what you shared: the before and after photos,
+		the frames in between, the list of editing steps, the title, and the name and link you enter.
 	</p>
 	<p>
 		<strong>Reports about shared edits.</strong> The reason and the time, with the share. Not the IP address
@@ -170,7 +170,7 @@
 			>
 			<tr><td>Session records</td><td>30 days</td></tr>
 			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
-			<tr><td>Saved looks</td><td>Until [30 days later], or until your account is deleted</td></tr>
+			<tr><td>Saved looks</td><td>Until January 23, 2027, or until your account is deleted</td></tr>
 			<tr><td>Your own mindsets</td><td>Until you delete them or your account is deleted</td></tr>
 			<tr
 				><td>Account details, credit history, invites and survey answers</td><td
