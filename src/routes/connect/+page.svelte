@@ -76,7 +76,7 @@
 				'Turn this into a product photo for my Etsy shop, on a pure white background.',
 				'Show me this shirt in navy, olive and burgundy.',
 				'Cut out the product and give me a transparent PNG.',
-				'Is this photo ready for an Amazon listing?'
+				'Put the product on a soft gray background.'
 			]
 		},
 		{
@@ -85,7 +85,7 @@
 				'Blur the background like portrait mode.',
 				'Make it black and white with a dramatic sky.',
 				'Split this panorama into an Instagram carousel.',
-				'Save this look as “summer” so I can use it again.'
+				'Give it a faded vintage film look.'
 			]
 		},
 		{
@@ -116,7 +116,7 @@
 		},
 		{
 			title: 'Up to 50 photos at a time',
-			body: 'Send up to 50 photos on one upload link, and run the same edit across up to ten at once. Very large photos open scaled down to fit.'
+			body: 'Send up to 50 photos on one upload link, and crop up to ten at once for the same place, such as Instagram. Very large photos open scaled down to fit.'
 		},
 		{
 			title: 'Raw files',
