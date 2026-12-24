@@ -1,15 +1,23 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import StatusPage from '#lib/components/StatusPage.svelte';
+
+	const title = $derived(
+		page.status === 404
+			? 'Page not found'
+			: page.status === 451
+				? 'Not available here'
+				: 'Something went wrong'
+	);
 </script>
 
 <svelte:head>
-	<title>{page.status === 404 ? 'Page not found' : 'Something went wrong'} · Editmamei</title>
+	<title>{title} · Editmamei</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 {#if page.status === 404}
-	<StatusPage title="Page not found">
+	<StatusPage {title}>
 		<p>That page doesn’t exist. These are good places to start:</p>
 		<p class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
 			<a href="/">Home</a>
@@ -19,7 +27,7 @@
 		</p>
 	</StatusPage>
 {:else}
-	<StatusPage title="Something went wrong">
+	<StatusPage {title}>
 		<p>{page.error?.message ?? 'Try again in a minute.'}</p>
 		<p class="mt-6"><a href="/">Home</a></p>
 	</StatusPage>

@@ -1,3 +1,5 @@
+import { error } from '@sveltejs/kit';
+import { pageAnswer } from '#lib/gallery/blocked.js';
 import { loadWall } from '#lib/server/connect.ts';
 import { pickFeatured } from '#lib/gallery/feed.js';
 import type { PageServerLoad } from './$types';
@@ -6,7 +8,13 @@ import type { PageServerLoad } from './$types';
 export const prerender = false;
 
 export const load: PageServerLoad = async ({ setHeaders }) => {
-	const entries = await loadWall();
+	let entries;
+	try {
+		entries = await loadWall();
+	} catch (e) {
+		const { status, message } = pageAnswer(e);
+		error(status, message);
+	}
 	// private: kept a minute by the viewer's browser only. A public page would be held by the zone's 4-hour browser cache rule,
 	// and a share that is taken down must go within the minute (Connect's data is cached for the minute in connect.ts instead).
 	setHeaders({ 'cache-control': 'private, max-age=60' });

@@ -1,4 +1,5 @@
 import { waitUntil } from 'cloudflare:workers';
+import { checkAnswer, NotOfferedHere } from '#lib/gallery/blocked.js';
 import { CONNECT_ORIGIN } from '#lib/gallery/connect-origin.ts';
 import {
 	validateEntries,
@@ -34,8 +35,7 @@ async function connectJson(path: string): Promise<unknown | null> {
 			headers: { accept: 'application/json' },
 			signal: AbortSignal.timeout(8000)
 		});
-		if (fresh.status !== 200 && fresh.status !== 404)
-			throw new Error(`Connect answered ${fresh.status}`);
+		checkAnswer(fresh.status);
 		const body = await fresh.text();
 		if (body.length > MAX_BYTES) throw new Error('Connect sent too much');
 		// Only an answer that reads is kept: a broken one must not be served for the next minute.
@@ -60,7 +60,10 @@ export async function loadShare(id: string): Promise<GalleryShare | null> {
 	return raw === null ? null : validateShare(raw);
 }
 
-/** The approved entries for the wall, newest first; empty when Connect cannot be read just now. */
+/**
+ * The approved entries for the wall, newest first; empty when Connect cannot be read just now. Throws NotOfferedHere
+ * for a visitor from a place where Connect is not offered.
+ */
 export async function loadWall(): Promise<GalleryEntry[]> {
 	try {
 		const raw = (await connectJson('/gallery.json')) as {
@@ -72,6 +75,7 @@ export async function loadWall(): Promise<GalleryEntry[]> {
 			a.date === b.date ? a.id.localeCompare(b.id) : a.date < b.date ? 1 : -1
 		);
 	} catch (error) {
+		if (error instanceof NotOfferedHere) throw error;
 		console.warn(
 			`[gallery] the wall could not be read: ${error instanceof Error ? error.message : error}`
 		);

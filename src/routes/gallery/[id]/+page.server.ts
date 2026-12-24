@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { pageAnswer } from '#lib/gallery/blocked.js';
 import { loadShare, loadWall } from '#lib/server/connect.ts';
 import type { PageServerLoad } from './$types';
 
@@ -7,11 +8,13 @@ import type { PageServerLoad } from './$types';
 export const prerender = false;
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
-	let share;
+	let share, wall;
 	try {
 		share = await loadShare(params.id);
-	} catch {
-		error(503, 'The gallery cannot be reached just now. Try again in a minute.');
+		wall = share ? await loadWall() : [];
+	} catch (e) {
+		const { status, message } = pageAnswer(e);
+		error(status, message);
 	}
 	if (!share) error(404, 'There is no shared edit at this address.');
 	// private: kept a minute by the viewer's browser only. A public page would be held by the zone's 4-hour browser cache rule,
@@ -19,7 +22,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setHeaders({ 'cache-control': 'private, max-age=60' });
 	if (!share.listed) setHeaders({ 'x-robots-tag': 'noindex' });
 	// Three from the wall to go on to (never this one).
-	const more = (await loadWall())
+	const more = wall
 		.filter((e) => e.id !== share.id)
 		.slice(0, 3)
 		.map((e) => ({ id: e.id, title: e.title, after: e.after }));
