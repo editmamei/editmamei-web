@@ -1,6 +1,6 @@
 # Editmamei Engine: full user documentation
 
-This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.4 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
+This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.5 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
 
 Contents: Getting started, Installation, AI apps, FAQ, Pro features, GIMP, PhotoCraft, Troubleshooting, Privacy and data handling.
 
@@ -849,7 +849,7 @@ Not with Photoshop. Editmamei drives Photoshop through Windows COM automation or
 
 ### Does Editmamei work with GIMP?
 
-Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, geometric masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets and folder batch; the rest of Pro is Photoshop-only or works without an editor.
+Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, geometric masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets, folder batch and graphics. Videos and sound need no editor, and [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) says where the rest works.
 
 ### Does it need an internet connection?
 
@@ -1077,8 +1077,8 @@ Mindsets work in Photoshop, GIMP and PhotoCraft.
 
 Your AI writes each piece as a page and Editmamei renders it on your computer.
 
-- `make_graphic`: posters, social posts, title cards and thumbnails. `op=preview` shows the layout; `op=build` makes it a new layered document in Photoshop or GIMP, with photos from your open documents and, in Photoshop, live text where it can.
-- `make_video`: short videos and GIFs, such as an ad, a launch reel or a photo story, rendered frame by frame to MP4 or GIF, with sound tracks mixed in. Its photos can come from Photoshop or GIMP, and it also works with no editor at all.
+- `make_graphic`: posters, social posts, title cards and thumbnails. `op=preview` shows the layout; `op=build` makes it a new layered document in Photoshop, GIMP or PhotoCraft, with photos from your open documents and, in Photoshop and PhotoCraft, live text where it can.
+- `make_video`: short videos and GIFs, such as an ad, a launch reel or a photo story, rendered frame by frame to MP4 or GIF, with sound tracks mixed in. Its photos can come from Photoshop, GIMP or PhotoCraft, and it also works with no editor at all.
 - `make_sound`: music beds, jingles and sound effects, played on recorded instruments or synthesizers, evened out for loudness and written as a WAV file. It needs no editor.
 
 Fonts and recorded instruments are downloaded the first time they are needed, and not in offline mode; see [privacy.md](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md#pro). They are drawn by a render helper that needs a few system parts, which `npx editmamei status` checks; see [troubleshooting](https://github.com/editmamei/editmamei/blob/main/docs/troubleshooting.md#graphics-video-or-sound-dont-render).
@@ -1143,7 +1143,7 @@ previews in the conversation instead of watching a window change. See
   version outside the 3.x line. A newer 3.x (3.3 and up) is allowed and runs, but logs a warning
   that it's newer than the tested 3.2.x line: Editmamei hasn't been verified against it yet.
 - **Windows, macOS, or Linux.** GIMP itself runs on all three; Editmamei's Photoshop side only
-  supports Windows and macOS, so on Linux Editmamei edits in GIMP or PhotoCraft.
+  supports Windows and macOS, so on Linux Editmamei edits in GIMP or [PhotoCraft](https://github.com/editmamei/editmamei/blob/main/docs/photocraft.md).
 - GIMP must be built with Python support (`python-fu-eval`). Every official GIMP 3.2 build ships
   this; it's only missing on a hand-built install with Python explicitly disabled.
 
@@ -1344,7 +1344,7 @@ Reinstall GIMP with Python support enabled (`python-fu-eval` must be available).
 ### What Pro adds here
 
 In GIMP, Pro adds mindsets (`plan_edit`, `my_mindset`), photo sets (`edit_set` with `editor=gimp`) and
-folder batch (`batch`). Pro's warp and scripting run in Photoshop and PhotoCraft. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
+folder batch (`batch`). Pro's warp and scripting work in Photoshop and PhotoCraft. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
 
 
 ================================================================================
@@ -1367,10 +1367,12 @@ None. When PhotoCraft is installed, Editmamei finds `photocraft-cli` when it sta
 Editmamei looks in PhotoCraft's usual install places:
 
 - **Windows:** `ArtCraft\PhotoCraft` under your user programs folder or Program Files.
-- **macOS:** `PhotoCraft.app` in `/Applications` or `~/Applications`.
+- **macOS:** `PhotoCraft.app` in `/Applications` or `~/Applications`. PhotoCraft Nightly for macOS comes without `photocraft-cli`, so Editmamei needs the regular PhotoCraft.
 - **Linux:** `photocraft-cli` on your PATH (the `.deb` and `.rpm` packages put it there), or a PhotoCraft AppImage in `~/Applications`, `~/AppImages` or `~/.local/bin`. When a folder holds several AppImages, Editmamei runs the highest version built for your processor, from the first of those folders that has one.
 
 Installed somewhere else? Set `EDITMAMEI_PHOTOCRAFT_CLI` to the full path of `photocraft-cli` or of the AppImage (see [the settings](#all-the-settings)).
+
+With several editors installed, a photo opens in the editor you were just working in, else in the first one of Photoshop, GIMP and PhotoCraft. To choose, name an editor in your request, or save one with `editmamei config set default_editor photocraft`.
 
 ### In the window or headless
 
@@ -1455,6 +1457,8 @@ Most tools and ops run the same as in Photoshop. The [tools list](https://github
 - `modify_selection op=refine_edge` with `decontaminate` adds a masked copy of the layer with clean edge colors. The original stays visible: hide it to see the cut-out.
 - Settings PhotoCraft has no control for are left out of the tool list when it is the only editor Editmamei runs. Where Editmamei also offers Photoshop or GIMP, the list keeps them, and PhotoCraft refuses them by name.
 - `relight` adds one light, kept as an editable filter.
+- `make_graphic` (Pro) builds text and flat boxes as live layers when PhotoCraft draws them as the design does, and as pixels otherwise. The result says which. When it installs a font for a design, PhotoCraft needs a restart before text in that font can be live.
+- `make_video op=assets` (Pro) doesn't read PhotoCraft documents. Give the document in `photos` instead.
 - `actions` lists and plays the Actions in the PhotoCraft window; a headless session has none.
 - `paint` and `retouch` `heal`, `clone` and `spot_heal` run only in PhotoCraft today.
 

@@ -13,7 +13,7 @@
 	import { heading, reading } from '#lib/ui.ts';
 
 	/** The day this text took effect. Connect asks people to accept a new one (editmamei-remote, docs/legal/connect-privacy.md). */
-	const UPDATED = 'December 24, 2026';
+	const UPDATED = 'December 25, 2026';
 
 	const PHOTOS = [
 		{

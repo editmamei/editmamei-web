@@ -2,7 +2,7 @@
 	"_generated": "Do not edit. Regenerate with `node scripts/sync-tools.mjs --source <editmamei>`.",
 	"source": {
 		"package": "editmamei",
-		"version": "2.1.4"
+		"version": "2.1.5"
 	},
 	"snapshotDate": "2026-12-25",
 	"tools": [
