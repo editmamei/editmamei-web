@@ -433,7 +433,7 @@
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			PhotoCraft is a free, open-source photo editor, and Editmamei drives it with the same tools as
 			Photoshop and GIMP. Nearly all of the tools run in PhotoCraft, and Pro’s mindsets, photo sets,
-			batches, warps and scripts work there too, on Windows, macOS and Linux.
+			batches, graphics, videos, warps and scripts work there too, on Windows, macOS and Linux.
 		</p>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-3">

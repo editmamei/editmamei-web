@@ -137,7 +137,7 @@
 		},
 		{
 			q: 'Does Editmamei work with PhotoCraft?',
-			a: 'Yes, free, with PhotoCraft on Windows, macOS or Linux. PhotoCraft is an open-source photo editor. It runs in the PhotoCraft window, where you watch every edit happen, or headless with previews in chat. Adjustments stay adjustment layers, effects stay Smart Filters and masks stay real layer masks you can change by hand. It can also paint brush strokes and heal, clone and spot heal, which run only in PhotoCraft. Generative Remove and sky replacement stay in Photoshop. Pro’s mindsets, photo sets, batches, warps and scripts work in PhotoCraft too. The Engine page has a PhotoCraft section on how to set it up.',
+			a: 'Yes, free, with PhotoCraft on Windows, macOS or Linux. PhotoCraft is an open-source photo editor. It runs in the PhotoCraft window, where you watch every edit happen, or headless with previews in chat. Adjustments stay adjustment layers, effects stay Smart Filters and masks stay real layer masks you can change by hand. It can also paint brush strokes and heal, clone and spot heal, which run only in PhotoCraft. Generative Remove and sky replacement stay in Photoshop. Pro’s mindsets, photo sets, batches, graphics, videos, warps and scripts work in PhotoCraft too. The Engine page has a PhotoCraft section on how to set it up.',
 			link: { href: '/engine#photocraft', label: 'Using PhotoCraft, on the Engine page' }
 		},
 		{

@@ -24,7 +24,7 @@ export const PRO_FEATURES: ProFeature[] = [
 	{
 		title: 'Graphics, videos and sound',
 		detail:
-			'Posters, social graphics, short videos and soundtracks, made from any AI app connected to Editmamei. A graphic opens as a layered document with live text, and fonts and instruments download the first time they are needed.'
+			'Posters, social graphics, short videos and soundtracks, made from any AI app connected to Editmamei. A graphic opens as a layered document, with live text in Photoshop and PhotoCraft where it can, and fonts and instruments download the first time they are needed.'
 	},
 	{
 		title: 'Mark up the photo',

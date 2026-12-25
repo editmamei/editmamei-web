@@ -373,7 +373,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	make_graphic: {
 		task: 'Make a graphic',
 		summary:
-			'Makes a poster, title card, social post or ad from your description. Builds it as a layered document in Photoshop or GIMP.'
+			'Makes a poster, title card, social post or ad from your description, in layers in Photoshop, GIMP or PhotoCraft.'
 	},
 
 	// Video and sound
