@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { track } from '#lib/analytics/clarity.ts';
-	import { band, column, heading, lead, tab, tabOff, tabOn, textLink } from '#lib/ui.ts';
+	import { band, column, heading, lead, tab, tabOff, tabOn } from '#lib/ui.ts';
 
-	// Four real Connect sessions. Titles and steps are each session's own share
-	// story; a request is quoted only where its wording was recorded. The pendant was
-	// asked for again on 2026-12-24, with the tools Connect has since 1.27.0.
+	// Four real Connect sessions. Titles and steps are each session's own; a
+	// request is quoted only where its wording was recorded. The pendant was asked for
+	// again on 2026-12-24, with the tools Connect has since 1.27.0.
 	type Case = {
 		id: string;
 		tab: string;
@@ -14,8 +14,6 @@
 		before: string;
 		after: string;
 		alt: string;
-		/** The session's gallery entry, where it has one. */
-		gallery?: string;
 	};
 	const cases: Case[] = [
 		{
@@ -43,8 +41,7 @@
 			],
 			before: '/connect/case/stern-before-720.webp',
 			after: '/connect/case/stern-after-720.webp',
-			alt: 'A rocky cove seen from the stern of a boat',
-			gallery: '/gallery/fe24b05586125aec'
+			alt: 'A rocky cove seen from the stern of a boat'
 		},
 		{
 			id: 'portrait',
@@ -72,8 +69,7 @@
 			],
 			before: '/connect/case/still-before-720.webp',
 			after: '/connect/case/still-after-720.webp',
-			alt: 'A bouquet of roses in a vase',
-			gallery: '/gallery/f1a583c46ff88cdb'
+			alt: 'A bouquet of roses in a vase'
 		}
 	];
 
@@ -154,23 +150,9 @@
 							</li>
 						{/each}
 					</ol>
-					<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-						{#if c.gallery}
-							<a
-								href={c.gallery}
-								data-tracked
-								onclick={() => track(`connect-case-gallery-${c.id}`)}
-								class="inline-flex min-h-11 items-center text-copy {textLink}">See every step</a
-							>
-						{/if}
-					</div>
 				</div>
 			</article>
 		{/each}
-		<p class="mt-6 text-copy text-brand/85">
-			More real edits are in the
-			<a href="/gallery" class={textLink}>gallery</a>.
-		</p>
 	</div>
 </section>
 

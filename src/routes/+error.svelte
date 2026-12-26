@@ -2,13 +2,7 @@
 	import { page } from '$app/state';
 	import StatusPage from '#lib/components/StatusPage.svelte';
 
-	const title = $derived(
-		page.status === 404
-			? 'Page not found'
-			: page.status === 451
-				? 'Not available here'
-				: 'Something went wrong'
-	);
+	const title = $derived(page.status === 404 ? 'Page not found' : 'Something went wrong');
 </script>
 
 <svelte:head>

@@ -154,9 +154,8 @@ export async function localizeResponse(request, next, map) {
 	out.delete('etag');
 	out.delete('last-modified');
 	out.delete('content-length');
-	// Never kept by a shared cache; a page already private (the gallery's minute) keeps its own lifetime.
-	if (!/\bprivate\b/i.test(out.get('cache-control') ?? ''))
-		out.set('cache-control', 'private, no-cache');
+	// Never kept by a shared cache.
+	out.set('cache-control', 'private, no-cache');
 	out.append('vary', 'cf-ipcountry');
 	return new Response(html, { status: res.status, headers: out });
 }

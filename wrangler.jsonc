@@ -5,8 +5,7 @@
 	// worker/index.js wraps SvelteKit's Worker (@sveltejs/adapter-cloudflare, configured by wrangler.kit.jsonc)
 	// to show prices in the visitor's currency (src/lib/pricing/local-prices.js). It runs first for every
 	// request but the build's hashed files under /_app/, which are served without running it. SvelteKit's
-	// Worker serves each prerendered page and asset from the build, and renders the gallery's two routes on
-	// request and the 404 page.
+	// Worker serves each prerendered page and asset from the build, and renders the 404 page on request.
 	"main": "worker/index.js",
 	"assets": {
 		"binding": "ASSETS",

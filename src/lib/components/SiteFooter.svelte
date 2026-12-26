@@ -166,10 +166,6 @@
 						>
 					</li>
 					<li>
-						<a href="/gallery" class="inline-block py-1 hover:text-brand hover:underline">Gallery</a
-						>
-					</li>
-					<li>
 						<a href="/blog" class="inline-block py-1 hover:text-brand hover:underline">Blog</a>
 					</li>
 					<li><a href="/faq" class="inline-block py-1 hover:text-brand hover:underline">FAQ</a></li>

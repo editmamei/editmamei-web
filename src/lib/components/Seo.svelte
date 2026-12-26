@@ -20,14 +20,11 @@
 		description: string;
 		/** Route path starting with '/', e.g. '/pricing'. */
 		path: string;
-		/**
-		 * Social-share image: root-relative (the site-wide card by default), or an
-		 * https address (a gallery entry's own picture, served by Connect).
-		 */
+		/** Social-share image, root-relative; the site-wide card by default. */
 		image?: string;
 		/** Alt text for a page's own image; the site-wide card has its own. */
 		imageAlt?: string;
-		/** A page that may be linked to but is not for search (an unlisted gallery share). */
+		/** A page that may be linked to but is not for search. */
 		noindex?: boolean;
 		/**
 		 * Blog posts only: switches og:type to "article" and emits the
@@ -40,11 +37,10 @@
 
 	const ORIGIN = 'https://editmamei.com';
 	const url = $derived(path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
-	const ownImage = $derived(image.startsWith('https://'));
-	const imageUrl = $derived(ownImage ? image : `${ORIGIN}${image}`);
+	const imageUrl = $derived(`${ORIGIN}${image}`);
 	const DEFAULT_ALT =
 		'Editmamei: one set of AI tools for photos, design, video and sound. Beside it, a lake at sunset, a poster, a frame of a video ad and a cyclist on a coast road.';
-	const alt = $derived(ownImage || image !== '/og-card-3.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
+	const alt = $derived(image !== '/og-card-3.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
 	const ld = $derived(schema?.length ? ldScript(...schema) : '');
 </script>
 
@@ -68,10 +64,8 @@
 	<meta property="og:url" content={url} />
 	<meta property="og:site_name" content="Editmamei" />
 	<meta property="og:image" content={imageUrl} />
-	{#if !ownImage}
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-	{/if}
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content={alt} />
 
 	<meta name="twitter:card" content="summary_large_image" />

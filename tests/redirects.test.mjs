@@ -67,6 +67,22 @@ test('/account leads to the sign-in at Connect, as a temporary 302', () => {
 	}
 });
 
+test('the old gallery and the eight edits it listed lead to /connect, and no other address under it does', () => {
+	const ids = [
+		...['58e3acd917e8fb69', '27a18b8f868dfc29', 'f1a583c46ff88cdb', '98232766e7a89771'],
+		...['8a06ce0b75068b95', '5bedd744ee3e7dc0', '6dc2da427cd9f17d', 'fe24b05586125aec']
+	];
+	const list = rules().filter((r) => r.from.startsWith('/gallery'));
+	const expected = ['/gallery', ...ids.map((id) => `/gallery/${id}`)].flatMap((p) => [p, `${p}/`]);
+	assert.deepEqual(list.map((r) => r.from).sort(), expected.sort());
+	for (const { from, to, status } of list) {
+		assert.equal(to, '/connect', from);
+		assert.equal(status, '301', from);
+	}
+	// A pattern would send every other address there too; those stay a 404.
+	for (const { from } of rules()) assert.doesNotMatch(from, /[*:]/, from);
+});
+
 test('every redirect target is a real page or file', () => {
 	const pages = diskRoutes();
 	for (const { from, to } of rules().filter((r) => !offSite(r))) {

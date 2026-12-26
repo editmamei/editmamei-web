@@ -38,6 +38,25 @@ test('the source _headers leaves /_app/immutable/* to the adapter', () => {
 	);
 });
 
+test('the 404 page, which the Worker renders, gets the security headers the files get', () => {
+	const files = blocks(readFileSync(join(REPO_ROOT, '_headers'), 'utf8')).find(
+		(b) => b.path === '/*'
+	);
+	const hook = readFileSync(join(REPO_ROOT, 'src', 'hooks.server.ts'), 'utf8');
+	assert.ok(files.lines.length > 0);
+	for (const line of files.lines) {
+		const [, name, value] = line.match(/^([^:]+): (.*)$/);
+		assert.ok(hook.includes(name.toLowerCase()), `${name} is not in hooks.server.ts`);
+		assert.ok(hook.includes(value), `${name} differs in hooks.server.ts`);
+	}
+});
+
+test('the Worker script is not served as a file', { skip }, () => {
+	const build = dirname(BUILT_HEADERS);
+	assert.ok(existsSync(join(build, '_worker.js')));
+	assert.ok(readFileSync(join(build, '.assetsignore'), 'utf8').includes('_worker.js'));
+});
+
 test('hashed files are cached for a year, after the /_app/* no-cache rule', { skip }, () => {
 	const built = blocks(readFileSync(BUILT_HEADERS, 'utf8'));
 	const app = built.findIndex((b) => b.path === '/_app/*');

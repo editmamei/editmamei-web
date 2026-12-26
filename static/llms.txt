@@ -72,7 +72,6 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - [Engine docs](https://editmamei.com/engine/docs): the install, getting started, FAQ, troubleshooting, GIMP and PhotoCraft guides
 - [Editmamei Connect](https://editmamei.com/connect): how it works, real sessions, and setup
 - [Pricing](https://editmamei.com/pricing): Free and Pro for Desktop and the Engine, and credits for Connect and the chat
-- [Gallery](https://editmamei.com/gallery): real edits, each with its before and after and every step it took
 - [FAQ](https://editmamei.com/faq)
 - [Blog](https://editmamei.com/blog): release notes and write-ups
 - [About](https://editmamei.com/about): the company behind it

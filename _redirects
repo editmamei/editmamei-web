@@ -33,6 +33,26 @@
 /connect/pricing  /pricing        301
 /connect/pricing/ /pricing        301
 #
+# 2026-12-26: the gallery is gone. Its page and the eight edits it listed lead to Connect.
+/gallery                   /connect  301
+/gallery/                  /connect  301
+/gallery/58e3acd917e8fb69  /connect  301
+/gallery/58e3acd917e8fb69/ /connect  301
+/gallery/27a18b8f868dfc29  /connect  301
+/gallery/27a18b8f868dfc29/ /connect  301
+/gallery/f1a583c46ff88cdb  /connect  301
+/gallery/f1a583c46ff88cdb/ /connect  301
+/gallery/98232766e7a89771  /connect  301
+/gallery/98232766e7a89771/ /connect  301
+/gallery/8a06ce0b75068b95  /connect  301
+/gallery/8a06ce0b75068b95/ /connect  301
+/gallery/5bedd744ee3e7dc0  /connect  301
+/gallery/5bedd744ee3e7dc0/ /connect  301
+/gallery/6dc2da427cd9f17d  /connect  301
+/gallery/6dc2da427cd9f17d/ /connect  301
+/gallery/fe24b05586125aec  /connect  301
+/gallery/fe24b05586125aec/ /connect  301
+#
 # The account is on its own site. Temporary (302), so browsers ask again if the address changes.
 /account          https://connect.editmamei.com/account  302
 /account/         https://connect.editmamei.com/account  302
