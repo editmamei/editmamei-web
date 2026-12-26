@@ -36,6 +36,11 @@
 		get your answer. The full photo is never sent to the model, only previews of it. A photo you add
 		for a chat on your computer goes to your account first, and your computer copies it from there.
 	</p>
+	<p>
+		When a chat saves a photo on your computer, it also gets a preview of the finished photo, at
+		most 1024 pixels on the long side, to show you. That preview goes to the model too. This does
+		not happen if you switched previews off.
+	</p>
 
 	<h3 id="chat-keep">What we keep, and for how long</h3>
 	<ul>
