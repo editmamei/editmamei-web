@@ -43,12 +43,17 @@ test('the 404 page, which the Worker renders, gets the security headers the file
 		(b) => b.path === '/*'
 	);
 	const hook = readFileSync(join(REPO_ROOT, 'src', 'hooks.server.ts'), 'utf8');
-	assert.ok(files.lines.length > 0);
-	for (const line of files.lines) {
+	const expected = files.lines.map((line) => {
 		const [, name, value] = line.match(/^([^:]+): (.*)$/);
-		assert.ok(hook.includes(name.toLowerCase()), `${name} is not in hooks.server.ts`);
-		assert.ok(hook.includes(value), `${name} differs in hooks.server.ts`);
-	}
+		return [name.toLowerCase(), value];
+	});
+	const table = hook.match(/SECURITY_HEADERS[^=]*= \{([\s\S]*?)\n\};/)[1];
+	const given = [...table.matchAll(/'([a-z-]+)':\s*(?:'([^']*)'|"([^"]*)")/g)].map((m) => [
+		m[1],
+		m[2] ?? m[3]
+	]);
+	assert.ok(expected.length > 0);
+	assert.deepEqual(given.sort(), expected.sort());
 });
 
 test('the Worker script is not served as a file', { skip }, () => {
