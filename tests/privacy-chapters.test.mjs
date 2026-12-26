@@ -18,14 +18,33 @@ const words = (name) =>
 
 /**
  * What people with an Editmamei account agree to. When a change here matters to them, change the date in editmamei-remote's
- * docs/legal/connect-privacy.md, so Connect asks them to accept it, and UPDATED on the page. Then set the new hash.
+ * docs/legal/connect-privacy.md, so Connect asks them to accept it. Every change, even one nobody has to accept, moves UPDATED
+ * on the page and the date of /privacy in the sitemap. Then set the new hash and the day it changed.
  */
 const AGREED = '0358fff0b2cb49ad';
+const AGREED_CHANGED = '2026-12-26';
+
+/** The day at the top of the page, as the sitemap writes it: "December 26, 2026" is 2026-12-26. */
+const updated = () => {
+	const [, day] = read('src/routes/privacy/+page.svelte').match(/const UPDATED = '([^']+)'/);
+	return new Date(`${day} UTC`).toISOString().slice(0, 10);
+};
 
 test('a change to the chapters an account agrees to is made on purpose', () => {
 	const text = ['Connect', 'Chat', 'Ai', 'Payments', 'Rights'].map(words).join('\n');
 	const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
 	assert.equal(hash, AGREED);
+});
+
+test('the date at the top of the page changes when the text does, as the page promises', () => {
+	assert.match(words('Rights'), /When this policy changes, the date at the top changes too\./);
+	assert.ok(updated() >= AGREED_CHANGED, `${updated()} is before the change of ${AGREED_CHANGED}`);
+});
+
+test('the sitemap gives the privacy page the date at its top', () => {
+	const sitemap = read('src/routes/sitemap.xml/+server.ts');
+	const [, lastmod] = sitemap.match(/path: '\/privacy', lastmod: '([^']+)'/);
+	assert.equal(lastmod, updated());
 });
 
 const built = new URL('../.svelte-kit/cloudflare/privacy.html', import.meta.url);
