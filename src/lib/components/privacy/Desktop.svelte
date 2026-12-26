@@ -360,6 +360,16 @@
 		>.
 	</li>
 	<li>
+		<strong class="font-semibold text-brand">Pro through your account (only if you sign in).</strong
+		>
+		When you sign in, and when the app starts or comes back from a purchase without a working Pro license,
+		it asks your Editmamei account whether you have one. If you do, the account passes your license key
+		to the app, which activates it as if you had pasted it (see "Pro activation"). The key is saved on
+		your computer, never in your account. Signing out turns off Pro that came this way and tells the licensing
+		service that this computer no longer uses the license. You can use Pro without an account by pasting
+		your key instead.
+	</li>
+	<li>
 		<strong class="font-semibold text-brand">Fonts and recorded instruments (Pro).</strong>
 		The graphics and video tools draw with fonts from Google's public collection. A font that is not yet
 		on your computer is downloaded from GitHub the first time it is needed. The sound tool downloads a

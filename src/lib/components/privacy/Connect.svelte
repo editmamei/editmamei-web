@@ -42,6 +42,14 @@
 		after two days, one line a day says how many answers there were and what they took.
 	</p>
 	<p>
+		<strong>Your Pro license.</strong> When you sign in to Editmamei Desktop, choose to turn on Pro there,
+		or come back to it from a purchase, your account looks up your license by asking Polar about the email
+		address you confirmed, and passes the key to the app. Polar gets that address even if you have never
+		bought anything from us. When Desktop only starts, your account asks Polar again only if you are already
+		a Polar customer of ours. To know that, we compare Polar's list of our customers with our accounts
+		once a day and keep a note on your account that Polar knows your address.
+	</p>
+	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,
 		for security, limits, sign-in alerts, and to block places where US law does not let us offer the service.
 		The country seen when you sign up is kept with your account, and we may use it when we look into misuse.
