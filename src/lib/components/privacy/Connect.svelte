@@ -26,12 +26,7 @@
 		work saved while a session is paused. If you saved a look before December 24, 2026, we keep its name
 		and its filter settings (numbers, never a photo) until January 23, 2027. Until then it is in your
 		data download. If you make your own mindset, we keep its name, the choices you picked and anything
-		you wrote for it. If you share an edit, we also keep what you shared: the before and after photos,
-		the frames in between, the list of editing steps, the title, and the name and link you enter.
-	</p>
-	<p>
-		<strong>Reports about shared edits.</strong> The reason and the time, with the share. Not the IP address
-		of the person who reported it.
+		you wrote for it.
 	</p>
 	<p>
 		<strong>Session records.</strong> For each sign-in: when, and how. For each editing session: when
@@ -74,19 +69,14 @@
 		conversation, only the tool requests the app sends. When you use it from Editmamei Chat, the
 		conversation is ours to handle, and <a href="#chat">the next chapter</a> says how. We never receive
 		your card details. There are no advertising or tracking cookies: the account pages set one cookie
-		that keeps you signed in, and an invite link sets one that remembers its code, and whether it was
-		on a shared edit's page, for 30 days. It is used only if you then sign up: to give the person who
-		invited you their credits, and to count how many sign-ups come from shared edits.
+		that keeps you signed in, and an invite link sets one that remembers its code for 30 days. It is used
+		only if you then sign up: to give the person who invited you their credits.
 	</p>
 
 	<h3 id="connect-use">What we use it for</h3>
 	<ul>
 		<li>
 			To run the service: edit your photos, return the results, and keep your account and credits.
-		</li>
-		<li>
-			To publish what you choose to share, and, if you submit it to the gallery and we approve it,
-			to show it there and on our social media, with credit to you.
 		</li>
 		<li>To handle purchases, prevent fraud and abuse, and keep your account secure.</li>
 		<li>
@@ -152,22 +142,6 @@
 				><td>Paused editing work</td><td>Until the conversation ends, or at most about 2 days</td
 				></tr
 			>
-			<tr><td>A share you start but never confirm</td><td>7 days</td></tr>
-			<tr
-				><td>A confirmed share that is not in the gallery</td><td
-					>Until you delete it, or 30 days after you confirm it</td
-				></tr
-			>
-			<tr
-				><td>A share in the gallery</td><td
-					>Until you delete it, we remove it, or your account is deleted</td
-				></tr
-			>
-			<tr
-				><td>Reports about a shared edit</td><td
-					>Until we have reviewed the report, then as long as the share exists</td
-				></tr
-			>
 			<tr><td>Session records</td><td>30 days</td></tr>
 			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
 			<tr><td>Saved looks</td><td>Until January 23, 2027, or until your account is deleted</td></tr>
@@ -193,10 +167,9 @@
 		</tbody>
 	</table>
 	<p>
-		We can see your account and session records on an administration page. It shows no photos,
-		except the ones you submit to the gallery, which we review there. On the Sessions page of your
-		account you can see each of your sessions yourself: when it ran, each step with its settings and
-		result, and the files it made.
+		We can see your account and session records on an administration page. It shows no photos. On
+		the Sessions page of your account you can see each of your sessions yourself: when it ran, each
+		step with its settings and result, and the files it made.
 	</p>
 	<p>
 		Connect protects what it holds with encrypted connections, a separate workspace for each account
