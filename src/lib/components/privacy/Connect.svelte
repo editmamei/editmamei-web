@@ -47,7 +47,8 @@
 		address you confirmed, and passes the key to the app. Polar gets that address even if you have never
 		bought anything from us. When Desktop only starts, your account asks Polar again only if you are already
 		a Polar customer of ours. To know that, we compare Polar's list of our customers with our accounts
-		once a day and keep a note on your account that Polar knows your address.
+		once a day and keep a note on your account that Polar knows your address. If we give you Pro for free,
+		we send Polar the email address of your account, and Polar emails you when it ends.
 	</p>
 	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,
@@ -151,6 +152,12 @@
 				></tr
 			>
 			<tr><td>Session records</td><td>30 days</td></tr>
+			<tr
+				><td
+					>Daily totals for the whole service, such as the number of sessions and edits, with no
+					names or accounts</td
+				><td>400 days</td></tr
+			>
 			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
 			<tr><td>Saved looks</td><td>Until January 23, 2027, or until your account is deleted</td></tr>
 			<tr><td>Your own mindsets</td><td>Until you delete them or your account is deleted</td></tr>
