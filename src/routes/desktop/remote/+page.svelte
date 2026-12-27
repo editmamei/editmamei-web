@@ -67,8 +67,9 @@
 
 		<h2 class={h2}>What an AI app can do</h2>
 		<p class={text}>
-			See the names in the folders you share, open photos from them, look at previews, edit, and
-			save new files in the one folder you chose. You can switch off previews, editing or saving.
+			Search the folders you share by name, date and other photo details, see small pictures of the
+			photos there, open them, look at previews, edit, and save new files in the one folder you
+			chose. You can switch off previews, editing or saving.
 		</p>
 
 		<h2 class={h2}>What it can’t do</h2>

@@ -22,8 +22,9 @@
 	<li>A problem report is sent only when you press Send.</li>
 	<li>Your chats, settings and keys are kept on your computer.</li>
 	<li>
-		Remote control is off until you turn it on. While it is on, file names and previews of the
-		photos an AI app opens go through our servers to that app.
+		Remote control is off until you turn it on. While it is on, the names and details of files in
+		the folders you share, small pictures of photos there, and previews of the photos an AI app
+		opens go through our servers to that app.
 	</li>
 	<li>
 		Photo files go between this computer and your account only if you switch that on, or turn on the
@@ -85,7 +86,12 @@
 		measurements, file names and paths, and photo metadata. Metadata can include camera details and
 		GPS location.
 	</li>
-	<li>The names of files in a folder, when the assistant looks in one.</li>
+	<li>
+		When the assistant looks in a folder: the names of the files and folders in it, and details of
+		the photos there, such as the size, date taken, camera, star rating, title and keywords, but not
+		where a photo was taken. If it asks for them, small pictures of up to 20 photos at a time go
+		too.
+	</li>
 	<li>
 		The chat's instructions to the model. These include the paths of your working folder, your
 		temporary folder and the folder where the app saves files. A path like this often includes your
@@ -171,6 +177,15 @@
 	<li>
 		The names of the files and folders inside the folders you share, and where those folders are on
 		your computer. A path like this often includes your user name on the computer.
+	</li>
+	<li>
+		Details of the photos in those folders, also ones the AI app does not open: the size, date
+		taken, camera, star rating, title and keywords. A list of files never says where a photo was
+		taken.
+	</li>
+	<li>
+		Small numbered pictures of up to 20 photos at a time from those folders, so the AI app can find
+		the right one, unless you switch previews off.
 	</li>
 	<li>
 		Facts about a photo the AI app opens: its size, its layers and any text in them, its colors, and
