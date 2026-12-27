@@ -74,7 +74,12 @@
 		measurements, file names and paths, and photo metadata. Metadata can include camera details and
 		GPS location.
 	</li>
-	<li>The names of files in a folder, when the assistant looks in one.</li>
+	<li>
+		What is in a folder, when the assistant looks in one: the names and sizes of the files, and for
+		photos their pixel size, date, camera, stars, title and keywords. With previews on, it can also
+		get small pictures of the photos, up to 20 at a time. Looking in a folder never gives it a
+		photo's GPS position.
+	</li>
 	<li>
 		The chat's instructions to the model. These include the paths of your working folder, your
 		temporary folder and the folder where the app saves files. A path like this often includes your
@@ -140,9 +145,11 @@
 	preview JPEG goes to that app and its AI service, as if you had dropped the file into a chat with
 	it. Previews are 1024 pixels on the long edge by default, and the assistant can ask for up to
 	8192, so a smaller photo can go at full size. Tool results go the same way, and they can include
-	file paths, layer names, measurements and document metadata. That is how a cloud AI works, and it
-	depends on which assistant you choose. Editmamei is not in between. The same previews setting
-	applies.
+	file paths, layer names, measurements and document metadata. When the assistant looks for a photo
+	in a folder you name, they also include the date, camera, stars, title and keywords of the photos
+	there, but never their GPS position. That is how a cloud AI works, and it depends on which
+	assistant you choose. Editmamei is not in between. The same previews setting applies, also to the
+	small pictures of photos in a folder.
 </p>
 
 <h3 id="what-editmamei-does-not-send-us" class="mt-12 text-card font-bold text-brand">
