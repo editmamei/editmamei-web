@@ -475,9 +475,10 @@
 					</ul>
 				</details>
 				<details class="py-5">
-					<summary class={summary}>I have Pro. Where does my key go?</summary>
+					<summary class={summary}>I have Pro. How do I turn it on?</summary>
 					<p class="mt-3">
-						In the app, under Settings → Plan and license. Without the app,
+						In the app, sign in with the email you bought Pro with, and Pro turns on. You can also
+						enter your key under Settings → Plan and license. Without the app,
 						<a href="/desktop/activate" class={link}>these steps</a> turn it on.
 					</p>
 				</details>
