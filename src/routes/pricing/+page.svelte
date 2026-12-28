@@ -36,7 +36,7 @@
 			offer: {
 				strip: 'No account needed',
 				amount: price('free'),
-				per: 'with no time limit',
+				per: 'no time limit',
 				action: {
 					label: 'Install free',
 					href: '/desktop/download',
@@ -233,7 +233,7 @@
 <PageHero title="Free to start." lede="Photos and design are free. Move up when you need more." />
 
 <div class="bg-paper text-brand">
-	<div class="{column} pt-9 pb-12 md:pt-12"><PricingPlans {plans} /></div>
+	<div class="{column} pt-6 pb-10 sm:pt-9 sm:pb-12 md:pt-12"><PricingPlans {plans} /></div>
 
 	<div class="border-y border-brand/20">
 		<ul
@@ -261,17 +261,18 @@
 			<ul class="border-b border-brand/20">
 				{#each credits as { name, what, amount, action } (name)}
 					<li
-						class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-brand/20 py-4 sm:grid-cols-[1fr_4rem_10rem]"
+						class="grid grid-cols-[1fr_auto_8.5rem] items-center gap-x-4 gap-y-2 border-t border-brand/20 py-4 sm:grid-cols-[1fr_4rem_10rem] sm:gap-x-6"
 					>
-						<div>
+						<!-- On a phone the name, the price and the button share a line, with the words under them. -->
+						<div class="contents sm:block">
 							<h3 class="text-copy font-bold">{name}</h3>
-							<p class="text-copy text-brand/85">{what}</p>
+							<p class="col-span-3 text-copy text-brand/85 max-sm:order-last">{what}</p>
 						</div>
-						<p class="text-card font-bold sm:text-right">{amount}</p>
+						<p class="text-right text-copy font-bold sm:text-card">{amount}</p>
 						<a
 							href={action.href}
 							data-track={action.track}
-							class="{outline} col-span-2 whitespace-nowrap sm:col-span-1">{action.label}</a
+							class="{outline} whitespace-nowrap max-sm:px-3">{action.label}</a
 						>
 					</li>
 				{/each}
