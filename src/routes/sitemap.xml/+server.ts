@@ -33,7 +33,6 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/', lastmod: '2026-12-25', priority: '1.0', changefreq: 'weekly' },
 	{ path: '/desktop', lastmod: '2026-12-25', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/desktop/download', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
-	{ path: '/desktop/remote', lastmod: '2026-12-27', priority: '0.5', changefreq: 'monthly' },
 	{ path: '/desktop/activate', lastmod: '2026-12-25', priority: '0.5', changefreq: 'monthly' },
 	{ path: '/engine', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/engine/tools', lastmod: 'TOOLS_SNAPSHOT', priority: '0.7', changefreq: 'monthly' },
@@ -48,7 +47,7 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/about', lastmod: '2026-12-21', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/contact', lastmod: '2026-10-23', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/license', lastmod: '2026-10-23', priority: '0.4', changefreq: 'yearly' },
-	{ path: '/privacy', lastmod: '2026-12-27', priority: '0.4', changefreq: 'yearly' },
+	{ path: '/privacy', lastmod: '2026-12-28', priority: '0.4', changefreq: 'yearly' },
 	{ path: '/security', lastmod: '2026-12-24', priority: '0.3', changefreq: 'yearly' },
 	{ path: '/blog', lastmod: 'NEWEST_POST', priority: '0.6', changefreq: 'weekly' }
 ];

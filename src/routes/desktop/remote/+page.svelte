@@ -13,6 +13,7 @@
 	title="Edit the photos on your computer from your phone"
 	description="Turn on Remote control in Editmamei Desktop, share a folder, and edit those photos from Editmamei Chat or another AI app on any device."
 	path="/desktop/remote"
+	noindex
 />
 
 <PageHero

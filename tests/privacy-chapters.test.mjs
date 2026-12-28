@@ -22,7 +22,7 @@ const words = (name) =>
  * on the page and the date of /privacy in the sitemap. Then set the new hash and the day it changed.
  */
 const AGREED = '0332e98cff938934';
-const AGREED_CHANGED = '2026-12-27';
+const AGREED_CHANGED = '2026-12-28';
 
 /** The day at the top of the page, as the sitemap writes it: "December 26, 2026" is 2026-12-26. */
 const updated = () => {
