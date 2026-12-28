@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The Design Studio home, short on purpose. The first screen says what Editmamei is
 	// and how to get it, with no demo. Then the team, what it makes and the products.
-	// The first screen promises no plan and no check: a free install has no director or critic.
+	// No Pro labels here: Home describes the team, and /desktop and /pricing say what each plan has
+	// (maint#776). So the first screen, beside Install free, promises no plan and no check.
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
@@ -23,8 +24,6 @@
 	const INSTALL_HREF = '/desktop/download';
 
 	const caption = 'pt-3 text-fine text-brand/85';
-	const pro =
-		'inline-block rounded-full bg-accent px-2 py-0.5 align-middle text-fine font-bold text-brand-deep';
 	const picture =
 		'block w-full object-cover lg:h-[min(412px,calc((100vw-140px)*0.3466))] lg:aspect-auto';
 
@@ -76,8 +75,6 @@
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
-
-{#snippet proTag()}<span class={pro}>Pro</span>{/snippet}
 
 {#snippet pair(id: string, alt: string)}
 	<div class="{frame} grid grid-cols-2 gap-0.5">
@@ -162,7 +159,7 @@
 			<ul class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16 xl:grid-cols-4">
 				<li class={card}>
 					{@render pair('director', 'A mountain lake')}
-					<h3 class={role}>The director {@render proTag()}</h3>
+					<h3 class={role}>The director</h3>
 					<p class={does}>Picks the look and plans the work. Twelve styles, or teach it yours.</p>
 					<p class={about}>
 						This style is the Darkroom Printer. It starts with where the light falls.
@@ -205,7 +202,7 @@
 							</div>
 						{/each}
 					</div>
-					<h3 class={role}>The critic {@render proTag()}</h3>
+					<h3 class={role}>The critic</h3>
 					<p class={does}>Measures the result against the plan, and says what to fix.</p>
 					<ol class="{about} grid gap-1.5">
 						{#each notes as note, i (note)}
@@ -284,13 +281,13 @@
 							<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 						</video>
 					</div>
-					<h3 class={role}>The filmmaker {@render proTag()}</h3>
+					<h3 class={role}>The filmmaker</h3>
 					<p class={does}>Makes the video, frame by frame, on your computer.</p>
 					<p class={about}>The cyclist’s ad: eight seconds, 192 frames. Press play.</p>
 				</li>
 				<li class={card}>
 					<div class="{frame} bg-white/6"><SpotMusic /></div>
-					<h3 class={role}>The composer {@render proTag()}</h3>
+					<h3 class={role}>The composer</h3>
 					<p class={does}>Writes the music to fit the video, note by note.</p>
 					<p class={about}>The ad’s music, as its composer planned it: “{spotScoreNote}”</p>
 				</li>
@@ -313,7 +310,7 @@
 							</div>
 						{/each}
 					</div>
-					<h3 class={role}>The producer {@render proTag()}</h3>
+					<h3 class={role}>The producer</h3>
 					<p class={does}>
 						Carries one look across a set of up to 20 photos, each with its own settings.
 					</p>
@@ -321,8 +318,6 @@
 				</li>
 			</ul>
 			<p class="mt-12 max-w-[60rem] text-fine text-paper/70">
-				Pro is for Editmamei on your computer. With Connect, the director, the colorist, the critic
-				and the retoucher work on your credits, with no Pro. The four ads were laid out with Pro.
 				The cycling company is made up. The critic’s notes are its own, shortened. Photos on
 				Unsplash: Adam Vradenburg, Margo Evardson, Joshua Kettle.
 			</p>
@@ -399,21 +394,21 @@
 					class="{picture} aspect-[2/3] object-[center_45%]"
 				/>
 				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
+					<h3 class="text-card font-bold text-brand">Video</h3>
 					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
 				</figcaption>
 			</figure>
 			<figure class="m-0 max-lg:col-span-2">
 				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
 				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
+					<h3 class="text-card font-bold text-brand">Sound</h3>
 					<span class={tools}>Music, jingles and effects, written note by note.</span>
 				</figcaption>
 			</figure>
 		</div>
 		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			Everything here was made with Editmamei, the poster with Pro. Lungomare and the app in the ad
-			are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
+			Everything here was made with Editmamei. Lungomare and the app in the ad are made up. Photos:
+			Signature Edits, and Margo Evardson on Unsplash.
 		</p>
 	</section>
 
@@ -437,9 +432,9 @@
 				</p>
 				<p class="mt-4 text-copy"><strong>Photos, design, video and sound.</strong></p>
 				<p class="mt-1 mb-6 text-copy text-brand/85">
-					Photo editing and design in your editor are free. Pro adds the rest for {price(
-						'pro-monthly'
-					)} a month, with a 7-day trial.
+					Free to start. <a href="/pricing" data-track="home-ways-pricing" class={textLink}
+						>See what each plan includes</a
+					>.
 				</p>
 				<a href={INSTALL_HREF} data-track="home-ways-install" class="{cardLink} phone:hidden"
 					>Install free</a
