@@ -117,8 +117,8 @@
 			Your AI design team.
 		</h1>
 		<p class="mt-4 max-w-[20.6rem] text-lead text-balance text-brand/85 md:mt-5 md:max-w-[36rem]">
-			Say what you need. A team of experts does the work in real design software like Photoshop,
-			GIMP and PhotoCraft, and you can still edit the result by hand.
+			Say what you need. A team of experts does the work in real design software, so you can still
+			edit the result by hand.
 		</p>
 		<div class="mt-7 mb-5 flex w-full flex-wrap justify-center gap-3 md:mt-10 md:mb-6">
 			<a href={INSTALL_HREF} data-track="home-hero-install" class="{solid} phone:hidden"
