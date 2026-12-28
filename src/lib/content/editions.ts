@@ -39,8 +39,8 @@ export const editionGroups: EditionGroup[] = [
 			),
 			proOnly('Warp', 'Warp styles, a mesh, or a layer warped into a selection'),
 			proOnly(
-				'Graphics, videos and sound',
-				'Posters, short videos and soundtracks, from any AI app'
+				'Finished graphics, videos and sound',
+				'Posters and posts laid out for you, short videos and soundtracks, from any AI app'
 			),
 			proOnly(
 				'Mark up the photo',

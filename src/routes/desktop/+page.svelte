@@ -16,7 +16,7 @@
 	import { column, heading, lead, outline, solid, textLink } from '#lib/ui.ts';
 
 	// The app's page, in the home page's format: what it is, that it edits and does not
-	// redraw, what it makes, the directors, what is free and what is Pro, then the install.
+	// redraw, what it makes, the mindsets, what is free and what is Pro, then the install.
 	const INSTALL_HREF = '/desktop/download';
 
 	// Until Desktop 1.0 this address was the engine's page, and links to its
@@ -45,16 +45,22 @@
 		'Selections and masks',
 		'Retouching and removing things, in Photoshop and PhotoCraft',
 		'New skies, in Photoshop',
-		'Text and layer styles',
+		'Design with text and layer styles, and shapes in Photoshop and PhotoCraft',
 		'The app’s chat, with any AI model you pick'
 	];
 	const pro = [
-		['The directors', 'Twelve styles, and a builder for your own. The critic checks the result.'],
+		[
+			'Mindsets',
+			'Twelve ways to plan an edit, and a builder for your own. The result is measured against the plan.'
+		],
 		[
 			'Whole shoots',
 			'Edit one photo, and up to 19 more follow its look. From Claude Code, Cursor or Claude Desktop, run one job on a whole folder.'
 		],
-		['Design', 'Posters, title cards, social posts and ads in every size, in layers.'],
+		[
+			'Finished layouts',
+			'Posters, title cards, social posts and ads laid out for you in every size, in layers.'
+		],
 		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
 		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.']
 	];
@@ -95,7 +101,7 @@
 
 <Seo
 	title="Editmamei Desktop: your AI in Photoshop, GIMP and PhotoCraft"
-	description="The app for Windows, Mac and Linux. Your AI edits photos in Photoshop, GIMP or PhotoCraft for free. Pro adds design, video and sound for $9 a month."
+	description="The app for Windows, Mac and Linux. Your AI edits and designs in Photoshop, GIMP or PhotoCraft for free. Pro adds video, sound and layouts for $9 a month."
 	path="/desktop"
 	image="/og/desktop-4.jpg"
 	imageAlt="Editmamei Desktop: your AI design team, on your computer. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
@@ -141,13 +147,13 @@
 	></span>
 	<StudioCampaign />
 
-	<!-- The directors: the app calls them mindsets -->
+	<!-- Mindsets -->
 	<section id="mindsets" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="mindsets-title">
 		<div class={column}>
-			<h2 id="mindsets-title" class={heading}>Pick a director, or make your own.</h2>
+			<h2 id="mindsets-title" class={heading}>Pick a mindset, or make your own.</h2>
 			<p class={lead}>
-				The app calls them mindsets. Each one knows what to look at first, where the light should go
-				and what to leave alone. It plans the edit, and the critic checks the result against that
+				A mindset is a way to edit a photo: what to look at first, where the light should go and
+				what to leave alone. The edit is planned that way, and the result is measured against the
 				plan.
 			</p>
 			<div class="mt-8 md:mt-13"><MindsetGallery /></div>
@@ -180,7 +186,7 @@
 	<section id="pro" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="pro-title">
 		<div class={column}>
 			<h2 id="pro-title" class={heading}>
-				<Sentences text="Editing is free. Pro makes the rest." />
+				<Sentences text="Photos and design are free. Pro adds the rest." />
 			</h2>
 			<div class="mt-8 grid gap-10 md:mt-13 lg:grid-cols-[2fr_3fr] lg:gap-16">
 				<div class="border-t-2 border-brand pt-5">
