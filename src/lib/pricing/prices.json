@@ -17,14 +17,14 @@
 			"gbp": 0
 		},
 		"pro-annual": {
-			"usd": 79,
-			"eur": 85,
-			"gbp": 72
+			"usd": 90,
+			"eur": 100,
+			"gbp": 80
 		},
 		"pro-annual-saving": {
-			"usd": 29,
-			"eur": 35,
-			"gbp": 24
+			"usd": 18,
+			"eur": 20,
+			"gbp": 16
 		},
 		"pro-monthly": {
 			"usd": 9,

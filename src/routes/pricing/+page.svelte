@@ -74,7 +74,7 @@
 				note: 'Needs a card. Becomes the monthly plan unless you cancel within 7 days.'
 			},
 			yearly: {
-				strip: `Save ${price('pro-annual-saving')}`,
+				strip: '2 months free',
 				amount: price('pro-annual'),
 				per: 'a year',
 				action: {
@@ -83,7 +83,7 @@
 					track: 'desktop-plan-annual',
 					nofollow: true
 				},
-				note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
+				note: 'A year for the price of ten months. No trial.'
 			},
 			plus: 'Everything in Free, with:',
 			gets: [

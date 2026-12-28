@@ -43,7 +43,7 @@ test('the price table has every currency for every price, and no dollar amount m
 	);
 });
 
-const PAGE = `<!doctype html><html lang="en"><head><title>Pro from $9</title><meta name="description" content="Packs from $10"><script type="application/ld+json">{"a":"$9"}</script></head><body><p>Pro for $9 a month, $79 a year, $29 less. Packs from $10, and $20.</p><span aria-label="$20">$20</span><p>Not ours: $4, $9.50, $1,000.</p><script>const p = "$9";</script><p>Free: $0</p></body></html>`;
+const PAGE = `<!doctype html><html lang="en"><head><title>Pro from $9</title><meta name="description" content="Packs from $10"><script type="application/ld+json">{"a":"$9"}</script></head><body><p>Pro for $9 a month, $90 a year, $18 less. Packs from $10, and $20.</p><span aria-label="$20">$20</span><p>Not ours: $4, $9.50, $1,000.</p><script>const p = "$9";</script><p>Free: $0</p></body></html>`;
 
 test('the rewrite marks the page and swaps the body text, leaving the head, scripts and other amounts alone', () => {
 	const eur = localizeHtml(PAGE, 'eur', { swap: true, map });
@@ -54,7 +54,7 @@ test('the rewrite marks the page and swaps the body text, leaving the head, scri
 			eur.includes('{"a":"$9"}')
 	);
 	assert.ok(
-		eur.includes('<p>Pro for €10 a month, €85 a year, €35 less. Packs from €11, and €22.</p>')
+		eur.includes('<p>Pro for €10 a month, €100 a year, €20 less. Packs from €11, and €22.</p>')
 	);
 	assert.ok(eur.includes('<span aria-label="€22">€22</span>'));
 	assert.ok(eur.includes('<p>Not ours: $4, $9.50, $1,000.</p>'));
@@ -62,7 +62,7 @@ test('the rewrite marks the page and swaps the body text, leaving the head, scri
 	assert.ok(eur.includes('<p>Free: €0</p>'));
 	const gbp = localizeHtml(PAGE, 'gbp', { swap: true, map });
 	assert.ok(
-		gbp.includes('<p>Pro for £8 a month, £72 a year, £24 less. Packs from £9, and £18.</p>')
+		gbp.includes('<p>Pro for £8 a month, £80 a year, £16 less. Packs from £9, and £18.</p>')
 	);
 	// Off the price pages, only the mark.
 	assert.equal(
