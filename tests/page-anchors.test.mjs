@@ -217,43 +217,30 @@ test(
 	}
 );
 
-test('Pricing, Desktop and the chat agree on which experts come with what', { skip }, () => {
-	const all = [
-		'director',
-		'retoucher',
-		'colorist',
-		'critic',
-		'designer',
-		'filmmaker',
-		'composer',
-		'producer'
-	];
-	const free = ['colorist', 'retoucher'];
-	const onCredits = ['colorist', 'critic', 'designer', 'director', 'retoucher'];
-	const named = (html, pattern) => [...html.matchAll(pattern)].map((m) => m[1]).sort();
-
+test('Pricing leads with the plans, and no page divides the team by plan', { skip }, () => {
 	const pricing = page('pricing.html');
-	const panel = (title) => {
-		const from = pricing.indexOf(`>${title}</p>`);
-		assert.ok(from > 0, `no "${title}" panel`);
-		return named(
-			pricing.slice(from, pricing.indexOf('</ul>', from)),
-			/<span class="capitalize">(\w+)</g
-		);
-	};
-	assert.deepEqual(panel('Two of the team'), free);
-	assert.deepEqual(panel('The whole team'), [...all].sort());
-	assert.deepEqual(panel('Five of the team'), onCredits);
-	assert.deepEqual(panel('Five of them on any device'), onCredits);
-	// GIMP has no retouching, so the card that names a retoucher says where it works.
-	assert.ok(pricing.includes('Retouching in Photoshop and PhotoCraft'));
+	const at = [
+		'id="plans"',
+		'id="pro"',
+		'id="pro-plus"',
+		'id="pro-max"',
+		'id="credits"',
+		'id="billing"'
+	].map((id) => {
+		assert.ok(pricing.includes(id), id);
+		return pricing.indexOf(id);
+	});
+	assert.deepEqual(
+		at,
+		[...at].sort((a, b) => a - b)
+	);
+	assert.doesNotMatch(pricing, /of the team|whole team|five experts/i);
 
-	const experts = new RegExp(`>The (${all.join('|')})<`, 'g');
 	const desktop = page('desktop.html');
-	assert.deepEqual(named(desktop.slice(desktop.indexOf(' id="pro"')), experts), [...all].sort());
-	if (!CHAT) return;
-	const chat = page('chat.html');
-	assert.deepEqual(named(chat.slice(chat.indexOf('id="team-title"')), experts), onCredits);
+	const experts = [...desktop.matchAll(/<h3[^>]*>The (\w+)<\/h3>/g)].map((m) => m[1]);
+	assert.equal(experts.length, 8);
+	assert.equal(new Set(experts).size, 8);
+	assert.doesNotMatch(desktop, /experts are free|whole team/i);
 });
 
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
