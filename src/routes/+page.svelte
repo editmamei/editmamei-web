@@ -5,6 +5,7 @@
 	// (maint#776). So the first screen, beside Install free, promises no plan and no check.
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
+	import ExpertIcon, { type Expert } from '#lib/components/home/ExpertIcon.svelte';
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import SpotMusic from '#lib/components/home/SpotMusic.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
@@ -42,7 +43,7 @@
 	const frame = 'relative aspect-[1400/912] overflow-hidden';
 	const fill = 'absolute inset-0 h-full w-full object-cover';
 	const card = 'flex min-w-0 flex-col';
-	const role = 'mt-4 text-card font-bold text-white';
+	const role = 'mt-4 flex items-center gap-3 text-card font-bold text-white';
 	const does = 'mt-1.5 text-copy text-paper/80';
 	const about = 'mt-3 border-l-2 border-accent pl-3.5 text-fine text-paper';
 
@@ -75,6 +76,10 @@
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
+
+{#snippet named(expert: Expert)}
+	<h3 class={role}><ExpertIcon {expert} class="-ml-1.5 size-16 sm:size-14" />The {expert}</h3>
+{/snippet}
 
 {#snippet pair(id: string, alt: string)}
 	<div class="{frame} grid grid-cols-2 gap-0.5">
@@ -159,7 +164,7 @@
 			<ul class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16 xl:grid-cols-4">
 				<li class={card}>
 					{@render pair('director', 'A mountain lake')}
-					<h3 class={role}>The director</h3>
+					{@render named('director')}
 					<p class={does}>Picks the look and plans the work. Twelve styles, or teach it yours.</p>
 					<p class={about}>
 						This style is the Darkroom Printer. It starts with where the light falls.
@@ -167,13 +172,13 @@
 				</li>
 				<li class={card}>
 					{@render pair('retoucher', 'A headland behind a boat’s wire')}
-					<h3 class={role}>The retoucher</h3>
+					{@render named('retoucher')}
 					<p class={does}>Removes what shouldn’t be there, and repairs what should.</p>
 					<p class={about}>The boat’s wire took three tries. It threw out the first two.</p>
 				</li>
 				<li class={card}>
 					{@render pair('colorist', 'A cyclist on a coast road')}
-					<h3 class={role}>The colorist</h3>
+					{@render named('colorist')}
 					<p class={does}>Sets the light and color, in layers you can change.</p>
 					<p class={about}>
 						Five layers: clear the haze, punch, golden hour, bluer sea, warm highlights.
@@ -202,7 +207,7 @@
 							</div>
 						{/each}
 					</div>
-					<h3 class={role}>The critic</h3>
+					{@render named('critic')}
 					<p class={does}>Measures the result against the plan, and says what to fix.</p>
 					<ol class="{about} grid gap-1.5">
 						{#each notes as note, i (note)}
@@ -257,7 +262,7 @@
 							</div>
 						</div>
 					</div>
-					<h3 class={role}>The designer</h3>
+					{@render named('designer')}
 					<p class={does}>Turns a photo into posters and ads, with every piece on its own layer.</p>
 					<p class={about}>
 						The cyclist in four sizes: billboard, bus shelter, story and feed post.
@@ -281,13 +286,13 @@
 							<source src={mediaUrl('desktop/studio-spot-1280.mp4')} type="video/mp4" />
 						</video>
 					</div>
-					<h3 class={role}>The filmmaker</h3>
+					{@render named('filmmaker')}
 					<p class={does}>Makes the video, frame by frame, on your computer.</p>
 					<p class={about}>The cyclist’s ad: eight seconds, 192 frames. Press play.</p>
 				</li>
 				<li class={card}>
 					<div class="{frame} bg-white/6"><SpotMusic /></div>
-					<h3 class={role}>The composer</h3>
+					{@render named('composer')}
 					<p class={does}>Writes the music to fit the video, note by note.</p>
 					<p class={about}>The ad’s music, as its composer planned it: “{spotScoreNote}”</p>
 				</li>
@@ -310,7 +315,7 @@
 							</div>
 						{/each}
 					</div>
-					<h3 class={role}>The producer</h3>
+					{@render named('producer')}
 					<p class={does}>
 						Carries one look across a set of up to 20 photos, each with its own settings.
 					</p>
