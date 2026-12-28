@@ -161,7 +161,7 @@
 />
 
 <PageHero
-	title="Free to start. Pay when you make more."
+	title="Free to start."
 	lede="Edit photos for free. Pro adds design, video and sound."
 />
 
