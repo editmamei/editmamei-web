@@ -19,6 +19,14 @@
 		on your computer.
 	</p>
 	<p>
+		<strong>Your stored photos, if your plan has photo storage.</strong> The photos you save there, yourself,
+		through an AI app or from your computer. With each one we keep its name, size, type and dates, where
+		it came from, the albums it is in, and a small picture of it. An AI app you connect can list your
+		stored photos, open them and save new ones there. It can't change or delete the ones you have. To
+		run and plan the storage, we count the files in it, their types and their sizes, never their names
+		or what they show.
+	</p>
+	<p>
 		<strong>Your computer, if you use Remote control.</strong> The name it gives itself, the public half
 		of its key, when you added it, when it was last connected, and whether your plan includes it. If a
 		computer sends our relay something it should not, it is kept out for up to a day, and we keep how
@@ -43,14 +51,10 @@
 	</p>
 	<p>
 		<strong>Your photos and edits.</strong> The photos you upload, the files made from them, and editing
-		work saved while a session is paused. If you save a look, we keep its name and its filter settings
-		(numbers, never a photo). If you make your own mindset, we keep its name, the choices you picked and
-		anything you wrote for it. If you share an edit, we also keep what you shared: the before and after
-		photos, the frames in between, the list of editing steps, the title, and the name and link you enter.
-	</p>
-	<p>
-		<strong>Reports about shared edits.</strong> The reason and the time, with the share. Not the IP address
-		of the person who reported it.
+		work saved while a session is paused. If you saved a look before December 24, 2026, we keep its name
+		and its filter settings (numbers, never a photo) until January 23, 2027. Until then it is in your
+		data download. If you make your own mindset, we keep its name, the choices you picked and anything
+		you wrote for it.
 	</p>
 	<p>
 		<strong>Session records.</strong> For each sign-in: when, and how. For each editing session: when
@@ -64,6 +68,15 @@
 		<strong>Your credits.</strong> Each time credits are added or used: when, how many, and what for.
 		For answers from Editmamei AI, in Editmamei Chat or Editmamei Desktop, that is the AI model's name;
 		after two days, one line a day says how many answers there were and what they took.
+	</p>
+	<p>
+		<strong>Your Pro license.</strong> When you sign in to Editmamei Desktop, choose to turn on Pro there,
+		or come back to it from a purchase, your account looks up your license by asking Polar about the email
+		address you confirmed, and passes the key to the app. Polar gets that address even if you have never
+		bought anything from us. When Desktop only starts, your account asks Polar again only if you are already
+		a Polar customer of ours. To know that, we compare Polar's list of our customers with our accounts
+		once a day and keep a note on your account that Polar knows your address. If we give you Pro or a
+		plan for free, we send Polar the email address of your account, and Polar emails you when it ends.
 	</p>
 	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,
@@ -93,9 +106,8 @@
 		conversation, only the tool requests the app sends. When you use it from Editmamei Chat, the
 		conversation is ours to handle, and <a href="#chat">the next chapter</a> says how. We never receive
 		your card details. There are no advertising or tracking cookies: the account pages set one cookie
-		that keeps you signed in, and an invite link sets one that remembers its code, and whether it was
-		on a shared edit's page, for 30 days. It is used only if you then sign up: to give the person who
-		invited you their credits, and to count how many sign-ups come from shared edits.
+		that keeps you signed in, and an invite link sets one that remembers its code for 30 days. It is used
+		only if you then sign up: to give the person who invited you their credits.
 	</p>
 
 	<h3 id="connect-use">What we use it for</h3>
@@ -103,15 +115,11 @@
 		<li>
 			To run the service: edit your photos, return the results, and keep your account and credits.
 		</li>
-		<li>
-			To publish what you choose to share, and, if you submit it to the gallery and we approve it,
-			to show it there and on our social media, with credit to you.
-		</li>
 		<li>To handle purchases, prevent fraud and abuse, and keep your account secure.</li>
 		<li>
 			To send service emails: sign-in codes, account approval, a notice when your credits run low or
-			out, a notice when a computer is added to your account or an AI app may edit on it, and
-			important notices.
+			out, a notice when a computer is added to your account or an AI app may edit on it, reminders
+			before stored photos are deleted, and important notices.
 		</li>
 		<li>
 			To answer you, fix problems, and understand reliability and cost. We look into single accounts
@@ -157,9 +165,17 @@
 		<thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
 		<tbody>
 			<tr
-				><td>Photos you upload</td><td
+				><td>Photos you upload, outside photo storage</td><td
 					>Deleted 24 hours after upload. If you don't use your account again in that time,
 					automatic cleanup removes any copy left within about 3 days of upload.</td
+				></tr
+			>
+			<tr
+				><td>Photos in your photo storage</td><td
+					>Until you delete them. A photo you delete stays in the trash for 30 days, unless you
+					empty the trash sooner. When your plan ends, we keep your stored photos for at least 30
+					more days and send you three reminders by email. Then we delete them. If you delete your
+					account, they are deleted with it.</td
 				></tr
 			>
 			<tr
@@ -172,29 +188,16 @@
 				><td>Paused editing work</td><td>Until the conversation ends, or at most about 2 days</td
 				></tr
 			>
-			<tr><td>A share you start but never confirm</td><td>7 days</td></tr>
-			<tr
-				><td>A confirmed share that is not in the gallery</td><td
-					>Until you delete it, or 30 days after you confirm it</td
-				></tr
-			>
-			<tr
-				><td>A share in the gallery</td><td
-					>Until you delete it, we remove it, or your account is deleted</td
-				></tr
-			>
-			<tr
-				><td>Reports about a shared edit</td><td
-					>Until we have reviewed the report, then as long as the share exists</td
-				></tr
-			>
 			<tr><td>Session records</td><td>30 days</td></tr>
-			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
 			<tr
-				><td>Saved looks and your own mindsets</td><td
-					>Until you delete them or your account is deleted</td
-				></tr
+				><td
+					>Daily totals for the whole service, such as the number of sessions and edits, with no
+					names or accounts</td
+				><td>400 days</td></tr
 			>
+			<tr><td>Logs, which can include IP addresses</td><td>7 days</td></tr>
+			<tr><td>Saved looks</td><td>Until January 23, 2027, or until your account is deleted</td></tr>
+			<tr><td>Your own mindsets</td><td>Until you delete them or your account is deleted</td></tr>
 			<tr
 				><td>Account details, credit history, invites and survey answers</td><td
 					>While your account exists. An account that is not approved is deleted 30 days after
@@ -223,10 +226,9 @@
 		</tbody>
 	</table>
 	<p>
-		We can see your account and session records on an administration page. It shows no photos,
-		except the ones you submit to the gallery, which we review there. On the Sessions page of your
-		account you can see each of your sessions yourself: when it ran, each step with its settings and
-		result, and the files it made.
+		We can see your account and session records on an administration page. It shows no photos. On
+		the Sessions page of your account you can see each of your sessions yourself: when it ran, each
+		step with its settings and result, and the files it made.
 	</p>
 	<p>
 		Connect protects what it holds with encrypted connections, a separate workspace for each account

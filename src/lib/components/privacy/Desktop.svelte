@@ -87,10 +87,10 @@
 		GPS location.
 	</li>
 	<li>
-		When the assistant looks in a folder: the names of the files and folders in it, and details of
-		the photos there, such as the size, date taken, camera, star rating, title and keywords, but not
-		where a photo was taken. If it asks for them, small pictures of up to 20 photos at a time go
-		too.
+		What is in a folder, when the assistant looks in one: the names and sizes of the files, and for
+		photos their pixel size, date, camera, stars, title and keywords. With previews on, it can also
+		get small pictures of the photos, up to 20 at a time. Looking in a folder never gives it a
+		photo's GPS position.
 	</li>
 	<li>
 		The chat's instructions to the model. These include the paths of your working folder, your
@@ -157,9 +157,11 @@
 	preview JPEG goes to that app and its AI service, as if you had dropped the file into a chat with
 	it. Previews are 1024 pixels on the long edge by default, and the assistant can ask for up to
 	8192, so a smaller photo can go at full size. Tool results go the same way, and they can include
-	file paths, layer names, measurements and document metadata. That is how a cloud AI works, and it
-	depends on which assistant you choose. Editmamei is not in between. The same previews setting
-	applies.
+	file paths, layer names, measurements and document metadata. When the assistant looks for a photo
+	in a folder you name, they also include the date, camera, stars, title and keywords of the photos
+	there, but never their GPS position. That is how a cloud AI works, and it depends on which
+	assistant you choose. Editmamei is not in between. The same previews setting applies, also to the
+	small pictures of photos in a folder.
 </p>
 
 <h3 id="remote-control" class="mt-12 text-card font-bold text-brand">Remote control</h3>
@@ -167,8 +169,8 @@
 	Remote control lets you edit the photos on this computer from Editmamei Chat, or from another AI
 	app on any device. It is off until you turn it on. It works only after you sign in, choose which
 	folders to share, and turn it on. It then stays on, also with the app's window closed, until you
-	turn it off or quit the app. On Windows you can choose to have it turn on by itself each time you
-	sign in to the computer. That is off unless you choose it.
+	turn it off or quit the app. On Windows and Mac you can choose to have it turn on by itself each
+	time you sign in to the computer. That is off unless you choose it.
 </p>
 <p class="mt-4 text-copy text-brand/85">
 	While it is on, these leave your computer, and only when the AI app asks for them:
@@ -483,6 +485,16 @@
 		>.
 	</li>
 	<li>
+		<strong class="font-semibold text-brand">Pro through your account (only if you sign in).</strong
+		>
+		When you sign in, and when the app starts or comes back from a purchase without a working Pro license,
+		it asks your Editmamei account whether you have one. If you do, the account passes your license key
+		to the app, which activates it as if you had pasted it (see "Pro activation"). The key is saved on
+		your computer, never in your account. Signing out turns off Pro that came this way and tells the licensing
+		service that this computer no longer uses the license. You can use Pro without an account by pasting
+		your key instead.
+	</li>
+	<li>
 		<strong class="font-semibold text-brand">Fonts and recorded instruments (Pro).</strong>
 		The graphics and video tools draw with fonts from Google's public collection. A font that is not yet
 		on your computer is downloaded from GitHub the first time it is needed. The sound tool downloads a
@@ -507,13 +519,14 @@
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">Diagnostics (on, and you can turn them off).</strong>
-		The app's state as its Home and Settings screens show it, including your Photoshop version, its recent
-		log and errors, which AI apps were found and set up, and the engine's own diagnostic summary. That
-		summary includes a short, cleaned tail of Claude Desktop's log, with the content of every message
-		removed, when that log exists. See exactly what's sent shows the full text before you send it. API
-		keys, license keys and sign-in tokens the app recognizes are removed first, and file paths are cut
-		down to the file name. A key in a form the app does not recognize can still get through, so read the
-		full text if you pasted something unusual.
+		The app's state as its Home and Settings screens show it, including your Photoshop version, your plan
+		and whether a license key is active (never the key itself), your main settings, and which AI provider
+		and model the chat uses. They also have the app's recent log and errors, which AI apps were found
+		and set up, and the engine's own diagnostic summary. That summary includes a short, cleaned tail of
+		Claude Desktop's log, with the content of every message removed, when that log exists. See exactly
+		what's sent shows the full text before you send it. API keys, license keys and sign-in tokens the
+		app recognizes are removed first, and file paths are cut down to the file name. A key in a form the
+		app does not recognize can still get through, so read the full text if you pasted something unusual.
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">A picture of the app window (off by default).</strong>

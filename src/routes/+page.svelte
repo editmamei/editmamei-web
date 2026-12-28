@@ -70,7 +70,7 @@
 </script>
 
 <Seo
-	title="Editmamei Design Studio · Your AI in Photoshop and GIMP"
+	title="Editmamei Design Studio: AI in Photoshop, GIMP, PhotoCraft"
 	description="One set of AI tools for photos, design, video and sound. Your AI edits in Photoshop, GIMP or PhotoCraft, in layers, not redrawn. Free on Windows, Mac and Linux."
 	path="/"
 	schema={[desktopApp, connectApp]}
@@ -109,7 +109,7 @@
 			<StudioRing />
 		</div>
 		<p
-			class="text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.02em] [@media(max-height:480px)]:text-[4.5rem]"
+			class="font-headline text-[clamp(3.1rem,17.4vw,9.75rem)] leading-none font-extrabold tracking-[-0.01em] [@media(max-height:480px)]:text-[4.5rem]"
 		>
 			Editmamei
 		</p>
@@ -563,8 +563,10 @@
 		</p>
 		{#if CHAT_URL}
 			<p class="mt-3 text-copy text-brand/75 phone:hidden">
-				No Photoshop or GIMP? <a href={CHAT_PAGE} data-track="home-closing-chat" class={textLink}
-					>Edit in your browser</a
+				No Photoshop, GIMP or PhotoCraft? <a
+					href={CHAT_PAGE}
+					data-track="home-closing-chat"
+					class={textLink}>Edit in your browser</a
 				>.
 			</p>
 		{/if}

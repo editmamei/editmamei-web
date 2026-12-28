@@ -33,14 +33,45 @@
 /connect/pricing  /pricing        301
 /connect/pricing/ /pricing        301
 #
+# 2026-12-26: the gallery is gone. Its page and the eight edits it listed lead to Connect.
+/gallery                   /connect  301
+/gallery/                  /connect  301
+/gallery/58e3acd917e8fb69  /connect  301
+/gallery/58e3acd917e8fb69/ /connect  301
+/gallery/27a18b8f868dfc29  /connect  301
+/gallery/27a18b8f868dfc29/ /connect  301
+/gallery/f1a583c46ff88cdb  /connect  301
+/gallery/f1a583c46ff88cdb/ /connect  301
+/gallery/98232766e7a89771  /connect  301
+/gallery/98232766e7a89771/ /connect  301
+/gallery/8a06ce0b75068b95  /connect  301
+/gallery/8a06ce0b75068b95/ /connect  301
+/gallery/5bedd744ee3e7dc0  /connect  301
+/gallery/5bedd744ee3e7dc0/ /connect  301
+/gallery/6dc2da427cd9f17d  /connect  301
+/gallery/6dc2da427cd9f17d/ /connect  301
+/gallery/fe24b05586125aec  /connect  301
+/gallery/fe24b05586125aec/ /connect  301
+#
 # The account is on its own site. Temporary (302), so browsers ask again if the address changes.
 /account          https://connect.editmamei.com/account  302
 /account/         https://connect.editmamei.com/account  302
 #
-# 2026-12: the share pictures were redrawn. Old shared links still ask for the old ones.
-/og-image.png     /og-card-2.jpg  301
-/og/connect.jpg   /og/connect-2.jpg  301
-/og/engine.jpg    /og/engine-2.jpg  301
-/og/tools.jpg     /og/tools-2.jpg  301
-/og/connect-pricing.jpg  /og/connect-pricing-2.jpg  301
-/og/desktop-pricing.jpg  /og/desktop-pricing-2.jpg  301
+# The share pictures get a new name when they are redrawn. Old shared links still ask for the old ones.
+/og-image.png                        /og-card-3.jpg  301
+/og-card.jpg                         /og-card-3.jpg  301
+/og-card-2.jpg                       /og-card-3.jpg  301
+/og/connect.jpg                      /og/connect-3.jpg  301
+/og/connect-2.jpg                    /og/connect-3.jpg  301
+/og/desktop-2.jpg                    /og/desktop-3.jpg  301
+/og/engine.jpg                       /og/engine-3.jpg  301
+/og/engine-2.jpg                     /og/engine-3.jpg  301
+/og/tools.jpg                        /og/tools-3.jpg  301
+/og/tools-2.jpg                      /og/tools-3.jpg  301
+/og/pricing-2.jpg                    /og/pricing-3.jpg  301
+/og/photoshop-mcp-server-2.jpg       /og/photoshop-mcp-server-3.jpg  301
+/og/connect-pricing.jpg              /og/pricing-3.jpg  301
+/og/connect-pricing-2.jpg            /og/pricing-3.jpg  301
+/og/desktop-pricing.jpg              /og/pricing-3.jpg  301
+/og/desktop-pricing-2.jpg            /og/pricing-3.jpg  301
+/connect/connect-launch-poster.webp  /connect/connect-launch-poster-2.webp  301

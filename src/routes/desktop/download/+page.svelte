@@ -253,9 +253,7 @@
 								{#if s.id === 'linux'}
 									The app works with <a href={PHOTOCRAFT_RELEASES_URL} class={link}>PhotoCraft</a>,
 									or <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> 3.2 or later:
-									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free. If
-									PhotoCraft is your only editor, the app’s Home screen may say it found none. The
-									chat still works.
+									<code class={code}>flatpak install flathub org.gimp.GIMP</code>. Both are free.
 								{:else}
 									The app finds Photoshop, GIMP or PhotoCraft. Don’t have one? <a
 										href={PHOTOCRAFT_RELEASES_URL}
@@ -263,8 +261,6 @@
 									>
 									and <a href="https://www.gimp.org/downloads/" class={link}>GIMP</a> 3.2 or later are
 									free. For product photos pick PhotoCraft, which can select the subject and remove things.
-									If it’s your only editor, the app’s Home screen may say it found none. The chat still
-									works.
 								{/if}
 							</p>
 							<p class="mt-3 md:pl-12">
@@ -479,9 +475,10 @@
 					</ul>
 				</details>
 				<details class="py-5">
-					<summary class={summary}>I have Pro. Where does my key go?</summary>
+					<summary class={summary}>I have Pro. How do I turn it on?</summary>
 					<p class="mt-3">
-						In the app, under Settings → Plan and license. Without the app,
+						In the app, sign in with the email you bought Pro with, and Pro turns on. You can also
+						enter your key under Settings → Plan and license. Without the app,
 						<a href="/desktop/activate" class={link}>these steps</a> turn it on.
 					</p>
 				</details>

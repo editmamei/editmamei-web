@@ -131,23 +131,23 @@ test('the Worker leaves a USD visitor, a non-GET and a non-page untouched, and s
 	// A HEAD passes through with the USD page's headers: it has no body to localize.
 	const head = await localizeResponse(req('/pricing', 'DE', { method: 'HEAD' }), next, map);
 	assert.equal(head.headers.get('etag'), '"abc"');
-	// A page already private (the gallery's minute) keeps its lifetime; Vary is added to, not replaced.
-	const gallery = await localizeResponse(
-		req('/gallery', 'DE'),
+	// Vary is added to, not replaced, and the page's own dates and lifetime are not kept.
+	const varied = await localizeResponse(
+		req('/pricing', 'DE'),
 		async () =>
 			new Response(PAGE, {
 				headers: {
 					'content-type': 'text/html',
-					'cache-control': 'private, max-age=60',
+					'cache-control': 'public, max-age=60',
 					vary: 'accept-encoding',
 					'last-modified': 'Thu, 05 Nov 2026 10:00:00 GMT'
 				}
 			}),
 		map
 	);
-	assert.equal(gallery.headers.get('cache-control'), 'private, max-age=60');
-	assert.equal(gallery.headers.get('vary'), 'accept-encoding, cf-ipcountry');
-	assert.equal(gallery.headers.get('last-modified'), null);
+	assert.equal(varied.headers.get('cache-control'), 'private, no-cache');
+	assert.equal(varied.headers.get('vary'), 'accept-encoding, cf-ipcountry');
+	assert.equal(varied.headers.get('last-modified'), null);
 	const png = await localizeResponse(
 		req('/icons/x.png', 'DE'),
 		async () => new Response('png', { headers: { 'content-type': 'image/png' } }),

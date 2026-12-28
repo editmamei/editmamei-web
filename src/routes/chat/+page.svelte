@@ -87,8 +87,11 @@
 				},
 				{
 					label: 'Privacy',
-					text: 'Anthropic, the company that makes Claude, runs it. What it keeps, and for how long, follows Anthropic’s own policies.',
-					link: { href: 'https://privacy.claude.com', text: 'Anthropic’s privacy center' }
+					text: 'Anthropic makes Claude. We send your words and previews with its zero-retention setting on, so they aren’t stored once the model has answered, unless the law requires it or a safety check flags them.',
+					link: {
+						href: 'https://platform.claude.com/docs/en/manage-claude/api-and-data-retention',
+						text: 'Anthropic’s data retention page'
+					}
 				},
 				{
 					label: 'When it’s busy',

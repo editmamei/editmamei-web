@@ -41,9 +41,14 @@ Deep **evergreen** primary with a **warm neutral ladder** (white → paper → c
 - Body text stays `neutral-700/800` on light surfaces and `neutral-200/300` on evergreen — both well above AA.
 - When adding a new colored surface, re-check text contrast on it before shipping.
 
-## Typography (locked 2026-06-13)
+## Typography
 
-**Bricolage Grotesque** is the single site-wide typeface — headings, body, and the "Editmamei" wordmark — set via `--font-sans` in `layout.css`. Self-hosted variable woff2 (weight 200–800, `font-optical-sizing: auto` so small text and display headings each get the right optical grade) in `static/fonts/` (latin + latin-ext subsets), preloaded in `app.html`. **No Google Fonts request** — the static GitHub Pages build stays self-contained. Chosen for playful-but-readable character; a custom layered icon + logotype (matching the engraved/extruded E mark) is a separate maintainer-owned Photoshop effort, not a font.
+**Editmamei Wink** is the site's typeface, and our own. It comes in two cuts, set in `src/routes/layout.css`:
+
+- **Editmamei Wink** (`--font-headline`): headlines and the name. The three headline sizes (`text-display`, `text-section`, `text-card`) use it by themselves; anything else takes the `font-headline` class.
+- **Editmamei Wink Text** (`--font-sans`): everything read, and buttons.
+
+Weights in use: 400, 500, 600 and 700 for text; 600, 700 and 800 for headlines, with 800 only for the name at its largest. The letters already sit close in Wink, so headline letter spacing stays near zero. The files are self-hosted in `static/fonts/`, one per weight, under the SIL Open Font License with the name reserved, so `OFL.txt` stays beside them.
 
 ## Legacy notes (pre-2026-06-13, may be partially superseded)
 

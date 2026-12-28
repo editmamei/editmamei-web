@@ -128,7 +128,7 @@
 	title="Editmamei Engine: Photoshop, GIMP and PhotoCraft MCP server"
 	description="Add Photoshop, GIMP and PhotoCraft to Claude Code, Cursor and other MCP apps. Your AI edits on your computer, in layers you can keep editing. Free, with Pro."
 	path="/engine"
-	image="/og/engine-2.jpg"
+	image="/og/engine-3.jpg"
 	imageAlt="Editmamei Engine: Photoshop, GIMP and PhotoCraft, inside your AI app. Beside it, a waterfall photo being edited in Photoshop."
 	schema={[engineApp, desktopHeroVideo]}
 />
@@ -433,7 +433,7 @@
 		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
 			PhotoCraft is a free, open-source photo editor, and Editmamei drives it with the same tools as
 			Photoshop and GIMP. Nearly all of the tools run in PhotoCraft, and Pro’s mindsets, photo sets,
-			batches, warps and scripts work there too, on Windows, macOS and Linux.
+			batches, graphics, videos, warps and scripts work there too, on Windows, macOS and Linux.
 		</p>
 
 		<div class="mt-12 grid gap-5 md:grid-cols-3">

@@ -21,7 +21,7 @@
 			<!-- Brand + where to find us -->
 			<div class="col-span-2 md:col-span-5 lg:col-span-2">
 				<p class="text-copy font-bold text-brand">
-					Editmamei <span class="font-medium text-brand/75">Design Studio</span>
+					Editmamei <span class="font-normal text-brand/75">Design Studio</span>
 				</p>
 				<p class="mt-2 max-w-md text-fine leading-relaxed text-brand/85">
 					One set of AI tools for photos, design, video and sound on your computer, with Editmamei
@@ -166,10 +166,6 @@
 						>
 					</li>
 					<li>
-						<a href="/gallery" class="inline-block py-1 hover:text-brand hover:underline">Gallery</a
-						>
-					</li>
-					<li>
 						<a href="/blog" class="inline-block py-1 hover:text-brand hover:underline">Blog</a>
 					</li>
 					<li><a href="/faq" class="inline-block py-1 hover:text-brand hover:underline">FAQ</a></li>
@@ -247,7 +243,13 @@
 			class="mt-10 flex flex-col gap-3 border-t border-brand/15 pt-6 text-fine text-brand/75 sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p class="flex items-center gap-2">
-				<img src="/icons/favicon-32.png" alt="" width="20" height="20" class="size-5 rounded-md" />
+				<img
+					src="/icons/favicon-32.png?v=2"
+					alt=""
+					width="20"
+					height="20"
+					class="size-5 rounded-md"
+				/>
 				<span>© {year} Editmamei</span>
 			</p>
 			<p class="flex flex-wrap items-center gap-x-4 gap-y-1">

@@ -93,7 +93,7 @@
 		<!-- 01 and 02 -->
 		<div class="mt-14 grid gap-14 lg:grid-cols-[minmax(0,11fr)_minmax(0,12fr)] lg:gap-12">
 			<div>
-				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Edit the photo</h3>
+				<h3 class="text-card font-bold text-[#f7f4ec]">Edit the photo</h3>
 				<p class="mt-2 max-w-[34em] leading-relaxed text-[#b9c9c2]">
 					Five adjustment layers in Photoshop. Drag to compare.
 				</p>
@@ -164,7 +164,7 @@
 			</div>
 
 			<div>
-				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Lay out the ads</h3>
+				<h3 class="text-card font-bold text-[#f7f4ec]">Lay out the ads</h3>
 				<p class="mt-2 max-w-[36em] leading-relaxed text-[#b9c9c2]">
 					Four sizes from one photo, each a Photoshop file with every piece on its own named layer.
 				</p>
@@ -215,7 +215,7 @@
 		<!-- 03 and 04 -->
 		<div class="mt-20 grid gap-14 lg:grid-cols-[minmax(0,14fr)_minmax(0,9fr)] lg:gap-12">
 			<div>
-				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Make the video</h3>
+				<h3 class="text-card font-bold text-[#f7f4ec]">Make the video</h3>
 				<p class="mt-2 max-w-[38em] leading-relaxed text-[#b9c9c2]">
 					Eight seconds, made frame by frame on your computer, with the music mixed under it.
 				</p>
@@ -290,7 +290,7 @@
 			</div>
 
 			<div>
-				<h3 class="text-card font-bold tracking-[-0.02em] text-[#f7f4ec]">Write the music</h3>
+				<h3 class="text-card font-bold text-[#f7f4ec]">Write the music</h3>
 				<p class="mt-2 leading-relaxed text-[#b9c9c2]">
 					The music is written as notes that follow the picture. Turn the sound on to hear it.
 				</p>

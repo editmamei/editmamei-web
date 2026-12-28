@@ -115,7 +115,6 @@ test('the sitemap appends blog post URLs from the posts loader', () => {
 test('the unseen-routes carve-out exempts exactly /blog/[slug] and nothing else', () => {
 	const source = readFileSync(join(REPO_ROOT, 'vite.config.ts'), 'utf8');
 	const exemptions = Array.from(source.matchAll(/id !== '([^']+)'/g), (m) => m[1]);
-	// The gallery's routes are not prerendered at all (the Worker renders them on request), so they need no carve-out.
 	assert.deepEqual(
 		exemptions,
 		['/blog/[slug]'],

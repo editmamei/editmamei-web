@@ -19,7 +19,7 @@
 	narrow
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Activate Pro' }]}
 	title="Activate your Pro license"
-	lede="Thanks for going Pro. Find your key, enter it where you use Editmamei, and your Pro tools appear."
+	lede="Thanks for going Pro. In Editmamei Desktop, sign in with the email you bought it with and Pro turns on. Everywhere else, use your license key."
 >
 	<p class="max-w-[40em] text-copy text-brand/85">
 		Already subscribed and just need to manage it?
@@ -45,6 +45,9 @@
 				<div class="min-w-0">
 					<h2 class="text-card font-bold text-brand">Find your license key</h2>
 					<p class="mt-2 text-copy text-brand/85">
+						Using Editmamei Desktop? You don’t need the key, so go to step 2.
+					</p>
+					<p class="mt-2 text-copy text-brand/85">
 						It’s in your purchase confirmation email, and any time in your
 						<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>account portal</a>
 						(sign in with your purchase email). It looks like
@@ -61,14 +64,15 @@
 					>2</span
 				>
 				<div class="min-w-0 flex-1">
-					<h2 class="text-card font-bold text-brand">Enter your key</h2>
+					<h2 class="text-card font-bold text-brand">Turn on Pro</h2>
 					<p class="mt-2 text-copy text-brand/85">Pick where you use Editmamei.</p>
 					<div class="mt-5 grid gap-4">
 						<div class="min-w-0 rounded-2xl bg-accent p-5">
 							<h3 class="font-bold text-brand">Editmamei Desktop</h3>
 							<p class="mt-2 text-copy">
-								In the app, open <strong>Settings → Plan and license</strong>, paste your key and
-								click <strong>Activate</strong>. The Pro tools load right away.
+								On the <strong>Account</strong> page, sign in with the email you bought Pro with.
+								Pro turns on by itself. You can also paste your key under
+								<strong>Settings → Plan and license</strong>.
 							</p>
 						</div>
 						<div class="min-w-0 rounded-2xl bg-paper p-5">

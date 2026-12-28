@@ -129,10 +129,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 		keywords: ['before and after', 'regions', 'difference']
 	},
 	list_folder: {
-		task: 'List a folder’s contents',
+		task: 'Find a photo or file in a folder',
 		summary:
-			'Lists the names, kinds and sizes in one folder, never file contents, so you can point your AI at a folder.',
-		keywords: ['browse', 'directory', 'files']
+			'Looks through a folder and the folders inside it by name, date, type or keyword, and says what each photo is.',
+		keywords: ['browse', 'directory', 'files', 'search', 'contact sheet']
 	},
 	mark_up: {
 		task: 'Mark up the photo',
@@ -373,7 +373,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
 	make_graphic: {
 		task: 'Make a graphic',
 		summary:
-			'Makes a poster, title card, social post or ad from your description. Builds it as a layered document in Photoshop or GIMP.'
+			'Makes a poster, title card, social post or ad from your description, in layers in Photoshop, GIMP or PhotoCraft.'
 	},
 
 	// Video and sound

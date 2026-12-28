@@ -2,7 +2,6 @@ import type { RequestHandler } from './$types';
 import { posts } from '#lib/blog.ts';
 import { CHAT_PAGE } from '#lib/links.ts';
 import { snapshot as toolsSnapshot } from '#lib/content/tools/index.ts';
-import { loadGallery } from '#lib/server/gallery.ts';
 
 /**
  * Dynamic sitemap, built from the route list below so it stays in step with
@@ -31,35 +30,30 @@ const ORIGIN = 'https://editmamei.com';
 // when the post list does. /engine/tools uses the TOOLS_SNAPSHOT sentinel:
 // its lastmod is the date of the generated tool snapshot it renders.
 const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefreq: string }> = [
-	{ path: '/', lastmod: '2026-12-22', priority: '1.0', changefreq: 'weekly' },
-	{ path: '/desktop', lastmod: '2026-12-21', priority: '0.9', changefreq: 'monthly' },
-	{ path: '/desktop/download', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
-	{ path: '/desktop/remote', lastmod: '2026-12-23', priority: '0.5', changefreq: 'monthly' },
-	{ path: '/desktop/activate', lastmod: '2026-12-21', priority: '0.5', changefreq: 'monthly' },
-	{ path: '/engine', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
+	{ path: '/', lastmod: '2026-12-25', priority: '1.0', changefreq: 'weekly' },
+	{ path: '/desktop', lastmod: '2026-12-25', priority: '0.9', changefreq: 'monthly' },
+	{ path: '/desktop/download', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
+	{ path: '/desktop/remote', lastmod: '2026-12-27', priority: '0.5', changefreq: 'monthly' },
+	{ path: '/desktop/activate', lastmod: '2026-12-25', priority: '0.5', changefreq: 'monthly' },
+	{ path: '/engine', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/engine/tools', lastmod: 'TOOLS_SNAPSHOT', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/engine/docs', lastmod: '2026-12-18', priority: '0.5', changefreq: 'monthly' },
 	{ path: '/photoshop-mcp-server', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
-	{ path: '/connect', lastmod: '2026-12-21', priority: '0.9', changefreq: 'monthly' },
+	{ path: '/connect', lastmod: '2026-12-24', priority: '0.9', changefreq: 'monthly' },
 	...(CHAT_PAGE
-		? [{ path: '/chat', lastmod: '2026-12-22', priority: '0.9', changefreq: 'monthly' }]
+		? [{ path: '/chat', lastmod: '2026-12-23', priority: '0.9', changefreq: 'monthly' }]
 		: []),
 	{ path: '/pricing', lastmod: '2026-12-22', priority: '0.8', changefreq: 'monthly' },
-	{ path: '/faq', lastmod: '2026-12-21', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/faq', lastmod: '2026-12-25', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/about', lastmod: '2026-12-21', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/contact', lastmod: '2026-10-23', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/license', lastmod: '2026-10-23', priority: '0.4', changefreq: 'yearly' },
-	{ path: '/privacy', lastmod: '2026-12-23', priority: '0.4', changefreq: 'yearly' },
-	{ path: '/security', lastmod: '2026-10-23', priority: '0.3', changefreq: 'yearly' },
-	{ path: '/blog', lastmod: 'NEWEST_POST', priority: '0.6', changefreq: 'weekly' },
-	{ path: '/gallery', lastmod: 'NEWEST_ENTRY', priority: '0.6', changefreq: 'daily' }
+	{ path: '/privacy', lastmod: '2026-12-27', priority: '0.4', changefreq: 'yearly' },
+	{ path: '/security', lastmod: '2026-12-24', priority: '0.3', changefreq: 'yearly' },
+	{ path: '/blog', lastmod: 'NEWEST_POST', priority: '0.6', changefreq: 'weekly' }
 ];
 
-export const GET: RequestHandler = async () => {
-	const gallery = await loadGallery();
-	// The gallery index changes exactly when its newest entry does.
-	const newestEntry = gallery.reduce((a, e) => (e.date > a ? e.date : a), '2026-10-13');
-
+export const GET: RequestHandler = () => {
 	// The blog index's real modification date: the newest post date on it.
 	// Falls back to the site launch date only while there are zero posts.
 	const newestPost = posts
@@ -69,11 +63,9 @@ export const GET: RequestHandler = async () => {
 	const resolveLastmod = (lastmod: string) =>
 		lastmod === 'NEWEST_POST'
 			? newestPost
-			: lastmod === 'NEWEST_ENTRY'
-				? newestEntry
-				: lastmod === 'TOOLS_SNAPSHOT'
-					? toolsSnapshot.date
-					: lastmod;
+			: lastmod === 'TOOLS_SNAPSHOT'
+				? toolsSnapshot.date
+				: lastmod;
 
 	const urls = ROUTES.map(
 		({ path, lastmod, priority, changefreq }) => `	<url>
@@ -98,22 +90,9 @@ export const GET: RequestHandler = async () => {
 		)
 		.join('\n');
 
-	// Gallery entries: ids are validated to [a-z0-9-] by the feed loader, so they
-	// are safe to place in the XML as-is.
-	const entryUrls = gallery
-		.map(
-			(e) => `	<url>
-		<loc>${ORIGIN}/gallery/${e.id}</loc>
-		<lastmod>${e.date}</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.5</priority>
-	</url>`
-		)
-		.join('\n');
-
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[urls, postUrls, entryUrls].filter(Boolean).join('\n')}
+${[urls, postUrls].filter(Boolean).join('\n')}
 </urlset>
 `;
 

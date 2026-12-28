@@ -30,8 +30,7 @@ const PAGES = [
 		'InstallSection',
 		'EditionsTable',
 		'CommandLine',
-		'CopyLinkButton',
-		'GalleryCarousel'
+		'CopyLinkButton'
 	].map((name) => `src/lib/components/${name}.svelte`)
 ].filter((file) => !DRAWINGS.has(file));
 /** The wordmark on the home page: the name drawn large, not a text size. Smaller on a phone held sideways. */

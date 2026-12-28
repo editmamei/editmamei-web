@@ -3,16 +3,31 @@
 	<head>
 		<meta charset="utf-8" />
 		<!--
-			Source of every share picture in static/og/ and of static/og-card-2.jpg. Open with #<name> at a
+			Source of every share picture in static/og/ and of static/og-card-3.jpg. Open with #<name> at a
 			1200x630 viewport and save as JPEG. Paths are relative to this folder. No prices or credit
 			amounts here: a shared picture is kept by other sites long after a price changes. A changed
 			picture gets a new file name, or those sites go on showing the old one.
 		-->
 		<style>
 			@font-face {
-				font-family: B;
-				src: url(../static/fonts/bricolage-grotesque-latin.woff2) format('woff2');
-				font-weight: 200 800;
+				font-family: Wink;
+				src: url(../static/fonts/editmamei-wink-bold.woff2) format('woff2');
+				font-weight: 700 799;
+			}
+			@font-face {
+				font-family: Wink;
+				src: url(../static/fonts/editmamei-wink-extrabold.woff2) format('woff2');
+				font-weight: 800;
+			}
+			@font-face {
+				font-family: WinkText;
+				src: url(../static/fonts/editmamei-wink-text-regular.woff2) format('woff2');
+				font-weight: 400;
+			}
+			@font-face {
+				font-family: WinkText;
+				src: url(../static/fonts/editmamei-wink-text-bold.woff2) format('woff2');
+				font-weight: 700;
 			}
 			* {
 				box-sizing: border-box;
@@ -23,7 +38,7 @@
 				width: 1200px;
 				height: 630px;
 				overflow: hidden;
-				font-family: B, sans-serif;
+				font-family: WinkText, sans-serif;
 				color: #143731;
 				background: #faf8f3;
 			}
@@ -50,8 +65,8 @@
 				align-items: center;
 				gap: 14px;
 				font-size: 32px;
+				font-family: Wink;
 				font-weight: 800;
-				letter-spacing: -0.02em;
 			}
 			.brand img {
 				width: 50px;
@@ -60,8 +75,9 @@
 				margin-top: 44px;
 				font-size: 64px;
 				line-height: 1;
+				font-family: Wink;
 				font-weight: 780;
-				letter-spacing: -0.045em;
+				letter-spacing: -0.01em;
 				text-wrap: balance;
 			}
 			p {
@@ -187,23 +203,6 @@
 						[L + 'studio/ride-after.webp', '72% 50%'],
 						['../static/connect/lehua/9.webp']
 					]
-				},
-				'desktop-pricing': {
-					h: 'Editing is free. Pro makes the rest.',
-					p: 'The directors, whole shoots, design, video and sound.',
-					u: '/desktop/pricing',
-					art: 'stack',
-					img: [
-						[L + 'studio/ride-after.webp', '78% 50%'],
-						[L + 'studio/ad-billboard.webp', '4% 50%']
-					]
-				},
-				'connect-pricing': {
-					h: 'Start free. Pay as you go after that.',
-					p: 'Free credits when you sign up, and more each month.',
-					u: '/connect/pricing',
-					art: 'pair',
-					img: [['../static/connect/lehua/0.webp'], ['../static/connect/lehua/9.webp']]
 				}
 			};
 			window.names = Object.keys(cards);

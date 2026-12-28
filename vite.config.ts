@@ -30,9 +30,8 @@ export default defineConfig({
 			},
 
 			// Cloudflare Workers with static assets (wrangler.jsonc): every page is prerendered and served as a
-			// file, except the gallery's two routes, which the Worker renders on request from Connect's share
-			// data so an approved, edited or removed share shows at once (src/routes/gallery). The adapter reads
-			// wrangler.kit.jsonc, so it writes its Worker where worker/index.js (the deployed main) imports it.
+			// file, and the Worker renders only the 404 page on request. The adapter reads wrangler.kit.jsonc, so
+			// it writes its Worker where worker/index.js (the deployed main) imports it.
 			adapter: adapter({ config: 'wrangler.kit.jsonc' }),
 
 			prerender: {

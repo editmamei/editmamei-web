@@ -7,8 +7,8 @@ on:
   # GITHUB_TOKEN push can't fire the push trigger above; the release
   # fan-out pushes with a PAT and still can).
   workflow_dispatch:
-  # Daily rebuild to refresh the sitemap with newly approved gallery entries.
-  # The gallery pages themselves render on request from Connect's feed.
+  # Daily run on an unchanged main: it shows that the site still builds, passes its
+  # tests and the leak guard, and deploys, and it sends a post email that failed before.
   # Scheduled runs use the default branch (main); the ref guard below still
   # refuses anything else.
   schedule:
@@ -24,8 +24,7 @@ concurrency:
 jobs:
   # Build, typecheck, lint and test run with NO secrets and no environment:
   # `npm ci` executes dependency install scripts, which must not share a job with
-  # the Cloudflare token or the Resend key (V1). GALLERY_FEED_REQUIRED is read
-  # from repository-level variables here, not from the production environment.
+  # the Cloudflare token or the Resend key (V1).
   build:
     runs-on: ubuntu-latest
     env:
@@ -73,8 +72,6 @@ jobs:
       # Build before test so tests/blog-build-artifacts.test.mjs inspects the
       # artifact that gets deployed.
       - name: Build
-        env:
-          GALLERY_FEED_REQUIRED: ${{ vars.GALLERY_FEED_REQUIRED }}
         run: npm run build
 
       - name: Test
@@ -187,7 +184,7 @@ jobs:
 
   ping-indexnow:
     needs: deploy
-    # The hourly rebuild would otherwise re-submit every URL to IndexNow 24 times a day.
+    # The daily run would otherwise re-submit every URL to IndexNow each day.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:

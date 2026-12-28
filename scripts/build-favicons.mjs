@@ -1,4 +1,5 @@
-// Generates the favicon kit from design/Editmamei-icon.png.
+// Generates the favicon kit from design/Editmamei-icon.png, and from
+// design/Editmamei-icon-small.png (no engraved lines) at 48 px and below.
 //
 // Reads the 1024×1024 master, downsizes to the standard favicon sizes,
 // and bundles the 16/32/48 PNGs into a multi-resolution favicon.ico.
@@ -56,6 +57,7 @@ function buildIco(images) {
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..');
 const src = resolve(repoRoot, 'design/Editmamei-icon.png');
+const smallSrc = resolve(repoRoot, 'design/Editmamei-icon-small.png');
 const outDir = resolve(repoRoot, 'static/icons');
 
 // One entry per PNG to emit. `kind` doesn't affect output, just the log line.
@@ -79,7 +81,10 @@ console.log(`master is ${width}×${height}`);
 // Cache one Buffer per size so we don't re-encode for the ICO step.
 const buffersBySize = new Map();
 for (const { size, name, kind } of pngTargets) {
-	const buf = await sharp(src).resize(size, size, { kernel: 'lanczos3' }).png().toBuffer();
+	const buf = await sharp(size <= 48 ? smallSrc : src)
+		.resize(size, size, { kernel: 'lanczos3' })
+		.png()
+		.toBuffer();
 	buffersBySize.set(size, buf);
 	const out = resolve(outDir, name);
 	await writeFile(out, buf);

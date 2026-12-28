@@ -39,15 +39,20 @@ function page(answer, { storage = true, idle = false } = {}) {
 	return { window, loaded, settle: () => waiting.splice(0).forEach((run) => run()) };
 }
 
-test('nothing is asked of Clarity before a yes, after a no, or with storage blocked', () => {
-	for (const p of [page(null), page('denied'), page('granted', { storage: false })]) {
+test('nothing is asked of Clarity before a yes, after a no, on an older yes, or with storage blocked', () => {
+	for (const p of [
+		page(null),
+		page('denied'),
+		page('granted'),
+		page('granted-2', { storage: false })
+	]) {
 		assert.deepEqual(p.loaded, []);
 		assert.equal(p.window.clarity, undefined);
 	}
 });
 
 test('a stored yes holds on the next page, and Accept loads it once', () => {
-	const stored = page('granted');
+	const stored = page('granted-2');
 	assert.deepEqual(stored.loaded, ['https://www.clarity.ms/tag/wzto9hvwmu']);
 	assert.equal(stored.window.clarity.q[0][0], 'consent');
 	const fresh = page(null);
@@ -71,23 +76,31 @@ function inBrowser(p, steps) {
 		setItem: (k, v) => store.set(k, v),
 		removeItem: (k) => store.delete(k)
 	};
-	const before = [globalThis.window, globalThis.sessionStorage];
+	const cleared = [];
+	const document = {
+		set cookie(line) {
+			cleared.push(line.split('=')[0]);
+		}
+	};
+	const before = [globalThis.window, globalThis.sessionStorage, globalThis.document];
+	Object.defineProperty(globalThis, 'document', { value: document, configurable: true });
 	Object.defineProperty(globalThis, 'window', { value: p.window, configurable: true });
 	Object.defineProperty(globalThis, 'sessionStorage', {
 		value: sessionStorage,
 		configurable: true
 	});
 	try {
-		steps(store);
+		steps(store, cleared);
 	} finally {
 		Object.defineProperty(globalThis, 'window', { value: before[0], configurable: true });
 		Object.defineProperty(globalThis, 'sessionStorage', { value: before[1], configurable: true });
+		Object.defineProperty(globalThis, 'document', { value: before[2], configurable: true });
 	}
 }
 
 test('taking the yes back stops Clarity, clears the tab id, and a new yes starts it again', () => {
 	const p = page(null);
-	inBrowser(p, (store) => {
+	inBrowser(p, (store, cleared) => {
 		identifyPage('/');
 		assert.equal(store.size, 0, 'nothing is stored before an answer');
 		setConsent(true);
@@ -98,6 +111,7 @@ test('taking the yes back stops Clarity, clears the tab id, and a new yes starts
 		assert.deepEqual(Array.from(calls, (c) => [...c]).slice(-2), [['consent', false], ['stop']]);
 		assert.equal(p.window.clarity, undefined);
 		assert.equal(store.size, 0);
+		assert.deepEqual(cleared, ['_clck', '_clsk']);
 		setConsent(true);
 		assert.equal(p.loaded.length, 2);
 	});

@@ -38,12 +38,12 @@
 		</ol>
 		<p class={text}>
 			You can close the app’s window. It keeps running, and its icon by the clock (in the menu bar
-			on a Mac) shows that Remote control is on. Keep the computer awake: Windows stays awake by
-			itself while an edit runs, but it can go to sleep between edits.
+			on a Mac) shows that Remote control is on. Keep the computer awake: Windows and Mac computers
+			stay awake by themselves while an edit runs, but can go to sleep between edits.
 		</p>
 		<p class={text}>
-			On Windows, you can also have it turn on by itself each time you sign in to the computer. That
-			switch is on the same page of the app, and it is off until you set it.
+			On Windows and Mac, you can also have it turn on by itself each time you sign in to the
+			computer. That switch is on the same page of the app, and it is off until you set it.
 		</p>
 
 		<h2 class={h2}>Send photos from your phone</h2>

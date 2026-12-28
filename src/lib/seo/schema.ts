@@ -134,7 +134,7 @@ export const connectFilmVideo: Json = {
 	name: 'Editmamei Connect launch film',
 	description:
 		'A real Connect session: adding the connector, sending a photo from a phone, the edit steps, and the download link.',
-	thumbnailUrl: `${ORIGIN}/connect/connect-launch-poster.webp`,
+	thumbnailUrl: `${ORIGIN}/connect/connect-launch-poster-2.webp`,
 	contentUrl: mediaUrl('connect/connect-launch-1080.mp4'),
 	uploadDate: '2026-10-11',
 	duration: 'PT1M10S',

@@ -201,7 +201,7 @@
 	title="Editmamei pricing: free, Pro from $9, or credits"
 	description="Edit free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month with a 7-day trial. On any device, start with 250 free credits, then packs from $10."
 	path="/pricing"
-	image="/og/pricing-2.jpg"
+	image="/og/pricing-3.jpg"
 	imageAlt="Editmamei pricing: free to start, Pro when you need more."
 	schema={[desktopApp, engineApp, connectApp, faqPage(questions)]}
 />

@@ -1,6 +1,6 @@
 # Editmamei Engine: full user documentation
 
-This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.3 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
+This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.6 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
 
 Contents: Getting started, Installation, AI apps, FAQ, Pro features, GIMP, PhotoCraft, Troubleshooting, Privacy and data handling.
 
@@ -849,7 +849,7 @@ Not with Photoshop. Editmamei drives Photoshop through Windows COM automation or
 
 ### Does Editmamei work with GIMP?
 
-Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, geometric masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets and folder batch; the rest of Pro is Photoshop-only or works without an editor.
+Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, geometric masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets, folder batch and graphics. Videos and sound need no editor, and [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) says where the rest works.
 
 ### Does it need an internet connection?
 
@@ -1003,7 +1003,7 @@ The Community edition covers the core editing surface most photographers need da
 - **Selections:** `select` for rectangle, ellipse, polygon, color range and magic wand, plus luminance range and more in Photoshop and PhotoCraft. `modify_selection` feathers, expands, contracts and smooths. `saved_selection` keeps one under a name. Every selection returns rich feedback (area, edge complexity, pixel counts), and `selection_preview` shows it
 - **Layer masks:** `layer_mask` creates from a selection, builds gradient masks, applies, inverts and deletes
 - **Layer styles:** `layer_style` for drop shadow, stroke, outer glow and more
-- **Layer transforms and straightening:** `transform_layer` moves, scales, rotates, fits and skews a layer, and in Photoshop and PhotoCraft distorts it onto the corners of a selection (a poster onto a wall, a screen in a photo). `transform_image` straightens a tilted phone shot
+- **Layer transforms and straightening:** `transform_layer` moves, scales, rotates, fits and skews a layer, and in Photoshop and PhotoCraft distorts it onto four corners (a poster onto a wall, a screen in a photo), which Photoshop can take from a selection. `transform_image` straightens a tilted phone shot
 - **Content-aware retouch:** `retouch` runs Content-Aware Fill, Patch and Content-Aware Move in Photoshop and PhotoCraft, each against a selection the AI can verify first
 - **Remove a thing by name:** `retouch` with `object` ("the person on the right") finds the object on your machine and fills it, its whole box or just its outline, whichever suits the photo
 - **Objects, by name and by box:** `find_objects` finds faces and everyday objects and returns each one's box, on your machine. `select` with `mode=object` turns a box into a selection, and `mode=named_object` turns a label into one. These run in Photoshop and PhotoCraft and are free
@@ -1015,10 +1015,10 @@ The Community edition covers the core editing surface most photographers need da
 - **Scene awareness, on your machine:** `read_scene` measures the horizon and the tonal zones, and finds objects and faces
 - **AI selections and sky replacement:** `select` with `mode=subject` or `mode=sky` (Photoshop's Sensei selections, or PhotoCraft's own), each returning the same feedback as every other selection so the AI can verify before committing, plus `replace_sky` (Photoshop) to swap a sky from a preset or your own file
 - **Relight (Photoshop 28 and later):** `relight` adds up to three lights to a photo with Photoshop's generative Relight, as a new layer above the original, or re-renders an existing Relight layer in place. A free preview (Windows for now) shows Photoshop's own low-resolution look at the lights first, with nothing rendered. Each render, an in-place edit included, spends 30 Adobe Firefly generative credits from your Adobe account, so you're asked first every time, and the whole feature can be turned off in [settings](https://github.com/editmamei/editmamei/blob/main/docs/mcp-reference.md#settings)
-- **Vector shapes and pen paths (Photoshop and PhotoCraft):** `shape` (rectangle, ellipse, line) and `path` (editable paths, path-to-selection and back), with vector masks through `layer_mask`
+- **Vector shapes and pen paths (Photoshop and PhotoCraft):** `shape` (rectangle, ellipse, line) and `path` (editable paths, path-to-selection and back), with vector masks through `layer_mask` in Photoshop
 - **Channel compositing (Photoshop and PhotoCraft):** `apply_image` for luminosity blends and channel-math masks, plus saved selections
 - **Guides (Photoshop and PhotoCraft):** `guides` adds guides and guide layouts
-- **Folders of material:** `list_folder` lists what is in one folder (names, kinds, sizes; never file contents), so you can point your assistant at a folder of logos, photos or fonts instead of naming each file
+- **Folders of material:** `list_folder` finds files in a folder and the folders inside it by the words you use ("the red logo", "boat, June 2025"), says what each photo is (pixel size, date, camera, stars, keywords), and can show many of them small in one numbered picture. Point your assistant at a folder instead of naming each file
 - **Several steps at once:** `run_steps` runs up to 25 calls in one round trip
 - **Your recorded Actions (Photoshop and PhotoCraft):** `actions` lists the Actions palette and plays one by name. Playing follows the same allow-code setting as scripts, because an Action can hold a script step
 - **One-step diagnostics:** `report_problem` writes an anonymized, content-free bug-report bundle to your Downloads
@@ -1077,8 +1077,8 @@ Mindsets work in Photoshop, GIMP and PhotoCraft.
 
 Your AI writes each piece as a page and Editmamei renders it on your computer.
 
-- `make_graphic`: posters, social posts, title cards and thumbnails. `op=preview` shows the layout; `op=build` makes it a new layered document in Photoshop or GIMP, with photos from your open documents and, in Photoshop, live text where it can.
-- `make_video`: short videos and GIFs, such as an ad, a launch reel or a photo story, rendered frame by frame to MP4 or GIF, with sound tracks mixed in. Its photos can come from Photoshop or GIMP, and it also works with no editor at all.
+- `make_graphic`: posters, social posts, title cards and thumbnails. `op=preview` shows the layout; `op=build` makes it a new layered document in Photoshop, GIMP or PhotoCraft, with photos from your open documents and, in Photoshop and PhotoCraft, live text where it can.
+- `make_video`: short videos and GIFs, such as an ad, a launch reel or a photo story, rendered frame by frame to MP4 or GIF, with sound tracks mixed in. Its photos can come from Photoshop, GIMP or PhotoCraft, and it also works with no editor at all.
 - `make_sound`: music beds, jingles and sound effects, played on recorded instruments or synthesizers, evened out for loudness and written as a WAV file. It needs no editor.
 
 Fonts and recorded instruments are downloaded the first time they are needed, and not in offline mode; see [privacy.md](https://github.com/editmamei/editmamei/blob/main/docs/privacy.md#pro). They are drawn by a render helper that needs a few system parts, which `npx editmamei status` checks; see [troubleshooting](https://github.com/editmamei/editmamei/blob/main/docs/troubleshooting.md#graphics-video-or-sound-dont-render).
@@ -1143,7 +1143,7 @@ previews in the conversation instead of watching a window change. See
   version outside the 3.x line. A newer 3.x (3.3 and up) is allowed and runs, but logs a warning
   that it's newer than the tested 3.2.x line: Editmamei hasn't been verified against it yet.
 - **Windows, macOS, or Linux.** GIMP itself runs on all three; Editmamei's Photoshop side only
-  supports Windows and macOS, so on Linux Editmamei edits in GIMP or PhotoCraft.
+  supports Windows and macOS, so on Linux Editmamei edits in GIMP or [PhotoCraft](https://github.com/editmamei/editmamei/blob/main/docs/photocraft.md).
 - GIMP must be built with Python support (`python-fu-eval`). Every official GIMP 3.2 build ships
   this; it's only missing on a hand-built install with Python explicitly disabled.
 
@@ -1344,7 +1344,7 @@ Reinstall GIMP with Python support enabled (`python-fu-eval` must be available).
 ### What Pro adds here
 
 In GIMP, Pro adds mindsets (`plan_edit`, `my_mindset`), photo sets (`edit_set` with `editor=gimp`) and
-folder batch (`batch`). Pro's warp and scripting run in Photoshop and PhotoCraft. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
+folder batch (`batch`). Pro's warp and scripting work in Photoshop and PhotoCraft. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
 
 
 ================================================================================
@@ -1367,10 +1367,12 @@ None. When PhotoCraft is installed, Editmamei finds `photocraft-cli` when it sta
 Editmamei looks in PhotoCraft's usual install places:
 
 - **Windows:** `ArtCraft\PhotoCraft` under your user programs folder or Program Files.
-- **macOS:** `PhotoCraft.app` in `/Applications` or `~/Applications`.
+- **macOS:** `PhotoCraft.app` in `/Applications` or `~/Applications`. PhotoCraft Nightly for macOS comes without `photocraft-cli`, so Editmamei needs the regular PhotoCraft.
 - **Linux:** `photocraft-cli` on your PATH (the `.deb` and `.rpm` packages put it there), or a PhotoCraft AppImage in `~/Applications`, `~/AppImages` or `~/.local/bin`. When a folder holds several AppImages, Editmamei runs the highest version built for your processor, from the first of those folders that has one.
 
 Installed somewhere else? Set `EDITMAMEI_PHOTOCRAFT_CLI` to the full path of `photocraft-cli` or of the AppImage (see [the settings](#all-the-settings)).
+
+With several editors installed, a photo opens in the editor you were just working in, else in the first one of Photoshop, GIMP and PhotoCraft. To choose, name an editor in your request, or save one with `editmamei config set default_editor photocraft`.
 
 ### In the window or headless
 
@@ -1447,17 +1449,23 @@ PhotoCraft opens only photos and mask images inside its read folders and writes 
 Most tools and ops run the same as in Photoshop. The [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) marks each one. The gaps:
 
 - No `retouch op=generative_remove` and no `replace_sky`: both are Photoshop features.
-- `develop` works on a layer (`adjust_layer`, `read_layer`) and opens raw files (`open_raw`), but doesn't read or write a raw file's own settings or presets.
+- `open_photo` takes a raw file too, and develops it first with the raw developer that is installed. `develop` works on a layer (`adjust_layer`, `read_layer`) and opens raw files (`open_raw`), but doesn't read or write a raw file's own settings or presets.
 - `text` places text by position, not `on_object`. `fit` shrinks text to its box, but not text that was scaled or rotated as a layer.
-- Clarity is a Camera Raw Smart Filter, because PhotoCraft has no Clarity adjustment layer.
+- An adjustment that names a `layer` changes that layer alone: it is clipped to it. Without `layer`, it changes everything below it. A layer that is clipped to another shares its adjustments with that one, and the result says so.
+- Clarity is a Camera Raw Smart Filter, because PhotoCraft has no Clarity adjustment layer. It keeps to the selection, but only as the layer's first live effect: PhotoCraft gives all of a layer's live effects one mask. Clarity is refused where that mask would put it in the wrong place.
+- `retouch` puts its repairs on one copy of the layer, "Name (retouch)", so the next repair adds to the last. Hide the copy to see the original. A `fill` with `opacity` or `blend_mode` gets a layer of its own.
+- `modify_selection op=refine_edge` with `decontaminate` adds a masked copy of the layer with clean edge colors. The original stays visible: hide it to see the cut-out.
+- Settings PhotoCraft has no control for are left out of the tool list when it is the only editor Editmamei runs. Where Editmamei also offers Photoshop or GIMP, the list keeps them, and PhotoCraft refuses them by name.
 - `relight` adds one light, kept as an editable filter.
+- `make_graphic` (Pro) builds text and flat boxes as live layers when PhotoCraft draws them as the design does, and as pixels otherwise. The result says which. When it installs a font for a design, PhotoCraft needs a restart before text in that font can be live.
+- `make_video op=assets` (Pro) doesn't read PhotoCraft documents. Give the document in `photos` instead.
 - `actions` lists and plays the Actions in the PhotoCraft window; a headless session has none.
 - `paint` and `retouch` `heal`, `clone` and `spot_heal` run only in PhotoCraft today.
 
 ### Tips
 
 - `select mode=sky` can stop just short of a ridgeline. Before darkening a sky, grow the selection into the edge (`modify_selection op=expand px=20`, then a small feather), or a light band shows along the horizon.
-- An effect needs a layer with pixels. When the top layer is an adjustment, name the photo layer in `layer`.
+- An effect or a repair needs a layer with pixels. With an adjustment layer selected and no `layer` named, it goes on the nearest layer below that has some; the result names it.
 
 ---
 
@@ -1804,7 +1812,7 @@ run. These are the keys:
 | `telemetry.features` | boolean | `true` (on) for a new install | The names of editing features and tool options used: values a tool's schema declares, and script operations from a [published list](https://github.com/editmamei/editmamei/blob/main/docs/feature-names.md), with no install ID. Only sent while `telemetry.usage` is on. On an install from before this setting existed, it is absent, which means off, until you answer. |
 | `telemetry.diagnostics` | boolean | `false` (off) | Extra sanitized error detail for bug-hunting. The opt-in tier. |
 | `telemetry.install_id` | string | random | A random ID, minted once, so installs can be counted without knowing who you are. It is not derived from anything about you, but it is stable, so it is still personal data and you have rights over it — see [Your rights, and the legal basis](#your-rights-and-the-legal-basis). **Read-only**: you can see it, but it isn't something you set. |
-| `privacy.send_previews_to_llm` | boolean | `true` | A control over sending images to your AI assistant. When `false`, no tool returns image bytes to the model: previews from `preview`, `selection_preview`, `find_objects` and `read_scene` (annotated images), and `compare` (before/after images; see [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for GIMP) come back as text only, with dimensions, numbers and a note that the image was withheld. This includes an image inside another tool's result, such as the last step of `run_steps`. GIMP's `latest-preview.jpg`, written on your own disk, is unaffected. |
+| `privacy.send_previews_to_llm` | boolean | `true` | A control over sending images to your AI assistant. When `false`, no tool returns image bytes to the model: previews from `preview`, `selection_preview`, `find_objects` and `read_scene` (annotated images), `compare` (before/after images; see [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for GIMP), and the small pictures of `list_folder` come back as text only, with dimensions, numbers and a note that the image was withheld. This includes an image inside another tool's result, such as the last step of `run_steps`. GIMP's `latest-preview.jpg`, written on your own disk, is unaffected. |
 | `update_check` | boolean | `true` (on) | Check the public npm registry at startup for a newer version (see "Update check" below). The opt-out tier. |
 | `offline` | boolean | absent (off) | Offline mode. While it is on, `telemetry.usage`, `telemetry.features`, `telemetry.diagnostics` and `update_check` are off, and turning one of them on is refused until offline mode is off again. Turning it off leaves them off, to turn back on one by one. A Claude Desktop extension switch moved to on while it is on is overridden instead, and stays off until it is moved again. A value other than `false` reads as on. It also turns off the Editmamei Desktop app's own events and its [check for app updates at launch](#app-updates), which comes back by itself if it was on. An engine that is already running follows it from its next start. It also stops the downloads described under [Render helper](#render-helper-the-windows-runtime-download) and [Pro](#pro). Anything you set up yourself, such as an online AI model, Connect or a Pro license, still connects. |
 | `editor` | string | `"auto"` | Pin which editor(s) register at boot: `auto`, `photoshop`, or `gimp`. The `EDITMAMEI_EDITOR` env var still wins if set. See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md#pinning-the-editor). |
@@ -2334,8 +2342,11 @@ the visual-verification preview), Editmamei hands a preview JPEG to **that AI pr
 your behalf, exactly as if you'd dropped the file into a chat with it. Previews are 1024 pixels on
 the long edge by default, and your AI assistant can ask for up to 8192, so a smaller photo can go at
 full size. Tool results go to the same provider, and they can include file paths, layer names,
-measurements, and document metadata. That's a property of
-using a cloud AI, and a function of which assistant you choose, not a hop Editmamei adds.
+measurements, and document metadata. When it looks for a photo in a folder you name, they also
+include the date, camera, stars, title and keywords of the photos there. A photo's GPS position and
+place fields are not included. A title or keyword is passed on, shortened, even when it names a place.
+That's a property of using a cloud AI, and a function of which assistant you choose, not a hop
+Editmamei adds.
 
 **Editmamei AI.** One exception: if you choose Editmamei AI in the Desktop app, Editmamei runs that
 AI service, and your Editmamei account's credits pay for it. The
@@ -2351,6 +2362,9 @@ two devices per license) to the licensing service, a third-party licensing provi
 an activation ID to that device. About once a day, revalidation sends the license key and activation
 ID (plus the store's organization ID) to the same service, without the hashed device identifier.
 Neither request carries document, image, or path data.
+
+If you sign in to your Editmamei account in the Desktop app, the app also asks that account whether
+you have Pro. The [privacy policy](https://editmamei.com/privacy) says what is sent.
 
 Two Pro tools download files the first time they need them, and not while [offline mode](#what-you-control) is on:
 
@@ -2629,7 +2643,9 @@ A report carries:
   it, can't be matched to usage data. The engine's own copy of the install ID is taken out of the
   diagnostics either way.
 - **Diagnostics**, on by default and yours to turn off: the app's state as its Home and Settings
-  screens show it, its recent log and errors, whether Photoshop and GIMP were found, which AI apps
+  screens show it, including your Photoshop version, your plan and whether a license key is active
+  (never the key itself), your main settings, and which AI provider and model the chat uses. They
+  also have the app's recent log and errors, whether Photoshop and GIMP were found, which AI apps
   were found and set up, and the engine's own diagnostic bundle described under
   [Diagnostic reports](#diagnostic-reports-you-generate-you-share). **See exactly what's sent**
   shows the full text before you send it.

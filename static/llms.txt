@@ -23,7 +23,7 @@ An app for Windows, Mac and Linux that runs on your computer, next to the photo 
 - Settings → AI apps sets up Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app to edit through the app. Removing the app gives them back the setup they had.
 - Needs macOS 13.5 or later on a Mac. There is no Photoshop for Linux, so there it needs GIMP 3.2 or later (from Flathub, for example) or PhotoCraft.
 - Install with one line in a terminal: on Windows `irm https://downloads.editmamei.com/desktop/install.ps1 | iex` in PowerShell; on Mac and Linux `curl -fsSL https://downloads.editmamei.com/desktop/install.sh | sh`. Or, with Node.js 22 or later, run `npx -y editmamei install --desktop`.
-- Photo editing is free (the Community edition). Pro adds mindsets, photo sets and whole-folder batches, and design tools: layouts and graphics built as layered Photoshop or GIMP documents, video (reels up to 45 seconds, wide up to 90), and music and sound effects written note by note and played on recorded instruments or synthesizers (no AI-generated audio).
+- Photo editing is free (the Community edition). Pro adds mindsets, photo sets and whole-folder batches, and design tools: layouts and graphics built as layered Photoshop, GIMP or PhotoCraft documents, video (reels up to 45 seconds, wide up to 90), and music and sound effects written note by note and played on recorded instruments or synthesizers (no AI-generated audio).
 - Your photos stay on your computer. With a cloud AI provider, your messages, what you attach, previews, and details such as file names and where a photo was taken go to that provider (to Editmamei only if you choose Editmamei AI for the chat, or attach a picture of the app window to a problem report); with Ollama the chat stays on your computer.
 
 ## Editmamei Engine
@@ -51,7 +51,7 @@ Editions and prices (one Pro license covers Desktop and the Engine):
 A hosted, remote MCP server that your AI app adds as a connector. Nothing to install, and no editing software needed.
 
 - In Claude and ChatGPT, add it from their directories: Claude at https://claude.ai/directory/editmamei-connect, ChatGPT at https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9. It then works in their web, desktop and phone apps. Other AI apps that add remote MCP servers with a sign-in, such as Cursor, VS Code, Codex, Gemini CLI, Goose, Google Antigravity and Muse, take https://connect.editmamei.com/mcp as a custom connector. You sign up with your email address the first time it asks you to sign in.
-- Ask for an edit and your AI app gives you an upload link: send up to 50 photos from your phone's camera roll or your computer. Connect edits them on Editmamei's server and hands back a download link that lasts 24 hours. The same edit can run over up to ten photos at once.
+- Ask for an edit and your AI app gives you an upload link: send up to 50 photos from your phone's camera roll or your computer. Connect edits them on Editmamei's server and hands back a download link that lasts 24 hours. It can crop up to ten photos at once for the same place.
 - Makes photo edits, product shots, stories, carousels, collages, memes and stickers. Ask for something open, like "make it better", and it edits with a mindset, the way a kind of photographer would, and can review the result.
 - Edits the original photo with ordinary editing tools: selections, masks, adjustments, filters, crops and retouching. AI is used to find what to select (a subject, the sky, an object you name) and to fill in where you remove something. It doesn't generate images from a prompt.
 - Exports JPEG, PNG, WebP or TIFF, or a layered PSD to keep working on. RAW files up to 100 MiB work on the larger workspace, which you turn on in your account and which uses more credits.
@@ -72,7 +72,6 @@ A hosted, remote MCP server that your AI app adds as a connector. Nothing to ins
 - [Engine docs](https://editmamei.com/engine/docs): the install, getting started, FAQ, troubleshooting, GIMP and PhotoCraft guides
 - [Editmamei Connect](https://editmamei.com/connect): how it works, real sessions, and setup
 - [Pricing](https://editmamei.com/pricing): Free and Pro for Desktop and the Engine, and credits for Connect and the chat
-- [Gallery](https://editmamei.com/gallery): real edits, each with its before and after and every step it took
 - [FAQ](https://editmamei.com/faq)
 - [Blog](https://editmamei.com/blog): release notes and write-ups
 - [About](https://editmamei.com/about): the company behind it

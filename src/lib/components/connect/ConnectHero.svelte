@@ -8,8 +8,7 @@
 	let { startHref }: { startHref: string } = $props();
 
 	// A real Connect session (2026-10-15): the owner's own request, verbatim,
-	// and the session's steps in order with the photo as of each one (its share
-	// page's frames). The phone is drawn, not a copy of any app.
+	// and the session's steps in order with the photo as of each one. The phone is drawn, not a copy of any app.
 	const request =
 		'Edit the uploaded photo with a selective color method, making the flowers pop on the lava field.';
 	const steps = [
