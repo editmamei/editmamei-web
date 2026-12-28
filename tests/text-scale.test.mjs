@@ -29,6 +29,8 @@ const PAGES = [
 		'ProductLinks',
 		'InstallSection',
 		'EditionsTable',
+		'ExpertTile',
+		'PricingPlans',
 		'CommandLine',
 		'CopyLinkButton'
 	].map((name) => `src/lib/components/${name}.svelte`)

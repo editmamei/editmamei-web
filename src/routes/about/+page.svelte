@@ -38,8 +38,8 @@
 						<a href="/desktop" class={link}>Editmamei Desktop</a>
 					</dt>
 					<dd class="mt-1">
-						The full set of AI tools, on your computer: photos in Photoshop, GIMP or PhotoCraft,
-						then design, video and sound. For Windows, Mac and Linux.
+						Your AI design team, on your computer: photos in Photoshop, GIMP or PhotoCraft, then
+						design, video and sound. For Windows, Mac and Linux.
 					</dd>
 				</div>
 				<div class="py-5">

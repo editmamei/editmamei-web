@@ -31,7 +31,7 @@ const ORIGIN = 'https://editmamei.com';
 // its lastmod is the date of the generated tool snapshot it renders.
 const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefreq: string }> = [
 	{ path: '/', lastmod: '2026-12-28', priority: '1.0', changefreq: 'weekly' },
-	{ path: '/desktop', lastmod: '2026-12-25', priority: '0.9', changefreq: 'monthly' },
+	{ path: '/desktop', lastmod: '2026-12-28', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/desktop/download', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/desktop/activate', lastmod: '2026-12-25', priority: '0.5', changefreq: 'monthly' },
 	{ path: '/engine', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
@@ -40,11 +40,11 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/photoshop-mcp-server', lastmod: '2026-12-21', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/connect', lastmod: '2026-12-24', priority: '0.9', changefreq: 'monthly' },
 	...(CHAT_PAGE
-		? [{ path: '/chat', lastmod: '2026-12-23', priority: '0.9', changefreq: 'monthly' }]
+		? [{ path: '/chat', lastmod: '2026-12-28', priority: '0.9', changefreq: 'monthly' }]
 		: []),
-	{ path: '/pricing', lastmod: '2026-12-22', priority: '0.8', changefreq: 'monthly' },
-	{ path: '/faq', lastmod: '2026-12-25', priority: '0.7', changefreq: 'monthly' },
-	{ path: '/about', lastmod: '2026-12-21', priority: '0.5', changefreq: 'yearly' },
+	{ path: '/pricing', lastmod: '2026-12-28', priority: '0.8', changefreq: 'monthly' },
+	{ path: '/faq', lastmod: '2026-12-28', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/about', lastmod: '2026-12-28', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/contact', lastmod: '2026-10-23', priority: '0.5', changefreq: 'yearly' },
 	{ path: '/license', lastmod: '2026-10-23', priority: '0.4', changefreq: 'yearly' },
 	{ path: '/privacy', lastmod: '2026-12-28', priority: '0.4', changefreq: 'yearly' },

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ExpertTile from '#lib/components/ExpertTile.svelte';
+	import type { Expert } from '#lib/components/ExpertIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { CHAT_START_URL, CONNECT_TERMS_URL } from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -34,6 +36,18 @@
 			afterAlt: 'A green birthday card for Mia, 6 years, with two dinosaurs',
 			width: 560,
 			height: 840
+		}
+	];
+
+	// The critic measures only an edit that was planned, and not every one, so it is not promised for all.
+	const team: { expert: Expert; what: string }[] = [
+		{ expert: 'director', what: 'Picks a look and plans the edit when you leave it open.' },
+		{ expert: 'retoucher', what: 'Removes what shouldn’t be there, and repairs what should.' },
+		{ expert: 'colorist', what: 'Sets the light and color, in layers.' },
+		{ expert: 'critic', what: 'Can measure a planned edit against its plan, and say what to fix.' },
+		{
+			expert: 'designer',
+			what: 'Lays out cards, posters and social posts, with or without a photo.'
 		}
 	];
 
@@ -203,6 +217,27 @@
 								loading="lazy"
 								class="block h-auto w-full"
 							/>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+
+	<section class="{band} pb-0 md:pb-0" aria-labelledby="team-title">
+		<div class={column}>
+			<h2 id="team-title" class={heading}>Who works on your photo.</h2>
+			<p class={lead}>
+				All five are here from your first free credit. Ask for something exact, like a crop, and you
+				get just that.
+			</p>
+			<ul class="mt-8 grid gap-7 sm:grid-cols-2 md:mt-12 md:gap-10 lg:grid-cols-5 lg:gap-8">
+				{#each team as { expert, what } (expert)}
+					<li class="flex gap-4 lg:flex-col">
+						<ExpertTile {expert} class="size-16" />
+						<div>
+							<h3 class="text-card font-bold">The {expert}</h3>
+							<p class="mt-1 text-copy text-brand/85">{what}</p>
 						</div>
 					</li>
 				{/each}

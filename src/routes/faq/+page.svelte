@@ -208,7 +208,7 @@
 		},
 		{
 			q: 'What can Editmamei Connect do?',
-			a: 'Clean up a photo (remove an object by naming it, heal dust spots and small blemishes, fix brightness and color), make product photos (a white or gray background, a transparent cutout, the same item in other colors), retouch portraits (background blur and light skin smoothing), make posts (platform crops, carousel slides, story frames, photo grids, memes and stickers), and crop up to ten photos at once for the same place.',
+			a: 'Clean up a photo (remove an object by naming it, heal dust spots and small blemishes, fix brightness and color), make product photos (a white or gray background, a transparent cutout, the same item in other colors), retouch portraits (background blur and light skin smoothing), make cards, posters and posts (platform crops, carousel slides, story frames, photo grids, memes and stickers), and crop up to ten photos at once for the same place.',
 			link: { href: '/connect#prompts', label: 'See what to ask for' }
 		},
 		{

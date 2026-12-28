@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import type { Expert } from '#lib/components/ExpertIcon.svelte';
+
 	/** One price a card can show, with everything that changes with it. */
 	export interface Offer {
 		strip: string;
@@ -27,6 +29,8 @@
 		yearly?: Offer;
 		/** Sizes picked in the card itself, up to three. The first is `offer`. */
 		sizes?: { legend: string; labels: string[]; more: Offer[] };
+		/** The experts that come with it, over the list. */
+		team?: { title: string; experts: Expert[] };
 		/** The bold line over the list: "Everything in Free, plus:". */
 		plus?: string;
 		gets: { text: string; id?: string }[];
@@ -42,6 +46,7 @@
 </script>
 
 <script lang="ts">
+	import ExpertIcon from '#lib/components/ExpertIcon.svelte';
 	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import { solid } from '#lib/ui.ts';
 
@@ -180,6 +185,22 @@
 						</div>
 						<div class="{side} pb-7 text-copy">
 							<div class="border-t border-brand/20 pt-5">
+								{#if plan.team}
+									<div class="mb-5 rounded-xl bg-brand-deep p-3.5 text-paper">
+										<p class="text-copy font-bold text-white">{plan.team.title}</p>
+										<ul
+											class="mt-3 grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-x-1.5 gap-y-2"
+										>
+											{#each plan.team.experts as expert (expert)}
+												<li class="flex items-center gap-1 text-fine">
+													<ExpertIcon {expert} class="size-7" /><span class="capitalize"
+														>{expert}</span
+													>
+												</li>
+											{/each}
+										</ul>
+									</div>
+								{/if}
 								{#if plan.plus}<p class="mb-3 font-bold">{plan.plus}</p>{/if}
 								<ul
 									class="grid gap-x-8 gap-y-3 {!beside && group.plans.length < 3

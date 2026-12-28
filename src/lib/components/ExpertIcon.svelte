@@ -11,8 +11,8 @@
 </script>
 
 <script lang="ts">
-	// One object per expert, for the dark team section on the home page: a tool of the job on a disc
-	// it leans out of, with the logo's four-point spark. Decoration only, since the name is beside it.
+	// One object per expert, drawn for a dark ground (on a light page, ExpertTile gives it one): a tool of the
+	// job on a disc it leans out of, with the logo's four-point spark. Decoration only, since the name is beside it.
 	let { expert, class: size = 'size-16' }: { expert: Expert; class?: string } = $props();
 
 	/** Where the spark sits, clear of each drawing. */

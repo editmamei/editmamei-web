@@ -217,6 +217,44 @@ test(
 	}
 );
 
+test('Pricing, Desktop and the chat agree on which experts come with what', { skip }, () => {
+	const all = [
+		'director',
+		'retoucher',
+		'colorist',
+		'critic',
+		'designer',
+		'filmmaker',
+		'composer',
+		'producer'
+	];
+	const free = ['colorist', 'retoucher'];
+	const onCredits = ['colorist', 'critic', 'designer', 'director', 'retoucher'];
+	const named = (html, pattern) => [...html.matchAll(pattern)].map((m) => m[1]).sort();
+
+	const pricing = page('pricing.html');
+	const panel = (title) => {
+		const from = pricing.indexOf(`>${title}</p>`);
+		assert.ok(from > 0, `no "${title}" panel`);
+		return named(
+			pricing.slice(from, pricing.indexOf('</ul>', from)),
+			/<span class="capitalize">(\w+)</g
+		);
+	};
+	assert.deepEqual(panel('Two of the team'), free);
+	assert.deepEqual(panel('The whole team'), [...all].sort());
+	assert.deepEqual(panel('Five of the team'), onCredits);
+	// GIMP has no retouching, so the card that names a retoucher says where it works.
+	assert.ok(pricing.includes('Retouching in Photoshop and PhotoCraft'));
+
+	const experts = new RegExp(`>The (${all.join('|')})<`, 'g');
+	const desktop = page('desktop.html');
+	assert.deepEqual(named(desktop.slice(desktop.indexOf(' id="pro"')), experts), [...all].sort());
+	if (!CHAT) return;
+	const chat = page('chat.html');
+	assert.deepEqual(named(chat.slice(chat.indexOf('id="team-title"')), experts), onCredits);
+});
+
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
 	assert.equal(existsSync(join(BUILD_DIR, 'account.html')), false);
 	for (const file of ['index.html', 'pricing.html', 'contact.html']) {

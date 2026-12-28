@@ -36,6 +36,7 @@
 					name: 'Free',
 					tone: 'celadon',
 					for: 'For editing your photos',
+					team: { title: 'Two of the team', experts: ['retoucher', 'colorist'] },
 					offer: {
 						strip: 'No account needed',
 						amount: price('free'),
@@ -50,6 +51,7 @@
 					},
 					gets: gets(
 						'Works in Photoshop, GIMP or PhotoCraft',
+						'Retouching in Photoshop and PhotoCraft',
 						`More than ${photoshopFeatureFloor} Photoshop features`,
 						'Light, color and raw files',
 						'Selections, masks and layers',
@@ -62,6 +64,19 @@
 					name: 'Pro',
 					tone: 'lime',
 					for: 'For design and video too',
+					team: {
+						title: 'The whole team',
+						experts: [
+							'director',
+							'retoucher',
+							'colorist',
+							'critic',
+							'designer',
+							'filmmaker',
+							'composer',
+							'producer'
+						]
+					},
 					offer: {
 						strip: '7 days free',
 						amount: price('pro-monthly'),
@@ -111,6 +126,10 @@
 					name: 'Free credits',
 					tone: 'ochre',
 					for: 'For trying it on any device',
+					team: {
+						title: 'Five of the team',
+						experts: ['director', 'retoucher', 'colorist', 'critic', 'designer']
+					},
 					offer: {
 						strip: 'No card needed',
 						amount: price('free'),
@@ -128,7 +147,7 @@
 						CHAT_URL
 							? 'In your browser, Claude, ChatGPT and other AI apps'
 							: 'In Claude, ChatGPT and other AI apps',
-						'Photos, product shots, stories, collages and stickers',
+						'Photos, cards, posters, stories, collages and stickers',
 						'Uploads deleted after 24 hours'
 					)
 				},
@@ -142,6 +161,7 @@
 						more: [pack('Pay once, best value', price('connect-pack-5000'), 'for 5,000 credits')]
 					},
 					gets: gets(
+						'The same five experts',
 						'No subscription',
 						'Don’t expire while your account is open',
 						...(CHAT_URL
@@ -208,7 +228,7 @@
 
 <PageHero
 	title="Free to start. Pay when you make more."
-	lede="Work on your own computer, or on any device. Both start free."
+	lede="Pick who’s on your team, on your own computer or on any device."
 />
 
 <div class="bg-paper text-brand">

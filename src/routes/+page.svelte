@@ -5,7 +5,7 @@
 	// (maint#776). So the first screen, beside Install free, promises no plan and no check.
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
-	import ExpertIcon, { type Expert } from '#lib/components/home/ExpertIcon.svelte';
+	import ExpertIcon, { type Expert } from '#lib/components/ExpertIcon.svelte';
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import SpotMusic from '#lib/components/home/SpotMusic.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
@@ -64,8 +64,8 @@
 		}
 	];
 
-	// What Connect gives every account, on a phone too. Its layout maker is not open to everyone, so no posters here.
-	const connectMakes = 'Photos, product shots, stories, collages and stickers.';
+	// What Connect gives every account, on a phone too. Its layout maker is open to everyone.
+	const connectMakes = 'Photos, cards, posters, stories, collages and stickers.';
 	const cardLink = `${outline} mt-auto`;
 	const tools = 'mt-1.5 block text-copy text-brand/85';
 </script>
