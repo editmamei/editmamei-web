@@ -10,7 +10,7 @@
 		title,
 		description,
 		path,
-		image = '/og-card-3.jpg',
+		image = '/og-card-4.jpg',
 		imageAlt,
 		article,
 		schema,
@@ -39,8 +39,8 @@
 	const url = $derived(path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
 	const imageUrl = $derived(`${ORIGIN}${image}`);
 	const DEFAULT_ALT =
-		'Editmamei: one set of AI tools for photos, design, video and sound. Beside it, a lake at sunset, a poster, a frame of a video ad and a cyclist on a coast road.';
-	const alt = $derived(image !== '/og-card-3.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
+		'Editmamei: your AI design team. Beside it, a lake at sunset, a poster, a frame of a video ad and a cyclist on a coast road.';
+	const alt = $derived(image !== '/og-card-4.jpg' ? (imageAlt ?? title) : DEFAULT_ALT);
 	const ld = $derived(schema?.length ? ldScript(...schema) : '');
 </script>
 

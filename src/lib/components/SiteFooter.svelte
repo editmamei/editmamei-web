@@ -24,7 +24,7 @@
 					Editmamei <span class="font-normal text-brand/75">Design Studio</span>
 				</p>
 				<p class="mt-2 max-w-md text-fine leading-relaxed text-brand/85">
-					One set of AI tools for photos, design, video and sound on your computer, with Editmamei
+					Your AI design team, for photos, design, video and sound on your computer, with Editmamei
 					Desktop. Photo editing on any device, with Editmamei Connect.
 				</p>
 				<ul class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-fine text-brand/85">

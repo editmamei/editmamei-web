@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The Design Studio home, short on purpose. The first screen says what Editmamei is
-	// and how to get it, with no demo. Then what the tools make, the products and the experts.
+	// and how to get it, with no demo. Then the team, what it makes and the products.
+	// The first screen promises no plan and no check: a free install has no director or critic.
 	// A phone is promised only what it can use there: photos and social posts, through
 	// Connect or the web chat. Video, sound and layouts need the desktop app.
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
@@ -70,8 +71,8 @@
 </script>
 
 <Seo
-	title="Editmamei Design Studio: AI in Photoshop, GIMP, PhotoCraft"
-	description="One set of AI tools for photos, design, video and sound. Your AI edits in Photoshop, GIMP or PhotoCraft, in layers, not redrawn. Free on Windows, Mac and Linux."
+	title="Editmamei: AI design team for Photoshop, GIMP, PhotoCraft"
+	description="Say what you need, and a team of experts does the work in Photoshop, GIMP or PhotoCraft, in layers you can edit. Free to start on Windows, Mac and Linux."
 	path="/"
 	schema={[desktopApp, connectApp]}
 />
@@ -116,10 +117,11 @@
 		<h1
 			class="mt-6 max-w-[21.25rem] text-section font-bold text-balance md:mt-8 md:max-w-[47.5rem]"
 		>
-			One set of AI tools for photos, design, video and sound.
+			Your AI design team.
 		</h1>
 		<p class="mt-4 max-w-[20.6rem] text-lead text-balance text-brand/85 md:mt-5 md:max-w-[36rem]">
-			Say what you need in your own words. Your photos are edited in layers, not redrawn.
+			Say what you need. A team of experts does the work in real design software like Photoshop,
+			GIMP and PhotoCraft, and you can still edit the result by hand.
 		</p>
 		<div class="mt-7 mb-5 flex w-full flex-wrap justify-center gap-3 md:mt-10 md:mb-6">
 			<a href={INSTALL_HREF} data-track="home-hero-install" class="{solid} phone:hidden"
@@ -128,7 +130,7 @@
 			<span class="hidden phone:contents">
 				<a href={TRY_CONNECT_HREF} data-track="home-hero-get-started" class={solid}>Get started</a>
 			</span>
-			<a href="#work" data-track="home-hero-see-work" class={outline}>See what it makes</a>
+			<a href="#team" data-track="home-hero-meet-team" class={outline}>Meet the team</a>
 		</div>
 		<p class="text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
@@ -149,178 +151,13 @@
 		</p>
 	</section>
 
-	<!-- The set of tools, and something made with each kind. -->
-	<section
-		id="work"
-		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-12 md:px-10 md:pt-0 md:pb-20"
-		aria-labelledby="work-title"
-	>
-		<h2 id="work-title" class={heading}>What the tools can do.</h2>
-		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
-			Ask the same way, whether the work happens in Photoshop, GIMP or PhotoCraft.
-		</p>
-		<div
-			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
-		>
-			<figure class="m-0 max-lg:col-span-2">
-				<div class="grid grid-cols-2 gap-1">
-					{#each [{ n: 0, name: 'Before', alt: 'A lake at sunset as shot, almost black' }, { n: 8, name: 'After', alt: 'The same lake after the edit, with the water back and the sky glowing' }] as shot (shot.name)}
-						<div class="relative">
-							<img
-								src="/landing/sunset/{shot.n}.webp"
-								srcset="/landing/sunset/{shot.n}-800.webp 800w, /landing/sunset/{shot.n}-1100.webp 1100w, /landing/sunset/{shot.n}.webp 1600w"
-								sizes="(max-width: 1023px) 85vw, 660px"
-								width="1600"
-								height="1067"
-								alt={shot.alt}
-								loading="lazy"
-								class="{picture} aspect-[4/5]"
-							/>
-							<span
-								class="lp-glass absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-fine font-semibold text-white"
-								>{shot.name}</span
-							>
-						</div>
-					{/each}
-				</div>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Photos</h3>
-					<span class={tools}
-						>Fix the light and color, select, mask and develop raw files. Retouch in Photoshop and
-						PhotoCraft, and change the sky in Photoshop.</span
-					>
-				</figcaption>
-			</figure>
-			<figure class="m-0">
-				<img
-					src="/landing/studio/ad-shelter.webp"
-					srcset="/landing/studio/ad-shelter-360.webp 360w, /landing/studio/ad-shelter-520.webp 520w, /landing/studio/ad-shelter.webp 640w"
-					sizes="(max-width: 480px) min(45vw, 170px), (max-width: 767px) 45vw, 293px"
-					width="640"
-					height="960"
-					alt="A bus shelter poster for a cycling tour company: Ride the long way"
-					loading="lazy"
-					class="{picture} aspect-[2/3]"
-				/>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Design</h3>
-					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
-				</figcaption>
-			</figure>
-			<figure class="m-0">
-				<img
-					src="/landing/studio/orbit-poster.webp"
-					srcset="/landing/studio/orbit-poster-360.webp 360w, /landing/studio/orbit-poster.webp 540w"
-					sizes="(max-width: 767px) 45vw, 248px"
-					width="540"
-					height="960"
-					alt="A still from an app ad: notification cards pile up around a red ring"
-					loading="lazy"
-					class="{picture} aspect-[2/3] object-[center_45%]"
-				/>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
-					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
-				</figcaption>
-			</figure>
-			<figure class="m-0 max-lg:col-span-2">
-				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
-				<figcaption class={caption}>
-					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
-					<span class={tools}>Music, jingles and effects, written note by note.</span>
-				</figcaption>
-			</figure>
-		</div>
-		<p class="mt-7 text-fine text-brand/75 md:mt-13">
-			Everything here was made with Editmamei, the poster with Pro. Lungomare and the app in the ad
-			are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
-		</p>
-	</section>
-
-	<!-- The products: where you work, what each one makes, what it costs. -->
-	<section
-		id="ways"
-		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-16 md:px-10 md:pt-6 md:pb-32"
-		aria-labelledby="ways-title"
-	>
-		<h2 id="ways-title" class={heading}>Pick where you work.</h2>
-		<div class="mt-7 grid gap-4 md:mt-13 md:gap-5 {CHAT_URL ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}">
-			<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-last">
-				<h3 class="text-card font-bold">
-					<span class="block text-fine font-semibold text-brand/75">On your computer</span>
-					Editmamei Desktop
-				</h3>
-				<p class="mt-3 text-copy text-brand/85">
-					The app for Windows, Mac and Linux. It works with the Photoshop, GIMP or PhotoCraft you
-					already have, and gives you a file you can keep changing. Your photos stay on your
-					computer, and your AI sees previews.
-				</p>
-				<p class="mt-4 text-copy"><strong>Photos, design, video and sound.</strong></p>
-				<p class="mt-1 mb-6 text-copy text-brand/85">
-					Photo editing and design in your editor are free. Pro adds the rest for {price(
-						'pro-monthly'
-					)} a month, with a 7-day trial.
-				</p>
-				<a href={INSTALL_HREF} data-track="home-ways-install" class="{cardLink} phone:hidden"
-					>Install free</a
-				>
-				<span class="mt-auto hidden phone:block"
-					><a href="/desktop" data-track="home-ways-see-desktop" class={cardLink}
-						>See the desktop app</a
-					></span
-				>
-			</div>
-			<div class="flex flex-col items-start bg-white p-6 md:p-8">
-				<h3 class="text-card font-bold">
-					<span class="block text-fine font-semibold text-brand/75"
-						>In the AI app you already use</span
-					>
-					Editmamei Connect
-				</h3>
-				<p class="mt-3 text-copy text-brand/85">
-					Adds the tools to Claude, ChatGPT and other AI apps, on your phone or your computer.
-					Nothing to install, and uploads are deleted after 24 hours.
-				</p>
-				<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
-				<p class="mt-1 mb-6 text-copy text-brand/85">
-					250 free credits to start, then packs from {price('connect-pack-2000')}.
-				</p>
-				<a href="/connect" data-track="home-ways-connect" class={cardLink}>See Connect</a>
-			</div>
-			{#if CHAT_URL}
-				<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-first">
-					<h3 class="text-card font-bold">
-						<span class="block text-fine font-semibold text-brand/75">In your browser</span>
-						Editmamei Chat
-					</h3>
-					<p class="mt-3 text-copy text-brand/85">
-						Open the page, add a photo and say what you want. No other AI app, and nothing to
-						install.
-					</p>
-					<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
-					<p class="mt-1 mb-6 text-copy text-brand/85">The same account and credits as Connect.</p>
-					<a href={CHAT_PAGE} data-track="home-ways-chat" class={cardLink}>About the chat</a>
-				</div>
-			{/if}
-		</div>
-		<p class="mt-6 text-copy text-brand/85">
-			Want only the <a href="/photoshop-mcp-server" data-track="home-ways-mcp" class={textLink}
-				>MCP server</a
-			>
-			for Claude Code, Cursor or another AI app? That’s the
-			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
-		</p>
-	</section>
-
 	<!-- The experts: what each one does, beside a piece of its own work. -->
-	<section class="bg-brand-deep text-paper" aria-labelledby="experts-title">
+	<section id="team" class="scroll-mt-16 bg-brand-deep text-paper" aria-labelledby="experts-title">
 		<div class="mx-auto max-w-[83rem] px-4 py-16 md:px-10 md:py-32">
-			<h2 id="experts-title" class="{heading} max-w-[52rem] text-white">
-				A studio of experts, working on your project.
-			</h2>
+			<h2 id="experts-title" class="{heading} max-w-[52rem] text-white">Meet the team.</h2>
 			<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
-				The tools do the work. The experts know what to do with them. Here is a real piece of work
-				from each.
+				Each expert has one job, from planning the edit to checking the result. Here is a real piece
+				of work from each.
 			</p>
 			<ul class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16 xl:grid-cols-4">
 				<li class={card}>
@@ -490,6 +327,169 @@
 				Unsplash: Adam Vradenburg, Margo Evardson, Joshua Kettle.
 			</p>
 		</div>
+	</section>
+
+	<!-- The set of tools, and something made with each kind. -->
+	<section
+		id="work"
+		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-16 pb-12 md:px-10 md:pt-32 md:pb-20"
+		aria-labelledby="work-title"
+	>
+		<h2 id="work-title" class={heading}>What the team can make.</h2>
+		<p class="mt-4 max-w-[42rem] text-lead text-brand/85 md:mt-5">
+			Ask the same way, whether the work happens in Photoshop, GIMP or PhotoCraft.
+		</p>
+		<div
+			class="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-13 md:gap-5 lg:grid-cols-[420fr_293fr_248fr_307fr]"
+		>
+			<figure class="m-0 max-lg:col-span-2">
+				<div class="grid grid-cols-2 gap-1">
+					{#each [{ n: 0, name: 'Before', alt: 'A lake at sunset as shot, almost black' }, { n: 8, name: 'After', alt: 'The same lake after the edit, with the water back and the sky glowing' }] as shot (shot.name)}
+						<div class="relative">
+							<img
+								src="/landing/sunset/{shot.n}.webp"
+								srcset="/landing/sunset/{shot.n}-800.webp 800w, /landing/sunset/{shot.n}-1100.webp 1100w, /landing/sunset/{shot.n}.webp 1600w"
+								sizes="(max-width: 1023px) 85vw, 660px"
+								width="1600"
+								height="1067"
+								alt={shot.alt}
+								loading="lazy"
+								class="{picture} aspect-[4/5]"
+							/>
+							<span
+								class="lp-glass absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-fine font-semibold text-white"
+								>{shot.name}</span
+							>
+						</div>
+					{/each}
+				</div>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Photos</h3>
+					<span class={tools}
+						>Fix the light and color, select, mask and develop raw files. Retouch in Photoshop and
+						PhotoCraft, and change the sky in Photoshop.</span
+					>
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/ad-shelter.webp"
+					srcset="/landing/studio/ad-shelter-360.webp 360w, /landing/studio/ad-shelter-520.webp 520w, /landing/studio/ad-shelter.webp 640w"
+					sizes="(max-width: 480px) min(45vw, 170px), (max-width: 767px) 45vw, 293px"
+					width="640"
+					height="960"
+					alt="A bus shelter poster for a cycling tour company: Ride the long way"
+					loading="lazy"
+					class="{picture} aspect-[2/3]"
+				/>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Design</h3>
+					<span class={tools}>Posters, title cards, social posts and ads, in layers.</span>
+				</figcaption>
+			</figure>
+			<figure class="m-0">
+				<img
+					src="/landing/studio/orbit-poster.webp"
+					srcset="/landing/studio/orbit-poster-360.webp 360w, /landing/studio/orbit-poster.webp 540w"
+					sizes="(max-width: 767px) 45vw, 248px"
+					width="540"
+					height="960"
+					alt="A still from an app ad: notification cards pile up around a red ring"
+					loading="lazy"
+					class="{picture} aspect-[2/3] object-[center_45%]"
+				/>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Video {@render proTag()}</h3>
+					<span class={tools}>Ads, reels and title sequences, made on your computer.</span>
+				</figcaption>
+			</figure>
+			<figure class="m-0 max-lg:col-span-2">
+				<div class="lg:h-[min(412px,calc((100vw-140px)*0.3466))]"><ScoreLanes /></div>
+				<figcaption class={caption}>
+					<h3 class="text-card font-bold text-brand">Sound {@render proTag()}</h3>
+					<span class={tools}>Music, jingles and effects, written note by note.</span>
+				</figcaption>
+			</figure>
+		</div>
+		<p class="mt-7 text-fine text-brand/75 md:mt-13">
+			Everything here was made with Editmamei, the poster with Pro. Lungomare and the app in the ad
+			are made up. Photos: Signature Edits, and Margo Evardson on Unsplash.
+		</p>
+	</section>
+
+	<!-- The products: where you work, what each one makes, what it costs. -->
+	<section
+		id="ways"
+		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-16 md:px-10 md:pt-6 md:pb-32"
+		aria-labelledby="ways-title"
+	>
+		<h2 id="ways-title" class={heading}>Pick where you work.</h2>
+		<div class="mt-7 grid gap-4 md:mt-13 md:gap-5 {CHAT_URL ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}">
+			<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-last">
+				<h3 class="text-card font-bold">
+					<span class="block text-fine font-semibold text-brand/75">On your computer</span>
+					Editmamei Desktop
+				</h3>
+				<p class="mt-3 text-copy text-brand/85">
+					The app for Windows, Mac and Linux. It works with the Photoshop, GIMP or PhotoCraft you
+					already have, and gives you a file you can keep changing. Your photos stay on your
+					computer, and your AI sees previews.
+				</p>
+				<p class="mt-4 text-copy"><strong>Photos, design, video and sound.</strong></p>
+				<p class="mt-1 mb-6 text-copy text-brand/85">
+					Photo editing and design in your editor are free. Pro adds the rest for {price(
+						'pro-monthly'
+					)} a month, with a 7-day trial.
+				</p>
+				<a href={INSTALL_HREF} data-track="home-ways-install" class="{cardLink} phone:hidden"
+					>Install free</a
+				>
+				<span class="mt-auto hidden phone:block"
+					><a href="/desktop" data-track="home-ways-see-desktop" class={cardLink}
+						>See the desktop app</a
+					></span
+				>
+			</div>
+			<div class="flex flex-col items-start bg-white p-6 md:p-8">
+				<h3 class="text-card font-bold">
+					<span class="block text-fine font-semibold text-brand/75"
+						>In the AI app you already use</span
+					>
+					Editmamei Connect
+				</h3>
+				<p class="mt-3 text-copy text-brand/85">
+					Adds the tools to Claude, ChatGPT and other AI apps, on your phone or your computer.
+					Nothing to install, and uploads are deleted after 24 hours.
+				</p>
+				<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
+				<p class="mt-1 mb-6 text-copy text-brand/85">
+					250 free credits to start, then packs from {price('connect-pack-2000')}.
+				</p>
+				<a href="/connect" data-track="home-ways-connect" class={cardLink}>See Connect</a>
+			</div>
+			{#if CHAT_URL}
+				<div class="flex flex-col items-start bg-white p-6 md:p-8 phone:order-first">
+					<h3 class="text-card font-bold">
+						<span class="block text-fine font-semibold text-brand/75">In your browser</span>
+						Editmamei Chat
+					</h3>
+					<p class="mt-3 text-copy text-brand/85">
+						Open the page, add a photo and say what you want. No other AI app, and nothing to
+						install.
+					</p>
+					<p class="mt-4 text-copy"><strong>{connectMakes}</strong></p>
+					<p class="mt-1 mb-6 text-copy text-brand/85">The same account and credits as Connect.</p>
+					<a href={CHAT_PAGE} data-track="home-ways-chat" class={cardLink}>About the chat</a>
+				</div>
+			{/if}
+		</div>
+		<p class="mt-6 text-copy text-brand/85">
+			Want only the <a href="/photoshop-mcp-server" data-track="home-ways-mcp" class={textLink}
+				>MCP server</a
+			>
+			for Claude Code, Cursor or another AI app? That’s the
+			<a href="/engine" data-track="home-ways-engine" class={textLink}>Editmamei Engine</a>.
+		</p>
 	</section>
 
 	<!-- What stays the same: one photo and one request, two models. -->
