@@ -26,10 +26,20 @@
 			"eur": 35,
 			"gbp": 24
 		},
+		"pro-max-monthly": {
+			"usd": 50,
+			"eur": 55,
+			"gbp": 45
+		},
 		"pro-monthly": {
 			"usd": 9,
 			"eur": 10,
 			"gbp": 8
+		},
+		"pro-plus-monthly": {
+			"usd": 20,
+			"eur": 22,
+			"gbp": 18
 		}
 	}
 }

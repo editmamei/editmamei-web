@@ -44,7 +44,7 @@ const ANCHORS = {
 		'limits'
 	],
 	// The Desktop and Connect pricing addresses redirect here, and a #fragment on an old link comes along.
-	'pricing.html': ['pro', 'credits', 'editions', 'mindsets', 'billing'],
+	'pricing.html': ['pro', 'pro-plus', 'pro-max', 'credits', 'editions', 'mindsets', 'billing'],
 	'desktop/download.html': ['engine', 'npm', 'one-line', 'remove']
 };
 
@@ -244,6 +244,7 @@ test('Pricing, Desktop and the chat agree on which experts come with what', { sk
 	assert.deepEqual(panel('Two of the team'), free);
 	assert.deepEqual(panel('The whole team'), [...all].sort());
 	assert.deepEqual(panel('Five of the team'), onCredits);
+	assert.deepEqual(panel('Five of them on any device'), onCredits);
 	// GIMP has no retouching, so the card that names a retoucher says where it works.
 	assert.ok(pricing.includes('Retouching in Photoshop and PhotoCraft'));
 

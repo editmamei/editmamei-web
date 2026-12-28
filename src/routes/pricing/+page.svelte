@@ -30,7 +30,7 @@
 	const groups: PlanGroup[] = [
 		{
 			id: 'computer',
-			title: 'On your computer',
+			title: 'Plans',
 			plans: [
 				{
 					name: 'Free',
@@ -113,12 +113,43 @@
 							'One license for two computers'
 						)
 					]
+				},
+				{
+					id: 'pro-plus',
+					name: 'Pro Plus',
+					tone: 'sage',
+					for: 'For your phone too',
+					team: {
+						title: 'Five of them on any device',
+						experts: ['director', 'retoucher', 'colorist', 'critic', 'designer']
+					},
+					offer: plan('3,000 credits a month', price('pro-plus-monthly'), 'Get Pro Plus', 'plus'),
+					plus: 'Everything in Pro, plus:',
+					gets: gets(
+						'Edit the photos on your computer from your phone',
+						'In your own Photoshop, or in PhotoCraft',
+						'3,000 credits every month',
+						'50 GB of photo storage',
+						'Your stored photos as a folder on Windows'
+					)
+				},
+				{
+					id: 'pro-max',
+					name: 'Pro Max',
+					tone: 'deep',
+					for: 'For editing every day',
+					offer: plan('12,000 credits a month', price('pro-max-monthly'), 'Get Pro Max', 'max'),
+					plus: 'Everything in Pro Plus, with:',
+					gets: gets(
+						'12,000 credits every month, four times as many',
+						'500 GB of photo storage, ten times the room'
+					)
 				}
 			]
 		},
 		{
 			id: 'credits',
-			title: CHAT_URL ? 'In your browser or AI app' : 'In your AI app, on any device',
+			title: 'Only credits, no plan',
 			// A phone can't install Desktop, so there this half comes first.
 			phoneFirst: true,
 			plans: [
@@ -176,6 +207,17 @@
 		}
 	];
 
+	// The account page sells the plans, since credits and storage belong to an account.
+	function plan(strip: string, amount: string, label: string, track: string) {
+		return {
+			strip,
+			amount,
+			per: 'a month',
+			action: { label, href: CONNECT_ACCOUNT_URL, track: `pricing-plan-${track}` },
+			note: 'Sign in to your account to buy. Paid by the month, no trial.'
+		};
+	}
+
 	function pack(strip: string, amount: string, per: string) {
 		return {
 			strip,
@@ -188,7 +230,7 @@
 
 	const promises = [
 		'No card to start free',
-		'Cancel Pro anytime',
+		'Cancel any plan anytime',
 		'Secure checkout by Polar',
 		'Your Pro price stays the same while you subscribe'
 	];
@@ -196,19 +238,39 @@
 	const questions = [
 		{
 			q: 'Which one do I need?',
-			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. The two are separate: Pro does not include credits, and credits do not unlock Pro.'
+			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. Pro does not include credits, and credits do not unlock Pro. For both, get Pro Plus or Pro Max: each has everything in Pro, credits every month, photo storage, and Remote control.'
 		},
 		{
 			q: 'Do I pay for the AI too?',
 			a: `In Claude, ChatGPT and other AI apps, the model runs on your own plan. In Desktop’s chat, you pick the provider, or run a free model on your own computer.${CHAT_URL ? ' Editmamei Chat brings its own AI, paid with your credits.' : ''}`
 		},
 		{
+			q: 'What is Remote control?',
+			a: 'It lets you edit the photos on your own computer from your phone, or from an AI app on another device. The computer has to be on, with Editmamei Desktop running. You choose the folders it can open, and the work happens in your own Photoshop, or in PhotoCraft. Those edits take no credits. If you ask from Editmamei Chat, its AI still does. It comes with Pro Plus and Pro Max.'
+		},
+		{
+			q: 'Do unused credits carry over?',
+			a: 'The credits in Pro Plus and Pro Max start fresh each time the plan renews, and what is left does not carry over. Credits you buy in a pack don’t expire while your account is open.'
+		},
+		{
+			q: 'What happens to my stored photos if I stop?',
+			a: 'We keep them for at least 30 more days, and you can look at them and download them. We send three reminders by email before we delete them. Photo storage is not a backup, so keep your own copies of photos you care about.'
+		},
+		{
+			q: 'I already pay for Pro. Can I move to Pro Plus or Pro Max?',
+			a: 'Yes, from your account. Your Pro plan then ends on the date it is paid to and does not renew, because the new plan includes Pro. The time left on it is not paid back by itself.'
+		},
+		{
+			q: 'Can I pay by the year?',
+			a: 'Pro, yes. Pro Plus and Pro Max are paid by the month.'
+		},
+		{
 			q: 'Does the free trial need a card?',
-			a: 'Yes. The 7-day trial is on the monthly plan, and it turns into that plan automatically unless you cancel during the trial.'
+			a: 'Yes. The 7-day trial is on Pro’s monthly plan, and it turns into that plan automatically unless you cancel during the trial.'
 		},
 		{
 			q: 'Does one subscription cover Desktop and the Engine?',
-			a: 'Yes. One Pro subscription unlocks Pro in both Editmamei Desktop and Editmamei Engine. It is one license, and it works on up to two of your computers.'
+			a: 'Yes. Pro, Pro Plus or Pro Max unlocks Pro in both Editmamei Desktop and Editmamei Engine. It is one license, and it works on up to two of your computers.'
 		},
 		{
 			q: 'What happens if Pro stops validating?',
@@ -218,8 +280,8 @@
 </script>
 
 <Seo
-	title="Editmamei pricing: free, Pro from $9, or credits"
-	description="Edit free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month with a 7-day trial. On any device, start with 250 free credits, then packs from $10."
+	title="Editmamei pricing: free, plans from $9, or credits"
+	description="Edit free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month. Pro Plus at $20 and Pro Max at $50 add credits, photo storage and Remote control."
 	path="/pricing"
 	image="/og/pricing-3.jpg"
 	imageAlt="Editmamei pricing: free to start, Pro when you need more."

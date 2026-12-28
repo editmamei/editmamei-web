@@ -20,7 +20,7 @@
 	narrow
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Remote control' }]}
 	title="Edit the photos on your computer from your phone"
-	lede="You need Editmamei Desktop and PhotoCraft on the computer, and a plan that includes Remote control."
+	lede="You need Editmamei Desktop with Photoshop or PhotoCraft on the computer, and Pro Plus or Pro Max."
 />
 
 <section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
@@ -32,6 +32,10 @@
 				Add the folders of photos you want to share, and choose where finished photos are saved.
 			</li>
 			<li>Press Turn on. The first time, your browser opens so you can sign in.</li>
+			<li>
+				Choose what does the work: Photoshop, which starts by itself when it is closed, or
+				PhotoCraft.
+			</li>
 			<li>
 				On your phone, open {#if CHAT_URL}<a href={CHAT_URL} class={link}>Editmamei Chat</a
 					>{:else}Editmamei Chat{/if}, start a new chat and pick My computer.
@@ -76,7 +80,8 @@
 		<h2 class={h2}>What it can’t do</h2>
 		<p class={text}>
 			Open anything outside those folders, replace or delete your files, run programs or scripts,
-			use Photoshop or GIMP, or turn Remote control on.
+			use GIMP, or turn Remote control on. Video, sound, relighting and recorded actions stay on the
+			computer.
 		</p>
 
 		<h2 class={h2}>Stop an edit, or turn it off</h2>

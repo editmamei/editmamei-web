@@ -198,6 +198,12 @@
 					<p class="mt-3 text-copy text-brand/85">
 						Everything in Free, with a 7-day trial. Or {price('pro-annual')} a year.
 					</p>
+					<p class="mt-3 text-copy text-brand/85">
+						To edit the photos on this computer from your phone, get <a
+							href="/pricing#pro-plus"
+							class={textLink}>Pro Plus, {price('pro-plus-monthly')} a month</a
+						>. It adds credits and photo storage too.
+					</p>
 				</div>
 			</div>
 			<p class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-copy">
