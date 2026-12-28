@@ -85,7 +85,7 @@
 				},
 				note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
 			},
-			plus: 'Everything in Free, plus:',
+			plus: 'Everything in Free, with:',
 			gets: [
 				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
 				...gets(

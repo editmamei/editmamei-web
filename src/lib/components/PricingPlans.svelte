@@ -25,7 +25,7 @@
 		offer: Offer;
 		/** What the card shows when the page's switch is on Yearly. Without it, the card stays as it is. */
 		yearly?: Offer;
-		/** The bold line over the list: "Everything in Free, plus:". */
+		/** The bold line over the list: "Everything in Free, with:". */
 		plus?: string;
 		gets: { text: string; id?: string }[];
 	}
