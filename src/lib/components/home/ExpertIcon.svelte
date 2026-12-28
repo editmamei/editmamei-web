@@ -17,7 +17,7 @@
 
 	/** Where the spark sits, clear of each drawing. */
 	const sparks: Record<Expert, [number, number]> = {
-		director: [10, 13],
+		director: [56, 12],
 		retoucher: [11, 15],
 		colorist: [55, 13],
 		critic: [54, 12],
@@ -37,15 +37,31 @@
 <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" class="flex-none {size}">
 	<circle cx="32" cy="35" r="26" class="fill-brand-light" />
 	{#if expert === 'director'}
-		<g transform="rotate(-14 32 34)">
+		<!-- The director plans the work, so it holds the game plan: from here, around, to there. -->
+		<g transform="rotate(-7 32 35)">
+			<rect x="12" y="11" width="40" height="48" rx="5" class="fill-accent" />
+			<rect x="16.5" y="17" width="31" height="37.5" rx="2" class="fill-paper" />
+			<rect x="23" y="7" width="18" height="10" rx="3.5" class="fill-terracotta" />
+			<circle cx="24" cy="46" r="4" class="stroke-brand-deep" stroke-width="3" />
 			<path
-				d="M20 38h9l3 13a2.5 2.5 0 0 1-2.4 3h-4.2a2.5 2.5 0 0 1-2.4-2Z"
-				class="fill-terracotta"
+				d="M24.5 37.5C25 26 36 24.5 38.5 33.5"
+				class="stroke-brand-deep"
+				stroke-width="3"
+				stroke-linecap="round"
 			/>
-			<path d="M27 25.5 49 14v40L27 41.5Z" class="fill-accent" />
-			<rect x="11" y="25" width="17" height="17" rx="5" class="fill-paper" />
-			<ellipse cx="49" cy="34" rx="5" ry="20" class="fill-paper" />
-			<ellipse cx="49.5" cy="34" rx="2.4" ry="13" class="fill-brand-deep" />
+			<path
+				d="m33.5 32.5 5.200 3 3-5.200"
+				class="stroke-brand-deep"
+				stroke-width="3"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+			<path
+				d="m36.5 42.5 6.5 6.5m0-6.5-6.5 6.5"
+				class="stroke-terracotta"
+				stroke-width="3.5"
+				stroke-linecap="round"
+			/>
 		</g>
 	{:else if expert === 'retoucher'}
 		<g transform="rotate(-38 32 35)">
