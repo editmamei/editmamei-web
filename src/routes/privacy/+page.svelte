@@ -24,7 +24,8 @@
 		{
 			name: 'Connect',
 			href: '#connect',
-			where: 'You upload them to our server, and they are deleted after 24 hours.'
+			where:
+				'You upload them to our server, and they are deleted after 24 hours, unless you save them in photo storage.'
 		},
 		{
 			name: 'Editmamei Chat',
