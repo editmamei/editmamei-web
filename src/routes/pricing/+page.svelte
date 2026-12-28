@@ -74,7 +74,7 @@
 				note: 'Needs a card. Becomes the monthly plan unless you cancel within 7 days.'
 			},
 			yearly: {
-				strip: `Save ${price('pro-annual-saving')}`,
+				strip: '2 months free',
 				amount: price('pro-annual'),
 				per: 'a year',
 				action: {
@@ -83,7 +83,7 @@
 					track: 'desktop-plan-annual',
 					nofollow: true
 				},
-				note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
+				note: 'A year for the price of ten months. No trial.'
 			},
 			plus: 'Everything in Free, with:',
 			gets: [
@@ -104,6 +104,12 @@
 			tone: 'sage',
 			for: 'For editing on the go',
 			offer: larger('Works from your phone', price('pro-plus-monthly'), 'Get Pro Plus', 'plus'),
+			yearly: larger(
+				'2 months free',
+				price('pro-plus-annual'),
+				'Get Pro Plus yearly',
+				'plus-annual'
+			),
 			plus: 'Everything in Pro, with:',
 			gets: gets(
 				'Edit the photos on your computer from your phone',
@@ -119,6 +125,7 @@
 			tone: 'deep',
 			for: 'For editing every day',
 			offer: larger('The most room', price('pro-max-monthly'), 'Get Pro Max', 'max'),
+			yearly: larger('2 months free', price('pro-max-annual'), 'Get Pro Max yearly', 'max-annual'),
 			plus: 'Everything in Pro Plus, with:',
 			gets: gets(
 				'500 GB of photo storage, ten times the room',
@@ -129,12 +136,15 @@
 
 	// The account page sells these, since credits and storage belong to an account.
 	function larger(strip: string, amount: string, label: string, track: string) {
+		const yearly = track.endsWith('-annual');
 		return {
 			strip,
 			amount,
-			per: 'a month',
+			per: yearly ? 'a year' : 'a month',
 			action: { label, href: CONNECT_ACCOUNT_URL, track: `pricing-plan-${track}` },
-			note: 'Sign in to your account to buy. Paid by the month, no trial.'
+			note: yearly
+				? 'A year for the price of ten months. Sign in to your account to buy.'
+				: 'Sign in to your account to buy. No trial.'
 		};
 	}
 
@@ -194,7 +204,7 @@
 		},
 		{
 			q: 'Can I pay by the year?',
-			a: 'Pro, yes. Pro Plus and Pro Max are paid by the month.'
+			a: 'Yes, every plan. A year costs the same as ten months, so two months are free.'
 		},
 		{
 			q: 'Does the free trial need a card?',

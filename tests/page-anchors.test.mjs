@@ -243,6 +243,23 @@ test('Pricing leads with the plans, and no page divides the team by plan', { ski
 	assert.doesNotMatch(desktop, /experts are free|whole team/i);
 });
 
+test('a year of any plan costs ten months of it', { skip }, () => {
+	const { prices } = JSON.parse(
+		readFileSync(join(BUILD_DIR, '..', '..', 'src/lib/pricing/prices.json'), 'utf8')
+	);
+	const pricing = page('pricing.html');
+	for (const plan of ['pro', 'pro-plus', 'pro-max']) {
+		for (const currency of ['usd', 'eur', 'gbp'])
+			assert.equal(
+				prices[`${plan}-annual`][currency],
+				10 * prices[`${plan}-monthly`][currency],
+				`${plan} ${currency}`
+			);
+		assert.ok(pricing.includes(`$${prices[`${plan}-annual`].usd}<`), plan);
+	}
+	assert.equal(pricing.split('2 months free').length - 1, 3);
+});
+
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
 	assert.equal(existsSync(join(BUILD_DIR, 'account.html')), false);
 	for (const file of ['index.html', 'pricing.html', 'contact.html']) {
