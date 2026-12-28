@@ -85,7 +85,7 @@
 				},
 				note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
 			},
-			plus: 'Everything in Free, plus:',
+			plus: 'Everything in Free, with:',
 			gets: [
 				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
 				...gets(
@@ -104,7 +104,7 @@
 			tone: 'sage',
 			for: 'For editing on the go',
 			offer: larger('Works from your phone', price('pro-plus-monthly'), 'Get Pro Plus', 'plus'),
-			plus: 'Everything in Pro, plus:',
+			plus: 'Everything in Pro, with:',
 			gets: gets(
 				'Edit the photos on your computer from your phone',
 				'In your own Photoshop, or in PhotoCraft',
