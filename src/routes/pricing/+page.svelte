@@ -160,10 +160,7 @@
 	schema={[desktopApp, engineApp, connectApp, faqPage(questions)]}
 />
 
-<PageHero
-	title="Free to start."
-	lede="Edit photos for free. Pro adds design, video and sound."
-/>
+<PageHero title="Free to start." lede="Edit photos for free. Pro adds design, video and sound." />
 
 <div class="bg-paper text-brand">
 	<div class="{column} pt-9 pb-12 md:pt-12"><PricingPlans {plans} /></div>
