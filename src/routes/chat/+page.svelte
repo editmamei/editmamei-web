@@ -228,8 +228,8 @@
 		<div class={column}>
 			<h2 id="team-title" class={heading}>Who works on your photo.</h2>
 			<p class={lead}>
-				All five are here from your first free credit. Ask for something exact, like a crop, and you
-				get just that.
+				Leave it open and they plan it together. Ask for something exact, like a crop, and you get
+				just that.
 			</p>
 			<ul class="mt-8 grid gap-7 sm:grid-cols-2 md:mt-12 md:gap-10 lg:grid-cols-5 lg:gap-8">
 				{#each team as { expert, what } (expert)}

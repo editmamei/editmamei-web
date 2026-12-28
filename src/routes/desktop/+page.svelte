@@ -28,38 +28,35 @@
 		if (ENGINE_SECTIONS.has(id) && !document.getElementById(id)) location.replace(`/engine#${id}`);
 	});
 
-	const free: { expert: Expert; what: string }[] = [
-		{ expert: 'colorist', what: 'Light, color and Camera Raw, in layers you can change.' },
-		{
-			expert: 'retoucher',
-			what: 'Removes what shouldn’t be there and repairs what should, in Photoshop and PhotoCraft.'
-		}
+	// Who does what, with no word on plans: the lists after it say what each plan does.
+	const team: { expert: Expert; what: string }[] = [
+		{ expert: 'director', what: 'Picks the look and plans the edit.' },
+		{ expert: 'retoucher', what: 'Removes what shouldn’t be there, and repairs what should.' },
+		{ expert: 'colorist', what: 'Sets the light and color, in layers.' },
+		{ expert: 'critic', what: 'Measures the result against the plan, and says what to fix.' },
+		{ expert: 'designer', what: 'Lays out posters, cards and ads.' },
+		{ expert: 'filmmaker', what: 'Makes reels, titles and video ads.' },
+		{ expert: 'composer', what: 'Writes the music and sound effects.' },
+		{ expert: 'producer', what: 'Gives a whole set of photos one look.' }
 	];
-	const alsoFree = [
+
+	const free = [
+		'Light, color and Camera Raw',
 		'Selections and masks',
+		'Retouching and removing things, in Photoshop and PhotoCraft',
 		'New skies, in Photoshop',
 		'Text and layer styles',
 		'The app’s chat, with any AI model you pick'
 	];
-	const pro: { expert: Expert; what: string }[] = [
-		{
-			expert: 'director',
-			what: 'Picks the look and plans the edit. Twelve styles, and a builder for your own.'
-		},
-		{ expert: 'critic', what: 'Measures the result against that plan, and says what to fix.' },
-		{
-			expert: 'designer',
-			what: 'Posters, title cards, social posts and ads in every size, in layers.'
-		},
-		{
-			expert: 'filmmaker',
-			what: 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'
-		},
-		{
-			expert: 'composer',
-			what: 'Music, jingles and effects up to 3 minutes, mixed under your video.'
-		},
-		{ expert: 'producer', what: 'Edit one photo, and up to 19 more follow its look.' }
+	const pro = [
+		['The directors', 'Twelve styles, and a builder for your own. The critic checks the result.'],
+		[
+			'Whole shoots',
+			'Edit one photo, and up to 19 more follow its look. From Claude Code, Cursor or Claude Desktop, run one job on a whole folder.'
+		],
+		['Design', 'Posters, title cards, social posts and ads in every size, in layers.'],
+		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
+		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.']
 	];
 
 	// Checked against /privacy (the Editmamei Desktop section).
@@ -105,18 +102,6 @@
 	schema={[desktopApp]}
 />
 
-{#snippet experts(list: { expert: Expert; what: string }[])}
-	{#each list as { expert, what } (expert)}
-		<li class="flex gap-4">
-			<ExpertTile {expert} />
-			<div>
-				<h4 class="text-copy font-bold">The {expert}</h4>
-				<p class="mt-0.5 text-copy text-brand/85">{what}</p>
-			</div>
-		</li>
-	{/each}
-{/snippet}
-
 <div class="bg-paper text-brand">
 	<!-- The first screen, then the app itself -->
 	<section class="{column} pt-12 pb-10 md:pt-20 md:pb-0" aria-labelledby="desktop-title">
@@ -139,7 +124,7 @@
 					onclick={() => track('desktop-hero-download')}
 					class={solid}><InstallLabel /></a
 				>
-				<a href="#pro" class={outline}>Who’s on the team</a>
+				<a href="#team" class={outline}>Who’s on the team</a>
 			</div>
 			<p class="mt-5 text-copy text-balance text-brand/75">
 				For Windows, Mac and Linux. Free, and Pro is {price('pro-monthly')} a month with a 7-day trial.
@@ -174,28 +159,47 @@
 
 	<ReelShelf />
 
+	<section id="team" class="scroll-mt-16 pt-16 md:pt-32" aria-labelledby="team-title">
+		<div class={column}>
+			<h2 id="team-title" class={heading}>Meet the team.</h2>
+			<ul class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 md:mt-13 lg:grid-cols-4 lg:gap-y-10">
+				{#each team as { expert, what } (expert)}
+					<li class="flex gap-4 lg:flex-col">
+						<ExpertTile {expert} class="size-16" />
+						<div>
+							<h3 class="text-card font-bold">The {expert}</h3>
+							<p class="mt-1 text-copy text-brand/85">{what}</p>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+
 	<!-- What is free, and what Pro adds -->
 	<section id="pro" class="scroll-mt-16 py-16 md:py-32" aria-labelledby="pro-title">
 		<div class={column}>
 			<h2 id="pro-title" class={heading}>
-				<Sentences text="Two experts are free. Pro brings the whole team." />
+				<Sentences text="Editing is free. Pro makes the rest." />
 			</h2>
 			<div class="mt-8 grid gap-10 md:mt-13 lg:grid-cols-[2fr_3fr] lg:gap-16">
 				<div class="border-t-2 border-brand pt-5">
 					<h3 class="text-card font-bold">Free</h3>
-					<ul class="mt-5 grid gap-6">{@render experts(free)}</ul>
-					<p class="mt-7 text-copy font-bold">Also free</p>
-					<ul class="mt-2 grid gap-2 text-copy text-brand/85">
-						{#each alsoFree as item (item)}<li>{item}</li>{/each}
+					<ul class="mt-4 grid gap-2.5 text-copy text-brand/85">
+						{#each free as item (item)}<li>{item}</li>{/each}
 					</ul>
 				</div>
 				<div class="border-t-2 border-brand pt-5">
 					<h3 class="text-card font-bold">Pro, {price('pro-monthly')} a month</h3>
-					<ul class="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">{@render experts(pro)}</ul>
-					<p class="mt-7 text-copy text-brand/85">
-						From Claude Code, Cursor or Claude Desktop, Pro also runs one job on a whole folder.
-					</p>
-					<p class="mt-3 text-copy text-brand/85">
+					<dl class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+						{#each pro as [name, what] (name)}
+							<div>
+								<dt class="text-copy font-bold">{name}</dt>
+								<dd class="mt-1 text-copy text-brand/85">{what}</dd>
+							</div>
+						{/each}
+					</dl>
+					<p class="mt-6 text-copy text-brand/85">
 						Everything in Free, with a 7-day trial. Or {price('pro-annual')} a year.
 					</p>
 				</div>

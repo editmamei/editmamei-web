@@ -1,7 +1,7 @@
 <script lang="ts">
 	import EditionsTable from '#lib/components/EditionsTable.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
-	import PricingPlans, { type PlanGroup } from '#lib/components/PricingPlans.svelte';
+	import PricingPlans, { type Plan } from '#lib/components/PricingPlans.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
 	import {
@@ -12,11 +12,11 @@
 	} from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp, engineApp, faqPage } from '#lib/seo/schema.ts';
-	import { column, textLink } from '#lib/ui.ts';
+	import { column, outline, textLink } from '#lib/ui.ts';
 
-	// The one pricing page, made to be compared at a glance: two ways to work, each with a free start and one thing to
-	// pay for, and under each price one button and a short list. Other pages name a price and lead here. A credit is
-	// never defined in public copy (owner rule): what one buys can change as the tools do.
+	// The one pricing page: the subscriptions first, then credits lower down as an add-on. Under each price is one
+	// button and a short list. No plan says which experts it has: the lists say what it does. Other pages name a price
+	// and lead here. A credit is never defined in public copy (owner rule): what one buys can change as the tools do.
 
 	// PRODUCTION Polar checkout links (org `editmamei`), made via POST /v1/checkout-links/. Checkout shows the
 	// early-adopter prices directly, with no code needed.
@@ -27,164 +27,98 @@
 
 	const gets = (...items: string[]) => items.map((text) => ({ text }));
 
-	const groups: PlanGroup[] = [
+	const plans: Plan[] = [
 		{
-			id: 'computer',
-			title: 'On your computer',
-			plans: [
-				{
-					name: 'Free',
-					tone: 'celadon',
-					for: 'For editing your photos',
-					team: { title: 'Two of the team', experts: ['retoucher', 'colorist'] },
-					offer: {
-						strip: 'No account needed',
-						amount: price('free'),
-						per: 'with no time limit',
-						action: {
-							label: 'Install free',
-							href: '/desktop/download',
-							track: 'pricing-install',
-							installs: true
-						},
-						note: 'For Windows, Mac and Linux.'
-					},
-					gets: gets(
-						'Works in Photoshop, GIMP or PhotoCraft',
-						'Retouching in Photoshop and PhotoCraft',
-						`More than ${photoshopFeatureFloor} Photoshop features`,
-						'Light, color and raw files',
-						'Selections, masks and layers',
-						'Any AI model you pick',
-						'Photos edited on your computer'
-					)
+			name: 'Free',
+			tone: 'celadon',
+			for: 'For editing your photos',
+			offer: {
+				strip: 'No account needed',
+				amount: price('free'),
+				per: 'with no time limit',
+				action: {
+					label: 'Install free',
+					href: '/desktop/download',
+					track: 'pricing-install',
+					installs: true
 				},
-				{
-					id: 'pro',
-					name: 'Pro',
-					tone: 'lime',
-					for: 'For design and video too',
-					team: {
-						title: 'The whole team',
-						experts: [
-							'director',
-							'retoucher',
-							'colorist',
-							'critic',
-							'designer',
-							'filmmaker',
-							'composer',
-							'producer'
-						]
-					},
-					offer: {
-						strip: '7 days free',
-						amount: price('pro-monthly'),
-						per: 'a month',
-						action: {
-							label: 'Start free trial',
-							href: CHECKOUT.monthly,
-							track: 'desktop-plan-monthly',
-							nofollow: true
-						},
-						note: 'Needs a card. Becomes the monthly plan unless you cancel within 7 days.'
-					},
-					yearly: {
-						strip: `Save ${price('pro-annual-saving')}`,
-						amount: price('pro-annual'),
-						per: 'a year',
-						action: {
-							label: 'Get Pro yearly',
-							href: CHECKOUT.annual,
-							track: 'desktop-plan-annual',
-							nofollow: true
-						},
-						note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
-					},
-					plus: 'Everything in Free, plus:',
-					gets: [
-						{ text: 'Twelve directors to plan the edit, or teach it your style', id: 'mindsets' },
-						...gets(
-							'A critic that checks the result',
-							'One look across up to 20 photos',
-							'Posters, ads and social posts, in layers',
-							'Video ads, reels and titles',
-							'Music and sound effects',
-							'One license for two computers'
-						)
-					]
-				}
-			]
+				note: 'For Windows, Mac and Linux.'
+			},
+			gets: gets(
+				'Works in Photoshop, GIMP or PhotoCraft',
+				'Retouching in Photoshop and PhotoCraft',
+				`More than ${photoshopFeatureFloor} Photoshop features`,
+				'Light, color and raw files',
+				'Selections, masks and layers',
+				'Any AI model you pick',
+				'Photos edited on your computer'
+			)
 		},
 		{
-			id: 'credits',
-			title: CHAT_URL ? 'In your browser or AI app' : 'In your AI app, on any device',
-			// A phone can't install Desktop, so there this half comes first.
-			phoneFirst: true,
-			plans: [
-				{
-					name: 'Free credits',
-					tone: 'ochre',
-					for: 'For trying it on any device',
-					team: {
-						title: 'Five of the team',
-						experts: ['director', 'retoucher', 'colorist', 'critic', 'designer']
-					},
-					offer: {
-						strip: 'No card needed',
-						amount: price('free'),
-						per: 'for your first 250 credits',
-						action: {
-							label: 'Start free',
-							href: TRY_CONNECT_HREF,
-							track: 'pricing-credits-start'
-						},
-						note: 'All you need is your email.'
-					},
-					gets: gets(
-						'Topped back up to 100 every month',
-						'On your phone or your computer',
-						CHAT_URL
-							? 'In your browser, Claude, ChatGPT and other AI apps'
-							: 'In Claude, ChatGPT and other AI apps',
-						'Photos, cards, posters, stories, collages and stickers',
-						'Uploads deleted after 24 hours'
-					)
+			id: 'pro',
+			name: 'Pro',
+			tone: 'lime',
+			for: 'For design and video too',
+			offer: {
+				strip: '7 days free',
+				amount: price('pro-monthly'),
+				per: 'a month',
+				action: {
+					label: 'Start free trial',
+					href: CHECKOUT.monthly,
+					track: 'desktop-plan-monthly',
+					nofollow: true
 				},
-				{
-					name: 'Credit packs',
-					tone: 'terracotta',
-					offer: pack('Pay once', price('connect-pack-2000'), 'for 2,000 credits'),
-					sizes: {
-						legend: 'Credits in the pack',
-						labels: ['2,000', '5,000'],
-						more: [pack('Pay once, best value', price('connect-pack-5000'), 'for 5,000 credits')]
-					},
-					gets: gets(
-						'The same five experts',
-						'No subscription',
-						'Don’t expire while your account is open',
-						...(CHAT_URL
-							? [
-									'One balance for Editmamei Chat and Connect',
-									'Pays for the AI in Editmamei Chat too'
-								]
-							: ['Use them in every AI app you connect'])
-					)
-				}
+				note: 'Needs a card. Becomes the monthly plan unless you cancel within 7 days.'
+			},
+			yearly: {
+				strip: `Save ${price('pro-annual-saving')}`,
+				amount: price('pro-annual'),
+				per: 'a year',
+				action: {
+					label: 'Get Pro yearly',
+					href: CHECKOUT.annual,
+					track: 'desktop-plan-annual',
+					nofollow: true
+				},
+				note: `${price('pro-annual-saving')} less than twelve months of the monthly plan. No trial.`
+			},
+			plus: 'Everything in Free, plus:',
+			gets: [
+				{ text: 'Twelve directors to plan the edit, or teach it your style', id: 'mindsets' },
+				...gets(
+					'A critic that checks the result',
+					'One look across up to 20 photos',
+					'Posters, ads and social posts, in layers',
+					'Video ads, reels and titles',
+					'Music and sound effects',
+					'One license for two computers'
+				)
 			]
 		}
 	];
 
-	function pack(strip: string, amount: string, per: string) {
-		return {
-			strip,
-			amount,
-			per,
-			action: { label: 'Buy credits', href: CONNECT_ACCOUNT_URL, track: 'pricing-credits-buy' },
-			note: 'Sign in to your account to buy.'
-		};
-	}
+	// The add-on: one short list, so it never reads as another plan.
+	const credits = [
+		{
+			name: '250 to start',
+			what: 'Topped back up to 100 every month. All you need is your email.',
+			amount: 'Free',
+			action: { label: 'Start free', href: TRY_CONNECT_HREF, track: 'pricing-credits-start' }
+		},
+		{
+			name: '2,000 credits',
+			what: 'Pay once. They don’t expire while your account is open.',
+			amount: price('connect-pack-2000'),
+			action: { label: 'Buy credits', href: CONNECT_ACCOUNT_URL, track: 'pricing-credits-buy' }
+		},
+		{
+			name: '5,000 credits',
+			what: 'Pay once, at the best value. They don’t expire either.',
+			amount: price('connect-pack-5000'),
+			action: { label: 'Buy credits', href: CONNECT_ACCOUNT_URL, track: 'pricing-credits-buy' }
+		}
+	];
 
 	const promises = [
 		'No card to start free',
@@ -218,7 +152,7 @@
 </script>
 
 <Seo
-	title="Editmamei pricing: free, Pro from $9, or credits"
+	title="Editmamei pricing: free, and Pro from $9 a month"
 	description="Edit free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month with a 7-day trial. On any device, start with 250 free credits, then packs from $10."
 	path="/pricing"
 	image="/og/pricing-3.jpg"
@@ -228,11 +162,11 @@
 
 <PageHero
 	title="Free to start. Pay when you make more."
-	lede="Pick who’s on your team, on your own computer or on any device."
+	lede="Edit photos for free. Pro adds design, video and sound."
 />
 
 <div class="bg-paper text-brand">
-	<div class="{column} pt-9 pb-12 md:pt-12"><PricingPlans {groups} /></div>
+	<div class="{column} pt-9 pb-12 md:pt-12"><PricingPlans {plans} /></div>
 
 	<div class="border-y border-brand/20">
 		<ul
@@ -245,6 +179,38 @@
 			{/each}
 		</ul>
 	</div>
+
+	<section id="credits" class="scroll-mt-20" aria-labelledby="credits-title">
+		<div class="{column} grid gap-7 pt-14 md:pt-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
+			<div>
+				<h2 id="credits-title" class="text-card font-bold">Add credits</h2>
+				<p class="mt-2 text-copy text-brand/85">
+					To edit on your phone, or with nothing to install. One balance works in {CHAT_URL
+						? 'Editmamei Chat, '
+						: ''}Claude, ChatGPT and other AI apps. Your photo is edited on our server and deleted
+					after 24 hours.
+				</p>
+			</div>
+			<ul class="border-b border-brand/20">
+				{#each credits as { name, what, amount, action } (name)}
+					<li
+						class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-brand/20 py-4 sm:grid-cols-[1fr_4rem_10rem]"
+					>
+						<div>
+							<h3 class="text-copy font-bold">{name}</h3>
+							<p class="text-copy text-brand/85">{what}</p>
+						</div>
+						<p class="text-card font-bold sm:text-right">{amount}</p>
+						<a
+							href={action.href}
+							data-track={action.track}
+							class="{outline} col-span-2 whitespace-nowrap sm:col-span-1">{action.label}</a
+						>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
 
 	<div class="{column} grid gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
 		<section id="billing" class="scroll-mt-20" aria-labelledby="billing-title">
