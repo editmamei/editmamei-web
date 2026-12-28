@@ -87,7 +87,7 @@
 		<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
 			All in one chat: the photo, the ads, the video and its music. Every piece is a file you can
 			open and change. No image, video or music model made any of it. The photo edit is free. The
-			ads, the video and the music are Pro.
+			finished ads, the video and the music are Pro.
 		</p>
 
 		<!-- 01 and 02 -->

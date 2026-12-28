@@ -15,8 +15,9 @@
 	import { column, outline, textLink } from '#lib/ui.ts';
 
 	// The one pricing page: the subscriptions first, then credits lower down as an add-on. Under each price is one
-	// button and a short list. No plan says which experts it has: the lists say what it does. Other pages name a price
-	// and lead here. A credit is never defined in public copy (owner rule): what one buys can change as the tools do.
+	// button and a short list. No plan names an expert: the same one can be free or paid by what is asked of it, so
+	// the lists say which tools a plan has. Other pages name a price and lead here. A credit is never defined in
+	// public copy (owner rule): what one buys can change as the tools do.
 
 	// PRODUCTION Polar checkout links (org `editmamei`), made via POST /v1/checkout-links/. Checkout shows the
 	// early-adopter prices directly, with no code needed.
@@ -31,7 +32,7 @@
 		{
 			name: 'Free',
 			tone: 'celadon',
-			for: 'For editing your photos',
+			for: 'For photos and design',
 			offer: {
 				strip: 'No account needed',
 				amount: price('free'),
@@ -46,7 +47,8 @@
 			},
 			gets: gets(
 				'Works in Photoshop, GIMP or PhotoCraft',
-				'Retouching in Photoshop and PhotoCraft',
+				'Design with text and layer styles',
+				'Shapes and retouching in Photoshop and PhotoCraft',
 				`More than ${photoshopFeatureFloor} Photoshop features`,
 				'Light, color and raw files',
 				'Selections, masks and layers',
@@ -58,7 +60,7 @@
 			id: 'pro',
 			name: 'Pro',
 			tone: 'lime',
-			for: 'For design and video too',
+			for: 'For video, sound and layouts',
 			offer: {
 				strip: '7 days free',
 				amount: price('pro-monthly'),
@@ -85,11 +87,11 @@
 			},
 			plus: 'Everything in Free, plus:',
 			gets: [
-				{ text: 'Twelve directors to plan the edit, or teach it your style', id: 'mindsets' },
+				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
 				...gets(
-					'A critic that checks the result',
+					'Results measured against the plan',
 					'One look across up to 20 photos',
-					'Posters, ads and social posts, in layers',
+					'Posters, ads and posts laid out for you, in layers',
 					'Video ads, reels and titles',
 					'Music and sound effects',
 					'One license for two computers'
@@ -211,17 +213,14 @@
 
 <Seo
 	title="Editmamei pricing: free, and plans from $9 a month"
-	description="Edit free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month. Pro Plus at $20 and Pro Max at $50 add Remote control, photo storage and credits."
+	description="Edit and design free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month. Pro Plus at $20 and Pro Max at $50 add Remote control, photo storage and credits."
 	path="/pricing"
 	image="/og/pricing-3.jpg"
 	imageAlt="Editmamei pricing: free to start, Pro when you need more."
 	schema={[desktopApp, engineApp, connectApp, faqPage(questions)]}
 />
 
-<PageHero
-	title="Free to start. Pay when you make more."
-	lede="Start free, and move up when you need more."
-/>
+<PageHero title="Free to start." lede="Photos and design are free. Move up when you need more." />
 
 <div class="bg-paper text-brand">
 	<div class="{column} pt-9 pb-12 md:pt-12"><PricingPlans {plans} /></div>
