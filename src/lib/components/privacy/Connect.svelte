@@ -31,8 +31,9 @@
 			>Your computers, if you use Remote control or see your stored photos in Editmamei Desktop.</strong
 		>
 		For each of up to five: the name it gives itself, the public half of its key, when you added it, whether
-		it has Remote control, and whether your plan includes it. For Remote control, also when it last connected.
-		An AI app you allowed is told that time when it asks for an edit and the computer is away. If a computer
+		it has Remote control, and whether your plan includes it. For Remote control, also when it last connected
+		and how that connection ended: it was turned off, the line broke, the app was too old, or it was kept
+		out. An AI app you allowed is told both when it asks for an edit and the computer is away. If a computer
 		sends our relay something it should not, it is kept out for up to a day, and we keep how often that
 		happened. For each thing an AI app does on it, our logs keep what kind of step it was, whether it
 		worked and how long it took. They don't say whose computer it was, or hold a file name, a setting
@@ -210,7 +211,10 @@
 				></tr
 			>
 			<tr
-				><td>Your computers' names, public keys and dates, and how often one was kept out</td><td
+				><td
+					>Your computers' names, public keys and dates, how the last connection ended, and how
+					often one was kept out</td
+				><td
 					>Until you remove them in Settings, forget them in the app, or delete your account. If you
 					add a sixth, one without Remote control is removed. If our relay cannot be reached at that
 					moment, we keep the computer's or account's ID until it can, to take the computer off
