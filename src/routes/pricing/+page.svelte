@@ -7,7 +7,8 @@
 	import {
 		CHAT_URL,
 		CONNECT_ACCOUNT_URL,
-		CUSTOMER_PORTAL_URL,
+		CONNECT_PLANS_URL,
+		CONNECT_PRO_URL,
 		TRY_CONNECT_HREF
 	} from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -19,12 +20,8 @@
 	// the lists say which tools a plan has. Other pages name a price and lead here. A credit is never defined in
 	// public copy (owner rule): what one buys can change as the tools do.
 
-	// PRODUCTION Polar checkout links (org `editmamei`), made via POST /v1/checkout-links/. Checkout shows the
-	// early-adopter prices directly, with no code needed.
-	const CHECKOUT = {
-		monthly: 'https://buy.polar.sh/polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh',
-		annual: 'https://buy.polar.sh/polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb'
-	};
+	// Pro is sold in the account alone, by the month and by the year on one page: a checkout begun anywhere else can be
+	// paid with an address the account does not know.
 
 	const gets = (...items: string[]) => items.map((text) => ({ text }));
 
@@ -67,7 +64,7 @@
 				per: 'a month',
 				action: {
 					label: 'Start free trial',
-					href: CHECKOUT.monthly,
+					href: CONNECT_PRO_URL,
 					track: 'desktop-plan-monthly',
 					nofollow: true
 				},
@@ -79,7 +76,7 @@
 				per: 'a year',
 				action: {
 					label: 'Get Pro yearly',
-					href: CHECKOUT.annual,
+					href: CONNECT_PRO_URL,
 					track: 'desktop-plan-annual',
 					nofollow: true
 				},
@@ -87,6 +84,7 @@
 			},
 			plus: 'Everything in Free, with:',
 			gets: [
+				{ text: 'Photos on your computer, edited from your phone', id: 'remote-control' },
 				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
 				...gets(
 					'Results measured against the plan',
@@ -102,8 +100,8 @@
 			id: 'pro-plus',
 			name: 'Pro Plus',
 			tone: 'sage',
-			for: 'For editing on the go',
-			offer: larger('Works from your phone', price('pro-plus-monthly'), 'Get Pro Plus', 'plus'),
+			for: 'For editing anywhere',
+			offer: larger('Credits included', price('pro-plus-monthly'), 'Get Pro Plus', 'plus'),
 			yearly: larger(
 				'2 months free',
 				price('pro-plus-annual'),
@@ -112,11 +110,10 @@
 			),
 			plus: 'Everything in Pro, with:',
 			gets: gets(
-				'Edit the photos on your computer from your phone',
-				'In your own Photoshop, or in PhotoCraft',
+				'3,000 credits every month',
+				'Photos on your phone, edited with nothing to install',
 				'50 GB of photo storage',
-				'Your stored photos as a folder on Windows',
-				'3,000 credits every month'
+				'Your stored photos as a folder on Windows'
 			)
 		},
 		{
@@ -128,20 +125,20 @@
 			yearly: larger('2 months free', price('pro-max-annual'), 'Get Pro Max yearly', 'max-annual'),
 			plus: 'Everything in Pro Plus, with:',
 			gets: gets(
-				'500 GB of photo storage, ten times the room',
-				'12,000 credits every month, four times as many'
+				'12,000 credits every month, four times as many',
+				'500 GB of photo storage, ten times the room'
 			)
 		}
 	];
 
-	// The account page sells these, since credits and storage belong to an account.
+	// The account sells these too. Only Pro has a trial.
 	function larger(strip: string, amount: string, label: string, track: string) {
 		const yearly = track.endsWith('-annual');
 		return {
 			strip,
 			amount,
 			per: yearly ? 'a year' : 'a month',
-			action: { label, href: CONNECT_ACCOUNT_URL, track: `pricing-plan-${track}` },
+			action: { label, href: CONNECT_PLANS_URL, track: `pricing-plan-${track}`, nofollow: true },
 			note: yearly
 				? 'A year for the price of ten months. Sign in to your account to buy.'
 				: 'Sign in to your account to buy. No trial.'
@@ -170,29 +167,24 @@
 		}
 	];
 
-	const promises = [
-		'No card to start free',
-		'Cancel any plan anytime',
-		'Secure checkout by Polar',
-		'Your Pro price stays the same while you subscribe'
-	];
+	const promises = ['No card to start free', 'Cancel any plan anytime', 'Secure checkout by Polar'];
 
 	const questions = [
 		{
 			q: 'Which one do I need?',
-			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. Pro does not include credits, and credits do not unlock Pro. For both, get Pro Plus or Pro Max: each has everything in Pro, credits every month, photo storage, and Remote control.'
+			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. Pro does not include credits, and credits do not unlock Pro. Pro Plus and Pro Max have both, with photo storage.'
+		},
+		{
+			q: 'Can I edit the photos on my computer from my phone?',
+			a: `Yes, with Pro, also during the trial. It is called Remote control. The computer has to be on, with Editmamei Desktop running on Windows or a Mac. You choose the folders it can open, and the work happens there, in Photoshop or in PhotoCraft, which is free. Those edits take no credits, and there is a monthly limit on how many steps AI apps can take.${CHAT_URL ? ' If you ask from Editmamei Chat, its AI does use credits.' : ''}`
 		},
 		{
 			q: 'Do I pay for the AI too?',
 			a: `In Claude, ChatGPT and other AI apps, the model runs on your own plan. In Desktop’s chat, you pick the provider, or run a free model on your own computer.${CHAT_URL ? ' Editmamei Chat brings its own AI, paid with your credits.' : ''}`
 		},
 		{
-			q: 'What is Remote control?',
-			a: 'It lets you edit the photos on your own computer from your phone, or from an AI app on another device. The computer has to be on, with Editmamei Desktop running. You choose the folders it can open, and the work happens in your own Photoshop, or in PhotoCraft. Those edits take no credits. If you ask from Editmamei Chat, its AI still does. It comes with Pro Plus and Pro Max.'
-		},
-		{
 			q: 'Do unused credits carry over?',
-			a: 'The credits in Pro Plus and Pro Max start fresh each time the plan renews, and what is left does not carry over. Credits you buy in a pack don’t expire while your account is open.'
+			a: 'The credits in Pro Plus and Pro Max start fresh each month, and what is left does not carry over. Credits you buy in a pack don’t expire while your account is open.'
 		},
 		{
 			q: 'What happens to my stored photos if I stop?',
@@ -200,7 +192,11 @@
 		},
 		{
 			q: 'I already pay for Pro. Can I move to Pro Plus or Pro Max?',
-			a: 'Yes, from your account. Your Pro plan then ends on the date it is paid to and does not renew, because the new plan includes Pro. The time left on it is not paid back by itself.'
+			a: 'Yes, from your account. Your plan changes right away and your license key stays the same. You see the price before you pay, and what you already paid for the time left on Pro is taken off. During the free trial there is nothing to take off, so the trial ends and you pay the full price. If you pay for Pro by the year, choose a yearly plan: a monthly one is a new purchase, and your year of Pro runs to its end and does not renew.'
+		},
+		{
+			q: 'Can I move to a smaller plan?',
+			a: 'Yes. You keep the plan you have until the end of the time you paid for, and the smaller one starts then.'
 		},
 		{
 			q: 'Can I pay by the year?',
@@ -208,7 +204,7 @@
 		},
 		{
 			q: 'Does the free trial need a card?',
-			a: 'Yes. The 7-day trial is on Pro’s monthly plan, and it turns into that plan automatically unless you cancel during the trial.'
+			a: 'Yes. The 7-day trial is on Pro’s monthly plan, and it turns into that plan automatically unless you cancel during the trial. Pro Plus and Pro Max have no trial.'
 		},
 		{
 			q: 'Does one subscription cover Desktop and the Engine?',
@@ -222,15 +218,18 @@
 </script>
 
 <Seo
-	title="Editmamei pricing: free, and plans from $9 a month"
-	description="Edit and design free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month. Pro Plus at $20 and Pro Max at $50 add Remote control, photo storage and credits."
+	title="Editmamei pricing: free, and plans from $10 a month"
+	description="Edit and design free in Photoshop, GIMP or PhotoCraft. Pro is $10 a month with a 7-day trial. Pro Plus at $20 and Pro Max at $50 add credits and photo storage."
 	path="/pricing"
-	image="/og/pricing-3.jpg"
-	imageAlt="Editmamei pricing: free to start, Pro when you need more."
+	image="/og/pricing-4.jpg"
+	imageAlt="Editmamei pricing: free to start. Photos and design are free."
 	schema={[desktopApp, engineApp, connectApp, faqPage(questions)]}
 />
 
-<PageHero title="Free to start." lede="Photos and design are free. Move up when you need more." />
+<PageHero
+	title="Free to start."
+	lede="Photos and design are free. Pro adds video, sound and finished layouts, and lets you edit the photos on your computer from your phone."
+/>
 
 <div class="bg-paper text-brand">
 	<div class="{column} pt-6 pb-10 sm:pt-9 sm:pb-12 md:pt-12"><PricingPlans {plans} /></div>
@@ -252,7 +251,7 @@
 			<div>
 				<h2 id="credits-title" class="text-card font-bold">Add credits</h2>
 				<p class="mt-2 text-copy text-brand/85">
-					To edit on your phone, or with nothing to install. One balance works in {CHAT_URL
+					To edit a photo from your phone, or with nothing to install. One balance works in {CHAT_URL
 						? 'Editmamei Chat, '
 						: ''}Claude, ChatGPT and other AI apps. Your photo is edited on our server and deleted
 					after 24 hours.
@@ -298,8 +297,9 @@
 				{/each}
 			</div>
 			<p class="mt-6 text-copy">
-				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>, or
-				<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={textLink}>manage your plan</a>.
+				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>,
+				<a href={CONNECT_PRO_URL} class={textLink}>manage your plan</a>, or
+				<a href="/desktop/remote" class={textLink}>set up Remote control</a>.
 			</p>
 		</section>
 		<EditionsTable />

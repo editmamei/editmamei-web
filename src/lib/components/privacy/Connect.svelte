@@ -7,8 +7,9 @@
 <Prose>
 	<p>
 		This chapter covers Editmamei Connect, the photo editing service at connect.editmamei.com, and
-		the Editmamei account you use with it. Unlike Desktop, Connect edits on our servers: the photos
-		you send it are uploaded.
+		your Editmamei account, which you use with Connect and Editmamei Chat, and to buy and manage
+		Desktop Pro. Unlike Desktop, Connect edits on our servers: the photos you send it are uploaded.
+		Having an account, or buying Pro, does not upload anything from Desktop.
 	</p>
 
 	<h3 id="connect-collect">What we collect</h3>
@@ -17,6 +18,14 @@
 		key); your account's status, access level and credits; when you accepted our terms and this policy;
 		and the AI apps you connect: the name each one gives, when it was last used, and whether it may edit
 		on your computer.
+	</p>
+	<p>
+		<strong>Your Pro plan, if you have one.</strong> Which plan it is, whether it is active, when it renews
+		or ends, and the numbers Polar gives you as a customer and gives your plan. We find it by the email
+		address you confirmed, so a plan bought with another address does not show, unless you bought it from
+		this account. Your license key, your receipts and the computers using your license stay with Polar:
+		your account asks for them when you open the page that shows them, and does not keep a copy. A computer
+		appears as the date it was activated and a scrambled code, not its name.
 	</p>
 	<p>
 		<strong>Your stored photos, if your plan has photo storage.</strong> The photos you save there, yourself,
@@ -32,7 +41,8 @@
 		computer sends our relay something it should not, it is kept out for up to a day, and we keep how
 		often that happened. For each thing an AI app does on it, our logs keep what kind of step it was,
 		whether it worked and how long it took. They don't say whose computer it was, or hold a file name,
-		a setting or a picture.
+		a setting or a picture. We also count the steps AI apps take on your computers each month, to keep
+		to the monthly limit.
 	</p>
 	<p>
 		<strong>Photos that go to and from your computer.</strong> If you switch it on in Editmamei Desktop,
@@ -73,10 +83,13 @@
 		<strong>Your Pro license.</strong> When you sign in to Editmamei Desktop, choose to turn on Pro there,
 		or come back to it from a purchase, your account looks up your license by asking Polar about the email
 		address you confirmed, and passes the key to the app. Polar gets that address even if you have never
-		bought anything from us. When Desktop only starts, your account asks Polar again only if you are already
-		a Polar customer of ours. To know that, we compare Polar's list of our customers with our accounts
-		once a day and keep a note on your account that Polar knows your address. If we give you Pro or a
-		plan for free, we send Polar the email address of your account, and Polar emails you when it ends.
+		bought anything from us. Your account also asks Polar about that address when you open its Pro page,
+		when you buy Pro or a plan, and before an account is closed or suspended, so that nobody is charged
+		for a plan they can no longer reach. When Desktop only starts, your account asks Polar again only
+		if you are already a Polar customer of ours. To know that, we compare Polar's list of our customers
+		with our accounts once a day and keep a note on your account that Polar knows your address. If we
+		give you Pro or a plan for free, we send Polar the email address of your account, and Polar emails
+		you when it ends.
 	</p>
 	<p>
 		<strong>Technical information.</strong> Your IP address, and the country and region it points to,
@@ -107,7 +120,8 @@
 		conversation is ours to handle, and <a href="#chat">the next chapter</a> says how. We never receive
 		your card details. There are no advertising or tracking cookies: the account pages set one cookie
 		that keeps you signed in, and an invite link sets one that remembers its code for 30 days. It is used
-		only if you then sign up: to give the person who invited you their credits.
+		only if you then sign up: to give the person who invited you their credits. Signing in to Editmamei
+		Chat also sets one that lasts 15 minutes, so you can link your computer without signing in again.
 	</p>
 
 	<h3 id="connect-use">What we use it for</h3>
@@ -115,7 +129,10 @@
 		<li>
 			To run the service: edit your photos, return the results, and keep your account and credits.
 		</li>
-		<li>To handle purchases, prevent fraud and abuse, and keep your account secure.</li>
+		<li>
+			To handle purchases, show you your plan, prevent fraud and abuse, and keep your account
+			secure.
+		</li>
 		<li>
 			To send service emails: sign-in codes, account approval, a notice when your credits run low or
 			out, a notice when a computer is added to your account or an AI app may edit on it, reminders
@@ -141,7 +158,8 @@
 			<strong>Resend</strong> sends our emails, and <strong>Cloudflare</strong> sends sign-in codes.
 		</li>
 		<li>
-			<strong>Polar</strong> sells the credits (see <a href="#payments">Payments</a>).
+			<strong>Polar</strong> sells the credits and Desktop Pro, and issues Pro license keys (see
+			<a href="#payments">Payments</a>).
 		</li>
 		<li>
 			<strong>AI selection and object removal</strong> run on servers we operate. A selection tool sends
@@ -212,7 +230,18 @@
 				></tr
 			>
 			<tr
-				><td>Purchase records: order number, date, amount, credits added or removed</td><td
+				><td>How many steps AI apps took on your computers in a month</td><td
+					>Until you delete your account. We keep only the latest month's number.</td
+				></tr
+			>
+			<tr
+				><td>Your Pro plan: which one, its status and dates</td><td>While your account exists</td
+				></tr
+			>
+			<tr
+				><td
+					>Purchase records: order number, date, what you bought, amount, credits added or removed</td
+				><td
 					>18 months after the purchase, even if your account is deleted, for accounting and payment
 					disputes. After that deletion they don't include your email address.</td
 				></tr

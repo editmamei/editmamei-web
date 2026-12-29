@@ -17,14 +17,14 @@
 			"gbp": 0
 		},
 		"pro-annual": {
-			"usd": 90,
-			"eur": 100,
-			"gbp": 80
+			"usd": 100,
+			"eur": 110,
+			"gbp": 90
 		},
 		"pro-annual-saving": {
-			"usd": 18,
-			"eur": 20,
-			"gbp": 16
+			"usd": 20,
+			"eur": 22,
+			"gbp": 18
 		},
 		"pro-max-annual": {
 			"usd": 500,
@@ -37,9 +37,9 @@
 			"gbp": 45
 		},
 		"pro-monthly": {
-			"usd": 9,
-			"eur": 10,
-			"gbp": 8
+			"usd": 10,
+			"eur": 11,
+			"gbp": 9
 		},
 		"pro-plus-annual": {
 			"usd": 200,

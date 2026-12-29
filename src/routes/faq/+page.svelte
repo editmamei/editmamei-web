@@ -57,15 +57,15 @@
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI app to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s own privacy policy covers what happens to them.'
+			a: 'Not on the desktop, unless you choose to. With Editmamei Desktop or Engine the editing happens in Photoshop, GIMP or PhotoCraft on your machine, and your photo files stay there unless you send them to your Editmamei account, for example with Remote control’s switch for finished photos. When you ask your AI app to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s chapter of our privacy policy covers what happens to them.'
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop and Engine’s Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 250 free credits and get up to 100 free credits each month.`
+			a: `Editmamei Desktop and Engine’s Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 250 free credits and get up to 100 free credits each month. Two larger plans, Pro Plus and Pro Max, have everything in Pro, with credits every month and photo storage.`
 		},
 		{
 			q: 'Is there a free trial?',
-			a: 'Yes. Editmamei Pro, for Desktop and the Engine, has a 7-day free trial on the monthly plan. It needs a card, and unless you cancel during the trial it turns into the monthly plan automatically. Community is free with no time limit, and if a Pro subscription lapses, Editmamei keeps running as Community rather than locking you out. Editmamei Connect has no trial to start: new accounts get 250 free credits.'
+			a: 'Yes. Editmamei Pro, for Desktop and the Engine, has a 7-day free trial on the monthly plan. It needs a card, and unless you cancel during the trial it turns into the monthly plan automatically. Community is free with no time limit, and if a Pro subscription lapses, Editmamei keeps running as Community rather than locking you out. Pro Plus and Pro Max have no trial. Editmamei Connect has none to start: new accounts get 250 free credits.'
 		},
 		{
 			q: 'Is Editmamei open source?',
@@ -100,6 +100,11 @@
 		{
 			q: 'Which computers does Editmamei Desktop run on?',
 			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. Photoshop 2026 or later, GIMP 3.2 or PhotoCraft does the editing. On Linux, use GIMP (Flathub has it) or PhotoCraft, since there is no Photoshop for Linux.'
+		},
+		{
+			q: 'Can I edit the photos on my computer from my phone?',
+			a: 'Yes, with Pro, also during its free trial. In Editmamei Desktop on Windows or a Mac, sign in with the email address you bought Pro with, turn on Remote control and choose the folders to share. Then ask for an edit from your phone, and Photoshop or PhotoCraft makes it on your computer. The computer has to be on. The photo files stay there unless you switch on sending them. The AI app sees file names, photo details and previews, and you can switch the previews off.',
+			link: { href: '/desktop/remote', label: 'See how to set it up' }
 		},
 		{
 			q: 'How do I uninstall Editmamei Desktop?',

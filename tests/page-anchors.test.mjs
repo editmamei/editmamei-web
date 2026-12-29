@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,8 @@ const BUILD_DIR = join(
 	'.svelte-kit',
 	'cloudflare'
 );
+/** Pro in the account, for someone signed in and for everyone else. */
+const PRO = 'https://connect.editmamei.com/account/sign-in?next=/account/pro';
 const skip = existsSync(join(BUILD_DIR, 'index.html'))
 	? false
 	: 'the build is absent: run npm run build first to enable these checks';
@@ -206,14 +208,16 @@ test(
 		const to = (label) =>
 			links.filter((a) => text(a) === label).map((a) => a.match(/href="([^"]*)"/)[1]);
 		const [trial, yearly] = [to('Start free trial'), to('Get Pro yearly')];
-		for (const found of [trial, yearly]) {
-			assert.equal(found.length, 1);
-			assert.match(found[0], /^https:\/\/buy\.polar\.sh\/polar_cl_/);
-		}
-		assert.notEqual(trial[0], yearly[0]);
+		// Sold in the account alone, by way of a sign-in that comes back to Pro.
+		assert.deepEqual([trial, yearly], [[PRO], [PRO]]);
 		// One button for each pack size.
 		const account = 'https://connect.editmamei.com/account';
 		assert.deepEqual(to('Buy credits'), [account, account]);
+		// The larger plans, by the month and by the year: the sign-in brings a buyer to where they are sold.
+		const plans = `${account}/sign-in?next=/account/credits`;
+		for (const name of ['Pro Plus', 'Pro Max'])
+			for (const label of [`Get ${name}`, `Get ${name} yearly`])
+				assert.deepEqual(to(label), [plans], label);
 	}
 );
 
@@ -260,6 +264,91 @@ test('a year of any plan costs ten months of it', { skip }, () => {
 	assert.equal(pricing.split('2 months free').length - 1, 3);
 });
 
+test('every price of Pro written out by hand is the one in prices.json', { skip }, () => {
+	const { prices } = JSON.parse(
+		readFileSync(join(BUILD_DIR, '..', '..', 'src/lib/pricing/prices.json'), 'utf8')
+	);
+	const month = `$${prices['pro-monthly'].usd} a month`;
+	const head = (file) => page(file).slice(0, page(file).indexOf('</head>'));
+	for (const file of ['pricing.html', 'desktop.html'])
+		assert.deepEqual([...new Set(head(file).match(/\$\d+ a month/g))], [month], file);
+	const llms = readFileSync(join(BUILD_DIR, 'llms.txt'), 'utf8');
+	assert.ok(
+		llms.includes(
+			`- Pro: ${month} (7-day free trial, card needed), or $${prices['pro-annual'].usd} a year.`
+		)
+	);
+	const large = { 'Pro Plus': 'pro-plus', 'Pro Max': 'pro-max' };
+	for (const [name, id] of Object.entries(large)) {
+		const [m, y] = [prices[`${id}-monthly`].usd, prices[`${id}-annual`].usd];
+		assert.ok(llms.includes(`- ${name}: $${m} a month, or $${y} a year, with no trial.`), name);
+		assert.ok(head('pricing.html').includes(`${name} at $${m}`), name);
+	}
+});
+
+test(
+	'Remote control is sold as part of Pro, with what it needs, and its setup page is in search',
+	{ skip },
+	() => {
+		const sold = {
+			'pricing.html': /Yes, with Pro, also during the trial\. It is called Remote control/,
+			'desktop.html': /Everything in Free, with a 7-day trial/,
+			'desktop/remote.html': /You need Editmamei Pro, and Editmamei Desktop/,
+			'faq.html': /Yes, with Pro, also during its free trial/
+		};
+		for (const [file, needsPro] of Object.entries(sold)) {
+			const words = text(page(file));
+			assert.match(words, needsPro, file);
+			assert.match(words, /from your phone/, file);
+			assert.match(words, /Windows/, file);
+			assert.match(words, /Photoshop or (in )?PhotoCraft/, file);
+			assert.ok(
+				file === 'desktop/remote.html' || page(file).includes('href="/desktop/remote"'),
+				file
+			);
+		}
+		assert.doesNotMatch(page('desktop/remote.html'), /noindex/);
+		// The larger plans include it, and none of them is what it needs.
+		for (const file of Object.keys(sold))
+			assert.doesNotMatch(
+				text(page(file)),
+				/(get|need|comes with) (Editmamei )?Pro (Plus|Max)/,
+				file
+			);
+	}
+);
+
+// Desktop shows Remote control only to someone who is signed in to an account that has it.
+test('the setup of Remote control starts with signing in', { skip }, () => {
+	const steps = text(page('desktop/remote.html'));
+	const at = ['open Account and sign in', 'Remote control then appears', 'Press Turn on'].map((s) =>
+		steps.indexOf(s)
+	);
+	assert.ok(at[0] > 0 && at[0] < at[1] && at[1] < at[2], String(at));
+});
+
+test(
+	'no page says that photos never leave the computer without the switch that sends them',
+	{ skip },
+	() => {
+		const faq = text(page('faq.html'));
+		assert.match(faq, /stay there unless you send them to your Editmamei account/);
+		assert.match(faq, /stay there unless you switch on sending them/);
+		assert.match(faq, /The AI app sees file names, photo details and previews/);
+		assert.match(text(page('desktop.html')), /get a copy unless you send one to your account/);
+	}
+);
+
+test('only Pro has a trial, and moving up from it keeps the license key', { skip }, () => {
+	const words = text(page('pricing.html'));
+	assert.match(words, /Pro Plus and Pro Max have no trial/);
+	assert.match(words, /Your plan changes right away and your license key stays the same/);
+	assert.equal(words.match(/Start free trial/g).length, 1);
+	assert.match(words, /3,000 credits every month/);
+	assert.match(words, /12,000 credits every month/);
+	assert.doesNotMatch(words, /price stays the same while you subscribe/);
+});
+
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
 	assert.equal(existsSync(join(BUILD_DIR, 'account.html')), false);
 	for (const file of ['index.html', 'pricing.html', 'contact.html']) {
@@ -270,8 +359,22 @@ test('Account in the menu and the footer goes straight to the sign-in at Connect
 	}
 	const manage = anchors(page('pricing.html')).filter((a) => text(a) === 'manage your plan');
 	assert.equal(manage.length, 1);
-	assert.ok(manage[0].includes('href="https://polar.sh/editmamei/portal"'), manage[0]);
+	assert.ok(manage[0].includes(`href="${PRO}"`), manage[0]);
 });
+
+test('no page sells anything past the account', { skip }, () => {
+	const pages = readdirSync(BUILD_DIR, { recursive: true }).filter((f) => f.endsWith('.html'));
+	assert.ok(pages.length > 20, `${pages.length} pages`);
+	for (const file of pages) assert.doesNotMatch(page(file), /buy\.polar\.sh/, file);
+});
+
+test(
+	'pricing does not promise a price for good, since the Terms allow a new one at a renewal',
+	{ skip },
+	() => {
+		assert.doesNotMatch(text(page('pricing.html')), /price (stays|never changes)|lock(ed)? in/i);
+	}
+);
 
 test('the old pricing addresses are gone, and redirect to the one page', { skip }, () => {
 	const moves = readFileSync(join(BUILD_DIR, '_redirects'), 'utf8');

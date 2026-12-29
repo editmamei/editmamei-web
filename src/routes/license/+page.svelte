@@ -156,10 +156,11 @@ If you do not agree, do not activate or use the Software.
    Access to the Software requires a valid, active Pro license (monthly,
    annual, or perpetual). Pricing, billing, and term are governed by the
    additional terms presented at the time of purchase. If a subscription
-   lapses or is canceled, the license granted in Section 1 ends and access
-   to the Software ends with it; Editmamei continues to run on the
+   ends, the license granted in Section 1 ends and access to the Software
+   ends with it. A subscription you cancel ends when its free trial or the
+   period you paid for is over; Editmamei continues to run on the
    separately licensed Community Edition. Nothing in this Agreement grants
-   any right to the Software without a valid paid license.
+   any right to the Software without a valid license.
 
 3. Restrictions.
    Except as expressly permitted in Section 1, or to the extent a restriction

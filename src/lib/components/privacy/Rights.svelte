@@ -14,6 +14,7 @@
 			account in its Settings, or email
 			<a href="mailto:support@editmamei.com">support@editmamei.com</a> from its address. Deleting it removes
 			everything in Connect's chapter except the purchase records and the fingerprint its table lists.
+			It does not cancel a plan: cancel first.
 		</li>
 		<li>
 			<strong>Desktop and the engine:</strong> your install ID, or a report's ID, is what finds your

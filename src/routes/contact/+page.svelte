@@ -3,6 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import {
 		CONNECT_URL,
+		CONNECT_PRO_URL,
 		CUSTOMER_PORTAL_URL,
 		GITHUB_ISSUES_URL,
 		GITHUB_README_URL,
@@ -59,8 +60,11 @@
 					For billing, license or account questions, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>. Please
 					don’t raise them in the public GitHub tracker, where invoice details would be visible to
-					everyone. To update payment, cancel, view invoices or remove a device yourself, use your
-					<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>Pro account portal</a>.
+					everyone. To see your key and receipts, cancel, or get to your card and your computers,
+					open
+					<a href={CONNECT_PRO_URL} class={link}>Pro in your account</a>. No account? Our payment
+					partner Polar has the same in its
+					<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>customer portal</a>.
 				</dd>
 			</div>
 

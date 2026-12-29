@@ -3,7 +3,11 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { PRO_FEATURES } from '#lib/content/pro-features.ts';
-	import { CUSTOMER_PORTAL_URL, GITHUB_PRO_TROUBLESHOOTING_URL } from '#lib/links.ts';
+	import {
+		CONNECT_PRO_URL,
+		CUSTOMER_PORTAL_URL,
+		GITHUB_PRO_TROUBLESHOOTING_URL
+	} from '#lib/links.ts';
 
 	const code = 'rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine';
 	const link = 'font-semibold text-brand underline underline-offset-4';
@@ -24,13 +28,17 @@
 	<p class="max-w-[40em] text-copy text-brand/85">
 		Already subscribed and just need to manage it?
 		<a
-			href={CUSTOMER_PORTAL_URL}
+			href={CONNECT_PRO_URL}
 			data-track="activate-portal-clicked"
-			rel="noopener"
-			class="font-semibold text-brand underline underline-offset-4">Open your account portal</a
+			class="font-semibold text-brand underline underline-offset-4">Open Pro in your account</a
 		>
-		to update payment, cancel, view invoices or remove a device. Sign in with the email you bought it
-		with; no password needed.
+		to see your key and receipts, cancel, or get to your card and your computers. Sign in with the email
+		you bought it with; no password needed. No account? Our payment partner Polar has the same in its
+		<a
+			href={CUSTOMER_PORTAL_URL}
+			rel="noopener"
+			class="font-semibold text-brand underline underline-offset-4">customer portal</a
+		>.
 	</p>
 </PageHero>
 
@@ -49,7 +57,7 @@
 					</p>
 					<p class="mt-2 text-copy text-brand/85">
 						It’s in your purchase confirmation email, and any time in your
-						<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>account portal</a>
+						<a href={CONNECT_PRO_URL} class={link}>account</a>
 						(sign in with your purchase email). It looks like
 						<code class={code}>XXXX-XXXX-…</code>.
 					</p>
@@ -143,8 +151,7 @@
 						>npx -y editmamei deactivate</code
 					>
 					on the old one, or remove it in your
-					<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={link}>account portal</a> if you no longer
-					have it.
+					<a href={CONNECT_PRO_URL} class={link}>account</a> if you no longer have it.
 				</dd>
 			</div>
 			<div class="py-5">

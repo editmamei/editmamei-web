@@ -46,7 +46,11 @@ export const editionGroups: EditionGroup[] = [
 				'Mark up the photo',
 				'Box an area or tap a spot to show your assistant what you mean'
 			),
-			proOnly('Scripting', 'Run a script when no tool fits, from another AI app')
+			proOnly('Scripting', 'Run a script when no tool fits, from another AI app'),
+			proOnly(
+				'Remote control',
+				'Edit the photos on your computer from your phone. Needs Editmamei Desktop on Windows or a Mac, with Photoshop or PhotoCraft'
+			)
 		]
 	},
 	{

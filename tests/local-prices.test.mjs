@@ -19,7 +19,16 @@ import { withAssetRedirects } from '../worker/redirects.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const table = JSON.parse(readFileSync(join(REPO_ROOT, 'src/lib/pricing/prices.json'), 'utf8'));
-const map = amountMap(table.prices);
+const siteMap = amountMap(table.prices);
+/** The tests' own prices, so that a change of the site's is no change here. */
+const map = amountMap({
+	free: { usd: 0, eur: 0, gbp: 0 },
+	month: { usd: 9, eur: 10, gbp: 8 },
+	year: { usd: 90, eur: 100, gbp: 80 },
+	saving: { usd: 18, eur: 20, gbp: 16 },
+	small: { usd: 10, eur: 11, gbp: 9 },
+	large: { usd: 20, eur: 22, gbp: 18 }
+});
 const BUILD = join(REPO_ROOT, '.svelte-kit', 'cloudflare');
 
 test('the euro area sees EUR, the UK GBP, everyone else USD', () => {
@@ -267,9 +276,9 @@ test(
 			const amounts = [...body.matchAll(/\$(\d+)(?![\d]|[.,]\d)/g)].map((m) => Number(m[1]));
 			assert.ok(amounts.length > 0, `${path} shows no price`);
 			for (const a of amounts)
-				assert.ok(map.has(a), `${path} shows $${a}, which is not in prices.json`);
+				assert.ok(siteMap.has(a), `${path} shows $${a}, which is not in prices.json`);
 			assert.ok(
-				!localizeHtml(html, 'eur', { swap: true, map })
+				!localizeHtml(html, 'eur', { swap: true, map: siteMap })
 					.slice(html.search(/<body\b/i))
 					.replace(/<script\b[\s\S]*?<\/script>/gi, '')
 					.match(/\$\d/),

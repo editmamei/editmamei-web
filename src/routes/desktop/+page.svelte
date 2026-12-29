@@ -62,14 +62,18 @@
 			'Posters, title cards, social posts and ads laid out for you in every size, in layers.'
 		],
 		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
-		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.']
+		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.'],
+		[
+			'From your phone',
+			'Edit the photos on this computer from another device. Needs Windows or a Mac, with Photoshop or PhotoCraft.'
+		]
 	];
 
 	// Checked against /privacy (the Editmamei Desktop section).
 	const yours = [
 		{
 			title: 'Your computer',
-			body: 'The work happens there, on the full-size photo, and we don’t get a copy. Photoshop’s own generative tools use Adobe’s servers, and Editmamei asks you first.'
+			body: 'The work happens there, on the full-size photo, and we don’t get a copy unless you send one to your account. Photoshop’s own generative tools use Adobe’s servers, and Editmamei asks you first.'
 		},
 		{
 			title: 'Your AI',
@@ -101,7 +105,7 @@
 
 <Seo
 	title="Editmamei Desktop: your AI in Photoshop, GIMP and PhotoCraft"
-	description="The app for Windows, Mac and Linux. Your AI edits and designs in Photoshop, GIMP or PhotoCraft for free. Pro adds video, sound and layouts for $9 a month."
+	description="The app for Windows, Mac and Linux. Your AI edits and designs in Photoshop, GIMP or PhotoCraft for free. Pro adds video, sound and layouts for $10 a month."
 	path="/desktop"
 	image="/og/desktop-4.jpg"
 	imageAlt="Editmamei Desktop: your AI design team, on your computer. Beside it, a photo of a cyclist on a coast road and the billboard made from it."
@@ -209,10 +213,9 @@
 						Everything in Free, with a 7-day trial. Or {price('pro-annual')} a year.
 					</p>
 					<p class="mt-3 text-copy text-brand/85">
-						To edit the photos on this computer from your phone, get <a
-							href="/pricing#pro-plus"
-							class={textLink}>Pro Plus, {price('pro-plus-monthly')} a month</a
-						>. It adds photo storage and credits too.
+						<a href="/pricing#pro-plus" class={textLink}
+							>Pro Plus, {price('pro-plus-monthly')} a month</a
+						>, has everything in Pro, with credits every month and photo storage.
 					</p>
 				</div>
 			</div>
@@ -220,6 +223,9 @@
 				<a href="/pricing#pro" class={outline}>See pricing</a>
 				<a href="/desktop/activate" class="inline-flex min-h-11 items-center {textLink}"
 					>Have a key? Activate Pro</a
+				>
+				<a href="/desktop/remote" class="inline-flex min-h-11 items-center {textLink}"
+					>How editing from your phone works</a
 				>
 			</p>
 		</div>

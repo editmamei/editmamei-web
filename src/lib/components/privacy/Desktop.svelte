@@ -457,7 +457,9 @@
 		<strong class="font-semibold text-brand">Pro activation.</strong>
 		Activating Pro, in the app or from a terminal, sends your license key and a hashed device identifier
 		to the licensing service, a third-party licensing provider, which assigns an activation ID to that
-		device. The identifier is a salted hash, with no raw hostname or username in it.
+		device. The identifier is a salted hash, with no raw hostname or username in it. If you have an Editmamei
+		account under the email you bought Pro with, it can show you your key and the computers using it.
+		Desktop does not send your account anything for this.
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">Pro license check.</strong>

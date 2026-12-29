@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 /**
  * Writes src/lib/pricing/prices.json, the prices the site shows in each currency, from Polar: each product's price
- * per currency, less the discount its checkout link applies (the Desktop buttons take the early-adopter codes).
+ * per currency, which is what the account charges.
  *
  * Usage:
  *   POLAR_TOKEN=<read-only token> node scripts/sync-prices.mjs [--check]
  *
  * --check  Compare only. Exits 1 if the committed file is out of date.
  *
- * Fails, writing nothing, when a product lacks a price in one of the currencies, when two prices the site shows are
- * the same in US dollars but differ in another currency (the Worker swaps amounts by their dollar value), or when a
- * checkout link's discount has no amount in a currency.
+ * Fails, writing nothing, when a product is archived or renews at another pace than the site says, lacks a price in one of the currencies, when two prices the site shows are
+ * the same in US dollars but differ in another currency (the Worker swaps amounts by their dollar value).
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,12 +21,16 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUTPUT_PATH = join(REPO_ROOT, 'src', 'lib', 'pricing', 'prices.json');
 const API = 'https://api.polar.sh';
 
-/** What the site shows, and where in Polar each price comes from. */
+/** What the site shows, and the Polar product each price is of. The account sells the same ones (editmamei-remote, wrangler.jsonc). */
 const SOURCES = {
-	'pro-monthly': { link: 'polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh' },
-	'pro-annual': { link: 'polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb' },
-	'connect-pack-2000': { product: 'f789182d-67f4-419b-8ba5-59d4c8b9dbad' },
-	'connect-pack-5000': { product: 'cc30c7e1-bc55-4cae-8fe2-e62759061d3f' }
+	'pro-monthly': { product: '1ee9c196-0c45-44a1-bb4c-a61e4f846bf1', every: 'month' },
+	'pro-annual': { product: 'd48b7b54-649b-4806-9ef7-936fe27c8331', every: 'year' },
+	'pro-plus-monthly': { product: '60393cc2-6532-4e37-8b49-fb12f9c426f5', every: 'month' },
+	'pro-plus-annual': { product: 'b191aaef-ebdc-4061-ad8b-73678c6b382d', every: 'year' },
+	'pro-max-monthly': { product: 'ebabe99e-1e52-4243-ba59-917e6a93bdca', every: 'month' },
+	'pro-max-annual': { product: '4507f7bd-4f67-4d07-a402-fd0d97c0a951', every: 'year' },
+	'connect-pack-2000': { product: 'f789182d-67f4-419b-8ba5-59d4c8b9dbad', every: null },
+	'connect-pack-5000': { product: 'cc30c7e1-bc55-4cae-8fe2-e62759061d3f', every: null }
 };
 
 async function get(path) {
@@ -43,7 +46,12 @@ async function get(path) {
 }
 
 /** A product's live fixed prices, in cents, by currency. */
-function centsOf(product) {
+function centsOf(product, every) {
+	if (product.is_archived) throw new Error(`${product.name} is archived`);
+	if ((product.recurring_interval ?? null) !== every)
+		throw new Error(
+			`${product.name} renews every ${product.recurring_interval ?? '(never)'}, not every ${every ?? '(never)'}`
+		);
 	const out = {};
 	for (const p of product.prices) {
 		if (p.is_archived || p.amount_type !== 'fixed') continue;
@@ -60,32 +68,9 @@ function centsOf(product) {
 const units = (cents) => Object.fromEntries(CURRENCIES.map((c) => [c, cents[c] / 100]));
 
 export async function fromPolar() {
-	const links = (await get('/v1/checkout-links/?limit=100')).items;
 	const cents = { free: { usd: 0, eur: 0, gbp: 0 } };
-	for (const [id, src] of Object.entries(SOURCES)) {
-		if (src.product) {
-			cents[id] = centsOf(await get(`/v1/products/${src.product}/`));
-			continue;
-		}
-		const link = links.find((l) => l.url?.endsWith(src.link));
-		if (!link) throw new Error(`no checkout link ${src.link.slice(0, 16)}… for ${id}`);
-		if (link.products.length !== 1)
-			throw new Error(`checkout link for ${id} sells ${link.products.length} products`);
-		const list = centsOf(await get(`/v1/products/${link.products[0].id}/`));
-		const discount = link.discount_id ? await get(`/v1/discounts/${link.discount_id}/`) : null;
-		if (discount && discount.type !== 'fixed')
-			throw new Error(`the discount on ${id} is not a fixed amount`);
-		// The site shows the discounted price as the price, so it must hold for every renewal, not the first period only.
-		// A one-time payment's discount applies once by definition.
-		if (discount && discount.duration !== 'forever' && link.products[0].is_recurring !== false)
-			throw new Error(`the discount on ${id} lasts ${discount.duration}, not forever`);
-		cents[id] = {};
-		for (const c of CURRENCIES) {
-			const off = discount ? discount.amounts?.[c] : 0;
-			if (off === undefined) throw new Error(`the discount on ${id} has no ${c} amount`);
-			cents[id][c] = list[c] - off;
-		}
-	}
+	for (const [id, { product, every }] of Object.entries(SOURCES))
+		cents[id] = centsOf(await get(`/v1/products/${product}/`), every);
 	cents['pro-annual-saving'] = Object.fromEntries(
 		CURRENCIES.map((c) => [c, 12 * cents['pro-monthly'][c] - cents['pro-annual'][c]])
 	);

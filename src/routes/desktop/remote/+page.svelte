@@ -13,28 +13,32 @@
 	title="Edit the photos on your computer from your phone"
 	description="Turn on Remote control in Editmamei Desktop, share a folder, and edit those photos from Editmamei Chat or another AI app on any device."
 	path="/desktop/remote"
-	noindex
 />
 
 <PageHero
 	narrow
 	crumbs={[{ label: 'Editmamei Desktop', href: '/desktop' }, { label: 'Remote control' }]}
 	title="Edit the photos on your computer from your phone"
-	lede="You need Editmamei Desktop with Photoshop or PhotoCraft on the computer, and Pro Plus or Pro Max."
+	lede="You need Editmamei Pro, and Editmamei Desktop on a Windows PC or a Mac with Photoshop or PhotoCraft. The free trial of Pro includes it."
 />
 
 <section class="bg-paper px-4 pt-10 pb-16 md:px-10 md:pt-14 md:pb-28">
 	<div class="mx-auto max-w-[47rem]">
 		<h2 class={h2}>Turn it on</h2>
 		<ol class="{list} list-decimal">
-			<li>In Editmamei Desktop, open Remote control.</li>
+			<li>
+				In Editmamei Desktop, open Account and sign in with the email address you bought Pro with.
+				Remote control then appears on the left. Open it.
+			</li>
 			<li>
 				Add the folders of photos you want to share, and choose where finished photos are saved.
 			</li>
-			<li>Press Turn on. The first time, your browser opens so you can sign in.</li>
 			<li>
 				Choose what does the work: Photoshop, which starts by itself when it is closed, or
-				PhotoCraft.
+				PhotoCraft, which is free.
+			</li>
+			<li>
+				Press Turn on. Your browser may open so you can sign in again. Use the same email address.
 			</li>
 			<li>
 				On your phone, open {#if CHAT_URL}<a href={CHAT_URL} class={link}>Editmamei Chat</a
@@ -68,6 +72,15 @@
 			press Turn on. Your photos show up as files, with a folder for each album. A photo is
 			downloaded when you open it, and what you save in the folder goes to your account. Deleting a
 			photo there moves it to the trash of your account, where it stays for 30 days.
+		</p>
+
+		<h2 class={h2}>What it costs</h2>
+		<p class={text}>
+			Remote control comes with <a href="/pricing#pro" class={link}>Editmamei Pro</a>, and so with
+			Pro Plus and Pro Max. The edits on your computer take no credits, and there is a monthly limit
+			on how many steps AI apps can take there. When you reach it, the AI app tells you when it
+			starts again.{#if CHAT_URL}
+				The AI in Editmamei Chat uses credits.{/if}
 		</p>
 
 		<h2 class={h2}>What an AI app can do</h2>

@@ -6,6 +6,7 @@
 
 import { source } from '#lib/content/tools/tools.generated.json';
 import { mediaUrl } from '#lib/media.ts';
+import table from '#lib/pricing/prices.json';
 import { CHAT_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
 export const ORIGIN = 'https://editmamei.com';
@@ -35,11 +36,22 @@ const every = (price: number, duration: string): Json => ({
 	}
 });
 
-/** Desktop and the Engine share one license, so both show the same three. */
+type PlanId = 'pro' | 'pro-plus' | 'pro-max';
+const plan = (name: string, id: PlanId): Json[] => {
+	const month = table.prices[`${id}-monthly`].usd;
+	const year = table.prices[`${id}-annual`].usd;
+	return [
+		offer(`${name} monthly`, month, '/pricing', every(month, 'P1M')),
+		offer(`${name} yearly`, year, '/pricing', every(year, 'P1Y'))
+	];
+};
+
+/** Desktop and the Engine share one license, so both show the same plans. */
 const PRO_LICENSE = [
 	offer('Community', 0, '/pricing'),
-	offer('Pro monthly', 9, '/pricing', every(9, 'P1M')),
-	offer('Pro yearly', 79, '/pricing', every(79, 'P1Y'))
+	...plan('Pro', 'pro'),
+	...plan('Pro Plus', 'pro-plus'),
+	...plan('Pro Max', 'pro-max')
 ];
 
 export const desktopApp: Json = {
@@ -48,7 +60,7 @@ export const desktopApp: Json = {
 	name: 'Editmamei Desktop',
 	alternateName: 'Editmamei',
 	description:
-		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing. It designs with text and layers there too. With Pro it also makes finished layouts, video and sound. It also sets up Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app.',
+		'A desktop app with its own chat, using the AI provider you choose, that edits photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, in layers and masks you can keep editing. It designs with text and layers there too. With Pro it also makes finished layouts, video and sound, and on Windows and Mac you can edit the photos on that computer from your phone. It also sets up Claude Desktop, Claude Code, Cursor and the ChatGPT desktop app.',
 	url: `${ORIGIN}/desktop`,
 	image: `${ORIGIN}/icons/icon-512.png`,
 	applicationCategory: 'DesignApplication',
