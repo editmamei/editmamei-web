@@ -26,7 +26,10 @@
 	<div class="mx-auto max-w-[47rem]">
 		<h2 class={h2}>Turn it on</h2>
 		<ol class="{list} list-decimal">
-			<li>In Editmamei Desktop, open Remote control.</li>
+			<li>
+				In Editmamei Desktop, open Account and sign in with the email address you bought Pro with.
+				Remote control then appears on the left. Open it.
+			</li>
 			<li>
 				Add the folders of photos you want to share, and choose where finished photos are saved.
 			</li>
@@ -35,8 +38,7 @@
 				PhotoCraft, which is free.
 			</li>
 			<li>
-				Press Turn on. The first time, your browser opens so you can sign in. Use the email address
-				you bought Pro with.
+				Press Turn on. Your browser may open so you can sign in again. Use the same email address.
 			</li>
 			<li>
 				On your phone, open {#if CHAT_URL}<a href={CHAT_URL} class={link}>Editmamei Chat</a

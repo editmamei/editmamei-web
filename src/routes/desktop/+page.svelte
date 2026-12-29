@@ -73,7 +73,7 @@
 	const yours = [
 		{
 			title: 'Your computer',
-			body: 'The work happens there, on the full-size photo, and we don’t get a copy. Photoshop’s own generative tools use Adobe’s servers, and Editmamei asks you first.'
+			body: 'The work happens there, on the full-size photo, and we don’t get a copy unless you send one to your account. Photoshop’s own generative tools use Adobe’s servers, and Editmamei asks you first.'
 		},
 		{
 			title: 'Your AI',

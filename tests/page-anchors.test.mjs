@@ -266,8 +266,15 @@ test(
 	'Remote control is sold as part of Pro, with what it needs, and its setup page is in search',
 	{ skip },
 	() => {
-		for (const file of ['pricing.html', 'desktop.html', 'desktop/remote.html', 'faq.html']) {
+		const sold = {
+			'pricing.html': /Yes, with Pro, also during the trial\. It is called Remote control/,
+			'desktop.html': /Everything in Free, with a 7-day trial/,
+			'desktop/remote.html': /You need Editmamei Pro, and Editmamei Desktop/,
+			'faq.html': /Yes, with Pro, also during its free trial/
+		};
+		for (const [file, needsPro] of Object.entries(sold)) {
 			const words = text(page(file));
+			assert.match(words, needsPro, file);
 			assert.match(words, /from your phone/, file);
 			assert.match(words, /Windows/, file);
 			assert.match(words, /Photoshop or (in )?PhotoCraft/, file);
@@ -278,6 +285,27 @@ test(
 		}
 		assert.doesNotMatch(page('desktop/remote.html'), /noindex/);
 		assert.doesNotMatch(page('desktop/remote.html'), /Pro Plus|Pro Max/);
+	}
+);
+
+// Desktop shows Remote control only to someone who is signed in to an account that has it.
+test('the setup of Remote control starts with signing in', { skip }, () => {
+	const steps = text(page('desktop/remote.html'));
+	const at = ['open Account and sign in', 'Remote control then appears', 'Press Turn on'].map((s) =>
+		steps.indexOf(s)
+	);
+	assert.ok(at[0] > 0 && at[0] < at[1] && at[1] < at[2], String(at));
+});
+
+test(
+	'no page says that photos never leave the computer without the switch that sends them',
+	{ skip },
+	() => {
+		const faq = text(page('faq.html'));
+		assert.match(faq, /stay there unless you send them to your Editmamei account/);
+		assert.match(faq, /stay there unless you switch on sending them/);
+		assert.match(faq, /The AI app sees file names, photo details and previews/);
+		assert.match(text(page('desktop.html')), /get a copy unless you send one to your account/);
 	}
 );
 
