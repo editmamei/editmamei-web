@@ -13,7 +13,8 @@
 		any refund or cancellation, and the email address on the order. When you buy from your Editmamei
 		account, we give Polar your account's email address, a number for your account and your IP
 		address, so the purchase reaches you and is charged in your currency. We keep our purchase
-		record for 18 months. Polar keeps its own records under its privacy policy. For Desktop Pro, Polar also issues and checks your license key, as
+		record for 18 months. Polar keeps its own records under its privacy policy. For Desktop Pro,
+		Polar also issues and checks your license key, as
 		<a href="#other-requests-the-software-makes">Desktop's chapter</a> describes, and your account
 		shows your plan, as <a href="#connect">Connect's chapter</a> describes.
 	</p>
