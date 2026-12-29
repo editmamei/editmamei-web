@@ -78,6 +78,7 @@
 			},
 			plus: 'Everything in Free, with:',
 			gets: [
+				{ text: 'Photos on your computer, edited from your phone', id: 'remote-control' },
 				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
 				...gets(
 					'Results measured against the plan',
@@ -118,7 +119,11 @@
 	const questions = [
 		{
 			q: 'Which one do I need?',
-			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. The two are separate: Pro does not include credits, and credits do not unlock Pro.'
+			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. The two are separate: Pro does not include credits, and credits do not unlock Pro.'
+		},
+		{
+			q: 'Can I edit the photos on my computer from my phone?',
+			a: `Yes, with Pro, also during the trial. It is called Remote control. The computer has to be on, with Editmamei Desktop running on Windows or a Mac. You choose the folders it can open, and the work happens there, in Photoshop or in PhotoCraft, which is free. Those edits take no credits, and there is a monthly limit on how many steps AI apps can take.${CHAT_URL ? ' If you ask from Editmamei Chat, its AI does use credits.' : ''}`
 		},
 		{
 			q: 'Do I pay for the AI too?',
@@ -140,8 +145,8 @@
 </script>
 
 <Seo
-	title="Editmamei pricing: free, and Pro from $9 a month"
-	description="Edit and design free in Photoshop, GIMP or PhotoCraft. Pro is $9 a month with a 7-day trial. On any device, start with 250 free credits, then packs from $10."
+	title="Editmamei pricing: free, and Pro from $10 a month"
+	description="Edit and design free in Photoshop, GIMP or PhotoCraft. Pro is $10 a month with a 7-day trial. On any device, start with 250 free credits, then packs from $10."
 	path="/pricing"
 	image="/og/pricing-4.jpg"
 	imageAlt="Editmamei pricing: free to start. Photos and design are free."
@@ -150,7 +155,7 @@
 
 <PageHero
 	title="Free to start."
-	lede="Photos and design are free. Pro adds video, sound and finished layouts."
+	lede="Photos and design are free. Pro adds video, sound and finished layouts, and lets you edit the photos on your computer from your phone."
 />
 
 <div class="bg-paper text-brand">
@@ -173,7 +178,7 @@
 			<div>
 				<h2 id="credits-title" class="text-card font-bold">Add credits</h2>
 				<p class="mt-2 text-copy text-brand/85">
-					To edit on your phone, or with nothing to install. One balance works in {CHAT_URL
+					To edit a photo from your phone, or with nothing to install. One balance works in {CHAT_URL
 						? 'Editmamei Chat, '
 						: ''}Claude, ChatGPT and other AI apps. Your photo is edited on our server and deleted
 					after 24 hours.
@@ -219,8 +224,9 @@
 				{/each}
 			</div>
 			<p class="mt-6 text-copy">
-				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>, or
-				<a href={CONNECT_PRO_URL} class={textLink}>manage your plan</a>.
+				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>,
+				<a href={CONNECT_PRO_URL} class={textLink}>manage your plan</a>, or
+				<a href="/desktop/remote" class={textLink}>set up Remote control</a>.
 			</p>
 		</section>
 		<EditionsTable />

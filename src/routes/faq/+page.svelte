@@ -102,6 +102,11 @@
 			a: 'Windows, Mac and Linux. On a Mac it needs macOS 13.5 or later. Photoshop 2026 or later, GIMP 3.2 or PhotoCraft does the editing. On Linux, use GIMP (Flathub has it) or PhotoCraft, since there is no Photoshop for Linux.'
 		},
 		{
+			q: 'Can I edit the photos on my computer from my phone?',
+			a: 'Yes, with Pro, also during its free trial. Turn on Remote control in Editmamei Desktop on Windows or a Mac and choose the folders to share. Then ask for an edit from your phone, and Photoshop or PhotoCraft makes it on your computer. The computer has to be on, and the photo files stay there unless you switch on sending them.',
+			link: { href: '/desktop/remote', label: 'See how to set it up' }
+		},
+		{
 			q: 'How do I uninstall Editmamei Desktop?',
 			a: 'On Windows, go to Settings → Apps → Editmamei Desktop → Uninstall. On a Mac, open the app, choose Settings → AI apps → Stop using Editmamei Desktop, then drag the app from Applications to the Trash. On Linux, choose Settings → AI apps → Stop using Editmamei Desktop, then run sudo apt remove editmamei-desktop (Ubuntu, Debian) or sudo dnf remove editmamei-desktop (Fedora). On NixOS, do the same and run nix profile remove editmamei-desktop. Your AI apps get back the setup they had before.',
 			link: { href: '/desktop/download#remove', label: 'See the removal steps' }

@@ -246,6 +246,41 @@ test('a year of Pro costs ten months of it', { skip }, () => {
 	assert.equal(pricing.split('2 months free').length - 1, 1);
 });
 
+test('every price of Pro written out by hand is the one in prices.json', { skip }, () => {
+	const { prices } = JSON.parse(
+		readFileSync(join(BUILD_DIR, '..', '..', 'src/lib/pricing/prices.json'), 'utf8')
+	);
+	const month = `$${prices['pro-monthly'].usd} a month`;
+	const head = (file) => page(file).slice(0, page(file).indexOf('</head>'));
+	for (const file of ['pricing.html', 'desktop.html'])
+		assert.deepEqual([...new Set(head(file).match(/\$\d+ a month/g))], [month], file);
+	const llms = readFileSync(join(BUILD_DIR, 'llms.txt'), 'utf8');
+	assert.ok(
+		llms.includes(
+			`- Pro: ${month} (7-day free trial, card needed), or $${prices['pro-annual'].usd} a year.`
+		)
+	);
+});
+
+test(
+	'Remote control is sold as part of Pro, with what it needs, and its setup page is in search',
+	{ skip },
+	() => {
+		for (const file of ['pricing.html', 'desktop.html', 'desktop/remote.html', 'faq.html']) {
+			const words = text(page(file));
+			assert.match(words, /from your phone/, file);
+			assert.match(words, /Windows/, file);
+			assert.match(words, /Photoshop or (in )?PhotoCraft/, file);
+			assert.ok(
+				file === 'desktop/remote.html' || page(file).includes('href="/desktop/remote"'),
+				file
+			);
+		}
+		assert.doesNotMatch(page('desktop/remote.html'), /noindex/);
+		assert.doesNotMatch(page('desktop/remote.html'), /Pro Plus|Pro Max/);
+	}
+);
+
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {
 	assert.equal(existsSync(join(BUILD_DIR, 'account.html')), false);
 	for (const file of ['index.html', 'pricing.html', 'contact.html']) {

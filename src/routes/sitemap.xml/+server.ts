@@ -34,6 +34,7 @@ const ROUTES: Array<{ path: string; lastmod: string; priority: string; changefre
 	{ path: '/desktop', lastmod: '2026-12-28', priority: '0.9', changefreq: 'monthly' },
 	{ path: '/desktop/download', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/desktop/activate', lastmod: '2026-12-25', priority: '0.5', changefreq: 'monthly' },
+	{ path: '/desktop/remote', lastmod: '2026-12-29', priority: '0.6', changefreq: 'monthly' },
 	{ path: '/engine', lastmod: '2026-12-25', priority: '0.8', changefreq: 'monthly' },
 	{ path: '/engine/tools', lastmod: 'TOOLS_SNAPSHOT', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/engine/docs', lastmod: '2026-12-18', priority: '0.5', changefreq: 'monthly' },
