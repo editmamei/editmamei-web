@@ -14,6 +14,9 @@ const BUILD_DIR = join(
 );
 /** Pro in the account, for someone signed in and for everyone else. */
 const PRO = 'https://connect.editmamei.com/account/sign-in?next=/account/pro';
+/** Where a buy button leads: making an account comes first there, then the page of the plan. */
+const buy = (plan) =>
+	`https://connect.editmamei.com/account/sign-in?create=1&amp;next=/account/${plan}`;
 const skip = existsSync(join(BUILD_DIR, 'index.html'))
 	? false
 	: 'the build is absent: run npm run build first to enable these checks';
@@ -209,15 +212,14 @@ test(
 			links.filter((a) => text(a) === label).map((a) => a.match(/href="([^"]*)"/)[1]);
 		const [trial, yearly] = [to('Start free trial'), to('Get Pro yearly')];
 		// Sold in the account alone, by way of a sign-in that comes back to Pro.
-		assert.deepEqual([trial, yearly], [[PRO], [PRO]]);
+		assert.deepEqual([trial, yearly], [[buy('pro')], [buy('pro')]]);
 		// One button for each pack size.
 		const account = 'https://connect.editmamei.com/account';
 		assert.deepEqual(to('Buy credits'), [account, account]);
 		// The larger plans, by the month and by the year: the sign-in brings a buyer to where they are sold.
-		const plans = `${account}/sign-in?next=/account/credits`;
 		for (const name of ['Pro Plus', 'Pro Max'])
 			for (const label of [`Get ${name}`, `Get ${name} yearly`])
-				assert.deepEqual(to(label), [plans], label);
+				assert.deepEqual(to(label), [buy('credits')], label);
 	}
 );
 

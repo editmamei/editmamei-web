@@ -6,7 +6,8 @@
 	import {
 		CHAT_URL,
 		CONNECT_ACCOUNT_URL,
-		CONNECT_PLANS_URL,
+		CONNECT_BUY_PLANS_URL,
+		CONNECT_BUY_PRO_URL,
 		CONNECT_PRO_URL,
 		TRY_CONNECT_HREF
 	} from '#lib/links.ts';
@@ -80,7 +81,7 @@
 				per: 'a month',
 				action: {
 					label: 'Start free trial',
-					href: CONNECT_PRO_URL,
+					href: CONNECT_BUY_PRO_URL,
 					track: 'desktop-plan-monthly',
 					nofollow: true
 				},
@@ -92,7 +93,7 @@
 				per: 'a year',
 				action: {
 					label: 'Get Pro yearly',
-					href: CONNECT_PRO_URL,
+					href: CONNECT_BUY_PRO_URL,
 					track: 'desktop-plan-annual',
 					nofollow: true
 				},
@@ -199,7 +200,12 @@
 			strip,
 			amount,
 			per: yearly ? 'a year' : 'a month',
-			action: { label, href: CONNECT_PLANS_URL, track: `pricing-plan-${track}`, nofollow: true },
+			action: {
+				label,
+				href: CONNECT_BUY_PLANS_URL,
+				track: `pricing-plan-${track}`,
+				nofollow: true
+			},
 			note: yearly
 				? 'A year for the price of ten months. No trial. Bought in your account.'
 				: 'No trial. Bought in your account.'

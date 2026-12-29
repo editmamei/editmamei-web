@@ -76,8 +76,12 @@ export const CONNECT_ACCOUNT_URL = `${CONNECT_URL}/account`;
  * signed in straight on and brings everyone else, new or not, to the Pro page afterwards.
  */
 export const CONNECT_PRO_URL = `${CONNECT_URL}/account/sign-in?next=/account/pro`;
-/** The larger plans in the account, by way of the sign-in as for Pro. */
-export const CONNECT_PLANS_URL = `${CONNECT_URL}/account/sign-in?next=/account/credits`;
+/**
+ * The buy buttons for Pro and for the larger plans. `create=1` puts making an account first on that page, because most
+ * buyers have none; it changes the order alone, so someone with an account signs in there as well.
+ */
+export const CONNECT_BUY_PRO_URL = `${CONNECT_URL}/account/sign-in?create=1&next=/account/pro`;
+export const CONNECT_BUY_PLANS_URL = `${CONNECT_URL}/account/sign-in?create=1&next=/account/credits`;
 export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
 export const CHATGPT_APP_URL =
 	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
