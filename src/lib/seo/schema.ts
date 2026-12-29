@@ -109,7 +109,9 @@ export const connectApp: Json = {
 	offers: [
 		offer('Free credits', 0, '/pricing'),
 		offer('2,000 credits', 10, '/pricing'),
-		offer('5,000 credits', 20, '/pricing')
+		offer('5,000 credits', 20, '/pricing'),
+		...plan('Pro Plus', 'pro-plus'),
+		...plan('Pro Max', 'pro-max')
 	]
 };
 

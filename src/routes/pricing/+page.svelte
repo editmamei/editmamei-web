@@ -140,7 +140,7 @@
 			per: yearly ? 'a year' : 'a month',
 			action: { label, href: CONNECT_PLANS_URL, track: `pricing-plan-${track}`, nofollow: true },
 			note: yearly
-				? 'A year for the price of ten months. Bought in your account.'
+				? 'A year for the price of ten months. No trial. Bought in your account.'
 				: 'No trial. Bought in your account.'
 		};
 	}
@@ -172,7 +172,7 @@
 	const questions = [
 		{
 			q: 'Which one do I need?',
-			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours. Pro does not include credits, and credits do not unlock Pro. Pro Plus and Pro Max have both, with photo storage.'
+			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours, unless you keep it in photo storage. Pro does not include credits, and credits do not unlock Pro. Pro Plus and Pro Max have both, with photo storage.'
 		},
 		{
 			q: 'Can I edit the photos on my computer from my phone?',
@@ -184,7 +184,7 @@
 		},
 		{
 			q: 'Do unused credits carry over?',
-			a: 'The credits in Pro Plus and Pro Max start fresh each month, and what is left does not carry over. Credits you buy in a pack don’t expire while your account is open.'
+			a: 'The credits in Pro Plus and Pro Max start fresh each month, in place of the free monthly ones. What is left does not carry over, and it ends with the plan. Credits you buy in a pack don’t expire while your account is open.'
 		},
 		{
 			q: 'What happens to my stored photos if I stop?',
@@ -192,11 +192,15 @@
 		},
 		{
 			q: 'I already pay for Pro. Can I move to Pro Plus or Pro Max?',
-			a: 'Yes, from your account. Your plan changes right away and your license key stays the same. You see the price before you pay, and what you already paid for the time left on Pro is taken off. During the free trial there is nothing to take off, so the trial ends and you pay the full price. If you pay for Pro by the year, choose a yearly plan: a monthly one is a new purchase, and your year of Pro runs to its end and does not renew.'
+			a: 'Yes, from your account. Sign in with the email address you bought Pro with: with another one we can’t find your Pro, and you would pay for both. Your plan changes right away and your license key stays the same. You see the price before you pay, and what you already paid for the time left on Pro is taken off. If you move partway through a month, you get credits for the part that is left, and the full number every month after that. During the free trial there is nothing to take off, so the trial ends and you pay the full price.'
+		},
+		{
+			q: 'What if I pay for Pro by the year, or have cancelled it?',
+			a: 'From Pro by the year, choose a yearly plan, and it works as above. A monthly plan is a new purchase with a new license key: nothing is taken off, and your year of Pro runs to its end and does not renew. If you have already cancelled Pro, a larger plan is a new purchase too.'
 		},
 		{
 			q: 'Can I move to a smaller plan?',
-			a: 'Yes. You keep the plan you have until the end of the time you paid for, and the smaller one starts then.'
+			a: 'Yes. You keep the plan you have until the end of the time you paid for, and the smaller one starts then. Pro has no photo storage, so if you move to Pro, we keep your stored photos for at least 30 more days, as when you stop. To move to Pro, open Manage billing in your account.'
 		},
 		{
 			q: 'Can I pay by the year?',
