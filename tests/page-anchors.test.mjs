@@ -259,7 +259,10 @@ test('a year of any plan costs ten months of it', { skip }, () => {
 				10 * prices[`${plan}-monthly`][currency],
 				`${plan} ${currency}`
 			);
-		assert.ok(pricing.includes(`$${prices[`${plan}-annual`].usd}<`), plan);
+		// The cards show both, the month first.
+		const card = text(pricing.slice(pricing.indexOf(`id="${plan}"`)));
+		const shown = [...card.matchAll(/\$(\d+)/g)].slice(0, 2).map((m) => Number(m[1]));
+		assert.deepEqual(shown, [prices[`${plan}-monthly`].usd, prices[`${plan}-annual`].usd], plan);
 	}
 	assert.equal(pricing.split('2 months free').length - 1, 3);
 });
@@ -309,6 +312,7 @@ test(
 		}
 		assert.doesNotMatch(page('desktop/remote.html'), /noindex/);
 		// The larger plans include it, and none of them is what it needs.
+		assert.match(text(page('desktop/remote.html')), /and so with Pro Plus and Pro Max/);
 		for (const file of Object.keys(sold))
 			assert.doesNotMatch(
 				text(page(file)),
@@ -346,7 +350,38 @@ test('only Pro has a trial, and moving up from it keeps the license key', { skip
 	assert.equal(words.match(/Start free trial/g).length, 1);
 	assert.match(words, /3,000 credits every month/);
 	assert.match(words, /12,000 credits every month/);
-	assert.doesNotMatch(words, /price stays the same while you subscribe/);
+	// Whoever is not found here, or has cancelled, pays in full.
+	for (const said of [
+		'Sign in with the email address you bought Pro with',
+		'the trial ends and you pay the full price',
+		'A monthly plan is a new purchase with a new license key',
+		'already cancelled Pro, a larger plan is a new purchase too',
+		'until the end of the time you paid for, and the smaller one starts then',
+		'if you move to Pro, we keep your stored photos for at least 30 more days',
+		'What is left does not carry over'
+	])
+		assert.ok(words.includes(said), said);
+});
+
+test('search engines read the price and the pace of every plan', { skip }, () => {
+	const { prices } = JSON.parse(
+		readFileSync(join(BUILD_DIR, '..', '..', 'src/lib/pricing/prices.json'), 'utf8')
+	);
+	const html = page('pricing.html');
+	const offerOf = (name) => html.split(`"name":"${name}",`).slice(1);
+	const plans = { Pro: 'pro', 'Pro Plus': 'pro-plus', 'Pro Max': 'pro-max' };
+	for (const [name, id] of Object.entries(plans))
+		for (const [word, key, pace] of [
+			['monthly', 'monthly', 'P1M'],
+			['yearly', 'annual', 'P1Y']
+		]) {
+			const found = offerOf(`${name} ${word}`);
+			assert.ok(found.length > 0, `${name} ${word}`);
+			for (const o of found) {
+				assert.ok(o.startsWith(`"price":"${prices[`${id}-${key}`].usd}"`), `${name} ${word}`);
+				assert.equal(o.match(/"billingDuration":"(\w+)"/)[1], pace, `${name} ${word}`);
+			}
+		}
 });
 
 test('Account in the menu and the footer goes straight to the sign-in at Connect', { skip }, () => {

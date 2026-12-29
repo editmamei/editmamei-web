@@ -61,7 +61,7 @@
 		},
 		{
 			q: 'Is Editmamei free?',
-			a: `Editmamei Desktop and Engine’s Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 250 free credits and get up to 100 free credits each month. Two larger plans, Pro Plus and Pro Max, have everything in Pro, with credits every month and photo storage.`
+			a: `Editmamei Desktop and Engine’s Community edition is free: install the app with one line, or the Engine from npm or as a Claude Desktop extension. ${PRO_FEATURES_SENTENCE} Pro needs a paid license, one for both Desktop and the Engine, with a 7-day free trial on the monthly plan. In GIMP, Pro adds mindsets, photo sets, folder batch, graphics, video and sound; every GIMP editing tool is free. Editmamei Connect uses credits: new accounts start with 250 free credits and get up to 100 free credits each month. Two larger plans, Pro Plus and Pro Max, have everything in Pro, with photo storage, and more credits every month in place of the free ones.`
 		},
 		{
 			q: 'Is there a free trial?',
@@ -222,7 +222,7 @@
 		},
 		{
 			q: 'How much does Editmamei Connect cost?',
-			a: 'Connect uses credits. New accounts start with 250 free credits and get up to 100 free credits each month on their sign-up date, and credit packs are available from your Connect account. Your AI app’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
+			a: 'Connect uses credits. New accounts start with 250 free credits and get up to 100 free credits each month on their sign-up date, and credit packs are available from your Connect account. The Pro Plus and Pro Max plans include more credits every month in place of the free ones. Your AI app’s own usage counts against your plan with it as usual, separately from Connect’s credits.',
 			link: { href: '/pricing#credits', label: 'See pricing' }
 		},
 		{
