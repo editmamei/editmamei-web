@@ -60,7 +60,7 @@
 					For billing, license or account questions, email
 					<a href="mailto:support@editmamei.com" class={link}>support@editmamei.com</a>. Please
 					don’t raise them in the public GitHub tracker, where invoice details would be visible to
-					everyone. To see your key and receipts, update your card, remove a computer or cancel,
+					everyone. To see your key and receipts, cancel, or get to your card and your computers,
 					open
 					<a href={CONNECT_PRO_URL} class={link}>Pro in your account</a>. No account? Our payment
 					partner Polar has the same in its

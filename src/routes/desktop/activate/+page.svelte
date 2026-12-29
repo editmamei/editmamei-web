@@ -32,7 +32,7 @@
 			data-track="activate-portal-clicked"
 			class="font-semibold text-brand underline underline-offset-4">Open Pro in your account</a
 		>
-		to see your key and receipts, update your card, remove a computer or cancel. Sign in with the email
+		to see your key and receipts, cancel, or get to your card and your computers. Sign in with the email
 		you bought it with; no password needed. No account? Our payment partner Polar has the same in its
 		<a
 			href={CUSTOMER_PORTAL_URL}

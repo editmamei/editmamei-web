@@ -6,6 +6,7 @@
 
 import { source } from '#lib/content/tools/tools.generated.json';
 import { mediaUrl } from '#lib/media.ts';
+import table from '#lib/pricing/prices.json';
 import { CHAT_URL, CONNECT_URL, GITHUB_REPO_URL } from '#lib/links.ts';
 
 export const ORIGIN = 'https://editmamei.com';
@@ -35,11 +36,14 @@ const every = (price: number, duration: string): Json => ({
 	}
 });
 
+const MONTH = table.prices['pro-monthly'].usd;
+const YEAR = table.prices['pro-annual'].usd;
+
 /** Desktop and the Engine share one license, so both show the same three. */
 const PRO_LICENSE = [
 	offer('Community', 0, '/pricing'),
-	offer('Pro monthly', 9, '/pricing', every(9, 'P1M')),
-	offer('Pro yearly', 79, '/pricing', every(79, 'P1Y'))
+	offer('Pro monthly', MONTH, '/pricing', every(MONTH, 'P1M')),
+	offer('Pro yearly', YEAR, '/pricing', every(YEAR, 'P1Y'))
 ];
 
 export const desktopApp: Json = {

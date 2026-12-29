@@ -8,7 +8,7 @@
  *
  * --check  Compare only. Exits 1 if the committed file is out of date.
  *
- * Fails, writing nothing, when a product lacks a price in one of the currencies, when two prices the site shows are
+ * Fails, writing nothing, when a product is archived or renews at another pace than the site says, lacks a price in one of the currencies, when two prices the site shows are
  * the same in US dollars but differ in another currency (the Worker swaps amounts by their dollar value).
  */
 
@@ -23,10 +23,10 @@ const API = 'https://api.polar.sh';
 
 /** What the site shows, and the Polar product each price is of. The account sells the same ones (editmamei-remote, wrangler.jsonc). */
 const SOURCES = {
-	'pro-monthly': '1ee9c196-0c45-44a1-bb4c-a61e4f846bf1',
-	'pro-annual': 'd48b7b54-649b-4806-9ef7-936fe27c8331',
-	'connect-pack-2000': 'f789182d-67f4-419b-8ba5-59d4c8b9dbad',
-	'connect-pack-5000': 'cc30c7e1-bc55-4cae-8fe2-e62759061d3f'
+	'pro-monthly': { product: '1ee9c196-0c45-44a1-bb4c-a61e4f846bf1', every: 'month' },
+	'pro-annual': { product: 'd48b7b54-649b-4806-9ef7-936fe27c8331', every: 'year' },
+	'connect-pack-2000': { product: 'f789182d-67f4-419b-8ba5-59d4c8b9dbad', every: null },
+	'connect-pack-5000': { product: 'cc30c7e1-bc55-4cae-8fe2-e62759061d3f', every: null }
 };
 
 async function get(path) {
@@ -42,7 +42,12 @@ async function get(path) {
 }
 
 /** A product's live fixed prices, in cents, by currency. */
-function centsOf(product) {
+function centsOf(product, every) {
+	if (product.is_archived) throw new Error(`${product.name} is archived`);
+	if ((product.recurring_interval ?? null) !== every)
+		throw new Error(
+			`${product.name} renews every ${product.recurring_interval ?? '(never)'}, not every ${every ?? '(never)'}`
+		);
 	const out = {};
 	for (const p of product.prices) {
 		if (p.is_archived || p.amount_type !== 'fixed') continue;
@@ -60,8 +65,8 @@ const units = (cents) => Object.fromEntries(CURRENCIES.map((c) => [c, cents[c] /
 
 export async function fromPolar() {
 	const cents = { free: { usd: 0, eur: 0, gbp: 0 } };
-	for (const [id, product] of Object.entries(SOURCES))
-		cents[id] = centsOf(await get(`/v1/products/${product}/`));
+	for (const [id, { product, every }] of Object.entries(SOURCES))
+		cents[id] = centsOf(await get(`/v1/products/${product}/`), every);
 	cents['pro-annual-saving'] = Object.fromEntries(
 		CURRENCIES.map((c) => [c, 12 * cents['pro-monthly'][c] - cents['pro-annual'][c]])
 	);

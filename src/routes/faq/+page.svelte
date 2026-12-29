@@ -57,7 +57,7 @@
 		},
 		{
 			q: 'Does Editmamei upload my photos?',
-			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI app to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s own privacy policy covers what happens to them.'
+			a: 'Not on the desktop. With Editmamei Desktop or Engine your photo files stay on your machine, and the editing happens in Photoshop, GIMP or PhotoCraft on your machine. When you ask your AI app to look at a preview, a small downscaled version goes to that AI provider, the same as if you’d dropped the file into a chat with it. That’s a property of which AI provider you choose; if you pick Editmamei AI in Desktop’s chat, Editmamei is that provider. Desktop’s problem report can also include a picture of the app window, only if you attach one. Editmamei Connect, the cloud option, is different by design: you upload the photos you want edited, they’re edited on Editmamei’s server, and Connect’s chapter of our privacy policy covers what happens to them.'
 		},
 		{
 			q: 'Is Editmamei free?',
