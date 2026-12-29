@@ -21,7 +21,7 @@ const words = (name) =>
  * docs/legal/connect-privacy.md, so Connect asks them to accept it. Every change, even one nobody has to accept, moves UPDATED
  * on the page and the date of /privacy in the sitemap. Then set the new hash and the day it changed.
  */
-const AGREED = '3ae93aba3f11aed3';
+const AGREED = '305c98b520ffc610';
 const AGREED_CHANGED = '2026-12-29';
 
 /** The day at the top of the page, as the sitemap writes it: "December 26, 2026" is 2026-12-26. */
