@@ -140,8 +140,8 @@
 			per: yearly ? 'a year' : 'a month',
 			action: { label, href: CONNECT_PLANS_URL, track: `pricing-plan-${track}`, nofollow: true },
 			note: yearly
-				? 'A year for the price of ten months. Sign in to your account to buy.'
-				: 'Sign in to your account to buy. No trial.'
+				? 'A year for the price of ten months. Bought in your account.'
+				: 'No trial. Bought in your account.'
 		};
 	}
 
