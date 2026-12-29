@@ -1,5 +1,4 @@
 <script lang="ts">
-	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import { onMount } from 'svelte';
 	import { track } from '#lib/analytics/clarity.ts';
 	import { inView } from '#lib/actions/reveal.ts';
@@ -53,7 +52,7 @@
 			</p>
 			<div class="mt-7 flex flex-wrap justify-center gap-3 md:mt-9">
 				<a href="#install" data-tracked onclick={() => track('desktop-install-hero')} class={solid}
-					><InstallLabel /></a
+					>Install free</a
 				>
 				<a href="#how" data-tracked onclick={() => track('desktop-how-hero')} class={outline}
 					>See how it works</a

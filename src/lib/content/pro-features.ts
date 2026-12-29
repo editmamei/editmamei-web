@@ -43,4 +43,4 @@ export const PRO_FEATURES: ProFeature[] = [
 ];
 
 export const PRO_FEATURES_SENTENCE =
-	'Pro adds mindsets, photo sets edited as one, folder batch, graphics, videos and sound, marking up the photo, warp, and scripting. With Pro and Editmamei Desktop on Windows or a Mac, you can also edit the photos on that computer from your phone.';
+	'Pro adds mindsets, photo sets edited as one, folder batch, graphics, videos and sound, marking up the photo, warp, and scripting. With Editmamei Desktop on Windows or a Mac, Pro also has Remote control, to edit the photos on that computer from your phone.';

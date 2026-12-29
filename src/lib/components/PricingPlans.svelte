@@ -9,8 +9,6 @@
 			label: string;
 			href: string;
 			track: string;
-			/** The label follows the device: a phone can't install Desktop. */
-			installs?: boolean;
 			nofollow?: boolean;
 		};
 		note: string;
@@ -25,15 +23,17 @@
 		offer: Offer;
 		/** What the card shows when the page's switch is on Yearly. Without it, the card stays as it is. */
 		yearly?: Offer;
-		/** The bold line over the list: "Everything in Free, with:". */
+		/** The bold line over the list: "Everything in Free, plus:". */
 		plus?: string;
-		gets: { text: string; id?: string }[];
+		/** Each feature by its name, what it does, and the page that shows it. */
+		gets: { name: string; what: string; href?: string; id?: string }[];
+		/** A link under the list, to all of it. */
+		all?: { text: string; href: string };
 	}
 </script>
 
 <script lang="ts">
-	import InstallLabel from '#lib/components/InstallLabel.svelte';
-	import { solid } from '#lib/ui.ts';
+	import { solid, textLink } from '#lib/ui.ts';
 
 	// Every plan as a card, from a list, so a plan is added or dropped on the page that lists them. Rows are shared
 	// (subgrid), so prices, buttons and lists line up however the text wraps. On a phone the cards stack, so each is
@@ -128,8 +128,7 @@
 								href={offer.action.href}
 								rel={offer.action.nofollow ? 'nofollow' : undefined}
 								data-track={offer.action.track}
-								class="{solid} w-full whitespace-nowrap sm:max-w-md"
-								>{#if offer.action.installs}<InstallLabel />{:else}{offer.action.label}{/if}</a
+								class="{solid} w-full whitespace-nowrap sm:max-w-md">{offer.action.label}</a
 							>
 						</div>
 					{/each}
@@ -154,7 +153,7 @@
 					>
 						{#if plan.plus}<p class="mb-3 font-bold">{plan.plus}</p>{/if}
 						<ul class="grid gap-x-8 gap-y-3 {plans.length < 3 ? 'lg:grid-cols-2' : ''}">
-							{#each plan.gets as { text, id } (text)}
+							{#each plan.gets as { name, what, href, id } (name)}
 								<li {id} class="flex scroll-mt-20 gap-3">
 									<svg
 										class="mt-1 size-4.5 flex-none"
@@ -170,10 +169,19 @@
 											stroke-linejoin="round"
 										/>
 									</svg>
-									{text}
+									<div class="min-w-0">
+										<p class="font-bold">
+											{#if href}<a {href} class="underline underline-offset-4">{name}</a
+												>{:else}{name}{/if}
+										</p>
+										<p class="text-brand/85">{what}</p>
+									</div>
 								</li>
 							{/each}
 						</ul>
+						{#if plan.all}<p class="mt-4">
+								<a href={plan.all.href} class={textLink}>{plan.all.text}</a>
+							</p>{/if}
 					</div>
 				</div>
 			</div>

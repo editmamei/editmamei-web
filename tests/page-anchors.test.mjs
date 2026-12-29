@@ -425,15 +425,45 @@ test('Open Connect stays the first card on the Connect page', { skip }, () => {
 	if (CHAT) assert.equal(cards.at(-1)?.[1], 'editmamei-chat');
 });
 
-test('a button to the install page says what it gives on a phone', { skip }, () => {
-	for (const file of ['desktop.html', 'pricing.html']) {
-		const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
-		assert.ok(toInstall.length > 0, `${file} has no install link`);
-		for (const a of toInstall.filter((a) => /Install free/.test(text(a)))) {
-			assert.ok(text(a).includes('Get the install link'), `${file}: ${text(a)}`);
+test(
+	'every install button says Install, and a phone gets the address for a computer',
+	{ skip },
+	() => {
+		for (const file of ['desktop.html', 'pricing.html']) {
+			const toInstall = anchors(page(file)).filter((a) => /href="\/desktop\/download"/.test(a));
+			assert.ok(
+				toInstall.some((a) => text(a).trim() === 'Install free'),
+				`${file} has no install button`
+			);
+			assert.doesNotMatch(text(page(file)), /install link/i, file);
+		}
+		const install = text(page('desktop/download.html'));
+		assert.match(install, /On your computer, go to\W+editmamei\.com\/download/);
+		assert.match(install, /Send this to my computer/);
+	}
+);
+
+test(
+	'each plan names its features, and every link in a plan leads to a place that is there',
+	{ skip },
+	() => {
+		const html = page('pricing.html');
+		const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="credits"'));
+		const words = text(plans);
+		for (const name of ['Remote control', '16 mindsets', 'Photo sets', 'Video', 'Folder batch'])
+			assert.ok(words.includes(name), name);
+		// The largest plan's credits and storage take the place of the smaller one's.
+		assert.match(words, /12,000 credits every month\W+Instead of 3,000/);
+		assert.match(words, /500 GB of photo storage\W+Instead of 50 GB/);
+		const inner = [...plans.matchAll(/href="(\/[^"#]*|)(?:#([\w-]+))?"/g)];
+		assert.ok(inner.length > 10, `${inner.length} links`);
+		for (const [, path, id] of inner) {
+			const file = path ? `${path.slice(1)}.html` : 'pricing.html';
+			assert.ok(existsSync(join(BUILD_DIR, file)), file);
+			if (id) assert.ok(page(file).includes(`id="${id}"`), `${file}#${id}`);
 		}
 	}
-});
+);
 
 test('Get started opens on the chat alone, with the other apps folded below it', { skip }, () => {
 	const start = page('connect/start.html');

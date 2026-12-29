@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import CopyLinkButton from '#lib/components/CopyLinkButton.svelte';
+	import SendLinkButton from '#lib/components/SendLinkButton.svelte';
 	import CommandLine from '#lib/components/CommandLine.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { tabKeydown } from '#lib/tabs.ts';
@@ -150,21 +150,29 @@
 	<!-- Phones and tablets -->
 	<div class="hidden phone:block">
 		<div class="mx-auto max-w-[56.25rem] px-4 pt-5 pb-12 md:px-10">
-			<p>
-				Editmamei works with Photoshop, GIMP or PhotoCraft on Windows, Mac or Linux. Send yourself
-				the link and open it there.
-			</p>
-			<div class="mt-6">
-				<CopyLinkButton
-					value={INSTALL_SHORT_URL}
-					label="Copy the install link"
-					trackAs="download-phone-link-copied"
-					tone="solid"
-				/>
-			</div>
-			<p class="mt-4 text-copy">
-				Or type <strong class={strong}>editmamei.com/download</strong> on your computer.
-			</p>
+			<p>Editmamei Desktop runs on Windows, Mac and Linux, so you install it there. It’s free.</p>
+			<ol class="mt-7 grid gap-7">
+				<li>
+					<div class="flex gap-4">{@render step(1, 'On your computer, go to')}</div>
+					<p class="mt-2 pl-12 text-lead font-bold break-words text-brand">
+						editmamei.com/download
+					</p>
+					<div class="mt-4">
+						<SendLinkButton
+							value={INSTALL_SHORT_URL}
+							title="Install Editmamei Desktop"
+							trackAs="download-phone-link"
+						/>
+					</div>
+				</li>
+				<li>
+					<div class="flex gap-4">{@render step(2, 'Copy one line and paste it')}</div>
+					<p class="mt-1.5 pl-12">The page shows you the line and where it goes.</p>
+				</li>
+				<li>
+					<div class="flex gap-4">{@render step(3, 'Open Editmamei and say what you need')}</div>
+				</li>
+			</ol>
 		</div>
 		<div class="bg-sage">
 			<div class="mx-auto max-w-[56.25rem] px-4 py-12 md:px-10">

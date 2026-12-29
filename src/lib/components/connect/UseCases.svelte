@@ -17,6 +17,20 @@
 	};
 	const cases: Case[] = [
 		{
+			id: 'portrait',
+			tab: 'Portraits',
+			title: 'Late light, and no fake blur',
+			steps: [
+				'Framed to a 4:5 portrait and selected the dog with AI.',
+				'Softened the harsh blue of the sky and warmed the light toward golden hour.',
+				'Darkened and muted the background beyond a wide, soft margin, so the dog stands out without blur or a visible edge.',
+				'Brightened the shadows in the coat, lifted its color and added a soft vignette.'
+			],
+			before: '/connect/case/shepherd-before-720.webp',
+			after: '/connect/case/shepherd-after-720.webp',
+			alt: 'A young shepherd dog sitting in a field'
+		},
+		{
 			id: 'product',
 			tab: 'Product',
 			title: 'From countertop to listing',
@@ -42,20 +56,6 @@
 			before: '/connect/case/stern-before-720.webp',
 			after: '/connect/case/stern-after-720.webp',
 			alt: 'A rocky cove seen from the stern of a boat'
-		},
-		{
-			id: 'portrait',
-			tab: 'Portraits',
-			title: 'Late light, and no fake blur',
-			steps: [
-				'Framed to a 4:5 portrait and selected the dog with AI.',
-				'Softened the harsh blue of the sky and warmed the light toward golden hour.',
-				'Darkened and muted the background beyond a wide, soft margin, so the dog stands out without blur or a visible edge.',
-				'Brightened the shadows in the coat, lifted its color and added a soft vignette.'
-			],
-			before: '/connect/case/shepherd-before-720.webp',
-			after: '/connect/case/shepherd-after-720.webp',
-			alt: 'A young shepherd dog sitting in a field'
 		},
 		{
 			id: 'looks',

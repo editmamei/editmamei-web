@@ -3,7 +3,6 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import PricingPlans, { type Plan } from '#lib/components/PricingPlans.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
 	import {
 		CHAT_URL,
 		CONNECT_ACCOUNT_URL,
@@ -17,13 +16,12 @@
 
 	// The one pricing page: the subscriptions first, then credits lower down as an add-on. Under each price is one
 	// button and a short list. No plan names an expert: the same one can be free or paid by what is asked of it, so
-	// the lists say which tools a plan has. Other pages name a price and lead here. A credit is never defined in
+	// the lists say which tools a plan has, each by the name it has in the app and with a link to where it is shown.
+	// Pro Max’s credits and storage take the place of Pro Plus’s and are never added to them, so its list says so. Other pages name a price and lead here. A credit is never defined in
 	// public copy (owner rule): what one buys can change as the tools do.
 
 	// Pro is sold in the account alone, by the month and by the year on one page: a checkout begun anywhere else can be
 	// paid with an address the account does not know.
-
-	const gets = (...items: string[]) => items.map((text) => ({ text }));
 
 	const plans: Plan[] = [
 		{
@@ -37,28 +35,45 @@
 				action: {
 					label: 'Install free',
 					href: '/desktop/download',
-					track: 'pricing-install',
-					installs: true
+					track: 'pricing-install'
 				},
 				note: 'For Windows, Mac and Linux.'
 			},
-			gets: gets(
-				'Works in Photoshop, GIMP or PhotoCraft',
-				'Design with text and layer styles',
-				'Shapes and retouching in Photoshop and PhotoCraft',
-				`More than ${photoshopFeatureFloor} Photoshop features`,
-				'Light, color and raw files',
-				'Selections, masks and layers',
-				'Every edit checked against what you asked',
-				'Any AI model you pick',
-				'Photos edited on your computer'
-			)
+			gets: [
+				{
+					name: 'Photoshop, GIMP and PhotoCraft',
+					what: 'Use the one you have. GIMP and PhotoCraft are free.'
+				},
+				{
+					name: 'Light and color',
+					what: 'Exposure, contrast, color, and black and white, in layers you can change later.'
+				},
+				{ name: 'Selections by name', what: 'Say “the sky” or “the red car” to change only that.' },
+				{
+					name: 'Retouching',
+					what: 'Remove objects, people and spots. In Photoshop and PhotoCraft.'
+				},
+				{ name: 'Raw files', what: 'Develop raw photos before you edit them.' },
+				{
+					name: 'Text and layer styles',
+					what: 'Add titles, shadows and outlines. Shapes too, in Photoshop and PhotoCraft.'
+				},
+				{
+					name: 'A checklist for every edit',
+					what: 'The result is checked against what you asked for.'
+				},
+				{
+					name: 'Your choice of AI',
+					what: 'Connect Claude or ChatGPT, use your own key, or run a free model on your computer.'
+				}
+			],
+			all: { text: 'See every tool, free and Pro', href: '/engine/tools' }
 		},
 		{
 			id: 'pro',
 			name: 'Pro',
 			tone: 'lime',
-			for: 'For video, sound and layouts',
+			for: 'For remote control, video and sound',
 			offer: {
 				strip: '7 days free',
 				amount: price('pro-monthly'),
@@ -83,18 +98,46 @@
 				},
 				note: 'A year for the price of ten months. No trial.'
 			},
-			plus: 'Everything in Free, with:',
+			plus: 'Everything in Free, plus:',
 			gets: [
-				{ text: 'Photos on your computer, edited from your phone', id: 'remote-control' },
-				{ text: 'Edits planned in one of sixteen styles, or your own', id: 'mindsets' },
-				...gets(
-					'Results held to that style, and small slips corrected',
-					'One look across up to 20 photos',
-					'Posters, ads and posts laid out for you, in layers',
-					'Video ads, reels and titles',
-					'Music and sound effects',
-					'One license for two computers'
-				)
+				{
+					id: 'remote-control',
+					name: 'Remote control',
+					what: 'Edit the photos on your computer from your phone. For Windows and Mac.',
+					href: '/desktop/remote'
+				},
+				{
+					id: 'mindsets',
+					name: '16 mindsets',
+					what: 'Styles that plan the whole edit, such as the Street Photographer. Or make your own.',
+					href: '/desktop#mindsets'
+				},
+				{
+					name: 'Photo sets',
+					what: 'Give up to 20 photos the same look.',
+					href: '/blog/editing-the-whole-shoot'
+				},
+				{
+					name: 'Posters, ads and social posts',
+					what: 'Laid out for you, in layers you can edit.',
+					href: '/desktop#layouts'
+				},
+				{
+					name: 'Video',
+					what: 'Reels, video ads and titles, in up to 4K.',
+					href: '/desktop#reels'
+				},
+				{
+					name: 'Music and sound effects',
+					what: 'Up to 3 minutes, alone or under your video.',
+					href: '/desktop#sound'
+				},
+				{
+					name: 'Folder batch',
+					what: 'Crop, resize and export a whole folder, from Claude Desktop, Claude Code or Cursor.',
+					href: '/engine/tools'
+				},
+				{ name: 'Two computers', what: 'One license covers both.' }
 			]
 		},
 		{
@@ -109,13 +152,26 @@
 				'Get Pro Plus yearly',
 				'plus-annual'
 			),
-			plus: 'Everything in Pro, with:',
-			gets: gets(
-				'3,000 credits every month',
-				'Photos on your phone, edited with nothing to install',
-				'50 GB of photo storage',
-				'Your stored photos as a folder on Windows'
-			)
+			plus: 'Everything in Pro, plus:',
+			gets: [
+				{
+					name: '3,000 credits every month',
+					what: CHAT_URL
+						? 'Edit with nothing to install, in Editmamei Chat, Claude or ChatGPT.'
+						: 'Edit with nothing to install, in Claude or ChatGPT.',
+					href: '#credits'
+				},
+				{
+					name: '50 GB of photo storage',
+					what: 'Keep photos in your account and open them on your phone or in Desktop.',
+					href: '/desktop/remote#cloud-photos'
+				},
+				{
+					name: 'Photo folder on Windows',
+					what: 'Your stored photos show up in File Explorer.',
+					href: '/desktop/remote#file-explorer'
+				}
+			]
 		},
 		{
 			id: 'pro-max',
@@ -124,11 +180,15 @@
 			for: 'For editing every day',
 			offer: larger('The most room', price('pro-max-monthly'), 'Get Pro Max', 'max'),
 			yearly: larger('2 months free', price('pro-max-annual'), 'Get Pro Max yearly', 'max-annual'),
-			plus: 'Everything in Pro Plus, with:',
-			gets: gets(
-				'12,000 credits every month, four times as many',
-				'500 GB of photo storage, ten times the room'
-			)
+			plus: 'Everything in Pro Plus, with larger amounts:',
+			gets: [
+				{ name: '12,000 credits every month', what: 'Instead of 3,000.', href: '#credits' },
+				{
+					name: '500 GB of photo storage',
+					what: 'Instead of 50 GB.',
+					href: '/desktop/remote#cloud-photos'
+				}
+			]
 		}
 	];
 
@@ -233,7 +293,7 @@
 
 <PageHero
 	title="Free to start."
-	lede="Photos and design are free. Pro adds video, sound and finished layouts, and lets you edit the photos on your computer from your phone."
+	lede="Photos and design are free. Pro adds video, sound, finished layouts and Remote control, which lets you edit the photos on your computer from your phone."
 />
 
 <div class="bg-paper text-brand">

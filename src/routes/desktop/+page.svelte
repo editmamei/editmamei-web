@@ -6,7 +6,6 @@
 	import MindsetGallery from '#lib/components/landing/MindsetGallery.svelte';
 	import ExpertTile from '#lib/components/ExpertTile.svelte';
 	import type { Expert } from '#lib/components/ExpertIcon.svelte';
-	import InstallLabel from '#lib/components/InstallLabel.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import StudioCampaign from '#lib/components/landing/StudioCampaign.svelte';
 	import ReelShelf from '#lib/components/landing/ReelShelf.svelte';
@@ -68,8 +67,8 @@
 		['Video', 'Reels up to 45 seconds and wide video up to 90, in up to 4K.'],
 		['Sound', 'Music, jingles and effects up to 3 minutes, mixed under your video.'],
 		[
-			'From your phone',
-			'Edit the photos on this computer from another device. Needs Windows or a Mac, with Photoshop or PhotoCraft.'
+			'Remote control',
+			'Edit the photos on this computer from your phone. Needs Windows or a Mac, with Photoshop or PhotoCraft.'
 		]
 	];
 
@@ -136,7 +135,7 @@
 					href={INSTALL_HREF}
 					data-tracked
 					onclick={() => track('desktop-hero-download')}
-					class={solid}><InstallLabel /></a
+					class={solid}>Install free</a
 				>
 				<a href="#team" class={outline}>Who’s on the team</a>
 			</div>
@@ -233,7 +232,7 @@
 					>Have a key? Activate Pro</a
 				>
 				<a href="/desktop/remote" class="inline-flex min-h-11 items-center {textLink}"
-					>How editing from your phone works</a
+					>How Remote control works</a
 				>
 			</p>
 		</div>
@@ -273,7 +272,7 @@
 					href={INSTALL_HREF}
 					data-tracked
 					onclick={() => track('desktop-install-download')}
-					class="{solid} mt-7"><InstallLabel /></a
+					class="{solid} mt-7">Install free</a
 				>
 			</div>
 			<dl class="grid content-start gap-y-4 text-copy">

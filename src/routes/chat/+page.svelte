@@ -53,6 +53,19 @@
 		}
 	];
 
+	// Where a chat edits. Remote control has no video or sound (the engine's remote policy), so neither place offers them.
+	const places = [
+		{
+			title: 'On our server',
+			body: 'Add a photo from your phone or computer. There is nothing to install, and every account can use it.'
+		},
+		{
+			title: 'On your own computer',
+			body: 'With Pro, choose My computer when you start a chat. It then edits the photos on that computer, in Photoshop or PhotoCraft. This is Remote control, and it needs Editmamei Desktop on Windows or a Mac.',
+			link: { href: '/desktop/remote', text: 'How Remote control works' }
+		}
+	];
+
 	const steps = [
 		{
 			title: 'Add a photo, or start from nothing',
@@ -244,6 +257,27 @@
 					</li>
 				{/each}
 			</ul>
+			<p class="mt-8 max-w-[42rem] text-copy text-brand/85 md:mt-10">
+				Video and music are made in <a href="/desktop#team" class={textLink}>Editmamei Desktop</a>,
+				where the whole team of eight works.
+			</p>
+		</div>
+	</section>
+
+	<section class="{band} pb-0 md:pb-0" aria-labelledby="places-title">
+		<div class={column}>
+			<h2 id="places-title" class={heading}>Two places it can edit.</h2>
+			<div class="mt-8 grid gap-8 md:mt-12 md:grid-cols-2 md:gap-10">
+				{#each places as p (p.title)}
+					<div class="border-t-2 border-brand pt-4">
+						<h3 class="text-card font-bold">{p.title}</h3>
+						<p class="mt-2 text-copy text-brand/85">{p.body}</p>
+						{#if p.link}<p class="mt-3 text-copy">
+								<a href={p.link.href} class={textLink}>{p.link.text}</a>
+							</p>{/if}
+					</div>
+				{/each}
+			</div>
 		</div>
 	</section>
 

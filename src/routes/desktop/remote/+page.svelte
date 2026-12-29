@@ -70,14 +70,14 @@
 			Your account keeps these photos for 24 hours, or in your photo storage if your plan has it.
 		</p>
 
-		<h2 class={h2}>Your stored photos in the app</h2>
+		<h2 id="cloud-photos" class="scroll-mt-20 {h2}">Your stored photos in the app</h2>
 		<p class={text}>
 			With a plan that has photo storage, open Cloud photos in Editmamei Desktop, on Windows or a
 			Mac. Open a photo in your editor, download it, or drop photos on the page to add them, up to
 			100 MB each.
 		</p>
 
-		<h2 class={h2}>See your photo storage in File Explorer</h2>
+		<h2 id="file-explorer" class="scroll-mt-20 {h2}">See your photo storage in File Explorer</h2>
 		<p class={text}>
 			This needs Windows and a plan with photo storage. In Editmamei Desktop, open Cloud photos and
 			press Turn on. Your photos show up as files, with a folder for each album. A photo is
