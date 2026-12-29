@@ -265,6 +265,14 @@ test('no page sells anything past the account', { skip }, () => {
 	for (const file of pages) assert.doesNotMatch(page(file), /buy\.polar\.sh/, file);
 });
 
+test(
+	'pricing does not promise a price for good, since the Terms allow a new one at a renewal',
+	{ skip },
+	() => {
+		assert.doesNotMatch(text(page('pricing.html')), /price (stays|never changes)|lock(ed)? in/i);
+	}
+);
+
 test('the old pricing addresses are gone, and redirect to the one page', { skip }, () => {
 	const moves = readFileSync(join(BUILD_DIR, '_redirects'), 'utf8');
 	for (const old of ['desktop/pricing', 'connect/pricing']) {

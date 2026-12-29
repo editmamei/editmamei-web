@@ -113,12 +113,7 @@
 		}
 	];
 
-	const promises = [
-		'No card to start free',
-		'Cancel Pro anytime',
-		'Secure checkout by Polar',
-		'Your Pro price stays the same while you subscribe'
-	];
+	const promises = ['No card to start free', 'Cancel Pro anytime', 'Secure checkout by Polar'];
 
 	const questions = [
 		{
