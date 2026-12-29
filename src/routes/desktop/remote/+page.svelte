@@ -110,8 +110,9 @@
 			the computer with you. It can’t connect again until you sign in on it.
 		</p>
 		<p class={text}>
-			An account has one computer. When another one takes its place, your AI apps ask you to sign in
-			again, so none of them can work on the new one before you say so.
+			Up to five computers can have the photos in your account, and one of them at a time has Remote
+			control. When you turn it on somewhere else, your AI apps ask you to sign in again, so none of
+			them can work on the new one before you say so.
 		</p>
 
 		<p class="mt-12 text-copy text-brand/85">
