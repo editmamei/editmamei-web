@@ -14,7 +14,8 @@
 	<p>
 		Each time the AI answers, it gets the conversation so far: what you wrote, its own replies, the
 		editing steps and what they returned, and the newest previews of your photo. Which company runs
-		the model depends on the one you pick in the message box:
+		the model depends on the one shown in the message box. A new chat starts on Claude Haiku, and
+		you can pick the other one there:
 	</p>
 	<ul>
 		<li>

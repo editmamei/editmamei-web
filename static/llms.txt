@@ -9,7 +9,7 @@ Ask a typical AI app to edit a photo and it generates a new picture from yours, 
 A chat in the browser, at https://chat.editmamei.com, for a phone or a computer. Nothing to install, and no other AI app or editing software needed.
 
 - Add a photo, say what you want and download the result. It edits photos and makes cards, posters and social posts.
-- Two AI models to pick from, Inkling and Claude Haiku. Both can do everything the chat does. A chat stays on the model it started with.
+- Two AI models to pick from, Claude Haiku and Inkling. A new chat starts on Claude Haiku. Both can do everything the chat does. A chat stays on the model it started with.
 - Works on the same tools, account and credits as Editmamei Connect: 250 free credits to start and up to 100 more each month, then packs (2,000 for $10, 5,000 for $20), or the credits in Pro Plus and Pro Max. The AI and the editing both use credits.
 - Privacy: the chat has its own chapter in the privacy policy, https://editmamei.com/privacy#chat
 - More about it: https://editmamei.com/chat

@@ -85,30 +85,8 @@
 	// runs of the same requests on both (2026-12-22). What each company keeps is its own policy: check it before changing the words.
 	const models = [
 		{
-			name: 'Inkling',
-			pick: 'Every new chat starts here.',
-			facts: [
-				{
-					label: 'Time and credits',
-					text: 'It reasons more, so it usually takes longer and uses more credits.'
-				},
-				{
-					label: 'Privacy',
-					text: 'Cloudflare runs it for us. Its policy is to keep none of your words or previews once the model has answered, and never to train AI on them.',
-					link: {
-						href: 'https://developers.cloudflare.com/workers-ai/platform/data-usage/',
-						text: 'Cloudflare’s policy'
-					}
-				},
-				{
-					label: 'When it’s busy',
-					text: 'People take turns. The page tells you, and your edit goes on by itself.'
-				}
-			]
-		},
-		{
 			name: 'Claude Haiku',
-			pick: 'Another eye on the same photo.',
+			pick: 'Every new chat starts here.',
 			facts: [
 				{
 					label: 'Time and credits',
@@ -125,6 +103,28 @@
 				{
 					label: 'When it’s busy',
 					text: 'It has a limit of its own, so it can be free when Inkling is busy.'
+				}
+			]
+		},
+		{
+			name: 'Inkling',
+			pick: 'Another eye on the same photo.',
+			facts: [
+				{
+					label: 'Time and credits',
+					text: 'It reasons more, so it usually takes longer and uses more credits.'
+				},
+				{
+					label: 'Privacy',
+					text: 'Cloudflare runs it for us. Its policy is to keep none of your words or previews once the model has answered, and never to train AI on them.',
+					link: {
+						href: 'https://developers.cloudflare.com/workers-ai/platform/data-usage/',
+						text: 'Cloudflare’s policy'
+					}
+				},
+				{
+					label: 'When it’s busy',
+					text: 'People take turns. The page tells you, and your edit goes on by itself.'
 				}
 			]
 		}

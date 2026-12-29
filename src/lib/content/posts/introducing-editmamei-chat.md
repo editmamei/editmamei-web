@@ -23,7 +23,7 @@ You can also start from nothing. Ask for a birthday card, a poster or a social p
 
 ## Two models to pick from
 
-Every chat starts on [Inkling](/chat#models), which Cloudflare runs for us, and you can pick Claude Haiku instead. I ran the same requests through both and I have been impressed by Inkling. It takes longer and usually uses more credits, and in some of those edits it did the better job. Haiku is quicker. They don't make the same choices, so if one doesn't give you what you pictured, start a new chat and ask the other.
+A new chat starts on Claude Haiku, and you can pick [Inkling](/chat#models), which Cloudflare runs for us, instead. When the chat opened it was the other way around. I ran the same requests through both and I have been impressed by Inkling. It takes longer and usually uses more credits, and in some of those edits it did the better job. Haiku is quicker. They don't make the same choices, so if one doesn't give you what you pictured, start a new chat and ask the other.
 
 ## Your photos and your chats
 
