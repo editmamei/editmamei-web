@@ -7,7 +7,7 @@
 	import {
 		CONNECT_ACCOUNT_URL,
 		CONNECT_PRIVACY_URL,
-		CUSTOMER_PORTAL_URL,
+		CONNECT_PRO_URL,
 		GITHUB_CHANGELOG_URL,
 		GITHUB_ISSUES_URL,
 		GITHUB_REPO_URL
@@ -225,13 +225,13 @@
 					</li>
 					<li>
 						<a
-							href={CUSTOMER_PORTAL_URL}
+							href={CONNECT_PRO_URL}
 							data-tracked
 							onclick={() => track('footer-outbound-portal')}
 							rel="noopener"
 							class="inline-block py-1 hover:text-brand hover:underline"
 							>Manage Pro subscription&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"
-								>(opens the Polar customer portal)</span
+								>(opens your account)</span
 							></a
 						>
 					</li>

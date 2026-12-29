@@ -4,12 +4,7 @@
 	import PricingPlans, { type Plan } from '#lib/components/PricingPlans.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { photoshopFeatureFloor } from '#lib/content/photoshop-features.ts';
-	import {
-		CHAT_URL,
-		CONNECT_ACCOUNT_URL,
-		CUSTOMER_PORTAL_URL,
-		TRY_CONNECT_HREF
-	} from '#lib/links.ts';
+	import { CHAT_URL, CONNECT_ACCOUNT_URL, CONNECT_PRO_URL, TRY_CONNECT_HREF } from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
 	import { connectApp, desktopApp, engineApp, faqPage } from '#lib/seo/schema.ts';
 	import { column, outline, textLink } from '#lib/ui.ts';
@@ -19,12 +14,8 @@
 	// the lists say which tools a plan has. Other pages name a price and lead here. A credit is never defined in
 	// public copy (owner rule): what one buys can change as the tools do.
 
-	// PRODUCTION Polar checkout links (org `editmamei`), made via POST /v1/checkout-links/. Checkout shows the
-	// early-adopter prices directly, with no code needed.
-	const CHECKOUT = {
-		monthly: 'https://buy.polar.sh/polar_cl_pgvSZTf2YwHmfTkRJl7ubotud3O59hKmEykhn1L3qZh',
-		annual: 'https://buy.polar.sh/polar_cl_ci0ZpYCKh1KNht5eS6xnvHYkRV7TcX1LDh13L1HGBZb'
-	};
+	// Pro is sold in the account alone, by the month and by the year on one page: a checkout begun anywhere else can be
+	// paid with an address the account does not know.
 
 	const gets = (...items: string[]) => items.map((text) => ({ text }));
 
@@ -67,7 +58,7 @@
 				per: 'a month',
 				action: {
 					label: 'Start free trial',
-					href: CHECKOUT.monthly,
+					href: CONNECT_PRO_URL,
 					track: 'desktop-plan-monthly',
 					nofollow: true
 				},
@@ -79,7 +70,7 @@
 				per: 'a year',
 				action: {
 					label: 'Get Pro yearly',
-					href: CHECKOUT.annual,
+					href: CONNECT_PRO_URL,
 					track: 'desktop-plan-annual',
 					nofollow: true
 				},
@@ -234,7 +225,7 @@
 			</div>
 			<p class="mt-6 text-copy">
 				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>, or
-				<a href={CUSTOMER_PORTAL_URL} rel="noopener" class={textLink}>manage your plan</a>.
+				<a href={CONNECT_PRO_URL} class={textLink}>manage your plan</a>.
 			</p>
 		</section>
 		<EditionsTable />

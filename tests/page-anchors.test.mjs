@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,8 @@ const BUILD_DIR = join(
 	'.svelte-kit',
 	'cloudflare'
 );
+/** Pro in the account, for someone signed in and for everyone else. */
+const PRO = 'https://connect.editmamei.com/account/sign-in?next=/account/pro';
 const skip = existsSync(join(BUILD_DIR, 'index.html'))
 	? false
 	: 'the build is absent: run npm run build first to enable these checks';
@@ -206,11 +208,8 @@ test(
 		const to = (label) =>
 			links.filter((a) => text(a) === label).map((a) => a.match(/href="([^"]*)"/)[1]);
 		const [trial, yearly] = [to('Start free trial'), to('Get Pro yearly')];
-		for (const found of [trial, yearly]) {
-			assert.equal(found.length, 1);
-			assert.match(found[0], /^https:\/\/buy\.polar\.sh\/polar_cl_/);
-		}
-		assert.notEqual(trial[0], yearly[0]);
+		// Sold in the account alone, by way of a sign-in that comes back to Pro.
+		assert.deepEqual([trial, yearly], [[PRO], [PRO]]);
 		// One button for each pack size.
 		const account = 'https://connect.editmamei.com/account';
 		assert.deepEqual(to('Buy credits'), [account, account]);
@@ -257,7 +256,13 @@ test('Account in the menu and the footer goes straight to the sign-in at Connect
 	}
 	const manage = anchors(page('pricing.html')).filter((a) => text(a) === 'manage your plan');
 	assert.equal(manage.length, 1);
-	assert.ok(manage[0].includes('href="https://polar.sh/editmamei/portal"'), manage[0]);
+	assert.ok(manage[0].includes(`href="${PRO}"`), manage[0]);
+});
+
+test('no page sells anything past the account', { skip }, () => {
+	const pages = readdirSync(BUILD_DIR, { recursive: true }).filter((f) => f.endsWith('.html'));
+	assert.ok(pages.length > 20, `${pages.length} pages`);
+	for (const file of pages) assert.doesNotMatch(page(file), /buy\.polar\.sh/, file);
 });
 
 test('the old pricing addresses are gone, and redirect to the one page', { skip }, () => {

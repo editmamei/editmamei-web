@@ -1,8 +1,8 @@
 // External account links.
 //
-// PRODUCTION customer portal (Polar org `editmamei`). Customers reach it by
-// entering their purchase email (passwordless) to manage their subscription,
-// payment method, invoices, and activated devices.
+// PRODUCTION customer portal (Polar org `editmamei`), for people with Pro and no
+// Editmamei account: their purchase email opens it, without a password. Everyone
+// else buys and manages Pro in their account (CONNECT_PRO_URL).
 export const CUSTOMER_PORTAL_URL = 'https://polar.sh/editmamei/portal';
 
 // Release artifacts.
@@ -71,6 +71,11 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGexcJ1fvBW-6tnA';
 export const CONNECT_URL = 'https://connect.editmamei.com';
 /** A Connect account's credits, purchases and settings. Asks a visitor to sign in first. */
 export const CONNECT_ACCOUNT_URL = `${CONNECT_URL}/account`;
+/**
+ * Pro in the account: buying it, the key, receipts and cancelling. It goes by way of the sign-in, which passes someone
+ * signed in straight on and brings everyone else, new or not, to the Pro page afterwards.
+ */
+export const CONNECT_PRO_URL = `${CONNECT_URL}/account/sign-in?next=/account/pro`;
 export const CONNECT_MCP_URL = `${CONNECT_URL}/mcp`;
 export const CHATGPT_APP_URL =
 	'https://chatgpt.com/plugins/plugin_asdk_app_6aedbd2d8cc881919acaef935494c0b9';
