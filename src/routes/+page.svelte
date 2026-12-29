@@ -500,8 +500,8 @@
 				>
 			</h2>
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
-				Pick any model you like. The tools stay the same, and the critic measures every result the
-				same way, with no AI model.
+				Pick any model you like. The tools stay the same, and the critic measures what can be
+				measured, with no AI model.
 			</p>
 			<p class="mt-5 max-w-[46rem] text-copy">
 				Here is one photo and one request, given to two of them: “{request}” Both worked in
