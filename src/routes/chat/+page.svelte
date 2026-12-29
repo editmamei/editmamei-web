@@ -39,12 +39,14 @@
 		}
 	];
 
-	// The critic measures only an edit that was planned, and not every one, so it is not promised for all.
 	const team: { expert: Expert; what: string }[] = [
 		{ expert: 'director', what: 'Picks a look and plans the edit when you leave it open.' },
 		{ expert: 'retoucher', what: 'Removes what shouldn’t be there, and repairs what should.' },
 		{ expert: 'colorist', what: 'Sets the light and color, in layers.' },
-		{ expert: 'critic', what: 'Can measure a planned edit against its plan, and say what to fix.' },
+		{
+			expert: 'critic',
+			what: 'Checks the result against what you asked for, and says what to fix.'
+		},
 		{
 			expert: 'designer',
 			what: 'Lays out cards, posters and social posts, with or without a photo.'

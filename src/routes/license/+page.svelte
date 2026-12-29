@@ -174,7 +174,7 @@ If you do not agree, do not activate or use the Software.
        notice in the Software or this Agreement; or
    (e) circumvent, disable, or interfere with any licensing, entitlement, or
        technical protection measure, including to access the Software without
-       a valid paid license.
+       a valid license.
 
 4. Ownership.
    The Software is licensed, not sold. EMBD Artifacts LLC and its licensors

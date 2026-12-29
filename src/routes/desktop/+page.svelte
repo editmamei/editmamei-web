@@ -33,7 +33,10 @@
 		{ expert: 'director', what: 'Picks the look and plans the edit.' },
 		{ expert: 'retoucher', what: 'Removes what shouldn’t be there, and repairs what should.' },
 		{ expert: 'colorist', what: 'Sets the light and color, in layers.' },
-		{ expert: 'critic', what: 'Measures the result against the plan, and says what to fix.' },
+		{
+			expert: 'critic',
+			what: 'Checks the result against what you asked for, and says what to fix.'
+		},
 		{ expert: 'designer', what: 'Lays out posters, cards and ads.' },
 		{ expert: 'filmmaker', what: 'Makes reels, titles and video ads.' },
 		{ expert: 'composer', what: 'Writes the music and sound effects.' },
@@ -46,12 +49,13 @@
 		'Retouching and removing things, in Photoshop and PhotoCraft',
 		'New skies, in Photoshop',
 		'Design with text and layer styles, and shapes in Photoshop and PhotoCraft',
+		'A checklist for every edit, checked again when you save',
 		'The app’s chat, with any AI model you pick'
 	];
 	const pro = [
 		[
 			'Mindsets',
-			'Twelve ways to plan an edit, and a builder for your own. The result is measured against the plan.'
+			'Twelve ways to plan a photo edit and four for designs, and a builder for your own. The critic holds the result to that style and corrects small slips.'
 		],
 		[
 			'Whole shoots',
@@ -183,6 +187,10 @@
 					</li>
 				{/each}
 			</ul>
+			<p class="mt-8 max-w-[46rem] text-copy text-brand/85 md:mt-10">
+				Set how each one works: how strong the edits are, how strict the critic is, your usual fonts
+				and colors. What you ask for always comes first.
+			</p>
 		</div>
 	</section>
 

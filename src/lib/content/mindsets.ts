@@ -126,7 +126,7 @@ export const mindsetExamples: MindsetExample[] = [
 	},
 	{
 		id: 'retoucher',
-		name: 'The Retoucher',
+		name: 'The Portraitist',
 		subject: 'A close-up of a face',
 		line: 'The face: the eyes, then the skin, then the light on it, and what is temporary against what is them.',
 		before: { w: 960, h: 640 },

@@ -2,9 +2,9 @@
 	"_generated": "Do not edit. Regenerate with `node scripts/sync-tools.mjs --source <editmamei>`.",
 	"source": {
 		"package": "editmamei",
-		"version": "2.1.6"
+		"version": "2.2.0"
 	},
-	"snapshotDate": "2026-12-27",
+	"snapshotDate": "2026-12-29",
 	"tools": [
 		{
 			"id": "actions",
@@ -304,8 +304,7 @@
 			"id": "select",
 			"family": "Editing",
 			"edition": "community",
-			"editors": ["photoshop", "gimp", "photocraft"],
-			"editorsNote": "AI modes: Photoshop and PhotoCraft only."
+			"editors": ["photoshop", "gimp", "photocraft"]
 		},
 		{
 			"id": "selection_preview",

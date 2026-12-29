@@ -137,7 +137,7 @@
 		},
 		{
 			q: 'Does Editmamei work with GIMP?',
-			a: 'Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, text, layers and composites, crop and resize, and checkpoints you can restore. It can’t heal, clone, or select a subject or sky yet. The Engine page has a GIMP section on what it does and how to set it up.',
+			a: 'Yes, free, with GIMP 3.2 on Windows, macOS or Linux. GIMP runs in the background with nothing installed into it, so there is no window to watch. You follow the work through previews in chat, and every adjustment stays a live filter in the .xcf you open afterwards. It covers adjustments and effects, selections (a subject, the sky or a thing you name too), text, layers and composites, crop and resize, and checkpoints you can restore. It can’t heal or clone yet. The Engine page has a GIMP section on what it does and how to set it up.',
 			link: { href: '/engine#gimp', label: 'Using GIMP, on the Engine page' }
 		},
 		{

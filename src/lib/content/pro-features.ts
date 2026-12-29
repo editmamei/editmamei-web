@@ -9,7 +9,7 @@ export const PRO_FEATURES: ProFeature[] = [
 	{
 		title: 'Mindsets',
 		detail:
-			'Ask for something open, like "make it better," and the AI edits the way a kind of photographer would: how they would crop the photo, light it and color it. Twelve are built in, and you can make your own. It tells you which mindset it chose and what it plans to change before it starts.'
+			'Ask for something open, like "make it better," and the AI edits the way a kind of photographer would: how they would crop the photo, light it and color it. Twelve are built in for photos and four for designs, and you can make your own. It tells you which mindset it chose and what it plans to change before it starts.'
 	},
 	{
 		title: 'A set of photos that reads as one',

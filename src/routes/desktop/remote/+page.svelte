@@ -30,21 +30,25 @@
 				In Editmamei Desktop, open Account and sign in with the email address you bought Pro with.
 				Remote control then appears on the left. Open it.
 			</li>
-			<li>
-				Add the folders of photos you want to share, and choose where finished photos are saved.
-			</li>
-			<li>
-				Choose what does the work: Photoshop, which starts by itself when it is closed, or
-				PhotoCraft, which is free.
-			</li>
+			<li>Add the folders your photos are in, and choose where finished photos are saved.</li>
 			<li>
 				Press Turn on. Your browser may open so you can sign in again. Use the same email address.
 			</li>
 			<li>
-				On your phone, open {#if CHAT_URL}<a href={CHAT_URL} class={link}>Editmamei Chat</a
-					>{:else}Editmamei Chat{/if}, start a new chat and pick My computer.
+				On your phone, scan the code the app shows, or open {#if CHAT_URL}<a
+						href={CHAT_URL}
+						class={link}>Editmamei Chat</a
+					>{:else}Editmamei Chat{/if}. Sign in with the same account, start a new chat and choose My
+				computer. The first time, press Connect my computer and allow it.
+			</li>
+			<li>
+				Say which photo, and what to do with it: “Open my newest photo and warm up the light.”
 			</li>
 		</ol>
+		<p class={text}>
+			The edits run in Photoshop, which starts by itself when it is closed, or in PhotoCraft, which
+			is free. You choose which one on the same page of the app.
+		</p>
 		<p class={text}>
 			You can close the app’s window. It keeps running, and its icon by the clock (in the menu bar
 			on a Mac) shows that Remote control is on. Keep the computer awake: Windows and Mac computers
@@ -64,6 +68,13 @@
 		</p>
 		<p class={text}>
 			Your account keeps these photos for 24 hours, or in your photo storage if your plan has it.
+		</p>
+
+		<h2 class={h2}>Your stored photos in the app</h2>
+		<p class={text}>
+			With a plan that has photo storage, open Cloud photos in Editmamei Desktop, on Windows or a
+			Mac. Open a photo in your editor, download it, or drop photos on the page to add them, up to
+			100 MB each.
 		</p>
 
 		<h2 class={h2}>See your photo storage in File Explorer</h2>

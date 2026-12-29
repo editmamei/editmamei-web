@@ -31,7 +31,10 @@ export const editionGroups: EditionGroup[] = [
 	{
 		title: 'Pro adds',
 		rows: [
-			proOnly('Mindsets', 'Edits planned the way a kind of photographer works, or your own way'),
+			proOnly(
+				'Mindsets',
+				'Edits planned the way a kind of photographer or designer works, or your own way'
+			),
 			proOnly('A set of photos as one', 'Edit a hero photo, then fit up to 19 more to it'),
 			proOnly(
 				'Folder batch',
@@ -103,6 +106,10 @@ export const editionGroups: EditionGroup[] = [
 				'Raw develop before opening',
 				'Upright, perspective and lens correction, your saved presets, 16-bit. Photoshop only'
 			),
+			both(
+				'A checklist for every edit',
+				'What you asked for, point by point, checked in a review and at every save'
+			),
 			both('Visual checks', 'Previews, region comparison, per-channel histograms'),
 			both('History', 'Undo, redo, inspect history states'),
 			both(
@@ -115,13 +122,17 @@ export const editionGroups: EditionGroup[] = [
 		title: 'GIMP',
 		rows: [
 			both('Adjustments and effects'),
-			both('Selections', 'Shapes, color range and magic wand'),
+			both(
+				'Selections',
+				'Shapes, color range and magic wand, or a subject, the sky or a thing by name'
+			),
 			both('Text'),
 			both('Layer styles', 'Shadow, glow and outline, as editable filters'),
 			both('Layers and composites'),
 			both('Masks'),
 			both('Crop, resize and rotate'),
 			both('Checkpoints', 'Save and restore points in place of undo'),
+			both('A checklist for every edit', 'The same as in Photoshop'),
 			both('Previews and histograms'),
 			both('.xcf save and export'),
 			both('Raw files', 'Developed through darktable or RawTherapee, whichever you have'),

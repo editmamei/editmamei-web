@@ -49,6 +49,7 @@
 				`More than ${photoshopFeatureFloor} Photoshop features`,
 				'Light, color and raw files',
 				'Selections, masks and layers',
+				'Every edit checked against what you asked',
 				'Any AI model you pick',
 				'Photos edited on your computer'
 			)
@@ -85,9 +86,9 @@
 			plus: 'Everything in Free, with:',
 			gets: [
 				{ text: 'Photos on your computer, edited from your phone', id: 'remote-control' },
-				{ text: 'Edits planned in one of twelve styles, or your own', id: 'mindsets' },
+				{ text: 'Edits planned in one of sixteen styles, or your own', id: 'mindsets' },
 				...gets(
-					'Results measured against the plan',
+					'Results held to that style, and small slips corrected',
 					'One look across up to 20 photos',
 					'Posters, ads and posts laid out for you, in layers',
 					'Video ads, reels and titles',

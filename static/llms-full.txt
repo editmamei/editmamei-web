@@ -1,6 +1,6 @@
 # Editmamei Engine: full user documentation
 
-This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.1.6 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
+This file bundles the user docs for Editmamei Engine, the MCP server that lets AI apps edit photos in Adobe Photoshop, GIMP or PhotoCraft on your computer, as plain text for AI assistants and crawlers. Each section is copied from the public repository's docs for the 2.2.0 release, at the path shown in its header, with relative links rewritten to GitHub URLs (on the repository's main branch). The short overview of the Editmamei products is at https://editmamei.com/llms.txt, and Editmamei Connect, the hosted product, describes itself at https://connect.editmamei.com/llms.txt.
 
 Contents: Getting started, Installation, AI apps, FAQ, Pro features, GIMP, PhotoCraft, Troubleshooting, Privacy and data handling.
 
@@ -849,7 +849,7 @@ Not with Photoshop. Editmamei drives Photoshop through Windows COM automation or
 
 ### Does Editmamei work with GIMP?
 
-Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, geometric masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets, folder batch and graphics. Videos and sound need no editor, and [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) says where the rest works.
+Yes. Editmamei can drive GIMP headless as a second editor, on Windows, macOS, or Linux, with GIMP 3.2. Use it when you ask for GIMP, or when Photoshop isn't available. It covers a smaller slice of editing than the Photoshop side today: documents, layers and composites, non-destructive adjustments and effects, selections by shape or by name, masks, crop/resize/rotate/flip, checkpoints, and the same kind of preview/histogram verification. The tools have the same names in both editors; a few options only exist in one (the [tools list](https://github.com/editmamei/editmamei/blob/main/docs/tools.md) says which). See [docs/gimp.md](https://github.com/editmamei/editmamei/blob/main/docs/gimp.md) for requirements, detection, and what it can't do yet. In GIMP, Pro adds mindsets, photo sets, folder batch and graphics. Videos and sound need no editor, and [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) says where the rest works.
 
 ### Does it need an internet connection?
 
@@ -916,7 +916,7 @@ This is a property of the AI client, not of Editmamei or Photoshop. Two things h
 
 ### What's the difference between Community and Pro?
 
-See the full breakdown in [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md). Short version: Community covers the full working-photographer editing surface: documents, layers, layer transforms and straightening, non-destructive adjustment layers, filters, content-aware retouch, layer styles, masks, selections (including Photoshop's Select Subject and Select Sky), shape layers and pen paths, channel compositing, on-device scene awareness, per-channel histograms and visual verification, history, text, image placement, and your recorded Photoshop Actions. Camera Raw as a re-editable Smart Filter and raw files developed before they open are free too. Placement, object edits, removing a named object, text on an object and named-object selection are all free. Pro adds **mindsets** (edits planned the way a kind of photographer would work, in Photoshop, GIMP and PhotoCraft), **photo sets** edited as one, **folder batch** in Photoshop, GIMP or PhotoCraft, **graphics, videos and sound**, **mark up** the photo, **warp**, and **ExtendScript scripting**. The [main README](https://github.com/editmamei/editmamei/blob/main/README.md#free-and-pro) carries the same split at a glance; [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) is the canonical version.
+See the full breakdown in [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md). Short version: Community covers the full working-photographer editing surface: documents, layers, layer transforms and straightening, non-destructive adjustment layers, filters, content-aware retouch, layer styles, masks, selections (including Photoshop's Select Subject and Select Sky), shape layers and pen paths, channel compositing, on-device scene awareness, per-channel histograms and visual verification, history, text, image placement, and your recorded Photoshop Actions. Camera Raw as a re-editable Smart Filter and raw files developed before they open are free too. Placement, object edits, removing a named object, text on an object and named-object selection are all free. Pro adds **mindsets** (edits planned the way a kind of photographer would work, in Photoshop, GIMP and PhotoCraft), **photo sets** edited as one, **folder batch** in Photoshop, GIMP or PhotoCraft, **graphics, videos and sound**, **mark up** the photo, **warp**, and **ExtendScript scripting**. In Editmamei Desktop on Windows or a Mac, Pro also has **Remote control**: edit the photos on your computer from your phone. The [main README](https://github.com/editmamei/editmamei/blob/main/README.md#free-and-pro) carries the same split at a glance; [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md) is the canonical version.
 
 ### Can it drive Camera Raw?
 
@@ -1006,14 +1006,14 @@ The Community edition covers the core editing surface most photographers need da
 - **Layer transforms and straightening:** `transform_layer` moves, scales, rotates, fits and skews a layer, and in Photoshop and PhotoCraft distorts it onto four corners (a poster onto a wall, a screen in a photo), which Photoshop can take from a selection. `transform_image` straightens a tilted phone shot
 - **Content-aware retouch:** `retouch` runs Content-Aware Fill, Patch and Content-Aware Move in Photoshop and PhotoCraft, each against a selection the AI can verify first
 - **Remove a thing by name:** `retouch` with `object` ("the person on the right") finds the object on your machine and fills it, its whole box or just its outline, whichever suits the photo
-- **Objects, by name and by box:** `find_objects` finds faces and everyday objects and returns each one's box, on your machine. `select` with `mode=object` turns a box into a selection, and `mode=named_object` turns a label into one. These run in Photoshop and PhotoCraft and are free
+- **Objects, by name and by box:** `find_objects` finds faces and everyday objects and returns each one's box, on your machine. `select` with `mode=object` turns a box into a selection, and `mode=named_object` turns a label into one. The two selections run in every editor, `find_objects` in Photoshop and PhotoCraft, and all are free
 - **Text, including on an object:** `text` creates and edits live text layers (font, size, color, alignment, a fixed box), and in Photoshop sets text on a named object, sized to its width
 - **History:** `history` undoes and redoes in Photoshop and PhotoCraft, and keeps checkpoints in every editor
 - **Visual verification:** `preview` returns JPEGs inline; `compare` measures regions; `get_histogram` returns 256-bin per-channel histograms with mean, stdev and median
-- **Document insight:** `inspect` reads camera metadata (make, model, lens, ISO, focal length, GPS), the layer tree, history and fonts, lists the open documents, and `status` gives a capability overview
-- **Image placement:** `place_image` adds image files to the document
+- **Document insight:** `inspect` reads camera metadata (make, model, lens, ISO, focal length, GPS), the layer tree, history and fonts, and lists the open documents; `status` says which editors are connected, and `tool_guide` lists every tool
+- **Image placement:** `place_image` adds image files to the document, and `op=cut_out` takes one thing out of another photo and places it with a mask
 - **Scene awareness, on your machine:** `read_scene` measures the horizon and the tonal zones, and finds objects and faces
-- **AI selections and sky replacement:** `select` with `mode=subject` or `mode=sky` (Photoshop's Sensei selections, or PhotoCraft's own), each returning the same feedback as every other selection so the AI can verify before committing, plus `replace_sky` (Photoshop) to swap a sky from a preset or your own file
+- **AI selections and sky replacement:** `select` with `mode=subject` or `mode=sky` (Photoshop's Sensei selections; in PhotoCraft and GIMP, a model that runs on your machine finds the subject, and in GIMP the sky too, which PhotoCraft finds itself), each returning the same feedback as every other selection so the AI can verify before committing, plus `replace_sky` (Photoshop) to swap a sky from a preset or your own file
 - **Relight (Photoshop 28 and later):** `relight` adds up to three lights to a photo with Photoshop's generative Relight, as a new layer above the original, or re-renders an existing Relight layer in place. A free preview (Windows for now) shows Photoshop's own low-resolution look at the lights first, with nothing rendered. Each render, an in-place edit included, spends 30 Adobe Firefly generative credits from your Adobe account, so you're asked first every time, and the whole feature can be turned off in [settings](https://github.com/editmamei/editmamei/blob/main/docs/mcp-reference.md#settings)
 - **Vector shapes and pen paths (Photoshop and PhotoCraft):** `shape` (rectangle, ellipse, line) and `path` (editable paths, path-to-selection and back), with vector masks through `layer_mask` in Photoshop
 - **Channel compositing (Photoshop and PhotoCraft):** `apply_image` for luminosity blends and channel-math masks, plus saved selections
@@ -1050,13 +1050,17 @@ Scope note, honestly: HEIC is not included. Photoshop opens HEIC by a route that
 
 ## What Pro adds to Editmamei
 
-Pro adds mindsets, photo sets edited as one, folder batch, graphics, videos and sound, mark up, warp and scripting.
+Pro adds mindsets, photo sets edited as one, folder batch, graphics, videos and sound, mark up, warp and scripting. In Editmamei Desktop, it also adds Remote control.
+
+### The checklist, for everyone
+
+Every edit starts with a plan, with or without Pro. Your AI writes down what you asked for as a short checklist and hands it to `plan_edit`. At a review, and each time it saves, Editmamei checks the edit against that list: is the cup white now, is the photo brighter, does it have the shape you asked for, is every word on the poster. What can be measured is measured. The rest it gives your AI to look at. It also says when an edit gave the photo a new color cast, washed out its bright parts or turned its blacks gray, and when text on a design runs off the page or over other text. It only reports: it never stops a save and never changes the photo.
 
 ### Mindsets
 
-Ask for something open, like "make it better," and your AI edits the way a particular kind of photographer would: how they would crop the photo, light it and color it. Twelve mindsets are built in, from the Family Photographer and the Darkroom Printer to the Street Photographer and the Retoucher. Your AI picks the one that fits the photo, or you name one, and it tells you which it chose and what it plans to change before it starts.
+Ask for something open, like "make it better," and your AI edits the way a particular kind of photographer would: how they would crop the photo, light it and color it. Twelve mindsets for photos are built in, from the Family Photographer and the Darkroom Printer to the Street Photographer and the Portraitist. Your AI picks the one that fits the photo, or you name one, and it tells you which it chose and what it plans to change before it starts.
 
-- `plan_edit`: find the mindset that fits the photo or your words (`op=find`), plan the edit (`op=plan`), and review the result against the plan (`op=review`).
+- `plan_edit`: find the mindset that fits the photo or your words (`op=find`), plan the edit (`op=plan`), and review the result against the plan (`op=review`). For a poster, a flyer, a menu, an ad, a schedule or a book cover, `job=design` plans the page: its words, type and layout. Four mindsets make only designs: the Headliner (posters and events), the Typographer (covers and invitations), the Brand Keeper (ads and brand) and the Wayfinder (menus and information). The Art Director makes any other. A new one needs nothing open, and can be made around a photo. Without Pro, it keeps the checklist, and gives your AI a general plan for a good edit or design instead, with a critique to run and what to check it by.
 - `my_mindset`: make a mindset of your own by answering a few questions, in a panel when your AI app shows one. Each is kept as a `.mindset` file in `~/.editmamei/mindsets`; copy the file to share it, or copy one in to use it.
 
 Mindsets work in Photoshop, GIMP and PhotoCraft.
@@ -1098,6 +1102,10 @@ Fonts and recorded instruments are downloaded the first time they are needed, an
 ### Scripting
 
 - `execute_script`: the escape hatch, arbitrary ExtendScript in Photoshop, or PhotoCraft's own commands, for when no specific tool fits
+
+### Remote control, in Editmamei Desktop
+
+Edit the photos on your computer from your phone or another device, in Editmamei Chat or another AI app. In Editmamei Desktop, sign in under Account with the email you bought Pro with. Remote control then appears on the left: choose the folders to share and turn it on. Photoshop or PhotoCraft does the work on your computer, and the photo files stay there unless you switch on sending them. It needs Windows or a Mac, and the computer has to be on. The edits take no Editmamei credits, there is a monthly limit on how many steps AI apps can take, and the AI in Editmamei Chat uses credits. Setup: [editmamei.com/desktop/remote](https://editmamei.com/desktop/remote). What leaves your computer: [the privacy policy](https://editmamei.com/privacy#remote-control).
 
 ---
 
@@ -1262,6 +1270,12 @@ metadata (including any GPS location); exporting to another format removes it.
   (`layer_mask`), and check the result
   in a rendered preview (`selection_preview`). A selection confines an adjustment or effect
   when you make it first, or when you pass `mask_from_selection`.
+- **Selecting by name:** `select` with `mode=named_object` ("dog"), `mode=object` (a box around the thing),
+  `mode=subject` or `mode=sky`. A model that comes with Editmamei finds it on your computer, and the edge
+  follows hair and fur. A very large photo takes noticeably longer. The names it knows are everyday
+  things. For anything else, give a box.
+- **Cutting out:** `place_image` with `op=cut_out` takes a person or a thing out of a file or another open
+  photo and places it as a layer with a mask, with a soft shadow if you want one.
 - **Text:** live text layers you can create and restyle later, with content, font, color and
   alignment (`text`). Give a layer a box and its text wraps inside it; with `fit`, the size
   is the largest that fits the box.
@@ -1279,7 +1293,7 @@ metadata (including any GPS location); exporting to another format removes it.
 ## What it can't do yet
 
 - No heal, clone, or content-aware retouch.
-- No AI-backed selection (subject, sky, object): GIMP has no Sensei-equivalent built in, so selections are geometric, color-based or gradient.
+- No selection by luminance range, skin tones, focus area or out-of-gamut colors.
 - No step-by-step undo: use checkpoints instead (see below).
 - Raw camera files (DNG, CR2, CR3, NEF, ARW, and the like) open through `develop` with `op=open_raw`, which uses the best raw developer found on the computer (darktable or RawTherapee). Camera Raw's own develop options are Photoshop-only.
 
@@ -1343,7 +1357,7 @@ Reinstall GIMP with Python support enabled (`python-fu-eval` must be available).
 
 ### What Pro adds here
 
-In GIMP, Pro adds mindsets (`plan_edit`, `my_mindset`), photo sets (`edit_set` with `editor=gimp`) and
+The checklist of `plan_edit` works in GIMP without Pro. Pro adds mindsets (`plan_edit`, `my_mindset`), photo sets (`edit_set` with `editor=gimp`) and
 folder batch (`batch`). Pro's warp and scripting work in Photoshop and PhotoCraft. See [pro-features.md](https://github.com/editmamei/editmamei/blob/main/docs/pro-features.md).
 
 
@@ -1454,6 +1468,7 @@ Most tools and ops run the same as in Photoshop. The [tools list](https://github
 - An adjustment that names a `layer` changes that layer alone: it is clipped to it. Without `layer`, it changes everything below it. A layer that is clipped to another shares its adjustments with that one, and the result says so.
 - Clarity is a Camera Raw Smart Filter, because PhotoCraft has no Clarity adjustment layer. It keeps to the selection, but only as the layer's first live effect: PhotoCraft gives all of a layer's live effects one mask. Clarity is refused where that mask would put it in the wrong place.
 - `retouch` puts its repairs on one copy of the layer, "Name (retouch)", so the next repair adds to the last. Hide the copy to see the original. A `fill` with `opacity` or `blend_mode` gets a layer of its own.
+- `select` finds things (`mode=subject`, `object`, `named_object`) with a model that comes with Editmamei and runs on your computer. PhotoCraft's own finder is used for the sky, and to locate a subject the model has no name for.
 - `modify_selection op=refine_edge` with `decontaminate` adds a masked copy of the layer with clean edge colors. The original stays visible: hide it to see the cut-out.
 - Settings PhotoCraft has no control for are left out of the tool list when it is the only editor Editmamei runs. Where Editmamei also offers Photoshop or GIMP, the list keeps them, and PhotoCraft refuses them by name.
 - `relight` adds one light, kept as an editable filter.
@@ -1532,6 +1547,10 @@ Read the reason in brackets and follow the matching row:
 | `revoked` / `disabled` | The license is no longer active | Check your subscription status. Once it's running again, run `editmamei license` to re-check it, then restart your AI client so the Pro tools load. |
 | `activation-removed` | This device was removed from your license | If you removed it on purpose, also clear the key from your AI client's settings if it's set there, or Pro will activate on this device again. Otherwise, if your license is on its maximum of 2 devices, remove one in your account portal (the "Manage" link in your purchase email). Then run `editmamei activate YOUR-KEY` and restart your AI client so the Pro tools load. If your key is set in your AI client's settings, restarting the client is enough. |
 | `expired` | The license has an end date that has passed | Renew, then run `editmamei activate YOUR-KEY` and restart your AI client so the Pro tools load. |
+
+If a last line says that **the license server no longer accepts this key**, the reason above it is not about your
+connection or your clock. If your plan changed, run `editmamei activate YOUR-KEY` with the key from your newest purchase email.
+Otherwise check your subscription status.
 
 If `editmamei license` says **"No license activated on this device"** instead of printing the
 block above, there's no license stored here at all. See [Activating Pro](https://github.com/editmamei/editmamei/blob/main/docs/installation.md#pro).

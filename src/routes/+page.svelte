@@ -165,7 +165,7 @@
 				<li class={card}>
 					{@render pair('director', 'A mountain lake')}
 					{@render named('director')}
-					<p class={does}>Picks the look and plans the work. Twelve styles, or teach it yours.</p>
+					<p class={does}>Picks the look and plans the work. Sixteen styles, or teach it yours.</p>
 					<p class={about}>
 						This style is the Darkroom Printer. It starts with where the light falls.
 					</p>
@@ -500,8 +500,8 @@
 				>
 			</h2>
 			<p class="mt-6 max-w-[42.5rem] text-lead text-pretty md:mt-9">
-				Pick any model you like. The tools stay the same, and the critic checks the result by
-				measuring it, with no AI model.
+				Pick any model you like. The tools stay the same, and the critic measures every result the
+				same way, with no AI model.
 			</p>
 			<p class="mt-5 max-w-[46rem] text-copy">
 				Here is one photo and one request, given to two of them: “{request}” Both worked in

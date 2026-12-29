@@ -76,7 +76,7 @@
 	];
 	const gimpNotYet = [
 		'Healing, cloning and content-aware retouching.',
-		'AI selection of a subject, sky or object. Selections are geometric, color-based or gradients.',
+		'Selections by brightness, skin tone or focus.',
 		'Step-by-step undo. Checkpoints take its place.',
 		'Raw camera files, unless darktable or RawTherapee is installed on the computer.'
 	];

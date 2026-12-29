@@ -207,7 +207,7 @@
 					{#each mindsets as m (m)}<li class="border-t border-brand/20 py-3">The {m}</li>{/each}
 				</ul>
 				<p class="mt-6 max-w-[42rem] text-copy text-brand/85">
-					These are six of the twelve. Connect calls them mindsets. You can name one, or turn them
+					These are six of the sixteen. Connect calls them mindsets. You can name one, or turn them
 					off in your settings.
 					<a
 						href="/blog/editmamei-connect-mindsets"
