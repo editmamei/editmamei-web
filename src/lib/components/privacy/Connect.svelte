@@ -107,7 +107,8 @@
 		conversation is ours to handle, and <a href="#chat">the next chapter</a> says how. We never receive
 		your card details. There are no advertising or tracking cookies: the account pages set one cookie
 		that keeps you signed in, and an invite link sets one that remembers its code for 30 days. It is used
-		only if you then sign up: to give the person who invited you their credits.
+		only if you then sign up: to give the person who invited you their credits. Signing in to Editmamei
+		Chat also sets one that lasts 15 minutes, so you can link your computer without signing in again.
 	</p>
 
 	<h3 id="connect-use">What we use it for</h3>
