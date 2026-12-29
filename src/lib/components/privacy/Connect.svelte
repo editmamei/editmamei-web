@@ -27,12 +27,16 @@
 		or what they show.
 	</p>
 	<p>
-		<strong>Your computer, if you use Remote control.</strong> The name it gives itself, the public half
-		of its key, when you added it, when it was last connected, and whether your plan includes it. If a
-		computer sends our relay something it should not, it is kept out for up to a day, and we keep how
-		often that happened. For each thing an AI app does on it, our logs keep what kind of step it was,
-		whether it worked and how long it took. They don't say whose computer it was, or hold a file name,
-		a setting or a picture.
+		<strong
+			>Your computers, if you use Remote control or see your stored photos in Editmamei Desktop.</strong
+		>
+		For each of up to five: the name it gives itself, the public half of its key, when you added it, whether
+		it has Remote control, and whether your plan includes it. For Remote control, also when it last connected.
+		An AI app you allowed is told that time when it asks for an edit and the computer is away. If a computer
+		sends our relay something it should not, it is kept out for up to a day, and we keep how often that
+		happened. For each thing an AI app does on it, our logs keep what kind of step it was, whether it
+		worked and how long it took. They don't say whose computer it was, or hold a file name, a setting
+		or a picture.
 	</p>
 	<p>
 		<strong>Photos that go to and from your computer.</strong> If you switch it on in Editmamei Desktop,
@@ -206,10 +210,11 @@
 				></tr
 			>
 			<tr
-				><td>Your computer's name, public key and dates, and how often it was kept out</td><td
-					>Until you remove it in Settings, forget it in the app, or delete your account. If our
-					relay cannot be reached at that moment, we keep the computer's or account's ID until it
-					can, to take the computer off there too.</td
+				><td>Your computers' names, public keys and dates, and how often one was kept out</td><td
+					>Until you remove them in Settings, forget them in the app, or delete your account. If you
+					add a sixth, one without Remote control is removed. If our relay cannot be reached at that
+					moment, we keep the computer's or account's ID until it can, to take the computer off
+					there too.</td
 				></tr
 			>
 			<tr

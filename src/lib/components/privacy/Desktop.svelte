@@ -670,7 +670,9 @@
 				<td class="py-3">Until you delete them</td>
 			</tr>
 			<tr class="border-b border-brand/20">
-				<td class="py-3 pr-4">The key that identifies this computer for Remote control</td>
+				<td class="py-3 pr-4"
+					>The key that identifies this computer for Remote control and your stored photos</td
+				>
 				<td class="py-3 pr-4">Your system keychain, as above</td>
 				<td class="py-3">Until you forget the computer in the app</td>
 			</tr>
