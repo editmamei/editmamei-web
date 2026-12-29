@@ -230,7 +230,8 @@
 			<tr
 				><td>A fingerprint of a deleted account's email address</td><td
 					>30 days. It is a one-way hash, kept only so that a new account on the same address does
-					not get the sign-up credits again. We can't read the address from it.</td
+					not get the sign-up credits and the first month's free credits again. We can't read the
+					address from it.</td
 				></tr
 			>
 		</tbody>
