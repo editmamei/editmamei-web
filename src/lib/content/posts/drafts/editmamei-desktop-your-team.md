@@ -15,9 +15,9 @@ work.
 
 ## Every edit gets a checklist
 
-Ask for a whiter cup, a tighter crop and less yellow, and the director writes that down as three
-points before anything changes. When you save, the critic goes through them. Is the cup white? Is the
-crop the shape you asked for? Is the yellow gone?
+Ask for an upright flyer for a mushroom walk, with the day, the time and where to meet. The director
+writes each of those down before anything is drawn. When you save, the critic goes through the list.
+Is the flyer upright? Are the day and the time on it? Does it say where to meet?
 
 What can be measured is measured. Your AI looks at the rest. The critic also tells you about damage
 nobody asked for, such as a color cast, washed-out whites or text that runs off the page. It never
