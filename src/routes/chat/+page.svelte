@@ -81,8 +81,8 @@
 		}
 	];
 
-	// Both can do the same work with the same editing behind them, so they are described as equals. Time and credits are from our own
-	// runs of the same requests on both (2026-12-22). What each company keeps is its own policy: check it before changing the words.
+	// They can all do the same work with the same editing behind them, so they are described as equals. Time and credits are from our
+	// own runs of the same requests on them (2026-12-22, and 2026-12-29 for GPT-6 Luna). What each company keeps is its own policy: check it before changing the words.
 	const models = [
 		{
 			name: 'Claude Haiku',
@@ -103,6 +103,28 @@
 				{
 					label: 'When it’s busy',
 					text: 'It has a limit of its own, so it can be free when Inkling is busy.'
+				}
+			]
+		},
+		{
+			name: 'GPT-6 Luna',
+			pick: 'Takes its time over each step.',
+			facts: [
+				{
+					label: 'Time and credits',
+					text: 'It takes longer than Claude Haiku. Many edits use about the same credits, and a harder one can use more.'
+				},
+				{
+					label: 'Privacy',
+					text: 'OpenAI makes it. We send your words and previews with zero data retention on, so they aren’t stored once the model has answered, unless the law requires it. A picture that its safety check flags as possible child sexual abuse is kept for review.',
+					link: {
+						href: 'https://developers.openai.com/api/docs/guides/your-data',
+						text: 'OpenAI’s data controls page'
+					}
+				},
+				{
+					label: 'When it’s busy',
+					text: 'It doesn’t share Inkling’s line, so it can be free when Inkling is busy.'
 				}
 			]
 		},
@@ -301,13 +323,13 @@
 		aria-labelledby="models-title"
 	>
 		<div class={column}>
-			<h2 id="models-title" class="{heading} text-white">Two AI models. The same studio.</h2>
+			<h2 id="models-title" class="{heading} text-white">Three AI models. The same studio.</h2>
 			<p class="mt-4 max-w-[42rem] text-lead text-paper/80 md:mt-5">
-				The model reads your request, looks at the photo and works the editing tools. Both can do
-				everything the chat does, and they don’t always make the same choices. If one doesn’t give
-				you what you pictured, ask the other.
+				The model reads your request, looks at the photo and works the editing tools. All three can
+				do everything the chat does, and they don’t always make the same choices. If one doesn’t
+				give you what you pictured, ask another.
 			</p>
-			<div class="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 md:gap-12">
+			<div class="mt-8 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-8 lg:gap-12">
 				{#each models as m (m.name)}
 					<div class="border-t-2 border-accent pt-5">
 						<h3 class="text-card font-bold text-white">{m.name}</h3>
@@ -334,13 +356,14 @@
 				{/each}
 			</div>
 			<p class="mt-10 max-w-[46rem] text-copy text-paper/80">
-				<strong class="text-white">Editmamei doesn’t log your conversation with either one.</strong>
+				<strong class="text-white">Editmamei doesn’t log your conversation with any of them.</strong
+				>
 				The chat you have open is held on our server so your edit can finish, and it’s deleted 24 hours
 				after you last use it.
 			</p>
 			<p class="mt-4 max-w-[46rem] text-copy text-paper/80">
 				You pick the model under the message box. A chat stays on the model it started with, so
-				picking the other one starts a new chat.
+				picking another one starts a new chat.
 			</p>
 		</div>
 	</section>

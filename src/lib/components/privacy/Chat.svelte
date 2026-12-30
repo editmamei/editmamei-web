@@ -15,7 +15,7 @@
 		Each time the AI answers, it gets the conversation so far: what you wrote, its own replies, the
 		editing steps and what they returned, and the newest previews of your photo. Which company runs
 		the model depends on the one shown in the message box. A new chat starts on Claude Haiku, and
-		you can pick the other one there:
+		you can pick another one there:
 	</p>
 	<ul>
 		<li>
@@ -26,6 +26,15 @@
 				href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
 				rel="noopener noreferrer">Its data retention page</a
 			> says for how long.
+		</li>
+		<li>
+			<strong>GPT-6 Luna</strong> is made by OpenAI. We reach it through Cloudflare, with zero data
+			retention on: the conversation isn't stored once the model has answered. OpenAI may still keep
+			something where the law requires it, and it keeps a picture that its safety check flags as
+			possible child sexual abuse, so that a person can review it.
+			<a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener noreferrer"
+				>Its data controls page</a
+			> says more.
 		</li>
 		<li>
 			<strong>Inkling</strong> is run by Cloudflare for us. See
