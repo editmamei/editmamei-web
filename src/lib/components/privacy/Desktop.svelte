@@ -93,6 +93,10 @@
 		photo's GPS position.
 	</li>
 	<li>
+		What is in your cloud photos, when the assistant looks there: the names, albums, sizes and dates
+		of the photos.
+	</li>
+	<li>
 		The chat's instructions to the model. These include the paths of your working folder, your
 		temporary folder and the folder where the app saves files. A path like this often includes your
 		user name on the computer.
