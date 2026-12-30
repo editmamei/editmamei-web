@@ -116,7 +116,7 @@
 				},
 				{
 					label: 'Privacy',
-					text: 'OpenAI makes it. We send your words and previews with zero data retention on, so they aren’t stored once the model has answered, unless the law requires it. A picture that its safety check flags as possible child sexual abuse is kept for review.',
+					text: 'OpenAI makes it. We send your words and previews with zero data retention on, so they aren’t stored once the model has answered, unless the law requires it or a safety check flags a picture.',
 					link: {
 						href: 'https://developers.openai.com/api/docs/guides/your-data',
 						text: 'OpenAI’s data controls page'
