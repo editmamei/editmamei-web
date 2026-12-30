@@ -431,10 +431,11 @@
 	</li>
 	<li>
 		<strong class="font-semibold text-brand">App updates.</strong>
-		The app can check for a new version when it opens. This is on for new installs. If you already had
-		the app, it asks you first and stays off until you say yes. Change it in Settings, then General, under
-		Check for app updates at launch. App versions without that setting check only when you press Check
-		for updates, which always works. The app asks
+		The app can check for a new version of itself when it opens, and once a day while it stays open. This
+		is on for new installs. If you already had the app, it asks you first and stays off until you say
+		yes. Change it in Settings, then General, under Check for app updates (Check for app updates at launch
+		in versions before 0.12.8, which check only when they open). App versions without that setting check
+		only when you press Check for updates, which always works. The app asks
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>downloads.editmamei.com</code
 		>
@@ -482,7 +483,8 @@
 		<strong class="font-semibold text-brand">Your Editmamei account (only if you sign in).</strong>
 		Signing in from the app opens the sign-in page of Editmamei Connect, which holds your account, in
 		your browser. The app keeps the sign-in in your system keychain. While you are signed in, the app
-		asks Connect for your list of photos when you open Cloud photos, and downloads a photo you pick to
+		asks Connect for the Photos page and your list of photos when you open Cloud photos, and passes on
+		what you change there, such as a name, an album or the trash. It downloads a photo you pick to
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>~/.editmamei/connect</code
 		>. Signing out asks Connect to end the sign-in. Cloud photos uploads a photo to your account
