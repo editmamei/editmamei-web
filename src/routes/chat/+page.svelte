@@ -365,6 +365,9 @@
 				You pick the model under the message box. A chat stays on the model it started with, so
 				picking another one starts a new chat.
 			</p>
+			<p class="mt-8 max-w-[46rem] text-fine text-paper/75">
+				Editmamei is an independent product, not affiliated with OpenAI or Anthropic.
+			</p>
 		</div>
 	</section>
 
