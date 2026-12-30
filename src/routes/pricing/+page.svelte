@@ -252,7 +252,7 @@
 		},
 		{
 			q: 'How are the videos and the music made?',
-			a: 'Your AI writes them, and Editmamei makes them on your computer. A video is written as a page and drawn frame by frame. Music and sound effects are written as notes and played on recorded instruments or synthesizers. No image, video or music model makes them.'
+			a: 'Your AI writes them, and Editmamei makes them on your computer. A video is written as a page and drawn frame by frame. Music is written as notes, and music and sound effects are played on recorded instruments or synthesizers. No image, video or music model makes them.'
 		},
 		{
 			q: 'Do unused credits carry over?',
