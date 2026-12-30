@@ -8,6 +8,7 @@
 		CONNECT_ACCOUNT_URL,
 		CONNECT_PRIVACY_URL,
 		CONNECT_PRO_URL,
+		CONNECT_TERMS_URL,
 		GITHUB_CHANGELOG_URL,
 		GITHUB_ISSUES_URL,
 		GITHUB_REPO_URL
@@ -254,6 +255,7 @@
 			</p>
 			<p class="flex flex-wrap items-center gap-x-4 gap-y-1">
 				<a href="/privacy" class="hover:text-brand hover:underline">Privacy</a>
+				<a href={CONNECT_TERMS_URL} class="hover:text-brand hover:underline">Terms</a>
 				<button
 					onclick={() => cookieConsent.reopen()}
 					class="cursor-pointer hover:text-brand hover:underline"

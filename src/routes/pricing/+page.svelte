@@ -9,6 +9,7 @@
 		CONNECT_BUY_PLANS_URL,
 		CONNECT_BUY_PRO_URL,
 		CONNECT_PRO_URL,
+		CONNECT_TERMS_URL,
 		TRY_CONNECT_HREF
 	} from '#lib/links.ts';
 	import { price } from '#lib/pricing/price.ts';
@@ -125,12 +126,12 @@
 				},
 				{
 					name: 'Video',
-					what: 'Reels, video ads and titles, in up to 4K.',
+					what: 'Reels, video ads and titles, in up to 4K. Drawn on your computer, not by a video model.',
 					href: '/desktop#reels'
 				},
 				{
 					name: 'Music and sound effects',
-					what: 'Up to 3 minutes, alone or under your video.',
+					what: 'Up to 3 minutes, alone or under your video. Played on your computer, not by a music model.',
 					href: '/desktop#sound'
 				},
 				{
@@ -250,6 +251,10 @@
 			a: `In Claude, ChatGPT and other AI apps, the model runs on your own plan. In Desktop’s chat, you pick the provider, or run a free model on your own computer.${CHAT_URL ? ' Editmamei Chat brings its own AI, paid with your credits.' : ''}`
 		},
 		{
+			q: 'How are the videos and the music made?',
+			a: 'Your AI writes them, and Editmamei makes them on your computer. A video is written as a page and drawn frame by frame. Music is written as notes, and music and sound effects are played on recorded instruments or synthesizers. No image, video or music model makes them.'
+		},
+		{
 			q: 'Do unused credits carry over?',
 			a: 'The credits in Pro Plus and Pro Max start fresh each month, in place of the free monthly ones. What is left does not carry over, and it ends with the plan. Credits you buy in a pack don’t expire while your account is open.'
 		},
@@ -276,6 +281,10 @@
 		{
 			q: 'Does the free trial need a card?',
 			a: 'Yes. The 7-day trial is on Pro’s monthly plan, and it turns into that plan automatically unless you cancel during the trial. Pro Plus and Pro Max have no trial.'
+		},
+		{
+			q: 'Can I get a refund?',
+			a: 'All purchases are final. We don’t refund plans or credits, used or unused, except where the law requires it. To try Pro first, start the 7-day trial and cancel before it ends, and you pay nothing. You can cancel any plan in your account, and it runs to the end of the time you paid for.'
 		},
 		{
 			q: 'Does one subscription cover Desktop and the Engine?',
@@ -371,6 +380,10 @@
 				Already have Pro? <a href="/desktop/activate" class={textLink}>Activate it</a>,
 				<a href={CONNECT_PRO_URL} class={textLink}>manage your plan</a>, or
 				<a href="/desktop/remote" class={textLink}>set up Remote control</a>.
+			</p>
+			<p class="mt-3 text-copy">
+				Before you buy, read the <a href={CONNECT_TERMS_URL} class={textLink}>Terms of Service</a>
+				and the <a href="/license" class={textLink}>Pro license</a>.
 			</p>
 		</section>
 		<EditionsTable />

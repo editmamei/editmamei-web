@@ -127,11 +127,11 @@ SOFTWARE.`;
 	//
 	// Retained from the prior single-agreement text that used to cover the
 	// whole npm package, rescoped to the Pro module and subscription now that
-	// Community Edition is licensed separately under FSL-1.1-MIT above. The
-	// substantive terms (restrictions, ownership, warranty, liability) are
-	// unchanged; only the definition of "the Software" and the license-grant/
-	// validity language were narrowed to Pro.
+	// Community Edition is licensed separately under FSL-1.1-MIT above. Any
+	// change to its words needs a new "Last updated" date.
 	const PRO_LICENSE_TEXT = `Editmamei Pro License Agreement
+
+Last updated: December 30, 2026
 
 Copyright (c) 2026 EMBD Artifacts LLC. All rights reserved.
 
@@ -149,8 +149,7 @@ If you do not agree, do not activate or use the Software.
    license, EMBD Artifacts LLC grants you a personal, worldwide,
    royalty-free, non-exclusive, non-transferable, and revocable license to
    install and use the Software on devices you own or control, for your own
-   personal or commercial photo-editing work, for as long as your license
-   remains valid.
+   personal or commercial work, for as long as your license remains valid.
 
 2. License validity and lapses.
    Access to the Software requires a valid, active Pro license (monthly,
@@ -171,10 +170,18 @@ If you do not agree, do not activate or use the Software.
    (c) reverse engineer, decompile, or disassemble the Software, or otherwise
        attempt to derive its source code or underlying ideas;
    (d) remove, obscure, or alter any copyright, trademark, or other proprietary
-       notice in the Software or this Agreement; or
+       notice in the Software or this Agreement;
    (e) circumvent, disable, or interfere with any licensing, entitlement, or
        technical protection measure, including to access the Software without
-       a valid license.
+       a valid license; or
+   (f) use the Software to make or share content, including images, graphics,
+       video, and sound, that:
+       (i) is illegal, including child sexual abuse material;
+       (ii) shows a real person in an intimate or sexual way without their
+            consent;
+       (iii) shows or imitates a real person in order to deceive others, or to
+             harass, threaten, defame, or impersonate anyone; or
+       (iv) infringes the copyrights, trademarks, or other rights of others.
 
 4. Ownership.
    The Software is licensed, not sold. EMBD Artifacts LLC and its licensors
@@ -300,7 +307,7 @@ support@editmamei.com`;
 		<p class="mt-4">
 			Editmamei Pro is a paid module and subscription, activated over Community. It is not covered
 			by the FSL-1.1-MIT license above; its source is not published, and it is licensed under the
-			separate commercial agreement below.
+			separate commercial agreement below. Section 3 also says what Pro may not be used to make.
 		</p>
 
 		<div class="mt-8 bg-white p-6 md:p-8">
