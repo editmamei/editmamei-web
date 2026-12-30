@@ -50,12 +50,11 @@
 		limit.
 	</p>
 	<p>
-		<strong>Photos that go to and from your computer.</strong> Photos you add in Editmamei Desktop, or
-		have its chat add, are uploaded to your photo storage and stay there until you delete them. If you
-		switch it on in Editmamei Desktop, photos you add on another device are copied to your computer, and
-		finished ones are copied back to your account. Your account keeps them like any other photo you upload:
-		for 24 hours, or in your photo storage if your plan has it. If you turn on the photo folder, your
-		computer can also list, rename, move and delete the photos in your storage.
+		<strong>Photos that go to and from your computer.</strong> If you switch it on in Editmamei Desktop,
+		photos you add on another device are copied to your computer, and finished ones are copied back to
+		your account. Your account keeps them like any other photo you upload: for 24 hours, or in your photo
+		storage if your plan has it. If you turn on the photo folder, your computer can also list, rename,
+		move and delete the photos in your storage.
 	</p>
 	<p>
 		A photo that reached your storage without a small picture gets one when you look at your photos
