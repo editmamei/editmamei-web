@@ -58,7 +58,8 @@
 	</p>
 	<p>
 		A photo that reached your storage without a small picture gets one when you look at your photos
-		in the chat. Your browser makes it, and it is kept beside the photo until the photo is deleted.
+		in the chat or in Editmamei Desktop. Your browser or the app makes it, and it is kept beside the
+		photo until the photo is deleted.
 	</p>
 	<p>
 		<strong>Referrals.</strong> If you sign up through someone's invite link, we keep who invited you,
