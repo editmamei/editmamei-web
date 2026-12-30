@@ -27,8 +27,8 @@
 		opens go through our servers to that app.
 	</li>
 	<li>
-		Photo files go between this computer and your account only if you switch that on, or turn on the
-		photo folder.
+		Photo files go between this computer and your account only when you open, save or add them in
+		Cloud photos, ask the chat to, switch that on for Remote control, or turn on the photo folder.
 	</li>
 </ul>
 <p class="mt-4 text-copy text-brand/85">
@@ -277,8 +277,9 @@
 	What Editmamei's software does not send us
 </h3>
 <p class="mt-3 text-copy text-brand/85">
-	Unless you choose Editmamei AI for the chat, turn on Remote control or the photo folder, or attach
-	a picture of the app window to a problem report, Editmamei's software does not send us:
+	Unless you choose Editmamei AI for the chat, add photos to your account, turn on Remote control or
+	the photo folder, or attach a picture of the app window to a problem report, Editmamei's software
+	does not send us:
 </p>
 <ul class="mt-3 space-y-2.5 text-copy text-brand/85">
 	<li>
@@ -484,7 +485,9 @@
 		asks Connect for your list of photos when you open Cloud photos, and downloads a photo you pick to
 		<code class="rounded bg-prompt-border px-1.5 py-0.5 font-mono text-fine"
 			>~/.editmamei/connect</code
-		>. Signing out asks Connect to end the sign-in. Cloud photos never uploads a photo. What Connect
+		>. Signing out asks Connect to end the sign-in. Cloud photos uploads a photo to your account
+		only when you add one there, say yes when the chat asks to, or turn on the photo folder. When a
+		photo in your account has no small picture, the app makes one and uploads that. What Connect
 		does with your account is in
 		<a href="#connect" class="font-semibold text-brand underline underline-offset-4"
 			>Connect's chapter</a
