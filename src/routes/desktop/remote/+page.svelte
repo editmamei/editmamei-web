@@ -72,9 +72,10 @@
 
 		<h2 id="cloud-photos" class="scroll-mt-20 {h2}">Your stored photos in the app</h2>
 		<p class={text}>
-			With a plan that has photo storage, open Cloud photos in Editmamei Desktop, on Windows or a
-			Mac. Open a photo in your editor, download it, or drop photos on the page to add them, up to
-			100 MB each.
+			With a plan that has photo storage, open Cloud photos in Editmamei Desktop. It is the same
+			page as in your browser, with your albums, search and the trash. Open a photo in your editor,
+			download it, or drop photos on the page to add them, up to 100 MB each. In the app's chat, the
+			cloud button adds one of them to your message.
 		</p>
 
 		<h2 id="file-explorer" class="scroll-mt-20 {h2}">See your photo storage in File Explorer</h2>
