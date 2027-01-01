@@ -3,98 +3,54 @@
 	import '#lib/components/landing/landing.css';
 	import { reveal } from '#lib/actions/reveal.ts';
 
-	// The street photo: the original, Editmamei's real edit, and ChatGPT's real
-	// default-mode result (owner's capture, 2026-10-22, its first result, given the
-	// detailed prompt below).
-	const BEFORE = '/landing/street/before.webp';
-	const CHAT = 'ChatGPT';
+	// One photo, four requests, made with Editmamei in PhotoCraft on 2027-01-01. Every
+	// picture here is that edit's own export after the request, scaled for the web.
+	// The layered file is IMG_4261_golden-vineyard.psd in the photo library.
+	const DIR = '/landing/vineyard';
+	const BEFORE = `${DIR}/before.webp`;
+	const set = (src: string) =>
+		[800, 1100].map((w) => `${src.replace('.webp', `-${w}.webp`)} ${w}w`).join(', ') +
+		`, ${src} 1600w`;
 
-	type Pin = { x: number; y: number; label: string; good: boolean };
-	type Mode = {
-		id: 'editmamei' | 'default';
-		tab: string;
-		sub: string;
-		chip: string;
-		src: string;
-		how: string;
-		line: string;
-		pins: Pin[];
-	};
-
-	const modes: Mode[] = [
+	const steps = [
 		{
-			id: 'editmamei',
-			tab: 'Editmamei',
-			sub: 'Edited in Photoshop',
-			chip: 'Edited by Editmamei',
-			src: '/landing/street/edited.webp',
-			how: 'Edited in Photoshop, in layers · 3000 × 2004, the full original size',
-			line: 'bg-accent shadow-[0_0_22px_5px_rgba(206,255,140,0.6)]',
-			pins: [
-				{ x: 81, y: 45, label: 'Same banner lettering', good: true },
-				{ x: 70, y: 60, label: 'Same sign, still readable', good: true },
-				{ x: 88, y: 88, label: 'Same people, same faces', good: true }
-			]
+			ask: 'Give this photo warm golden hour light. Keep everything else exactly the same.',
+			short: 'Warm golden hour light',
+			did: 'Six new layers: warm light, leaves, highlights, sky, sun glow and contrast.',
+			src: `${DIR}/step-1.webp`
 		},
 		{
-			id: 'default',
-			tab: CHAT,
-			sub: 'Default mode',
-			chip: `Redrawn by ${CHAT}`,
-			src: '/landing/street/chatgpt-default.webp',
-			how: 'GPT-6, default mode, image generation · 1534 × 1025, half the size asked for',
-			line: 'bg-[#ff7a5c] shadow-[0_0_22px_5px_rgba(255,122,92,0.55)]',
-			pins: [
-				{ x: 48, y: 24, label: 'An invented sky and sun', good: false },
-				{ x: 81, y: 45, label: 'Banner lettering garbled', good: false },
-				{ x: 88, y: 88, label: 'Faces redrawn', good: false }
-			]
+			ask: 'Make it a little less warm.',
+			short: 'A little less warm',
+			did: 'Two of those layers turned down. Nothing else touched.',
+			src: `${DIR}/step-2.webp`
+		},
+		{
+			ask: 'Brighten their faces slightly.',
+			short: 'Brighten their faces',
+			did: 'One new layer that only reaches their faces.',
+			src: `${DIR}/step-3.webp`
+		},
+		{
+			ask: 'Make the sky softer.',
+			short: 'A softer sky',
+			did: 'The sky layer faded from 85% to 55%.',
+			src: `${DIR}/step-4.webp`
 		}
 	];
 
-	// "Look closer": full-resolution crops cut by prep-street-crops.cjs, which
-	// holds the crop rectangles. `ratio` is each crop's width / height.
+	// "Look closer": crops from the full-size original and the finished edit, all 16:11.
 	const crops = [
-		{
-			id: 'banner',
-			name: 'Banner',
-			ratio: 0.545,
-			note: {
-				editmamei: 'Every word still reads: Brygge, Lybeck, Hamburg.',
-				default: 'The words are gone, replaced by made-up marks.'
-			}
-		},
-		{
-			id: 'faces',
-			name: 'Faces',
-			ratio: 1.728,
-			note: {
-				editmamei: 'The same two people, in warmer light.',
-				default: 'Both people have different faces.'
-			}
-		},
-		{
-			id: 'sky',
-			name: 'Sky',
-			ratio: 0.873,
-			note: {
-				editmamei: 'The same sky, warmed to golden hour.',
-				default: 'Clouds that were never in the photo.'
-			}
-		}
+		{ id: 'label', name: 'Label', note: 'Every letter on the bottle is the same.' },
+		{ id: 'faces', name: 'Faces', note: 'The same two people, in warmer light.' },
+		{ id: 'flowers', name: 'Flowers', note: 'Every leaf and petal is where it was.' }
 	] as const;
-	const cropSrc = (id: string, key: 'before' | 'edited' | 'chatgpt') =>
-		`/landing/street/crop-${id}-${key}.webp`;
 
-	const chatPrompt = `Edit this exact photo. Do not generate a new image or recreate the scene. Treat it the way a professional retoucher would in Photoshop: only adjust light and color, as if using adjustment layers (Curves, Color Balance, Hue/Saturation) on top of the original pixels. Make it look like golden hour: warm, low sunlight raking across the building fronts; warmer highlights and midtones, gently lifted shadows; a soft warm glow in the sky. Keep everything else identical to the original: the same framing, crop and aspect ratio; every building, window, roof line and the church spire exactly where they are; every sign and its text, unchanged and readable; every person exactly as they are: same faces, clothes, poses and positions; do not add, remove, move or reshape anything. Return the edited photo at the same size as the original (3000 × 2004).`;
-
-	// Opens on Editmamei's edit; ChatGPT's is one tap away.
 	let current = $state(0);
 	let pos = $state(30);
 	let dragging = $state(false);
 	let box = $state<HTMLElement>();
 	let lens = $state<{ x: number; y: number; w: number; h: number } | null>(null);
-	let openPin = $state<number | null>(null);
 	let cropAt = $state(0);
 
 	// On a phone the line would run through the label on the original.
@@ -102,13 +58,9 @@
 		if (matchMedia('(max-width: 639px)').matches) pos = 44;
 	});
 
-	const mode = $derived(modes[current]);
+	const step = $derived(steps[current]);
 	const crop = $derived(crops[cropAt]);
 
-	function choose(i: number) {
-		current = i;
-		openPin = null;
-	}
 	function setFromEvent(e: PointerEvent) {
 		if (!box) return;
 		const r = box.getBoundingClientRect();
@@ -132,7 +84,7 @@
 
 	const ZOOM = 2.6;
 	const R = 92;
-	const lensSrc = $derived(lens ? ((lens.x / lens.w) * 100 < pos ? BEFORE : mode.src) : null);
+	const lensSrc = $derived(lens ? ((lens.x / lens.w) * 100 < pos ? BEFORE : step.src) : null);
 </script>
 
 <section
@@ -145,11 +97,11 @@
 			<div class="lg:sticky lg:top-28">
 				<h2 id="compare-title" class="text-section font-[750] text-brand">Edited, not redrawn.</h2>
 				<p class="mt-5 text-lead text-brand/85">
-					We asked {CHAT} to edit this photo like a retoucher and change nothing else. In its default
-					mode it painted a new picture: a new sky, garbled lettering, different faces, at half the size.
+					One photo, four requests. Editmamei changed the light and the color, in layers, and left
+					the rest of the photo as it was.
 				</p>
 				<p class="mt-4 text-lead text-brand/85">
-					Editmamei edited the photo itself, in layers. <a
+					Ask for a change and it adjusts a layer. It never starts the photo over. <a
 						href="/engine#eight-layers"
 						data-track="desktop-layers-link"
 						class="font-semibold text-brand underline underline-offset-4"
@@ -180,43 +132,40 @@
 			</div>
 
 			<div class="lp-fade min-w-0" use:reveal>
-				<!-- Which result to compare against the original -->
-				<p id="compare-pick" class="text-fine font-semibold text-brand">Compare your photo with</p>
+				<!-- The requests, in order; each shows the photo as it stood after it -->
+				<p id="compare-pick" class="text-fine font-semibold text-brand">Pick a request</p>
 				<div
-					class="mt-2 grid max-w-[30rem] grid-cols-2 gap-2"
+					class="mt-2 grid grid-cols-2 gap-2 xl:grid-cols-4"
 					role="group"
 					aria-labelledby="compare-pick"
 				>
-					{#each modes as m, i (m.id)}
+					{#each steps as s, i (s.src)}
 						<button
 							type="button"
 							aria-pressed={current === i}
-							onclick={() => choose(i)}
-							class="flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3.5 py-2 text-left transition-colors {current ===
+							onclick={() => (current = i)}
+							class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-2xl border-2 px-3 py-2 text-left text-fine leading-tight font-semibold transition-colors {current ===
 							i
-								? m.id === 'editmamei'
-									? 'border-brand bg-brand text-white'
-									: 'border-[#3b2a24] bg-[#3b2a24] text-white'
+								? 'border-brand bg-brand text-white'
 								: 'border-brand/20 bg-white text-brand hover:border-brand/50'}"
 						>
 							<span
-								class="size-3 flex-none rounded-full {m.id === 'editmamei'
-									? 'bg-accent'
-									: 'bg-[#ff7a5c]'}"
-								aria-hidden="true"
-							></span>
-							<span class="flex min-w-0 flex-col">
-								<span class="text-copy leading-tight font-bold">{m.tab}</span>
-								<span class="text-fine leading-tight opacity-75">{m.sub}</span>
-							</span>
+								class="grid size-6 flex-none place-items-center rounded-full {current === i
+									? 'bg-accent text-brand-deep'
+									: 'bg-brand/10 text-brand'}">{i + 1}</span
+							>
+							{s.short}
 						</button>
 					{/each}
 				</div>
-				<p class="mt-3 text-fine text-brand/85">{mode.how}</p>
+				<div class="mt-4 min-h-[7.5rem] sm:min-h-[3.75rem]" aria-live="polite">
+					<p class="text-copy font-semibold text-brand">“{step.ask}”</p>
+					<p class="mt-1 text-fine text-brand/85">{step.did}</p>
+				</div>
 
 				<div
 					bind:this={box}
-					class="relative mt-4 aspect-[1600/1069] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-brand"
+					class="relative mt-4 aspect-[3/2] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-brand"
 					onpointerdown={onDown}
 					onpointermove={onMove}
 					onpointerup={onUp}
@@ -226,24 +175,20 @@
 				>
 					<img
 						src={BEFORE}
-						srcset={[800, 1100]
-							.map((w) => `${BEFORE.replace('.webp', `-${w}.webp`)} ${w}w`)
-							.join(', ') + `, ${BEFORE} 1600w`}
+						srcset={set(BEFORE)}
 						sizes="(max-width: 1023px) 92vw, 720px"
-						alt="The original street, as shot"
+						alt="A couple at a small table in a vineyard, as shot"
 						loading="lazy"
 						draggable="false"
 						class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
 					/>
 					<div class="absolute inset-0" style="clip-path: inset(0 0 0 {pos}%);">
-						{#each modes as m, i (m.id)}
+						{#each steps as s, i (s.src)}
 							<img
-								src={m.src}
-								srcset={[800, 1100]
-									.map((w) => `${m.src.replace('.webp', `-${w}.webp`)} ${w}w`)
-									.join(', ') + `, ${m.src} 1600w`}
+								src={s.src}
+								srcset={set(s.src)}
 								sizes="(max-width: 1023px) 92vw, 720px"
-								alt={i === current ? `The same street: ${m.tab}'s result` : ''}
+								alt={i === current ? `The same photo after request ${i + 1}: ${s.short}` : ''}
 								loading="lazy"
 								draggable="false"
 								class="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 [-webkit-touch-callout:none] {i ===
@@ -252,41 +197,6 @@
 									: 'opacity-0'}"
 							/>
 						{/each}
-
-						{#each mode.pins as pin, i (mode.id + pin.label)}
-							<div
-								class="absolute flex -translate-y-1/2 items-center gap-1 transition-opacity duration-300 {pin.x >
-								60
-									? '-translate-x-[calc(100%-1.375rem)] flex-row-reverse'
-									: '-translate-x-[1.375rem]'} {pin.x > pos + 4
-									? 'opacity-100'
-									: 'pointer-events-none opacity-0'}"
-								style="left: {pin.x}%; top: {pin.y}%;"
-							>
-								<button
-									type="button"
-									aria-label={pin.label}
-									aria-expanded={openPin === i}
-									tabindex={pin.x > pos + 4 ? 0 : -1}
-									aria-hidden={pin.x > pos + 4 ? undefined : true}
-									class="grid size-11 flex-none place-items-center"
-									onpointerdown={(e) => e.stopPropagation()}
-									onclick={() => (openPin = openPin === i ? null : i)}
-								>
-									<span
-										class="block size-4 rounded-full {pin.good
-											? 'bg-accent shadow-[0_0_0_4px_rgba(206,255,140,0.35)]'
-											: 'bg-[#ff7a5c] shadow-[0_0_0_4px_rgba(255,122,92,0.35)]'} {openPin === i
-											? 'ring-2 ring-white'
-											: ''}"
-									></span>
-								</button>
-								<span
-									class="lp-glass hidden rounded-full px-3 py-1 text-fine font-semibold whitespace-nowrap text-white lg:inline"
-									>{pin.label}</span
-								>
-							</div>
-						{/each}
 					</div>
 
 					<span
@@ -294,16 +204,12 @@
 						>Your photo</span
 					>
 					<span
-						class="absolute top-3 right-3 rounded-full px-3.5 py-1.5 text-fine font-bold shadow-lg {mode.id ===
-						'editmamei'
-							? 'bg-accent text-brand-deep'
-							: 'bg-[#3b2a24] text-white'}"
-						><span class="max-sm:hidden">{mode.chip}</span><span class="sm:hidden">{mode.tab}</span
-						></span
+						class="absolute top-3 right-3 rounded-full bg-accent px-3.5 py-1.5 text-fine font-bold text-brand-deep shadow-lg"
+						>After request {current + 1}</span
 					>
 
 					<div
-						class="pointer-events-none absolute inset-y-0 w-[3px] {mode.line}"
+						class="pointer-events-none absolute inset-y-0 w-[3px] bg-accent shadow-[0_0_22px_5px_rgba(206,255,140,0.6)]"
 						style="left: calc({pos}% - 1.5px);"
 					>
 						<span
@@ -344,16 +250,13 @@
 					/>
 				</div>
 
-				<!-- A dot's words don't fit on the photo of a phone, so they stand under it. -->
-				<p class="mt-3 text-fine font-semibold text-brand lg:hidden" aria-live="polite">
-					{openPin === null ? 'Tap a dot to see what to look for.' : `${mode.pins[openPin].label}.`}
+				<p class="mt-3 text-fine text-brand/85">
+					Edited in PhotoCraft, in layers · 3000 × 2000, the full original size
 				</p>
 
-				<!-- Look closer: one full-resolution crop at a time, original against the chosen result -->
-				<div
-					class="mt-8 xl:grid xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] xl:items-start xl:gap-x-6"
-				>
-					<div class="flex flex-wrap items-center gap-2 xl:col-span-2">
+				<!-- Look closer: one crop at a time, the original against the finished edit -->
+				<div class="mt-8">
+					<div class="flex flex-wrap items-center gap-2">
 						<p id="closer-pick" class="mr-1 text-fine font-semibold text-brand">Look closer</p>
 						<div class="flex gap-2" role="group" aria-labelledby="closer-pick">
 							{#each crops as c, i (c.id)}
@@ -369,19 +272,13 @@
 							{/each}
 						</div>
 					</div>
-					<figure class="m-0 mt-3 {crop.ratio < 1 ? 'sm:max-w-[30rem]' : ''}">
-						<div
-							class="grid gap-1 overflow-hidden {crop.ratio > 1
-								? 'grid-cols-1 sm:grid-cols-2'
-								: 'grid-cols-2'}"
-						>
-							{#each [{ label: 'Original', key: 'before' as const }, { label: mode.tab, key: mode.id === 'editmamei' ? ('edited' as const) : ('chatgpt' as const) }] as half (half.key)}
-								<div class="relative bg-neutral-900" style="aspect-ratio: {crop.ratio};">
+					<figure class="m-0 mt-3">
+						<div class="grid grid-cols-1 gap-1 overflow-hidden sm:grid-cols-2">
+							{#each [{ label: 'Original', key: 'before' }, { label: 'After all four', key: 'after' }] as half (half.key)}
+								<div class="relative aspect-[16/11] bg-neutral-900">
 									<img
-										src={cropSrc(crop.id, half.key)}
-										alt={half.key === 'before'
-											? `The ${crop.name.toLowerCase()} in the original photo`
-											: `The ${crop.name.toLowerCase()} in ${mode.tab}’s version`}
+										src="{DIR}/crop-{crop.id}-{half.key}.webp"
+										alt="{crop.name}, close up: {half.label.toLowerCase()}"
 										loading="lazy"
 										draggable="false"
 										class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
@@ -390,46 +287,14 @@
 										class="absolute top-2 left-2 rounded-full px-2.5 py-1 text-fine font-bold {half.key ===
 										'before'
 											? 'lp-glass text-white'
-											: mode.id === 'editmamei'
-												? 'bg-accent text-brand-deep'
-												: 'bg-[#3b2a24] text-white'}">{half.label}</span
+											: 'bg-accent text-brand-deep'}">{half.label}</span
 									>
 								</div>
 							{/each}
 						</div>
-						<figcaption class="mt-2.5 flex items-start gap-2 text-fine font-semibold text-brand">
-							<span
-								class="mt-1.5 size-2.5 flex-none rounded-full {mode.id === 'editmamei'
-									? 'bg-accent'
-									: 'bg-[#ff7a5c]'}"
-								aria-hidden="true"
-							></span>
-							{crop.note[mode.id]}
-						</figcaption>
+						<figcaption class="mt-2.5 text-fine font-semibold text-brand">{crop.note}</figcaption>
 					</figure>
-
-					<div class="mt-6 grid gap-2 text-fine leading-relaxed text-brand/85">
-						<p>
-							<span class="font-semibold text-brand">Editmamei was asked:</span> “Make this street look
-							like golden hour.”
-						</p>
-						<details class="group">
-							<summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-								<span class="font-semibold text-brand">{CHAT} was asked</span> to edit it like a
-								retoucher and keep everything the same.
-								<span
-									class="font-semibold text-brand underline underline-offset-2 group-open:hidden"
-									>Read the full prompt</span
-								>
-							</summary>
-							<p class="mt-2 rounded-xl bg-white p-4 text-fine text-brand/85">
-								“{chatPrompt}”
-							</p>
-						</details>
-						<p class="text-fine text-brand/75">
-							ChatGPT’s result is its first try, captured October 22, 2026. Photo: Signature Edits.
-						</p>
-					</div>
+					<p class="mt-4 text-fine text-brand/75">Photo: Signature Edits.</p>
 				</div>
 			</div>
 		</div>

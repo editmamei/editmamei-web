@@ -110,7 +110,7 @@
 			<p class="mt-4 max-w-[34rem] text-copy text-brand/85">
 				Ask an AI app to edit a photo and it usually paints a new one. Connect edits the photo you
 				sent. <a href="/desktop#compare" data-track="connect-hero-compare" class={textLink}
-					>See the same photo both ways</a
+					>See one photo, one request at a time</a
 				>.
 			</p>
 			<div class="mt-7 flex flex-wrap gap-3 md:mt-9">

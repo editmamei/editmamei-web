@@ -336,7 +336,7 @@
 	outline-color: var(--color-accent);
 }
 /* On a photo, two colors, so one of them always shows. */
-:is(article figure button, #compare button[aria-expanded]):focus-visible {
+article figure button:focus-visible {
 	outline-color: var(--color-accent);
 	box-shadow: 0 0 0 3px var(--color-brand);
 }
