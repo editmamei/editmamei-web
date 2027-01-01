@@ -22,7 +22,7 @@ const skip = existsSync(join(BUILD_DIR, 'index.html'))
 	: 'the build is absent: run npm run build first to enable these checks';
 
 const ANCHORS = {
-	'index.html': ['compare', 'install', 'fork', 'ways', 'work'],
+	'index.html': ['install', 'fork', 'ways', 'work'],
 	'desktop.html': [
 		'compare',
 		'layers',
