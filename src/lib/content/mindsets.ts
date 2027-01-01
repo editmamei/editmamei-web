@@ -1,27 +1,36 @@
 // The built-in mindsets and their example edits, as Editmamei Desktop shows them.
 //
 // Each pair is the same one the app bundles (desktop/src-tauri/resources/teasers):
-// the before is the original Unsplash photo, resized; the after is a real
-// Photoshop edit by that mindset from the mindset test rounds, approved by the
-// owner and never retouched by hand. Some mindsets crop (the Cinematographer to
+// the before is the original photo, resized; the after is a real edit by that
+// mindset, approved by the owner and never retouched by hand. They are Unsplash
+// photos edited in Photoshop, unless the entry names its own source or editor.
+// An edit that was asked for more than the mindset does by itself says so in
+// `asked`. Some mindsets crop (the Cinematographer to
 // a wide frame, the Feed Creator to a portrait), so before and after can differ
 // in shape: they are shown side by side, never stretched to match.
 //
 // One photo per mindset, always: a marketing surface never shows several
 // mindsets on the same photo. The `line` is the mindset's own "what it looks at
-// first", verbatim from the app. Images: static/landing/mindsets/<id>-{before,after}.webp.
+// first", verbatim from the app. Images: static/landing/mindsets/<id>-{before,after}.webp,
+// or <file>-... after a photo changed: browsers keep a picture for days, so a new one gets a new name.
 
 export interface MindsetExample {
 	id: string;
 	name: string;
+	/** The start of the image names, when it is not the id. */
+	file?: string;
 	/** What the photo shows, for its text description. */
 	subject: string;
 	/** What this mindset looks at first, verbatim from the app. */
 	line: string;
 	before: { w: number; h: number };
 	after: { w: number; h: number };
-	/** Unsplash credit for the original photo. */
-	credit: { by: string; url: string };
+	/** The editor it was made in. Default: Photoshop. */
+	editor?: string;
+	/** What the edit was asked for beyond the mindset itself, as a full sentence. */
+	asked?: string;
+	/** Credit for the original photo: an Unsplash photographer, or another source by its name. */
+	credit: { by: string; url: string } | { source: string; url: string };
 }
 
 export const mindsetExamples: MindsetExample[] = [
@@ -109,11 +118,14 @@ export const mindsetExamples: MindsetExample[] = [
 	{
 		id: 'romantic',
 		name: 'The Romantic',
-		subject: 'A parent kissing a baby',
+		file: 'romantic-couple',
+		subject: 'A bride and groom under string lights',
 		line: 'The connection: who looks at whom, the hands, the touch; then the light that wraps them.',
-		before: { w: 733, h: 1100 },
-		after: { w: 880, h: 1100 },
-		credit: { by: 'Jonathan Borba', url: 'https://unsplash.com/photos/-W1-1nSZJw8' }
+		before: { w: 960, h: 643 },
+		after: { w: 960, h: 960 },
+		editor: 'PhotoCraft',
+		asked: 'We asked for a fairy-tale look, so it goes further than usual.',
+		credit: { source: 'Signature Edits', url: 'https://www.signatureedits.com/free-raw-photos/' }
 	},
 	{
 		id: 'hyperrealist',

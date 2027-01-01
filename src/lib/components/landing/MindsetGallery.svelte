@@ -4,10 +4,11 @@
 
 	// Pick a mindset, see the photo it was given and what it did with it. Before
 	// and after sit side by side, each in its own shape, because a mindset may
-	// crop. Every pair is a real Photoshop edit by that mindset (see mindsets.ts).
+	// crop. Every pair is a real edit by that mindset (see mindsets.ts).
 	let activeId = $state<string | null>(null);
 	const active = $derived(list.find((m) => m.id === activeId) ?? list[0]);
-	const img = (id: string, side: 'before' | 'after') => `/landing/mindsets/${id}-${side}.webp`;
+	const img = (m: (typeof list)[number], side: 'before' | 'after') =>
+		`/landing/mindsets/${m.file ?? m.id}-${side}.webp`;
 	const choose = (i: number) => (activeId = list[i].id);
 </script>
 
@@ -49,15 +50,15 @@
 					<div
 						class="flex max-h-[26rem] items-start justify-start overflow-hidden"
 						style="aspect-ratio: {active.before.h > active.before.w ||
-						active.after.h > active.after.w
+						active.after.h >= active.after.w
 							? '4 / 5'
 							: '3 / 2'}"
 					>
 						{#key active.id}
 							<img
-								src={img(active.id, side)}
-								srcset="{img(active.id, side).replace('.webp', '-640.webp')} 640w, {img(
-									active.id,
+								src={img(active, side)}
+								srcset="{img(active, side).replace('.webp', '-640.webp')} 640w, {img(
+									active,
 									side
 								)} {size.w}w"
 								sizes="(max-width: 1023px) 45vw, 420px"
@@ -80,10 +81,19 @@
 				{active.line}
 			</p>
 			<p class="mt-3 text-fine text-brand/75">
-				A real Photoshop edit, not retouched afterwards. Photo by
-				<a href={active.credit.url} rel="noopener" class="underline underline-offset-2"
-					>{active.credit.by}</a
-				> on Unsplash.
+				A real {active.editor ?? 'Photoshop'} edit, not retouched afterwards.
+				{#if active.asked}{active.asked}{/if}
+				{#if 'source' in active.credit}
+					Photo from
+					<a href={active.credit.url} rel="noopener" class="underline underline-offset-2"
+						>{active.credit.source}</a
+					>.
+				{:else}
+					Photo by
+					<a href={active.credit.url} rel="noopener" class="underline underline-offset-2"
+						>{active.credit.by}</a
+					> on Unsplash.
+				{/if}
 			</p>
 		</div>
 	</div>
