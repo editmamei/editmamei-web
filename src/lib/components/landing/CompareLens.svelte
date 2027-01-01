@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import '#lib/components/landing/landing.css';
+	import { compareDrag } from '#lib/actions/compare-drag.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
 
 	// One photo, four requests, made with Editmamei in PhotoCraft on 2027-01-01. Every
@@ -61,25 +62,14 @@
 	const step = $derived(steps[current]);
 	const crop = $derived(crops[cropAt]);
 
-	function setFromEvent(e: PointerEvent) {
-		if (!box) return;
-		const r = box.getBoundingClientRect();
-		pos = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-	}
-	function onDown(e: PointerEvent) {
-		dragging = true;
-		lens = null;
-		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-		setFromEvent(e);
+	function onHold(held: boolean) {
+		dragging = held;
+		if (held) lens = null;
 	}
 	function onMove(e: PointerEvent) {
-		if (dragging) return setFromEvent(e);
-		if (e.pointerType !== 'mouse' || !box) return;
+		if (dragging || e.pointerType !== 'mouse' || !box) return;
 		const r = box.getBoundingClientRect();
 		lens = { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
-	}
-	function onUp() {
-		dragging = false;
 	}
 
 	const ZOOM = 2.6;
@@ -166,10 +156,8 @@
 				<div
 					bind:this={box}
 					class="relative mt-4 aspect-[3/2] cursor-ew-resize touch-pan-y overflow-hidden bg-neutral-900 shadow-[0_40px_80px_-40px_rgba(20,55,49,0.6)] select-none has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-brand"
-					onpointerdown={onDown}
+					use:compareDrag={{ move: (p) => (pos = p), hold: onHold }}
 					onpointermove={onMove}
-					onpointerup={onUp}
-					onpointercancel={onUp}
 					onpointerleave={() => (lens = null)}
 					role="presentation"
 				>
@@ -212,6 +200,11 @@
 						class="pointer-events-none absolute inset-y-0 w-[3px] bg-accent shadow-[0_0_22px_5px_rgba(206,255,140,0.6)]"
 						style="left: calc({pos}% - 1.5px);"
 					>
+						<!-- What a finger can grab: wider than the line, and never a page scroll -->
+						<span
+							data-grip
+							class="pointer-events-auto absolute inset-y-0 left-1/2 w-16 -translate-x-1/2 touch-none"
+						></span>
 						<span
 							class="absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-brand shadow-xl"
 						>

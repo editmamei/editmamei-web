@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Sentences from '#lib/components/Sentences.svelte';
+	import { compareDrag } from '#lib/actions/compare-drag.ts';
 	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import '#lib/components/landing/landing.css';
 	import { onMount } from 'svelte';
@@ -98,7 +99,9 @@
 					Five adjustment layers in Photoshop. Drag to compare.
 				</p>
 				<div
-					class="relative mt-6 aspect-[1400/912] overflow-hidden bg-black has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-accent"
+					class="relative mt-6 aspect-[1400/912] cursor-ew-resize touch-pan-y overflow-hidden bg-black select-none has-[input[type=range]:focus-visible]:outline-3 has-[input[type=range]:focus-visible]:outline-offset-3 has-[input[type=range]:focus-visible]:outline-accent"
+					use:compareDrag={{ move: (p) => (split = p) }}
+					role="presentation"
 				>
 					<img
 						src="/landing/studio/ride-after.webp"
@@ -108,7 +111,8 @@
 						width="1400"
 						height="912"
 						loading="lazy"
-						class="absolute inset-0 h-full w-full object-cover"
+						draggable="false"
+						class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
 					/>
 					<img
 						src="/landing/studio/ride-before.webp"
@@ -118,7 +122,8 @@
 						width="1400"
 						height="912"
 						loading="lazy"
-						class="absolute inset-0 h-full w-full object-cover"
+						draggable="false"
+						class="pointer-events-none absolute inset-0 h-full w-full object-cover [-webkit-touch-callout:none]"
 						style="clip-path: inset(0 {100 - split}% 0 0);"
 					/>
 					<div
@@ -126,6 +131,11 @@
 						style="left: calc({split}% - 1.5px);"
 						aria-hidden="true"
 					>
+						<!-- What a finger can grab: wider than the line, and never a page scroll -->
+						<span
+							data-grip
+							class="pointer-events-auto absolute inset-y-0 left-1/2 w-16 -translate-x-1/2 touch-none"
+						></span>
 						<span
 							class="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-fine font-bold text-brand-deep"
 							>⇆</span
@@ -146,7 +156,7 @@
 						step="1"
 						bind:value={split}
 						aria-label="Compare the photo before and after the edit"
-						class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+						class="sr-only"
 					/>
 				</div>
 				<ol class="mt-4 flex flex-col gap-1.5 text-fine" aria-label="Layers, top first">
