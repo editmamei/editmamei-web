@@ -158,7 +158,7 @@
 						</button>
 					{/each}
 				</div>
-				<div class="mt-4 min-h-[7.5rem] sm:min-h-[3.75rem]" aria-live="polite">
+				<div class="mt-4 min-h-[7.75rem] sm:min-h-[3.75rem]" aria-live="polite">
 					<p class="text-copy font-semibold text-brand">“{step.ask}”</p>
 					<p class="mt-1 text-fine text-brand/85">{step.did}</p>
 				</div>
