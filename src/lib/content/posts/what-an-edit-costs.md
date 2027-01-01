@@ -1,15 +1,18 @@
 ---
 title: What an edit costs
-description: Editmamei ships no model of its own, so every edit spends tokens from whatever AI you connect to it. Here is what one photo costs, what changes when you carry a template across a whole shoot, and what to do about it before you install.
+description: Editmamei Engine ships no model of its own, so every edit spends tokens from whatever AI you connect to it. Here is what one photo costs, what changes when you carry a template across a whole shoot, and what to do about it before you install.
 seoTitle: 'What an AI photo edit costs in tokens'
-seoDescription: "Editmamei brings no chat model, so each edit spends your AI app's tokens. What one photo cost, what a shoot cost with a template, and how to spend less."
+seoDescription: "Editmamei Engine brings no chat model, so each edit spends your AI app's tokens. What one photo cost, what a shoot cost with a template, and how to spend less."
 date: 2026-09-18
-updated: 2026-12-01
+updated: 2027-01-01
 ---
 
-Editmamei ships no model of its own. It runs on whatever AI client you point at
-it, so every edit spends that client's tokens. I had never measured how many, so
+Editmamei Engine ships no model of its own. It runs on whatever AI client you point
+at it, so every edit spends that client's tokens. I had never measured how many, so
 in late August I did.
+
+_Update, January 2027: the chat in [Editmamei Desktop](/desktop) can now also run on Editmamei AI, which is
+paid with [credits](/pricing#credits). This post is about using an AI app of your own._
 
 ## The setup
 

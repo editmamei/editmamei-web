@@ -80,7 +80,7 @@
 		},
 		{
 			title: 'Your AI',
-			body: 'Sign in to your Editmamei account and the chat is ready, with Editmamei AI and no key to paste. Or use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. It’s separate from Pro. A cloud provider sees your messages, what you attach, previews, and details such as file names and where a photo was taken. You can switch the previews off. If you use Editmamei AI, that provider is us.'
+			body: 'Sign in to your Editmamei account and the chat is ready, with Editmamei AI, paid with your credits, and no key to paste. Or use a key from Anthropic, OpenAI, Google Gemini or OpenRouter, or a model on your own computer with Ollama. It’s separate from Pro. A cloud provider sees your messages, what you attach, previews, and details such as file names and where a photo was taken. You can switch the previews off. If you use Editmamei AI, that provider is us.'
 		},
 		{
 			title: 'Your files',
@@ -266,7 +266,8 @@
 				<h2 id="need-title" class={heading}>One line installs it.</h2>
 				<p class={lead}>
 					Copy it, paste it into PowerShell or Terminal, and it installs. We show you where. The app
-					is free, and your AI is billed by its own provider.
+					is free. Its chat can use Editmamei AI, paid with credits, a provider that bills you, or a
+					free model on your computer.
 				</p>
 				<a
 					href={INSTALL_HREF}

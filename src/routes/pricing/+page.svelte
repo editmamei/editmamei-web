@@ -66,7 +66,7 @@
 				},
 				{
 					name: 'Your choice of AI',
-					what: 'Connect Claude or ChatGPT, use your own key, or run a free model on your computer.'
+					what: 'Connect Claude or ChatGPT, use your own key, run a free model on your computer, or use Editmamei AI with credits.'
 				}
 			],
 			all: { text: 'See every tool, free and Pro', href: '/engine/tools' }
@@ -240,7 +240,7 @@
 	const questions = [
 		{
 			q: 'Which one do I need?',
-			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours, unless you keep it in photo storage. Pro does not include credits, and credits do not unlock Pro. Pro Plus and Pro Max have both, with photo storage.'
+			a: 'To work on your own computer, in Photoshop, GIMP or PhotoCraft, start with Free and add Pro when you need it. To edit the photos on that computer from your phone, get Pro. To edit a photo that is on your phone, or with nothing to install, use credits: your photo is uploaded, edited on our server and deleted after 24 hours, unless you keep it in photo storage. Credits also pay for Editmamei AI, if you pick it in Desktop’s chat. Pro does not include credits, and credits do not unlock Pro. Pro Plus and Pro Max have both, with photo storage.'
 		},
 		{
 			q: 'Can I edit the photos on my computer from my phone?',
@@ -248,7 +248,7 @@
 		},
 		{
 			q: 'Do I pay for the AI too?',
-			a: `In Claude, ChatGPT and other AI apps, the model runs on your own plan. In Desktop’s chat, you pick the provider, or run a free model on your own computer.${CHAT_URL ? ' Editmamei Chat brings its own AI, paid with your credits.' : ''}`
+			a: `In Claude, ChatGPT and other AI apps, the model runs on your own plan. In Desktop’s chat, you pick: a provider that bills you, a free model on your own computer, or Editmamei AI, paid with your credits.${CHAT_URL ? ' Editmamei Chat uses Editmamei AI, so it takes credits too.' : ''}`
 		},
 		{
 			q: 'How are the videos and the music made?',
@@ -335,6 +335,9 @@
 						? 'Editmamei Chat, '
 						: ''}Claude, ChatGPT and other AI apps. Your photo is edited on our server and deleted
 					after 24 hours.
+				</p>
+				<p class="mt-2 text-copy text-brand/85">
+					Credits also pay for Editmamei AI in Desktop’s chat. Those edits happen on your computer.
 				</p>
 			</div>
 			<ul class="border-b border-brand/20">

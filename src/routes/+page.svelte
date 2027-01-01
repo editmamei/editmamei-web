@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The Design Studio home, short on purpose. The first screen says what Editmamei is
-	// and how to get it, with no demo. Then the team, what it makes and the products.
+	// and how to get it, with no demo. Then the team, the comparison with a redraw, what the team makes and the products.
 	// No Pro labels here: Home describes the team, and /desktop and /pricing say what each plan has
 	// (maint#776). So the first screen, beside Install free, promises no plan and no check.
 	// A phone is promised only what it can use there: photos and social posts, through
@@ -9,6 +9,7 @@
 	import ScoreLanes from '#lib/components/home/ScoreLanes.svelte';
 	import SpotMusic from '#lib/components/home/SpotMusic.svelte';
 	import StudioRing from '#lib/components/home/StudioRing.svelte';
+	import CompareLens from '#lib/components/landing/CompareLens.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { lazyPoster } from '#lib/actions/reveal.ts';
 	import { track } from '#lib/analytics/clarity.ts';
@@ -330,10 +331,13 @@
 		</div>
 	</section>
 
+	<!-- Edited, not redrawn: the same comparison as on /desktop. -->
+	<CompareLens layersTrack="home-layers-link" />
+
 	<!-- The set of tools, and something made with each kind. -->
 	<section
 		id="work"
-		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-16 pb-12 md:px-10 md:pt-32 md:pb-20"
+		class="mx-auto max-w-[83rem] scroll-mt-16 px-4 pt-6 pb-12 md:px-10 md:pt-6 md:pb-20"
 		aria-labelledby="work-title"
 	>
 		<h2 id="work-title" class={heading}>What the team can make.</h2>
@@ -552,9 +556,9 @@
 		</span>
 		<p class="mt-6 max-w-[30rem] text-copy text-balance text-brand/75">
 			<span class="phone:hidden"
-				>For photos you need Photoshop, or GIMP or PhotoCraft, which are both free. For the AI,
-				connect the app you already use, or pick a provider in Editmamei Desktop. Whoever provides
-				the AI bills you for it, not us.</span
+				>For photos you need Photoshop, or GIMP or PhotoCraft, which are both free. For the AI, use
+				Editmamei AI, paid with your account’s credits. Or connect an AI app or provider you already
+				have, on your own plan with them.</span
 			>
 			<span class="hidden phone:inline"
 				>{#if CHAT_URL}On your phone, edit right in your browser or in the AI app you already use.{:else}On

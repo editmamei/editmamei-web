@@ -3,6 +3,9 @@
 	import '#lib/components/landing/landing.css';
 	import { reveal } from '#lib/actions/reveal.ts';
 
+	// The click name of the link to the layers, so each page that shows this counts its own.
+	let { layersTrack = 'desktop-layers-link' }: { layersTrack?: string } = $props();
+
 	// The street photo: the original, Editmamei's real edit, and ChatGPT's real
 	// default-mode result (owner's capture, 2026-10-22, its first result, given the
 	// detailed prompt below).
@@ -151,7 +154,7 @@
 				<p class="mt-4 text-lead text-brand/85">
 					Editmamei edited the photo itself, in layers. <a
 						href="/engine#eight-layers"
-						data-track="desktop-layers-link"
+						data-track={layersTrack}
 						class="font-semibold text-brand underline underline-offset-4"
 						>See one photo in eight layers</a
 					>.

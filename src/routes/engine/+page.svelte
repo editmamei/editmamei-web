@@ -232,8 +232,8 @@
 				<p class="mt-3 text-copy text-brand/85">
 					Claude Desktop, Cursor and VS Code install it in one click. The ChatGPT desktop app,
 					Claude Code and other apps that support MCP, the standard way AI apps plug into other
-					software, work too. Editmamei brings no chat model of its own, so edits use your AI app’s
-					plan.
+					software, work too. Editmamei Engine brings no chat model of its own, so edits use your AI
+					app’s plan.
 				</p>
 			</div>
 			<div class="bg-white p-6">

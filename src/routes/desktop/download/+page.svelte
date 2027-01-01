@@ -272,18 +272,21 @@
 								{/if}
 							</p>
 							<p class="mt-3 md:pl-12">
-								Then choose your AI. Connect Claude Desktop, Claude Code, Cursor or the ChatGPT
-								desktop app and it runs on the plan you have. Or add a key from a provider such as
-								OpenAI, Anthropic or Google Gemini, which bills you for what you use. A model on
-								your own computer is free. <a href="/blog/what-an-edit-costs" class={link}
-									>See what an edit costs</a
+								Then choose your AI. Sign in to your Editmamei account and the app’s chat is ready,
+								with Editmamei AI paid by your credits. Or connect Claude Desktop, Claude Code,
+								Cursor or the ChatGPT desktop app and it runs on the plan you have. Or add a key
+								from a provider such as OpenAI, Anthropic or Google Gemini, which bills you for what
+								you use. A model on your own computer is free. <a
+									href="/blog/what-an-edit-costs"
+									class={link}>See what an edit costs</a
 								>.
 							</p>
 						</li>
 					</ol>
 					{#if s.id === 'windows'}
 						<p class="mt-9">
-							If Smart App Control is on, Windows might block this app. You can try
+							If Smart App Control is on, Windows might block this app, because it isn’t signed yet.
+							You can try
 							<a href="#app-panel-other" class={link}>Editmamei Engine from npm</a> instead, or
 							<a href="/connect" class={link}>edit with Connect</a>, which installs nothing.
 						</p>

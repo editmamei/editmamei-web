@@ -236,8 +236,8 @@
 						Node.js 22+, for every route except the Claude Desktop download (it bundles its own)
 					</li>
 					<li>
-						An AI app that supports MCP. Editmamei has no AI of its own, so edits count against that
-						app’s plan (see <a
+						An AI app that supports MCP. Editmamei Engine has no AI of its own, so edits count
+						against that app’s plan (see <a
 							href="/blog/what-an-edit-costs"
 							class="font-semibold text-accent underline underline-offset-4">what an edit costs</a
 						>)
