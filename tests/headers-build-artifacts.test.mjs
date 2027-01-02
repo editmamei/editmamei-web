@@ -10,6 +10,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handle } from '../src/hooks.server.ts';
+import { localizeResponse } from '../src/lib/pricing/local-prices.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -54,6 +56,27 @@ test('the 404 page, which the Worker renders, gets the security headers the file
 	]);
 	assert.ok(expected.length > 0);
 	assert.deepEqual(given.sort(), expected.sort());
+});
+
+test('an address that is not found is never kept, so the page is there as soon as it exists', async () => {
+	const answer = async (status, headers = {}) =>
+		handle({ event: {}, resolve: async () => new Response('x', { status, headers }) });
+	for (const status of [404, 400, 500]) {
+		const res = await answer(status, { 'cache-control': 'public, max-age=60' });
+		assert.equal(res.headers.get('cache-control'), 'no-store', String(status));
+		assert.equal(res.headers.get('x-frame-options'), 'DENY', String(status));
+	}
+	// Anything else keeps the lifetime it came with, and is given none.
+	const page = await answer(200, { 'cache-control': 'public, max-age=60' });
+	assert.equal(page.headers.get('cache-control'), 'public, max-age=60');
+	assert.equal(page.headers.get('x-frame-options'), 'DENY');
+	assert.equal((await answer(200)).headers.get('cache-control'), null);
+
+	// The Worker that shows local prices marks the 404 page too, and leaves that as it is.
+	const request = new Request('https://editmamei.com/nope', { headers: { 'cf-ipcountry': 'DE' } });
+	const missing = async () => answer(404, { 'content-type': 'text/html' });
+	const marked = await localizeResponse(request, missing, new Map());
+	assert.equal(marked.headers.get('cache-control'), 'no-store');
 });
 
 test('the Worker script is not served as a file', { skip }, () => {

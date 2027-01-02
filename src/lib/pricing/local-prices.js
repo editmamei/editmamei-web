@@ -154,8 +154,8 @@ export async function localizeResponse(request, next, map) {
 	out.delete('etag');
 	out.delete('last-modified');
 	out.delete('content-length');
-	// Never kept by a shared cache.
-	out.set('cache-control', 'private, no-cache');
+	// Never kept by a shared cache. The 404 page is kept by none (src/hooks.server.ts).
+	if (out.get('cache-control') !== 'no-store') out.set('cache-control', 'private, no-cache');
 	out.append('vary', 'cf-ipcountry');
 	return new Response(html, { status: res.status, headers: out });
 }

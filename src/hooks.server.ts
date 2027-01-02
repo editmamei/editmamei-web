@@ -19,5 +19,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
 		if (!response.headers.has(name)) response.headers.set(name, value);
 	}
+	// A browser that kept "not found" would go on showing it after the page exists.
+	if (response.status >= 400) response.headers.set('cache-control', 'no-store');
 	return response;
 };
