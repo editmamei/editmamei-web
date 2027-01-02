@@ -4,7 +4,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -235,8 +235,27 @@ const PAGE_FILES = {
 	'/pricing': 'src/routes/pricing/+page.svelte',
 	'/desktop': 'src/routes/desktop/+page.svelte',
 	'/engine': 'src/routes/engine/+page.svelte',
-	'/connect': 'src/routes/connect/+page.svelte'
+	'/connect': 'src/routes/connect/+page.svelte',
+	'/chat': 'src/routes/chat/+page.svelte'
 };
+
+test('every page that calls price() is one the Worker swaps prices on', async () => {
+	const routes = join(REPO_ROOT, 'src', 'routes');
+	const callers = readdirSync(routes, { recursive: true })
+		.filter(
+			(f) => f.endsWith('.svelte') && /\bprice\('/.test(readFileSync(join(routes, f), 'utf8'))
+		)
+		.map((f) => `src/routes/${f.replaceAll('\\', '/')}`);
+	assert.deepEqual(callers.sort(), Object.values(PAGE_FILES).sort());
+	for (const path of Object.keys(PAGE_FILES)) {
+		const request = new Request(`https://editmamei.com${path}`, {
+			headers: { 'cf-ipcountry': 'DE' }
+		});
+		const sent = async () => new Response(PAGE, { headers: { 'content-type': 'text/html' } });
+		const html = await (await localizeResponse(request, sent, map)).text();
+		assert.ok(html.includes('Pro for €10 a month'), path);
+	}
+});
 
 test('the price pages take every price from price(), except in their <Seo> tags', () => {
 	assert.deepEqual([...PRICE_PAGES].sort(), Object.keys(PAGE_FILES).sort());
@@ -270,8 +289,10 @@ test(
 	{ skip },
 	() => {
 		for (const path of PRICE_PAGES) {
-			const file = path === '/' ? 'index.html' : `${path.slice(1)}.html`;
-			const html = readFileSync(join(BUILD, file), 'utf8');
+			const file = join(BUILD, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+			// Only a build with the web chat's address (VITE_CHAT_URL) has its page.
+			if (path === '/chat' && !existsSync(file)) continue;
+			const html = readFileSync(file, 'utf8');
 			const body = html.slice(html.search(/<body\b/i)).replace(/<script\b[\s\S]*?<\/script>/gi, '');
 			const amounts = [...body.matchAll(/\$(\d+)(?![\d]|[.,]\d)/g)].map((m) => Number(m[1]));
 			assert.ok(amounts.length > 0, `${path} shows no price`);
