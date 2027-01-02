@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EDITOR_IDS } from '../src/lib/content/editors.ts';
 import { parseEditors, parseToolsDoc, serialize, sortTools } from '../scripts/sync-tools.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -47,8 +48,7 @@ test('snapshot holds only community and pro tools, with known editors', () => {
 		assert.ok(['community', 'pro'].includes(t.edition), `${t.id}: edition ${t.edition}`);
 		assert.ok(t.family, `${t.id}: no family`);
 		assert.ok(Array.isArray(t.editors), `${t.id}: editors is not a list`);
-		for (const e of t.editors)
-			assert.ok(['photoshop', 'gimp', 'photocraft'].includes(e), `${t.id}: editor ${e}`);
+		for (const e of t.editors) assert.ok(EDITOR_IDS.includes(e), `${t.id}: editor ${e}`);
 	}
 });
 

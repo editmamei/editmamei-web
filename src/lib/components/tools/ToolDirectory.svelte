@@ -9,16 +9,11 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { trackOnce } from '#lib/analytics/clarity.ts';
-	import {
-		categories,
-		tools,
-		type CategoryId,
-		type Editor,
-		type Tool
-	} from '#lib/content/tools/index.ts';
+	import { EDITORS, type Editor } from '#lib/content/editors.ts';
+	import { categories, tools, type CategoryId, type Tool } from '#lib/content/tools/index.ts';
 	import ToolRow from './ToolRow.svelte';
 
-	type EditorFilter = 'all' | 'photoshop' | 'gimp' | 'photocraft';
+	type EditorFilter = 'all' | Editor;
 	type EditionFilter = 'all' | 'community' | 'pro';
 	type CategoryFilter = 'all' | CategoryId;
 	type Facet = 'editor' | 'edition' | 'category';
@@ -32,13 +27,12 @@
 
 	const EDITOR_OPTIONS: { value: EditorFilter; label: string }[] = [
 		{ value: 'all', label: 'All' },
-		{ value: 'photoshop', label: 'Photoshop' },
-		{ value: 'gimp', label: 'GIMP' },
-		{ value: 'photocraft', label: 'PhotoCraft' }
-	].filter(
 		// An editor shows as a filter once the snapshot lists a tool for it.
-		(o) => o.value === 'all' || tools.some((t) => t.editors.includes(o.value as Editor))
-	) as { value: EditorFilter; label: string }[];
+		...EDITORS.filter((e) => tools.some((t) => t.editors.includes(e.id))).map((e) => ({
+			value: e.id,
+			label: e.name
+		}))
+	];
 	const EDITION_OPTIONS: { value: EditionFilter; label: string }[] = [
 		{ value: 'all', label: 'All' },
 		{ value: 'community', label: 'Community' },

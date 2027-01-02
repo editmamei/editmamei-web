@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { track } from '#lib/analytics/clarity.ts';
-	import type { Editor, Tool } from '#lib/content/tools/index.ts';
+	import { EDITORS, type Editor } from '#lib/content/editors.ts';
+	import type { Tool } from '#lib/content/tools/index.ts';
 	import ToolMedia from './ToolMedia.svelte';
 
-	const EDITOR_LABEL: Record<Editor, string> = {
-		photoshop: 'Photoshop',
-		gimp: 'GIMP',
-		photocraft: 'PhotoCraft'
-	};
+	const EDITOR_LABEL = Object.fromEntries(EDITORS.map((e) => [e.id, e.name])) as Record<
+		Editor,
+		string
+	>;
 	const LIST = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
 	let { tool, showEditor = true }: { tool: Tool; showEditor?: boolean } = $props();

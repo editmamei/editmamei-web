@@ -6,8 +6,8 @@
 import snapshotJson from './tools.generated.json';
 import { CATEGORIES, type Category, type CategoryId } from './categories';
 import { TOOL_COPY, type ToolMedia } from './tool-copy';
+import { EDITOR_IDS, type Editor } from '../editors';
 
-export type Editor = 'photoshop' | 'gimp' | 'photocraft';
 export type Edition = 'community' | 'pro';
 
 export interface Tool {
@@ -35,7 +35,6 @@ interface GeneratedTool {
 	editorsNote?: string;
 }
 
-const EDITORS: Editor[] = ['photoshop', 'gimp', 'photocraft'];
 const EDITIONS: Edition[] = ['community', 'pro'];
 
 function build(): Tool[] {
@@ -61,7 +60,7 @@ function build(): Tool[] {
 			problems.push(`${g.id}: edition ${g.edition} is not community or pro`);
 		}
 		for (const e of g.editors) {
-			if (!EDITORS.includes(e as Editor)) problems.push(`${g.id}: unknown editor ${e}`);
+			if (!EDITOR_IDS.includes(e)) problems.push(`${g.id}: unknown editor ${e}`);
 		}
 		const category = categoryByLabel.get(g.family);
 		if (!category) {

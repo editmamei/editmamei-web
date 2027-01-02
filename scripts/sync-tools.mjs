@@ -38,6 +38,7 @@ export const OUTPUT_PATH = join(
 
 const HEADER_CELLS = ['Tool', 'What it does', 'Edition', 'Editors'];
 const ROW_NAME = /^`([a-z][a-z0-9_]*)`$/;
+// As the doc writes them today. An editor added to the doc is added here by hand: its words decide the rows below.
 const ALL_EDITORS = ['photoshop', 'gimp', 'photocraft'];
 const EDITORS_LEAD = [
 	[/^all three\b/i, ALL_EDITORS],
